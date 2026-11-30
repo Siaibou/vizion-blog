@@ -1,0 +1,1789 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>[hidden]{display:none!important}</style>
+<title>La logique séquentielle, depuis le tout début</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Cahier à grands carreaux : même identité que les cours précédents (papier ligné, marge rouge, Atkinson + STIX),
+   une police à chasse fixe pour les bits, et les couleurs de fils de Logisim (vert vif = 1, vert sombre = 0). */
+:root{
+  --paper:#f8fafd; --card:#ffffff; --ink:#1c2748; --muted:#5d6784; --line:#dbe1ee;
+  --margin:#d8434b; --blue:#2350c4; --red:#c9302c; --green:#17835a; --amber:#a86b00;
+  --rule:rgba(35,80,196,.07);
+  --soft-b:rgba(35,80,196,.10); --soft-r:rgba(201,48,44,.10); --soft-g:rgba(23,131,90,.12); --soft-a:rgba(168,107,0,.13);
+  --w1:#1fbf4a; --w0:#0f5a2c; --wz:#2f6fe0; --wx:#d33a2c; --w-off:#c9d2e3;
+  --mono:'JetBrains Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+  --serif:'STIX Two Text','Cambria Math','Times New Roman',serif;
+  --sans:'Atkinson Hyperlegible',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0f1422; --card:#171e31; --ink:#e4e8f5; --muted:#9ba5c2; --line:#2a3350;
+    --margin:#ff6b73; --blue:#8aa9ff; --red:#ff8a80; --green:#5fd39b; --amber:#f2b64a;
+    --rule:rgba(138,169,255,.05);
+    --soft-b:rgba(138,169,255,.15); --soft-r:rgba(255,138,128,.15); --soft-g:rgba(95,211,155,.15); --soft-a:rgba(242,182,74,.16);
+    --w1:#4ee37a; --w0:#2f7a4a; --wz:#7ea6ff; --wx:#ff7b6e; --w-off:#3a4462;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0f1422; --card:#171e31; --ink:#e4e8f5; --muted:#9ba5c2; --line:#2a3350;
+  --margin:#ff6b73; --blue:#8aa9ff; --red:#ff8a80; --green:#5fd39b; --amber:#f2b64a;
+  --rule:rgba(138,169,255,.05);
+  --soft-b:rgba(138,169,255,.15); --soft-r:rgba(255,138,128,.15); --soft-g:rgba(95,211,155,.15); --soft-a:rgba(242,182,74,.16);
+  --w1:#4ee37a; --w0:#2f7a4a; --wz:#7ea6ff; --wx:#ff7b6e; --w-off:#3a4462;
+  color-scheme:dark;
+}
+:root{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background-color:var(--paper);background-image:linear-gradient(var(--rule) 1px,transparent 1px);background-size:100% 28px;color:var(--ink);
+  font-family:var(--sans);font-size:17px;line-height:1.65;-webkit-text-size-adjust:100%}
+a{color:var(--blue)}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--green);outline-offset:2px;border-radius:6px}
+.hero,main,footer{max-width:780px;margin:0 auto;position:relative;padding-left:max(30px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.hero{padding-block:44px 20px}
+main{padding-block:0 110px}
+footer{padding-block:0 60px;color:var(--muted);font-size:.9rem}
+.kicker{color:var(--margin);font-weight:700;margin:0 0 10px}
+h1{font-size:clamp(2rem,7vw,3rem);line-height:1.08;margin:0 0 14px;letter-spacing:-.02em;text-wrap:balance}
+h1 small{display:block;font-size:.5em;font-weight:400;color:var(--muted);letter-spacing:0;margin-top:8px}
+.lede{font-size:1.1rem;margin:0;max-width:62ch}
+main::before{content:"";position:absolute;top:0;bottom:0;left:13px;width:2px;background:var(--margin);opacity:.6}
+@media (min-width:720px){
+  .hero,main,footer{padding-left:max(64px,env(safe-area-inset-left,0px))}
+  main::before{left:34px}
+  h2 .num{position:absolute;left:-54px;width:36px;text-align:right}
+}
+h2,h3{line-height:1.2;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:1.65rem;margin:64px 0 10px;position:relative}
+h2 .num{color:var(--margin);margin-right:.4em;font-family:var(--serif)}
+h3{font-size:1.2rem;margin:36px 0 6px}
+h4{font-size:1.05rem;margin:26px 0 4px;color:var(--blue)}
+p{margin:12px 0}
+ul,ol{padding-left:1.3em}
+li{margin:6px 0}
+.mr{font-family:var(--serif);font-size:1.1em}
+.eq{font-family:var(--serif);font-size:1.25rem;text-align:center;margin:18px 0;padding:6px 0;overflow-x:auto;line-height:1.5}
+code,.bits{font-family:var(--mono);font-size:.86em}
+code{background:var(--soft-b);padding:.1em .35em;border-radius:5px;word-break:break-word}
+.bits{white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+sub{font-size:.7em}
+.c-b{color:var(--blue);font-weight:700}.c-r{color:var(--red);font-weight:700}.c-g{color:var(--green);font-weight:700}.c-m{color:var(--muted)}.c-a{color:var(--amber);font-weight:700}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:18px 0}
+.box>:first-child{margin-top:0}.box>:last-child{margin-bottom:0}
+.lbl{font-weight:700;margin:0 0 4px}
+.key{border:2px solid var(--red)}.key .lbl{color:var(--red)}
+.img{border-left:5px solid var(--green)}.img .lbl{color:var(--green)}
+.nts{border-left:5px solid var(--blue)}.nts .lbl{color:var(--blue)}
+.warn{border-left:5px solid var(--amber)}.warn .lbl{color:var(--amber)}
+.cry{border-left:5px solid var(--margin)}.cry .lbl{color:var(--margin)}
+figure{margin:22px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 12px}
+figure .fig{overflow-x:auto}
+figure svg{display:block;max-width:100%;height:auto;margin:0 auto}
+figcaption{font-size:.92rem;color:var(--muted);margin-top:10px;text-align:center}
+.tw{overflow-x:auto;margin:16px 0}
+table{border-collapse:collapse;width:100%;background:var(--card);font-size:.96rem}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft-b)}
+table.c td,table.c th{text-align:center;white-space:nowrap}
+table.tight{width:auto;margin:0 auto}
+table.c tr.hl td{background:var(--soft-a)}
+td.one{color:var(--green);font-weight:700}
+td.zero{color:var(--muted)}
+.blk{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin:14px 0;padding:0;list-style:none}
+.blk li{margin:0}
+.blk a{display:flex;gap:10px;align-items:baseline;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px;text-decoration:none;color:var(--ink);height:100%}
+.blk a b{color:var(--margin);min-width:1.4em;font-family:var(--serif)}
+.blk a:hover{border-color:var(--blue)}
+details.check{margin:22px 0 8px;background:var(--card);border:1.5px dashed var(--muted);border-radius:12px;padding:4px 16px}
+details.check>summary{font-weight:700;cursor:pointer;padding:10px 0}
+details.sol{margin:10px 0 0}
+details.sol>summary{color:var(--blue);cursor:pointer;font-size:.95rem;font-weight:700}
+details.sol>div{background:var(--soft-g);border-radius:8px;padding:8px 12px;margin-top:6px;font-size:.97rem;overflow-x:auto}
+details.sol>div>:first-child{margin-top:0}details.sol>div>:last-child{margin-bottom:0}
+.steps{font-family:var(--serif);font-size:1.08rem;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;align-items:baseline;overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:16px 0}
+.steps .why{font-family:var(--sans);font-size:.88rem;color:var(--muted);grid-column:2;margin:-2px 0 8px}
+.steps .op{color:var(--blue);text-align:right;font-size:1.05em;font-family:var(--sans);font-weight:700}
+pre.code{background:var(--soft-b);border-radius:8px;padding:10px 14px;overflow-x:auto;margin:14px 0;line-height:1.5}
+pre.code code{background:none;padding:0;font-size:.9rem;word-break:normal}
+.note{font-size:.92rem;color:var(--muted)}
+.top{position:fixed;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));width:46px;height:46px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;text-decoration:none;font-size:20px;box-shadow:0 4px 14px rgba(0,0,0,.18);z-index:5}
+
+/* questions guidées */
+.drill{margin:24px 0 8px;padding:8px 16px 12px;border:1.5px dashed var(--muted);border-radius:12px;background:var(--card)}
+.drill>.lbl{margin:6px 0 2px}
+.mq{border-top:1px solid var(--line);padding:10px 0 6px}
+.mq-q{margin:0 0 8px;font-weight:700}
+.mq-c{display:flex;flex-wrap:wrap;gap:8px}
+.mq-c button{font:inherit;font-size:.98rem;text-align:left;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;padding:6px 12px;min-height:40px;cursor:pointer;max-width:100%}
+.mq-c button:hover{border-color:var(--blue)}
+.mq-c button.good{border-color:var(--green);background:var(--soft-g)}
+.mq-c button.bad{border-color:var(--red);background:var(--soft-r)}
+.mq-fb{margin:8px 0 0;color:var(--red);font-size:.95rem}
+.mq-fb:empty{display:none}
+.mq-ok{margin-top:8px;background:var(--soft-g);border-radius:8px;padding:8px 12px;font-size:.97rem}
+
+/* boutons et champs communs aux laboratoires */
+.lab{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:18px 0}
+.lab>.lbl{color:var(--blue)}
+.btn{font:inherit;font-weight:700;border:0;background:var(--blue);color:var(--paper);border-radius:999px;padding:8px 18px;cursor:pointer;min-height:40px}
+.btn.ghost{background:transparent;color:var(--blue);border:1.5px solid var(--blue)}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:8px 0}
+.row>*{min-width:0}
+.fld{display:flex;flex-direction:column;gap:2px;font-size:.88rem;color:var(--muted);font-weight:700}
+.fld input,.fld select{font-family:var(--mono);font-size:1.05rem;padding:7px 10px;border-radius:8px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);min-height:42px;min-width:0;width:100%}
+.seg{display:inline-flex;flex-wrap:wrap;border:1.5px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{font:inherit;font-size:.92rem;border:0;background:transparent;color:var(--ink);padding:6px 12px;min-height:38px;cursor:pointer}
+.seg button+button{border-left:1.5px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--soft-b);color:var(--blue);font-weight:700}
+.out{margin-top:10px}
+.msg{border-radius:10px;padding:10px 14px;margin:8px 0;font-size:.98rem}
+.msg>:first-child{margin-top:0}.msg>:last-child{margin-bottom:0}
+.msg.ok{background:var(--soft-g)}.msg.ko{background:var(--soft-r)}.msg.info{background:var(--soft-b)}.msg.meh{background:var(--soft-a)}
+.pill{display:inline-block;font-size:.82rem;font-weight:700;border-radius:999px;padding:1px 10px;white-space:nowrap}
+.pill.v{background:var(--soft-g);color:var(--green)}.pill.f{background:var(--soft-r);color:var(--red)}.pill.n{background:var(--soft-b);color:var(--blue)}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
+.presets button{font:inherit;font-size:.86rem;border:1px dashed var(--blue);background:transparent;color:var(--blue);border-radius:999px;padding:4px 12px;cursor:pointer;min-height:34px}
+.presets button:hover{background:var(--soft-b)}
+.chk{font-size:.93rem;display:flex;gap:8px;align-items:center;cursor:pointer}
+.chk input{width:18px;height:18px;accent-color:var(--blue)}
+.swatch{display:inline-block;width:28px;height:5px;border-radius:3px;vertical-align:middle}
+
+/* boutons de bits (entrées des laboratoires) */
+.bitrow{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-end}
+.bitgrp{display:flex;flex-direction:column;gap:4px;margin-right:10px}
+.bitgrp>.gl{font-size:.86rem;font-weight:700;color:var(--muted)}
+.bitgrp>.gb{display:flex;gap:4px}
+.sbit{display:inline-flex;flex-direction:column;align-items:center;gap:1px;border:2px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;padding:3px 8px;min-width:44px;min-height:44px;cursor:pointer;font:inherit}
+.sbit .sn{font-family:var(--serif);font-style:italic;font-size:.88rem;color:var(--blue)}
+.sbit .sb{font-family:var(--mono);font-size:1.2rem;font-weight:700;line-height:1.1}
+.sbit[aria-pressed="true"]{border-color:var(--w1);background:var(--soft-g)}
+.sbit:disabled{cursor:default;opacity:.8}
+
+/* ---- circuits ---- */
+.circ{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:16px 0}
+.circ-fig{overflow-x:auto;padding:4px 0}
+.circ-fig svg{display:block;margin:0 auto}
+svg .gate{fill:var(--card);stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
+svg .gate-l{fill:none;stroke:var(--ink);stroke-width:2}
+svg .w{fill:none;stroke-width:3;stroke-linejoin:round}
+svg .w1{stroke:var(--w1)}
+svg .w0{stroke:var(--w0)}
+svg .wn{stroke:var(--w-off)}
+svg .bus{fill:none;stroke:var(--ink);stroke-width:5;stroke-linejoin:round}
+svg .jn.on{fill:var(--w1)} svg .jn.off{fill:var(--w0)}
+svg .ipin{cursor:pointer}
+svg .ipin:focus{outline:none}
+svg .ipin:focus-visible .ibox{stroke:var(--blue);stroke-width:3}
+svg .ibox{stroke-width:2}
+svg .ibox.on{fill:var(--soft-g);stroke:var(--w1)}
+svg .ibox.off{fill:var(--card);stroke:var(--w0)}
+svg .ipin:hover .ibox{stroke:var(--blue)}
+svg .opin{stroke-width:2.5}
+svg .opin.on{fill:var(--soft-g);stroke:var(--w1)}
+svg .opin.off{fill:var(--card);stroke:var(--w0)}
+svg .pv{font-family:var(--mono);font-size:14px;font-weight:700;fill:var(--ink)}
+svg .pn{font-family:var(--sans);font-size:14px;font-weight:700;fill:var(--blue)}
+svg .iec{font-family:var(--sans);font-size:13px;font-weight:700;fill:var(--ink)}
+svg .wl{font-family:var(--serif);font-size:13px;fill:var(--amber);paint-order:stroke;stroke:var(--card);stroke-width:4px}
+svg .cst{font-family:var(--mono);font-size:13px;font-weight:700;fill:var(--ink)}
+svg .blk{fill:var(--card);stroke:var(--ink);stroke-width:2}
+svg .blk.on{stroke:var(--green);stroke-width:3}
+svg .blk.hot{stroke:var(--amber);stroke-width:3}
+svg .blk.dim{stroke:var(--muted);stroke-dasharray:5 4}
+svg .bt{font-family:var(--sans);font-size:13px;font-weight:700;fill:var(--ink)}
+svg .bs{font-family:var(--sans);font-size:11px;fill:var(--muted)}
+svg .bm{font-family:var(--mono);font-size:12px;fill:var(--ink)}
+svg .bv{font-family:var(--mono);font-size:13px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:4px}
+svg .tag{font-family:var(--serif);font-style:italic;font-size:13px;fill:var(--amber);paint-order:stroke;stroke:var(--card);stroke-width:4px}
+svg .lamp{stroke-width:2}
+svg .lamp.on{fill:var(--w1);stroke:var(--w1)}
+svg .lamp.off{fill:var(--card);stroke:var(--w0)}
+.ov{border-top:1.5px solid currentColor;padding-top:1px}
+.ov:has(.ov){padding-top:4px}
+table.tt th.sub{font-weight:400;color:var(--muted)}
+table.tt th.outc,table.tt td.outc{background:var(--soft-b)}
+table.tt th{font-family:var(--serif);font-size:1.02rem}
+table.tt td{font-family:var(--mono);padding:4px 12px}
+table.tt tr.hl td{background:var(--soft-a)}
+.symtog{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+
+/* ---- exercices ---- */
+.ex{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px 16px 14px;margin:18px 0}
+.ex h3{margin-top:14px}
+.ex .circ{border:0;padding:0;margin:8px 0}
+.hints p{display:none;background:var(--soft-b);border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.96rem}
+.hints p.shown{display:block}
+.hints .btn{margin-top:6px}
+.qa-f{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:flex-end}
+.qa-f .fld{flex:1 1 140px;max-width:260px}
+.qa-f .fld.ok input{border-color:var(--green);background:var(--soft-g)}
+.qa-f .fld.ko input{border-color:var(--red);background:var(--soft-r)}
+
+/* ---- deux colonnes (schéma + table) ---- */
+.duo{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;align-items:start;margin-top:8px}
+@media (max-width:700px){.duo{grid-template-columns:minmax(0,1fr)}}
+.duo>*{min-width:0}
+.fig{overflow-x:auto}
+.fig svg{display:block;margin:0 auto;max-width:100%;height:auto}
+/* ---- chronogrammes ---- */
+svg.chrono{display:block;margin:6px auto 0}
+.chrono .cl{font-family:var(--serif);font-size:14px;font-style:italic;font-weight:600;fill:var(--blue)}
+.chrono .wv{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:square}
+.chrono .wv.ck{stroke:var(--muted)}
+.chrono .wv.ans{stroke:var(--amber);stroke-width:2.8}
+.chrono .wv.sol{stroke:var(--green);stroke-width:2.6}
+.chrono .unk{stroke:var(--muted);stroke-width:1.5;stroke-dasharray:2 4}
+.chrono .ce{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 4;opacity:.75}
+.chrono .ca{fill:none;stroke:var(--muted);stroke-width:1.6}
+.chrono .bz{fill:var(--soft-b);stroke:var(--ink);stroke-width:1.4}
+.chrono .bzt{font-family:var(--mono);font-size:11px;fill:var(--ink)}
+.chrono .bar{fill:var(--margin);opacity:.8}
+.chrono .bad{fill:var(--margin);fill-opacity:.24}
+.chrono .rowbg{fill:var(--soft-a)}
+.chrono .hit{fill:transparent;cursor:pointer}
+.chrono .hit:hover{fill:var(--soft-b)}
+.chrono .cur{fill:none;stroke:var(--blue);stroke-width:2;rx:3;pointer-events:none}
+.chrono .ed:focus{outline:none}
+.chrono .ann{font-family:var(--sans);font-size:12px;fill:var(--ink)}
+.chrono .annl{stroke:var(--amber);stroke-width:1.6;fill:none}
+.chrono .annf{fill:var(--amber)}
+.chx .row{margin-top:4px}
+.hist td,.hist th{padding:3px 10px;font-size:.92rem}
+.hist td.bits{font-size:.95rem}
+svg .tri{fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
+svg .arw{fill:var(--ink)}
+.flip{display:inline-block;min-width:1.6em;text-align:center;border-radius:6px;background:var(--soft-r);color:var(--margin);font-weight:700;font-family:var(--mono)}
+</style>
+</head>
+<body>
+<div id="haut"></div>
+<header class="hero">
+<p class="kicker">Architecture des ordinateurs, séance du 2 novembre</p>
+<h1>La logique séquentielle, depuis le tout début<small>Mémoriser un état : la rétroaction, les verrous et les bascules, l'horloge, les registres et les compteurs, et la lecture des chronogrammes.</small></h1>
+<p class="lede">Tous les circuits vus jusqu'ici oublient tout dès que leurs entrées changent. Un ordinateur, lui, doit se souvenir : du résultat du calcul précédent, de l'instruction en cours, du nombre de tours d'une boucle. Cette page montre comment on fabrique de la mémoire avec des portes, comment une horloge cadence tout le circuit, puis comment on assemble un registre et un compteur, la pratique de la séance. Elle te sert aussi pour l'évaluation finale du 14 décembre.</p>
+</header>
+
+<main>
+
+<!-- ============ 0 ============ -->
+<section id="p0">
+<h2><span class="num">0</span>Mode d'emploi</h2>
+<div class="box">
+<p class="lbl">Comment travailler</p>
+<ul>
+<li><b>Les circuits de cette page ont une mémoire</b> : leur sortie dépend de ce que tu as fait avant. Change une entrée, puis une autre, et regarde le <b>chronogramme</b> se dessiner sous le circuit : il garde la trace de tout ce qui s'est passé.</li>
+<li><b>Avant chaque clic, prédis</b> ce que va faire la sortie. C'est exactement ce qu'on te demande dans un exercice de chronogramme.</li>
+<li><b>Réponds aux questions « Vérifie-toi » avant de cliquer.</b></li>
+<li><b>Rythme conseillé :</b> sections 1 à 4 (mémoriser), 5 et 6 (l'horloge et la bascule), 7 et 8 (registre et compteur, la pratique de la séance), puis la section 9 sur les chronogrammes, avec ses exercices interactifs.</li>
+</ul>
+</div>
+<div class="box nts">
+<p class="lbl">Ce que tu sais déjà</p>
+<p>Les portes NOR et NAND sont dans <a target="_blank" rel="noopener" href="https://claude.ai/artifact/Qu6Qq1xDuxR2SzvBEoh2Bv">Les portes logiques, depuis le tout début</a>. Le multiplexeur et l'additionneur, qui reviennent dans le registre et le compteur, sont dans <a id="lien-comb" target="_blank" rel="noopener" href="https://claude.ai/artifact/CzZw1q9fSnY2p977JmjhxD">Les composants combinatoires, depuis le tout début</a>. Le comptage en binaire est dans <a target="_blank" rel="noopener" href="https://claude.ai/artifact/Jk1cLjvFtNNsWqrjH3NpJN">Le binaire, depuis le tout début</a>.</p>
+</div>
+<h3>Les mots, et où ils sont expliqués</h3>
+<ul class="blk">
+<li><a href="#p1"><b>•</b>Combinatoire ou séquentiel</a></li>
+<li><a href="#p2"><b>•</b>Rétroaction, bistable</a></li>
+<li><a href="#p3"><b>•</b>Verrou RS</a></li>
+<li><a href="#p4"><b>•</b>Verrou D</a></li>
+<li><a href="#p5"><b>•</b>Horloge, front, période</a></li>
+<li><a href="#p6"><b>•</b>Bascule D</a></li>
+<li><a href="#p6-autres"><b>•</b>Bascules T et JK</a></li>
+<li><a href="#p7"><b>•</b>Registre et chargement</a></li>
+<li><a href="#p7-dec"><b>•</b>Registre à décalage</a></li>
+<li><a href="#p8"><b>•</b>Compteur</a></li>
+<li><a href="#p9"><b>•</b>Chronogrammes</a></li>
+<li><a href="#p10"><b>•</b>Machine séquentielle</a></li>
+<li><a href="#p11"><b>•</b>Logisim : la pratique</a></li>
+<li><a href="#p12"><b>•</b>Exercices</a></li>
+</ul>
+</section>
+
+<!-- ============ 1 ============ -->
+<section id="p1">
+<h2><span class="num">1</span>Combinatoire ou séquentiel ?</h2>
+<h3>1.1 Le circuit qui se souvient</h3>
+<p>Une lampe de chevet avec un seul bouton : tu appuies, elle s'allume ; tu appuies encore, elle s'éteint. <b>Le même geste donne deux résultats différents</b>, selon ce qui s'est passé avant. Aucun circuit combinatoire ne peut faire ça, puisque sa sortie ne dépend que de ses entrées actuelles. Il faut que le circuit se souvienne de l'état de la lampe.</p>
+<p>Un circuit est <b>séquentiel</b> (<i>sequential</i>) quand ses sorties dépendent de ses entrées <b>et de son état</b> (<i>state</i>), c'est-à-dire de ce qu'il a mémorisé du passé. Un digicode est séquentiel (il retient les chiffres déjà tapés), un compteur de visiteurs aussi, et un processeur tout entier.</p>
+<div class="box key">
+<p class="lbl">Combien d'états ?</p>
+<p>Un circuit qui mémorise <b>n bits</b> peut être dans <b>2<sup>n</sup> états</b> différents. La lampe : 1 bit, 2 états (allumée, éteinte). Un compteur de 0 à 15 : 4 bits, 16 états.</p>
+</div>
+
+<h3>1.2 En programmation</h3>
+<p>En Racket, un circuit combinatoire est une fonction pure. Un circuit séquentiel ressemble à une fonction qui reçoit l'état actuel et rend l'état suivant ; c'est l'horloge qui l'appelle, à chaque battement.</p>
+<pre class="code"><code>; un circuit combinatoire : une fonction pure
+(define (majorite a b c)
+  (or (and a b) (and a c) (and b c)))
+
+; un circuit séquentiel synchrone : état suivant = f(état actuel)
+(define (etape etat) (modulo (+ etat 1) 16))   ; un compteur de 4 bits
+
+; cinq battements d'horloge à partir de l'état 0
+(foldl (lambda (battement etat) (etape etat)) 0 '(1 2 3 4 5))   ; =&gt; 5</code></pre>
+<p>En Python, l'état serait une variable qui survit entre deux appels :</p>
+<pre class="code"><code>etat = 0                       # ce que le circuit mémorise
+def front_horloge():           # appelée à chaque battement de l'horloge
+    global etat
+    etat = (etat + 1) % 16     # l'état suivant dépend de l'état actuel</code></pre>
+<p>Toute la séance répond à trois questions : <b>comment</b> mémoriser un bit avec des portes (sections 2 à 4), <b>quand</b> mémoriser (sections 5 et 6, l'horloge), et <b>quoi en faire</b> (sections 7 et 8, registres et compteurs).</p>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="p2">
+<h2><span class="num">2</span>La rétroaction : boucler une sortie sur une entrée</h2>
+<h3>2.1 Deux inverseurs en boucle</h3>
+<p>Jusqu'ici, les fils allaient toujours de gauche à droite, des entrées vers les sorties. Faisons l'inverse : relions la sortie d'un circuit à sa propre entrée. C'est la <b>rétroaction</b> (<i>feedback</i>).</p>
+<p>Prends deux portes NON, et relie la sortie de chacune à l'entrée de l'autre. Si Q vaut 1, la porte du bas sort 0, et la porte du haut, qui reçoit ce 0, sort 1 : on retombe sur Q = 1. Tout est cohérent, et rien ne bouge plus. Avec Q = 0, même raisonnement : c'est aussi stable.</p>
+<div class="lab" id="bist"></div>
+<p>Ce montage a <b>deux états stables</b> : on dit qu'il est <b>bistable</b>. C'est un bit de mémoire : il garde sa valeur tant qu'il est alimenté. Pense à une planche à bascule, posée d'un côté ou de l'autre : elle ne bouge pas toute seule. C'est de là que vient le mot <b>bascule</b>.</p>
+<p>Le problème : ce montage n'a <b>aucune entrée</b>. On ne peut pas lui dire quoi mémoriser.</p>
+
+<h3>2.2 Une boucle impaire oscille</h3>
+<p>Avec une seule porte NON bouclée sur elle-même, ou trois en anneau, il n'y a <b>aucun état stable</b> : chaque valeur entraîne son contraire. Le signal fait le tour de l'anneau en s'inversant, sans jamais s'arrêter : c'est un <b>oscillateur en anneau</b> (<i>ring oscillator</i>). Sa fréquence dépend du temps de propagation des portes.</p>
+<figure>
+<div class="fig" id="ring"></div>
+<figcaption>Trois inverseurs en anneau. Chaque porte met une unité de temps à réagir ; chaque signal reste 3 unités à 1, puis 3 unités à 0.</figcaption>
+</figure>
+<div class="box cry">
+<p class="lbl">En sécurité matérielle : de l'aléa dans l'horloge</p>
+<p>Le temps de propagation d'une porte varie très légèrement d'un tour à l'autre, à cause du bruit thermique : c'est la <b>gigue</b> (<i>jitter</i>). Beaucoup de générateurs de nombres vraiment aléatoires intégrés aux puces (TRNG, <i>true random number generator</i>) comparent des oscillateurs en anneau pour récolter cette gigue. Les clés de chiffrement de ta future carte STM32 peuvent venir d'un générateur de ce genre.</p>
+</div>
+
+<h3>2.3 Avec des portes NOR</h3>
+<p>Pour donner des entrées à la boucle bistable, on remplace les deux inverseurs par deux portes NOR. Souviens-toi de la règle du NOR : <b>un 1 sur une entrée force la sortie à 0</b>, et avec un 0 sur une entrée, le NOR se comporte comme un NON sur l'autre entrée. Tant que les nouvelles entrées valent 0, on retrouve donc la boucle de deux inverseurs : le circuit mémorise. Un 1 sur l'une d'elles force la boucle dans un état. C'est le verrou RS.</p>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="p3">
+<h2><span class="num">3</span>Le verrou RS</h2>
+<h3>3.1 Le circuit</h3>
+<p>Le <b>verrou RS</b> (<i>SR latch</i>) est fait de deux portes NOR croisées. Il a deux entrées, <b>S</b> (<i>set</i>, mise à 1) et <b>R</b> (<i>reset</i>, mise à 0), et deux sorties Q et <span class="ov">Q</span>, qui valent normalement l'inverse l'une de l'autre. Pense aux deux boutons d'une machine-outil : le vert « marche » et le rouge « arrêt ». Tu appuies sur « marche », puis tu le relâches : la machine continue de tourner. Le circuit s'en souvient.</p>
+<h3>3.2 Les quatre cas</h3>
+<div class="tw"><table class="c tight">
+<tr><th>S</th><th>R</th><th>Q après</th><th>nom</th><th>ce qui se passe</th></tr>
+<tr><td>0</td><td>0</td><td>Q (inchangé)</td><td>mémorisation</td><td style="text-align:left;white-space:normal">les deux NOR se comportent comme des NON en boucle</td></tr>
+<tr><td>1</td><td>0</td><td>1</td><td>mise à 1</td><td style="text-align:left;white-space:normal">S = 1 force <span class="ov">Q</span> à 0, et la porte du haut reçoit R = 0 et <span class="ov">Q</span> = 0 : Q = 1</td></tr>
+<tr><td>0</td><td>1</td><td>0</td><td>mise à 0</td><td style="text-align:left;white-space:normal">R = 1 force Q à 0, puis <span class="ov">Q</span> passe à 1</td></tr>
+<tr><td>1</td><td>1</td><td>interdit</td><td>interdit</td><td style="text-align:left;white-space:normal">les deux sorties valent 0 : <span class="ov">Q</span> n'est plus l'inverse de Q</td></tr>
+</table></div>
+<p>Pour les trois premiers cas, on résume le verrou par une équation, où Q<sup>+</sup> est la valeur de Q <b>après</b> le changement : <span class="mr">Q<sup>+</sup> = S + <span class="ov">R</span>·Q</span> (avec S·R = 0). Vérifie-la sur les trois lignes.</p>
+<div class="box warn">
+<p class="lbl">Pourquoi S = R = 1 est interdit</p>
+<p>Pendant que S = R = 1, les deux sorties valent 0, ce qui casse la promesse « <span class="ov">Q</span> est l'inverse de Q ». Pire : si on relâche S et R exactement en même temps, les deux portes voient 0 et 0, passent toutes les deux à 1, puis voient 1 et repassent à 0… Dans un circuit réel, l'une des deux portes est toujours un peu plus rapide, et le verrou finit par tomber d'un côté, <b>au hasard</b>. Le simulateur ci-dessous te le montre avec le bouton « relâcher S et R en même temps ».</p>
+</div>
+<h3>3.3 Le simulateur</h3>
+<p>Clique sur S et sur R. Essaie d'abord : S à 1 puis à 0 (Q reste à 1), puis R à 1 puis à 0 (Q reste à 0). Le chronogramme sous le circuit garde la trace de chaque étape.</p>
+<div class="lab" id="srl"></div>
+<h3>3.4 La version NAND</h3>
+<p>On peut aussi croiser deux portes NAND. Les entrées sont alors <b>actives à 0</b> : on les note <span class="ov">S</span> et <span class="ov">R</span>. Au repos, elles valent 1 ; un 0 sur <span class="ov">S</span> met Q à 1, un 0 sur <span class="ov">R</span> met Q à 0, et <span class="ov">S</span> = <span class="ov">R</span> = 0 est interdit. Même idée, avec des signaux inversés : un petit rond sur une entrée, dans un symbole, veut dire « active à 0 ».</p>
+
+<div class="drill">
+<p class="lbl">Vérifie-toi (section 3)</p>
+<div class="mq" data-a="2">
+<p class="mq-q">Un verrou RS a Q = 1. On met S = 0 et R = 0. Que vaut Q ?</p>
+<div class="mq-c"><button type="button" data-fb="S = R = 0, c'est la mémorisation : rien ne remet Q à 0.">0</button><button type="button" data-fb="L'état précédent est connu : Q = 1.">on ne peut pas savoir</button><button type="button">1</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">S = R = 0 : le verrou garde sa valeur, Q = 1.</div>
+</div>
+<div class="mq" data-a="0">
+<p class="mq-q">Dans un verrou RS à portes NOR, que valent Q et <span class="ov">Q</span> pendant que S = R = 1 ?</p>
+<div class="mq-c"><button type="button">Q = 0 et <span class="ov">Q</span> = 0</button><button type="button" data-fb="Un 1 sur une entrée d'un NOR force sa sortie à 0, et chaque NOR reçoit un 1.">Q = 1 et <span class="ov">Q</span> = 1</button><button type="button" data-fb="Chaque porte reçoit un 1 : les deux sorties sont forcées.">Q garde sa valeur</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Les deux NOR reçoivent un 1 : les deux sorties valent 0. C'est une des raisons de l'interdiction.</div>
+</div>
+</div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="p4">
+<h2><span class="num">4</span>Le verrou D</h2>
+<h3>4.1 Corriger les défauts du verrou RS</h3>
+<p>Le verrou RS a deux défauts : il faut deux fils pour dire quel bit mémoriser, et une combinaison est interdite. Le <b>verrou D</b> (<i>D latch</i>) les corrige. Il a une entrée de donnée <b>D</b> et une entrée de commande <b>E</b> (<i>enable</i>, validation ; on la note aussi C ou G). À l'intérieur, on fabrique S et R à partir de D et E :</p>
+<p class="eq">S = D·E &nbsp;&nbsp; et &nbsp;&nbsp; R = <span class="ov">D</span>·E</p>
+<ul>
+<li><b>E = 0</b> : S = R = 0, le verrou RS mémorise. Q ne bouge pas, quoi que fasse D.</li>
+<li><b>E = 1</b> : S = D et R = <span class="ov">D</span>. Si D = 1, on met Q à 1 ; si D = 0, on met Q à 0. Donc Q = D.</li>
+<li>S et R ne valent jamais 1 en même temps, puisque D et <span class="ov">D</span> sont opposés : le cas interdit a disparu.</li>
+</ul>
+<h3>4.2 Transparent ou verrouillé</h3>
+<p>Quand E = 1, Q recopie D en permanence : le verrou est <b>transparent</b>, comme une fenêtre ouverte. Quand E = 0, Q reste figé sur la dernière valeur de D : le verrou est <b>verrouillé</b>. Pense à l'écran d'un appareil photo : tant que tu vises, l'image suit la scène ; quand tu appuies, elle se fige.</p>
+<p class="eq">Q<sup>+</sup> = E·D + <span class="ov">E</span>·Q</p>
+<p>Tu reconnais l'équation d'un <b>multiplexeur 2 vers 1</b> : E choisit entre la nouvelle valeur D et l'ancienne valeur Q. Ce multiplexeur va revenir dans le registre.</p>
+<div class="lab" id="dlat"></div>
+<h3>4.3 Le défaut de la transparence</h3>
+<p>Pendant que E = 1, chaque changement de D traverse le verrou. C'est gênant quand la sortie revient vers l'entrée après un calcul. Imagine un compteur : Q passe dans un additionneur qui calcule Q + 1, et le résultat revient sur D. Si le verrou est transparent, Q + 1 arrive sur Q, qui donne Q + 2, puis Q + 3… Le compteur <b>s'emballe</b> à la vitesse des portes, tant que E vaut 1. On ne sait pas combien de fois il a compté.</p>
+<p>Il faut mémoriser <b>à un instant précis</b>, et non pendant une durée. Il nous faut une horloge, et des bascules qui réagissent à ses fronts.</p>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="p5">
+<h2><span class="num">5</span>L'horloge</h2>
+<h3>5.1 Un signal qui bat la mesure</h3>
+<p>L'<b>horloge</b> (<i>clock</i>, notée CLK) est un signal qui alterne régulièrement entre 0 et 1. Elle vient en général d'un cristal de quartz qui vibre à une fréquence très stable.</p>
+<figure>
+<div class="fig" id="clkfig"></div>
+<figcaption>Un signal d'horloge. Les pointillés marquent les fronts montants.</figcaption>
+</figure>
+<ul>
+<li>Le <b>front montant</b> (<i>rising edge</i>) est l'instant où le signal passe de 0 à 1 ; le <b>front descendant</b> (<i>falling edge</i>), celui où il passe de 1 à 0.</li>
+<li>La <b>période</b> T est la durée d'un cycle complet, d'un front montant au suivant. La <b>fréquence</b> f est le nombre de cycles par seconde : <b>f = 1 / T</b>, en hertz (Hz).</li>
+<li>Exemples : à 1 GHz, T = 1 ns. À 3 GHz, T ≈ 0,33 ns : pendant ce temps, la lumière parcourt 10 cm. Un microcontrôleur STM32F4 tourne, selon le modèle, entre 84 et 180 MHz : à 168 MHz, T ≈ 6 ns.</li>
+</ul>
+<h3>5.2 Le rôle de l'horloge</h3>
+<p>Dans un circuit <b>synchrone</b> (<i>synchronous</i>), toutes les bascules reçoivent la même horloge et mémorisent au même instant, à chaque front montant. Entre deux fronts, les circuits combinatoires calculent ; au front suivant, les bascules enregistrent les résultats. L'horloge est le chef d'orchestre : elle ne joue aucune note, mais tout le monde suit sa battue.</p>
+<div class="box key">
+<p class="lbl">La règle de la période</p>
+<p>Entre deux fronts, le calcul doit avoir le temps de finir. La période doit donc être plus longue que le plus long trajet combinatoire entre deux bascules, qu'on appelle le <b>chemin critique</b> (<i>critical path</i>). C'est là que la propagation des retenues de la page sur les composants combinatoires coûte cher : un additionneur lent oblige à ralentir l'horloge de tout le processeur.</p>
+</div>
+<div class="box cry">
+<p class="lbl">En sécurité matérielle : les attaques par faute d'horloge</p>
+<p>Que se passe-t-il si un front d'horloge arrive trop tôt ? La logique combinatoire n'a pas fini son calcul, et les bascules mémorisent une valeur fausse. Un attaquant qui contrôle l'horloge d'un microcontrôleur peut provoquer exprès ce problème à un instant choisi, avec un front parasite (<i>clock glitch</i>) : une instruction est mal exécutée, ou sautée. Sauter une comparaison de mot de passe, ou fausser un tour de l'AES pour retrouver la clé à partir du résultat faux, sont des attaques classiques. Des outils comme le ChipWhisperer savent injecter ces fautes, sur l'horloge ou sur l'alimentation selon le modèle ; tu les pratiqueras sur ton propre matériel.</p>
+</div>
+<div class="drill">
+<p class="lbl">Vérifie-toi (section 5)</p>
+<div class="mq" data-a="1">
+<p class="mq-q">Une horloge a une fréquence de 2 GHz. Quelle est sa période ?</p>
+<div class="mq-c"><button type="button" data-fb="T = 1 / f : plus la fréquence est grande, plus la période est courte.">2 ns</button><button type="button">0,5 ns</button><button type="button" data-fb="1 / (2 × 10⁹) s = 0,5 × 10⁻⁹ s.">0,2 ns</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">T = 1 / (2 × 10⁹ Hz) = 0,5 × 10⁻⁹ s = 0,5 ns.</div>
+</div>
+<div class="mq" data-a="0">
+<p class="mq-q">Le plus long trajet combinatoire d'un circuit dure 4 ns. Quelle fréquence d'horloge maximale peut-il supporter ?</p>
+<div class="mq-c"><button type="button">250 MHz</button><button type="button" data-fb="4 GHz correspondrait à une période de 0,25 ns : le calcul n'aurait pas le temps de finir.">4 GHz</button><button type="button" data-fb="Calcule 1 / (4 × 10⁻⁹ s).">40 MHz</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">T ≥ 4 ns, donc f ≤ 1 / (4 ns) = 0,25 GHz = 250 MHz.</div>
+</div>
+</div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="p6">
+<h2><span class="num">6</span>La bascule D</h2>
+<h3>6.1 Mémoriser à un instant</h3>
+<p>La <b>bascule D</b> (<i>D flip-flop</i>) a une entrée D, une entrée d'horloge et une sortie Q. Elle ne regarde D qu'à un seul instant : <b>au front montant de l'horloge</b>, Q prend la valeur que D avait juste avant le front. Entre deux fronts, Q ne bouge pas, même si D change dans tous les sens. Pense à une photo prise à chaque battement de l'horloge : entre deux photos, ce qui se passe dans la scène ne compte pas.</p>
+<p class="eq">Q<sup>+</sup> = D &nbsp;&nbsp; (au front montant)</p>
+<p>Dans le symbole, l'entrée d'horloge porte un petit <b>triangle</b>. C'est la marque d'une entrée sensible au front. Un triangle précédé d'un petit rond indique une bascule qui réagit au front descendant.</p>
+<h3>6.2 La construction maître-esclave</h3>
+<p>On fabrique une bascule D avec deux verrous D en série :</p>
+<ul>
+<li>le <b>maître</b> (<i>master</i>) reçoit D, et il est transparent quand CLK = 0 (sa commande est <span class="ov">CLK</span>) ;</li>
+<li>l'<b>esclave</b> (<i>slave</i>) reçoit la sortie M du maître, et il est transparent quand CLK = 1.</li>
+</ul>
+<p>Les deux verrous ne sont jamais transparents en même temps. Pendant que CLK = 0, le maître suit D et l'esclave garde Q. Au front montant, le maître se ferme sur la dernière valeur de D, et l'esclave s'ouvre et la recopie sur Q. Pendant que CLK = 1, le maître est fermé : les changements de D ne passent plus. C'est une <b>écluse</b> : ses deux portes ne s'ouvrent jamais en même temps, donc un bateau avance d'un seul bassin à chaque manœuvre.</p>
+<p>Clique sur D et sur CLK. Passe à la vue « intérieur » pour voir le maître et l'esclave.</p>
+<div class="lab" id="dff"></div>
+
+<h3>6.3 Verrou ou bascule ?</h3>
+<p>C'est la différence la plus importante de la séance, et un grand classique des exercices. Les deux circuits reçoivent le même D, et le verrou reçoit CLK sur sa commande E. Avant de cliquer sur « montrer », dessine sur ta feuille les deux sorties.</p>
+<div class="lab" id="cmp"></div>
+<div class="tw"><table>
+<tr><th></th><th>verrou D (<i>latch</i>)</th><th>bascule D (<i>flip-flop</i>)</th></tr>
+<tr><td>sensible</td><td>au <b>niveau</b> de E (tant que E = 1)</td><td>au <b>front</b> de l'horloge (un instant)</td></tr>
+<tr><td>pendant E = 1 ou CLK = 1</td><td>Q suit tous les changements de D</td><td>Q ne bouge pas</td></tr>
+<tr><td>symbole</td><td>entrée E sans triangle</td><td>entrée d'horloge avec un triangle</td></tr>
+<tr><td>construction</td><td>verrou RS, deux ET et un NON</td><td>deux verrous D (maître et esclave)</td></tr>
+</table></div>
+
+<h3>6.4 Le temps de préparation et le temps de maintien</h3>
+<p>La bascule a besoin que D soit stable un peu <b>avant</b> le front (le <b>temps de préparation</b>, <i>setup time</i>) et un peu <b>après</b> (le <b>temps de maintien</b>, <i>hold time</i>). Si D change pile au moment du front, la bascule peut rester un moment dans un état intermédiaire, ni 0 ni 1, avant de tomber au hasard d'un côté : c'est la <b>métastabilité</b> (<i>metastability</i>), cousine du cas interdit du verrou RS. C'est pour ça que, dans les exercices, D ne change jamais exactement sur un front.</p>
+<div class="box nts">
+<p class="lbl">Dans l'embarqué : un bouton n'a pas d'horloge</p>
+<p>Un bouton poussoir branché sur un microcontrôleur change d'état n'importe quand, sans tenir compte de l'horloge : il finira forcément, un jour, par changer pile au moment d'un front. On le fait donc passer par deux bascules D à la suite avant de l'utiliser. Si la première devient métastable, elle a tout un cycle pour se stabiliser avant que la seconde la lise. C'est un <b>synchroniseur</b>.</p>
+</div>
+
+<h3 id="p6-autres">6.5 Les autres bascules</h3>
+<p>Logisim propose quatre bascules (bibliothèque <i>Memory</i>). Toutes réagissent au front d'horloge ; seule leur règle change :</p>
+<div class="tw"><table class="c">
+<tr><th>bascule</th><th>règle au front montant</th><th>équation</th></tr>
+<tr><td>D</td><td style="text-align:left">Q prend la valeur de D</td><td class="mr">Q<sup>+</sup> = D</td></tr>
+<tr><td>T (<i>toggle</i>)</td><td style="text-align:left">T = 0 : Q ne change pas ; T = 1 : Q s'inverse</td><td class="mr">Q<sup>+</sup> = T ⊕ Q</td></tr>
+<tr><td>JK</td><td style="text-align:left">00 : inchangé ; 10 : mise à 1 ; 01 : mise à 0 ; 11 : Q s'inverse</td><td class="mr">Q<sup>+</sup> = J·<span class="ov">Q</span> + <span class="ov">K</span>·Q</td></tr>
+<tr><td>RS synchrone</td><td style="text-align:left">comme le verrou RS, mais seulement au front</td><td class="mr">Q<sup>+</sup> = S + <span class="ov">R</span>·Q</td></tr>
+</table></div>
+<p>La bascule T avec T = 1 change d'état à chaque front montant : sa sortie a une fréquence deux fois plus petite que l'horloge. C'est un <b>diviseur de fréquence par 2</b> ; tu le retrouveras dans le compteur. Pour la JK, la combinaison 11, interdite dans le verrou RS, devient utile : elle inverse Q.</p>
+<h3>6.6 Les entrées asynchrones</h3>
+<p>Beaucoup de bascules ont aussi une entrée de <b>remise à zéro</b> (<i>reset</i> ou <i>clear</i>) et une entrée de <b>mise à 1</b> (<i>preset</i>) <b>asynchrones</b> : elles agissent tout de suite, sans attendre le front d'horloge. On s'en sert pour mettre tout le circuit dans un état connu au démarrage. Dans Logisim, le registre a une entrée marquée 0 qui fait exactement ça.</p>
+
+<div class="drill">
+<p class="lbl">Vérifie-toi (section 6)</p>
+<div class="mq" data-a="1">
+<p class="mq-q">Une bascule D a Q = 0. Pendant que CLK = 1, D passe de 0 à 1. Que vaut Q ?</p>
+<div class="mq-c"><button type="button" data-fb="Ça, c'est le comportement du verrou, transparent quand sa commande vaut 1.">1, tout de suite</button><button type="button">0, jusqu'au prochain front montant</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">La bascule ne lit D qu'au front montant. Pendant CLK = 1, son maître est fermé.</div>
+</div>
+<div class="mq" data-a="2">
+<p class="mq-q">À quoi reconnaît-on, sur un schéma, une entrée sensible au front ?</p>
+<div class="mq-c"><button type="button" data-fb="Le petit rond veut dire « inversée » (active à 0, ou front descendant).">à un petit rond</button><button type="button" data-fb="La lettre ne suffit pas : E est la commande d'un verrou.">à la lettre E</button><button type="button">à un petit triangle</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Le triangle marque une entrée d'horloge sensible au front.</div>
+</div>
+</div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="p7">
+<h2><span class="num">7</span>Le registre</h2>
+<h3>7.1 Des bascules côte à côte</h3>
+<p>Un <b>registre</b> (<i>register</i>) de n bits, c'est <b>n bascules D</b> qui reçoivent la même horloge : au front montant, elles mémorisent toutes en même temps les n bits du nombre présent sur leurs entrées. Un registre de 8 bits garde un octet. Les registres du processeur, ceux qui gardent les nombres que l'UAL va additionner, sont faits comme ça.</p>
+<h3>7.2 La commande de chargement</h3>
+<p>Un registre simple recopie ses entrées à <b>chaque</b> front. On veut souvent choisir <b>quand</b> il se charge, et garder sa valeur le reste du temps. On ajoute une entrée de <b>chargement</b> (<i>load</i>, ou <i>write enable</i>, WE).</p>
+<p>La solution : devant chaque bascule, un <b>multiplexeur 2 vers 1</b>, commandé par Load. Si Load = 1, il laisse passer la nouvelle valeur D<sub>i</sub>. Si Load = 0, il renvoie à la bascule sa propre sortie Q<sub>i</sub> : au front, elle recopie ce qu'elle contient déjà, donc rien ne change.</p>
+<p class="eq">Q<sub>i</sub><sup>+</sup> = Load·D<sub>i</sub> + <span class="ov">Load</span>·Q<sub>i</sub></p>
+<p>C'est la pratique de la séance : « construire un registre avec commande de chargement ». Change D et Load, puis donne un front d'horloge. L'historique et le chronogramme gardent la trace de chaque cycle ; trois cycles d'exemple sont déjà faits.</p>
+<div class="lab" id="reg"></div>
+<div class="box warn">
+<p class="lbl">Pourquoi pas une porte ET sur l'horloge ?</p>
+<p>Une autre idée vient vite : faire passer l'horloge dans une porte ET avec Load, pour que la bascule ne voie un front que si Load = 1. Si Load change pendant que CLK = 1, cette porte crée un front parasite, et la bascule mémorise au mauvais moment. Les fabricants de puces utilisent bien ce principe pour économiser de l'énergie (<i>clock gating</i>), mais avec des cellules spéciales. Dans tes circuits, laisse l'horloge tranquille et utilise le multiplexeur, ou l'entrée WE du registre de Logisim.</p>
+</div>
+
+<h3 id="p7-dec">7.3 Le registre à décalage</h3>
+<p>Relie maintenant chaque bascule à sa voisine : la bascule i reçoit la sortie de la bascule i − 1. À chaque front, tous les bits avancent d'une case, et un nouveau bit entre par le bout. C'est un <b>registre à décalage</b> (<i>shift register</i>).</p>
+<ul>
+<li><b>Communication série</b> : une liaison UART ou SPI, comme celles de ton STM32, envoie les bits d'un octet un par un sur un seul fil. Un registre à décalage les fait sortir l'un après l'autre à l'envoi, et les rassemble à la réception.</li>
+<li><b>Calcul</b> : décaler un nombre d'une case vers les poids forts, c'est le multiplier par 2, comme ajouter un 0 à droite en décimal multiplie par 10.</li>
+</ul>
+<div class="box cry">
+<p class="lbl">En cryptographie : le registre à décalage à rétroaction linéaire</p>
+<p>Si le bit qui entre est le XOR de certains bits du registre, on obtient un <b>LFSR</b> (<i>linear feedback shift register</i>). Bien choisi, un LFSR de n bits passe par les 2<sup>n</sup> − 1 états non nuls avant de revenir au départ : la suite de bits qu'il produit a l'air aléatoire. Ci-dessous, 4 bascules et une porte XOR (bit entrant = Q₃ ⊕ Q₂) font une suite de période 15.</p>
+<div id="lfsr"></div>
+<p>Les LFSR sont très bon marché en matériel, et ont longtemps servi au chiffrement par flot. Le chiffrement A5/1 des téléphones GSM combine trois LFSR (de 19, 22 et 23 bits) ; il est cassé. Un LFSR seul est trop prévisible : avec 2 × n bits consécutifs de sa sortie, l'algorithme de Berlekamp-Massey retrouve tout son câblage. Les chiffrements modernes à registres, comme Trivium, ajoutent des opérations non linéaires (des portes ET) dans la rétroaction. Les LFSR servent aussi à calculer les codes de détection d'erreurs (CRC) des trames Ethernet.</p>
+</div>
+
+<div class="drill">
+<p class="lbl">Vérifie-toi (section 7)</p>
+<div class="mq" data-a="0">
+<p class="mq-q">Un registre 4 bits contient 0101. On met D = 1100 et Load = 0, puis on donne un front montant. Que contient-il ?</p>
+<div class="mq-c"><button type="button">0101</button><button type="button" data-fb="Load = 0 : chaque multiplexeur renvoie à sa bascule sa propre valeur.">1100</button><button type="button" data-fb="Rien ne remet le registre à zéro ici.">0000</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Load = 0 : le registre garde 0101. Avec Load = 1, il aurait chargé 1100.</div>
+</div>
+<div class="mq" data-a="1">
+<p class="mq-q">Combien de bascules D faut-il pour un registre qui garde un nombre de 0 à 255 ?</p>
+<div class="mq-c"><button type="button" data-fb="Une bascule mémorise un bit, pas une valeur entière.">256</button><button type="button">8</button><button type="button" data-fb="Avec 4 bascules, on ne compte que jusqu'à 15.">4</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">256 valeurs = 2⁸ : 8 bits, donc 8 bascules.</div>
+</div>
+</div>
+</section>
+
+<!-- ============ 8 ============ -->
+<section id="p8">
+<h2><span class="num">8</span>Le compteur</h2>
+<h3>8.1 Un registre et un additionneur</h3>
+<p>La seconde pratique de la séance : « assembler un compteur à partir d'un registre et d'un additionneur ». On relie la sortie Q d'un registre de 4 bits à un additionneur qui calcule Q + 1, et on renvoie ce résultat sur l'entrée D du registre :</p>
+<ul>
+<li>entre deux fronts, l'additionneur calcule Q + 1 (c'est de la logique combinatoire) ;</li>
+<li>au front montant, le registre mémorise Q + 1 : <b>Q<sup>+</sup> = Q + 1</b>.</li>
+</ul>
+<p>Après 1111 vient 0000 : l'additionneur produit 1 0000, et la retenue C, qui n'a pas de bascule pour la garder, est perdue. Le compteur compte <b>modulo 16</b>, comme les additions sur 4 bits de ta page sur le binaire. C'est ici que la bascule est indispensable : avec un verrou transparent, le compteur s'emballerait (section 4.3). La bascule coupe la boucle : un seul +1 par front.</p>
+<div class="lab" id="cnt"></div>
+<h3>8.2 Ce que montre le chronogramme</h3>
+<p>Regarde les sorties du compteur dans le chronogramme. Q₀ change à chaque front : sa fréquence est la moitié de celle de l'horloge. Q₁ change deux fois moins souvent que Q₀ : sa fréquence est le quart de celle de l'horloge. Celle de Q₂ en est le huitième, celle de Q₃ le seizième. Un compteur est donc aussi un <b>diviseur de fréquence</b>.</p>
+<p>C'est ce qui se passe dans une montre à quartz : son cristal vibre à 32 768 Hz, soit 2¹⁵ Hz. Quinze divisions par 2 donnent exactement 1 Hz, un battement par seconde.</p>
+<div class="box cry">
+<p class="lbl">En sécurité matérielle : chaque bit qui change consomme</p>
+<p>Le compteur affiche, à chaque front, le nombre de bits qui ont basculé : la <b>distance de Hamming</b> entre l'ancienne et la nouvelle valeur du registre. De 0111 à 1000, les 4 bits changent ; de 1000 à 1001, un seul. Chaque bit qui bascule charge ou décharge de minuscules capacités : un circuit consomme un peu plus de courant quand plus de bits changent.</p>
+<p>Un attaquant qui mesure la consommation d'une puce pendant un chiffrement AES voit donc, à chaque front, une trace liée aux données. En la comparant, sur des milliers de mesures, avec les distances de Hamming qu'il prédit pour chaque valeur possible d'un octet de la clé, il retrouve cet octet. C'est l'<b>analyse de consommation</b> (<i>power analysis</i>), publiée en 1999 par Paul Kocher et ses collègues, et sa version par corrélation (CPA), que les tutoriels ChipWhisperer font pratiquer sur des cartes d'exercice.</p>
+</div>
+<h3>8.3 Les variantes</h3>
+<ul>
+<li><b>Avec validation</b> : le compteur ne compte que si En = 1. On branche En sur l'entrée WE du registre (ou on ajoute le multiplexeur de la section 7.2).</li>
+<li><b>Avec remise à zéro</b> : un multiplexeur choisit entre Q + 1 et 0 (remise à zéro synchrone, au front), ou on utilise l'entrée asynchrone du registre.</li>
+<li><b>Modulo 10</b> : quand le compteur vaut 9 (1001), on charge 0 au lieu de 10. On obtient un chiffre décimal, prêt pour l'afficheur 7 segments de ta page sur Karnaugh. Essaie l'option « modulo 10 » du simulateur.</li>
+<li><b>Décompteur</b> : on ajoute 1111 au lieu de 0001, c'est-à-dire −1 en complément à deux.</li>
+<li><b>Compteur avec chargement</b> : un multiplexeur choisit entre Q + 1 et une valeur donnée. C'est le <b>compteur ordinal</b> (<i>program counter</i>) du processeur : il passe à l'instruction suivante (+1) ou saute à une adresse (un branchement). Tu le retrouveras le 16 et le 30 novembre.</li>
+</ul>
+<div class="box nts">
+<p class="lbl">Le compteur asynchrone</p>
+<p>Il existe une autre façon de compter, avec des bascules T à T = 1 : l'horloge n'arrive que sur la première bascule, et chaque bascule sert d'horloge à la suivante. C'est le <b>compteur asynchrone</b> (<i>ripple counter</i>) : très simple, mais ses bits ne changent pas tous en même temps, ce qui crée des valeurs fausses pendant un court instant. Le compteur de ta séance, où toutes les bascules reçoivent la même horloge, est un compteur <b>synchrone</b>.</p>
+</div>
+</section>
+
+<!-- ============ 9 ============ -->
+<section id="p9">
+<h2><span class="num">9</span>Lire et compléter un chronogramme</h2>
+<h3>9.1 Comment on le lit</h3>
+<p>Un <b>chronogramme</b> (<i>timing diagram</i>) montre l'évolution des signaux au cours du temps. Le temps avance de gauche à droite, et chaque signal a sa ligne : en haut, il vaut 1 ; en bas, il vaut 0. Un nombre de plusieurs bits (un bus) se dessine comme une suite d'« yeux », avec la valeur écrite dedans. Les pointillés verticaux marquent les fronts montants de l'horloge.</p>
+<h3>9.2 La méthode</h3>
+<div class="box key">
+<p class="lbl">Compléter la sortie, selon le composant</p>
+<ul>
+<li><b>Bascule D</b> : à chaque front montant, lis D juste avant le front, et trace Q à ce niveau jusqu'au front suivant. Entre les fronts, Q est une ligne droite.</li>
+<li><b>Verrou D</b> : tant que E = 1, Q recopie D, changement par changement ; tant que E = 0, Q reste au niveau qu'il avait quand E est retombé.</li>
+<li><b>Verrou RS</b> : Q monte à 1 dès que S = 1, descend à 0 dès que R = 1, et ne bouge pas quand S = R = 0.</li>
+<li><b>Registre avec chargement</b> : à chaque front, si Load (ou En) vaut 1, Q prend D ; sinon, Q garde sa valeur.</li>
+<li><b>Compteur</b> : à chaque front, Q₀ s'inverse ; Q₁ s'inverse quand Q₀ valait 1 juste avant le front ; Q₂ quand Q₁ et Q₀ valaient 1, et ainsi de suite.</li>
+</ul>
+</div>
+<p>Les pièges : la valeur de départ (toujours donnée dans l'énoncé, sinon elle est inconnue jusqu'au premier front), le type de front (montant ou descendant), et la différence entre un verrou et une bascule.</p>
+<h3>9.3 À toi</h3>
+<p>Dans chaque exercice, la sortie part de la valeur donnée. <b>Clique à l'endroit où la sortie change</b> : tout ce qui suit s'inverse. Au clavier, sélectionne la ligne avec Tab, déplace-toi avec les flèches et appuie sur Entrée. Quand tu as fini, clique sur « Vérifier ».</p>
+<div class="ex"><h3>Chronogramme 1 : la bascule D</h3><p>Bascule D sensible au front montant ; au départ, Q = 0.</p><div class="chx" id="chx1"></div></div>
+<div class="ex"><h3>Chronogramme 2 : le verrou D</h3><p>Verrou D transparent quand E = 1 ; au départ, Q = 0. Attention : E n'est pas une horloge régulière.</p><div class="chx" id="chx2"></div></div>
+<div class="ex"><h3>Chronogramme 3 : le verrou RS</h3><p>Verrou RS à portes NOR ; au départ, Q = 0.</p><div class="chx" id="chx3"></div></div>
+<div class="ex"><h3>Chronogramme 4 : la bascule avec chargement</h3><p>Une bascule D avec une entrée de chargement En (comme un registre de 1 bit) ; au départ, Q = 0. Au front montant, si En = 1, Q prend D ; sinon, Q ne change pas.</p><div class="chx" id="chx4"></div></div>
+<div class="ex"><h3>Chronogramme 5 : le compteur 2 bits</h3><p>Un compteur synchrone de 2 bits Q₁Q₀ qui part de 00. Complète les deux lignes.</p><div class="chx" id="chx5"></div></div>
+</section>
+
+<!-- ============ 10 ============ -->
+<section id="p10">
+<h2><span class="num">10</span>Vue d'ensemble : la machine séquentielle synchrone</h2>
+<p>Le registre et le compteur suivent le même plan, et tous les circuits synchrones aussi :</p>
+<figure>
+<div class="fig" id="fsm"></div>
+<figcaption>Un registre garde l'état actuel. La logique combinatoire calcule l'état suivant à partir de l'état actuel et des entrées. Au front montant, le registre mémorise l'état suivant.</figcaption>
+</figure>
+<ul>
+<li><b>Le compteur</b> : l'état est Q, la logique combinatoire est l'additionneur, l'état suivant est Q + 1.</li>
+<li><b>Le registre avec chargement</b> : la logique combinatoire est le multiplexeur, l'état suivant est D ou Q selon Load.</li>
+<li><b>Un digicode</b> : l'état est le nombre de bons chiffres déjà tapés ; la logique combinatoire compare la touche appuyée avec le chiffre attendu, et avance d'un cran ou repart de zéro.</li>
+</ul>
+<p>On appelle ce plan une <b>machine à états finis</b> (<i>finite state machine</i>) : un nombre fini d'états, et des règles de passage d'un état au suivant. C'est la fonction <code>etape</code> de la section 1.2, avec une horloge qui l'appelle. Le processeur, au programme à partir du 16 novembre, est une très grande machine de ce genre : ses registres sont l'état, son UAL et son unité de commande sont la logique combinatoire, et chaque front d'horloge le fait avancer d'une étape de son cycle de recherche, décodage et exécution.</p>
+</section>
+
+<!-- ============ 11 ============ -->
+<section id="p11">
+<h2><span class="num">11</span>Mise en pratique dans Logisim</h2>
+<h3>11.1 L'horloge et les composants</h3>
+<ul>
+<li><b>L'horloge</b> : <i>Wiring › Clock</i>. Ses attributs <i>High Duration</i> et <i>Low Duration</i> règlent combien de ticks elle reste à 1 et à 0. Avec l'outil main, un clic sur l'horloge la fait avancer d'un tick.</li>
+<li><b>Faire battre l'horloge</b> : dans le menu <i>Simulate</i>, active les ticks automatiques (raccourci Ctrl+K) et choisis leur fréquence (<i>Tick Frequency</i>) ; Ctrl+T avance d'un seul tick. L'onglet <i>Simulate</i> du panneau de gauche, à côté de <i>Design</i>, propose aussi ces commandes. Les intitulés exacts peuvent varier un peu selon la version.</li>
+<li><b>Les bascules</b> : <i>Memory › D Flip-Flop</i> (et <i>T</i>, <i>J-K</i>, <i>S-R</i>). L'attribut <i>Trigger</i> choisit le front montant (<i>Rising Edge</i>), le front descendant, ou un niveau (ce qui en fait un verrou).</li>
+<li><b>Le registre</b> : <i>Memory › Register</i>, avec <i>Data Bits</i> pour la largeur. Ses broches : D (entrée), Q (sortie), WE (le chargement), l'horloge (le triangle) et une entrée marquée 0, la remise à zéro asynchrone.</li>
+<li><b>Le chronogramme</b> : <i>Simulate › Timing Diagram</i> enregistre les signaux pendant la simulation. Sers-t'en pour vérifier tes exercices de chronogramme.</li>
+<li><b>Recommencer</b> : <i>Simulate › Reset Simulation</i> (Ctrl+R) remet toutes les bascules à 0.</li>
+</ul>
+<h3>11.2 Le registre avec commande de chargement</h3>
+<ol>
+<li>Pose quatre bascules D, une horloge reliée à toutes, quatre entrées D₀ à D₃, une entrée Load et quatre sorties Q₀ à Q₃.</li>
+<li>Devant chaque bascule, pose un multiplexeur 2 vers 1 (<i>Plexers › Multiplexer</i>, <i>Select Bits</i> = 1). Entrée 0 : la sortie Q de la bascule (la boucle). Entrée 1 : D<sub>i</sub>. Sélection : Load.</li>
+<li>Teste en suivant l'état au cours du temps : charge 0101 (Load = 1, un front), change D en 1100 avec Load = 0 (un front : rien ne change), puis remets Load = 1 (un front : 1100). Note chaque étape dans un tableau.</li>
+<li>Compare avec le composant <i>Register</i> de 4 bits, en branchant Load sur WE : les deux doivent se comporter pareil.</li>
+</ol>
+<h3>11.3 Le compteur</h3>
+<ol>
+<li>Pose un registre de 4 bits et un additionneur (<i>Arithmetic › Adder</i>, <i>Data Bits</i> = 4), ou ton additionneur 4 bits de la séance précédente.</li>
+<li>Sur l'entrée B de l'additionneur, une constante 1 de 4 bits (<i>Wiring › Constant</i>, <i>Data Bits</i> = 4, valeur 0x1) ; sur sa retenue entrante, 0.</li>
+<li>Relie Q à l'entrée A de l'additionneur, et la sortie de l'additionneur à D. Relie WE à 1 (ou à une entrée En) et l'horloge au registre.</li>
+<li>Ajoute une sonde (<i>Wiring › Probe</i>) sur Q, puis fais battre l'horloge : la valeur doit faire 0, 1, 2, … 15, 0.</li>
+</ol>
+<div class="box warn">
+<p class="lbl">Les pièges</p>
+<ul>
+<li><b>Le compteur saute des valeurs</b> : vérifie l'attribut <i>Trigger</i> du registre. Sur un niveau (<i>High Level</i>), il se comporte comme un verrou transparent, et la boucle Q → Q + 1 → D tourne tant que l'horloge vaut 1.</li>
+<li><b>Logisim affiche une oscillation</b> et arrête la propagation automatique : tu as bouclé de la logique combinatoire sur elle-même sans bascule au milieu.</li>
+<li><b>Rien ne bouge</b> : les ticks ne sont pas activés, ou l'horloge n'est reliée à rien. Clique sur l'horloge avec la main pour avancer d'un tick à la fois.</li>
+</ul>
+</div>
+</section>
+
+<!-- ============ 12 ============ -->
+<section id="p12">
+<h2><span class="num">12</span>Exercices</h2>
+<p>Ces exercices ne viennent pas de ta feuille. Pose le calcul sur ta feuille avant de vérifier. Les exercices de chronogramme sont dans la section 9.3.</p>
+<div class="ex">
+<p><b>1.</b> Un processeur tourne à 2,5 GHz.</p>
+<div class="qa" data-num data-tol="0.001" data-fields="période (en ns) =::0.4;nombre de cycles en 1 µs =::2500" data-hint="T = 1 / f. Une microseconde vaut 1000 ns."></div>
+<details class="sol"><summary>Voir la correction</summary><div><p>T = 1 / (2,5 × 10⁹) s = 0,4 × 10⁻⁹ s = 0,4 ns. En 1 µs = 1000 ns, il y a 1000 / 0,4 = 2500 cycles.</p></div></details>
+</div>
+<div class="ex">
+<p><b>2.</b> Un compteur doit compter les secondes de 0 à 59.</p>
+<div class="qa" data-num data-fields="nombre minimal de bascules =::6" data-hint="Combien de bits faut-il pour écrire 59 en binaire ? 2⁵ = 32 ne suffit pas."></div>
+<details class="sol"><summary>Voir la correction</summary><div><p>Il faut 60 états. 2⁵ = 32 &lt; 60 ≤ 64 = 2⁶ : il faut 6 bits, donc 6 bascules. Le compteur doit repartir à 0 après 59 (comme le modulo 10 de la section 8.3).</p></div></details>
+</div>
+<div class="ex">
+<p><b>3.</b> Un compteur synchrone de 4 bits part de 0000.</p>
+<div class="qa" data-fields="valeur après 11 fronts =::1011;valeur après 20 fronts =::0100" data-hint="Après k fronts, il contient k modulo 16, écrit sur 4 bits."></div>
+<details class="sol"><summary>Voir la correction</summary><div><p>11 = 8 + 2 + 1 = <span class="bits">1011</span>. 20 modulo 16 = 4 = <span class="bits">0100</span> : le compteur est repassé par 0000 au 16<sup>e</sup> front.</p></div></details>
+</div>
+<div class="ex">
+<p><b>4.</b> Un registre 4 bits avec chargement contient 0000. Voici les entrées présentes à chaque front montant :</p>
+<div class="tw"><table class="c tight"><tr><th>front</th><th>1</th><th>2</th><th>3</th><th>4</th></tr><tr><td>Load</td><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr><td>D</td><td class="bits">1010</td><td class="bits">0110</td><td class="bits">0011</td><td class="bits">1111</td></tr></table></div>
+<div class="qa" data-fields="Q après le front 1 =::1010;Q après le front 2 =::1010;Q après le front 3 =::0011;Q après le front 4 =::0011" data-hint="À chaque front : Load = 1, Q prend D ; Load = 0, Q ne change pas."></div>
+</div>
+<div class="ex">
+<p><b>5.</b> Le quartz d'un circuit vibre à 16 MHz. On le relie à l'horloge d'un compteur synchrone de 4 bits.</p>
+<div class="qa" data-num data-tol="0.001" data-fields="fréquence de Q₀ (en MHz) =::8;fréquence de Q₃ (en MHz) =::1" data-hint="Chaque bit divise la fréquence du bit précédent par 2."></div>
+<details class="sol"><summary>Voir la correction</summary><div><p>Q₀ change à chaque front : il fait un cycle complet tous les 2 cycles d'horloge, donc 16 / 2 = 8 MHz. Q₃ : 16 / 2⁴ = 1 MHz.</p></div></details>
+</div>
+<div class="ex">
+<p><b>6.</b> Une bascule T reçoit T = 1 en permanence, et une horloge de 10 MHz.</p>
+<div class="mq" data-a="1">
+<p class="mq-q">Que fait sa sortie Q ?</p>
+<div class="mq-c"><button type="button" data-fb="T = 1 : Q s'inverse à chaque front, il ne peut pas rester fixe.">elle reste à 1</button><button type="button">elle oscille à 5 MHz</button><button type="button" data-fb="Q change une fois par front montant, donc une fois par cycle d'horloge : il faut deux cycles pour un aller-retour.">elle oscille à 10 MHz</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Q s'inverse à chaque front montant : un cycle complet de Q dure deux cycles d'horloge. 10 / 2 = 5 MHz : c'est un diviseur par 2.</div>
+</div>
+</div>
+<div class="ex">
+<p><b>7.</b> Un verrou RS a Q = 0. On applique, dans l'ordre : (S, R) = (1, 0), puis (0, 0), puis (0, 1), puis (0, 0), puis (1, 0).</p>
+<div class="qa" data-fields="Q après chaque étape (5 bits, sans espace) =::11001" data-hint="Mise à 1, mémorisation, mise à 0, mémorisation, mise à 1."></div>
+</div>
+<div class="ex">
+<p><b>8.</b> Un compteur 4 bits passe de 0111 à 1000.</p>
+<div class="qa" data-num data-fields="nombre de bits qui basculent =::4" data-hint="Compare les deux valeurs bit par bit, ou calcule 0111 ⊕ 1000 et compte les 1."></div>
+<details class="sol"><summary>Voir la correction</summary><div><p>0111 ⊕ 1000 = 1111 : les 4 bits basculent. C'est la distance de Hamming entre les deux valeurs. Au passage de 1000 à 1001, un seul bit bascule : la consommation n'est pas la même.</p></div></details>
+</div>
+<div class="ex">
+<p><b>9.</b> Le LFSR de la section 7.3 part de 0001.</p>
+<div class="qa" data-fields="état après 3 fronts =::1001" data-hint="À chaque front, les bits avancent d'une case vers la gauche, et le bit qui entre à droite vaut Q₃ ⊕ Q₂ (calculé avant le décalage)."></div>
+<details class="sol"><summary>Voir la correction</summary><div><p>0001 → 0010 (Q₃ ⊕ Q₂ = 0 ⊕ 0 = 0) → 0100 (0 ⊕ 0 = 0) → 1001 (0 ⊕ 1 = 1).</p></div></details>
+</div>
+</section>
+
+<!-- ============ 13 ============ -->
+<section id="p13">
+<h2><span class="num">13</span>Bilan</h2>
+<div class="box key">
+<p class="lbl">Pour l'évaluation, tu dois pouvoir, sans tes notes…</p>
+<ul>
+<li>expliquer la différence entre un circuit combinatoire et un circuit séquentiel, et dire combien d'états a un circuit à n bits de mémoire ;</li>
+<li>expliquer comment la rétroaction crée une mémoire (deux inverseurs en boucle) ;</li>
+<li>dessiner le verrou RS à portes NOR, donner sa table et expliquer le cas interdit ;</li>
+<li>construire un verrou D à partir d'un verrou RS, et dire ce que veulent dire « transparent » et « verrouillé » ;</li>
+<li>définir la période, la fréquence, le front montant, et calculer f = 1 / T ;</li>
+<li>expliquer la bascule D (maître-esclave) et la différence entre verrou et bascule ;</li>
+<li>construire un registre avec commande de chargement (une bascule et un multiplexeur par bit) ;</li>
+<li>construire un compteur avec un registre et un additionneur, et dire ce qu'il fait après 1111 ;</li>
+<li>compléter un chronogramme pour une bascule D, un verrou D, un verrou RS, un registre et un compteur.</li>
+</ul>
+</div>
+<p>La suite, le 9 novembre : la mémoire. Une mémoire, c'est un grand tableau de registres. Un décodeur choisit le mot à écrire, un multiplexeur choisit le mot à lire : les composants des deux dernières séances, assemblés.</p>
+</section>
+</main>
+
+<footer>Cours préparé à partir du plan de séances d'Architecture des ordinateurs de ta prof et de la documentation de Logisim-evolution, Paris 8, 2026-2027.</footer>
+<a class="top" href="#haut" aria-label="Revenir en haut">↑</a>
+
+<script>
+(function(){
+"use strict";
+/* ======================================================================
+   Cœur commun : questions, expressions booléennes, circuits, exercices
+   ====================================================================== */
+var $ = function(id){ return document.getElementById(id); };
+var each = function(list, fn){ Array.prototype.forEach.call(list, fn); };
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+var SETTINGS = {iec:false};
+var REDRAW = [];
+var SUBD = '₀₁₂₃₄₅₆₇₈₉';
+/* nom de variable : les chiffres finaux passent en indice (D0 -> D₀) */
+function vn(name){ var m = /^([A-Za-z]+?)(\d+)$/.exec(name); return m ? esc(m[1]) + '<sub>' + m[2] + '</sub>' : esc(name); }
+function vnS(name){ var m = /^([A-Za-z]+?)(\d+)$/.exec(name); return m ? esc(m[1]) + m[2].split('').map(function(d){ return SUBD.charAt(+d); }).join('') : esc(name); }
+function bitsOf(i, n){ var s = ''; for (var j = n - 1; j >= 0; j--) s += (i >> j) & 1; return s; }
+function sgn(v, n){ return v >= (1 << (n - 1)) ? v - (1 << n) : v; }
+function popcount(x){ var k = 0; while (x){ k += x & 1; x >>>= 1; } return k; }
+function f1(x){ return Math.round(x * 10) / 10; }
+function num(x){ return x < 0 ? '−' + (-x) : String(x); }
+function pn(x){ return x < 0 ? '(' + num(x) + ')' : num(x); }
+
+/* ---------- questions « Vérifie-toi » ---------- */
+function initMQ(scope){
+  each((scope || document).querySelectorAll('.mq'), function(mq){
+    if (mq._init) return; mq._init = true;
+    var a = +mq.getAttribute('data-a'), fb = mq.querySelector('.mq-fb'), ok = mq.querySelector('.mq-ok');
+    if (ok) ok.hidden = true;
+    each(mq.querySelectorAll('.mq-c button'), function(b, i){
+      b.addEventListener('click', function(){
+        if (i === a){ b.classList.add('good'); if (fb) fb.textContent = ''; if (ok) ok.hidden = false; }
+        else { b.classList.add('bad'); if (fb) fb.textContent = b.getAttribute('data-fb') || 'Pas tout à fait. Relis la section juste au-dessus, et réessaie.'; }
+      });
+    });
+  });
+}
+
+/* ======================================================================
+   Expressions booléennes : analyse
+   ====================================================================== */
+function PErr(msg, pos){ this.msg = msg; this.pos = pos; }
+var WORDS = [['xnor','FN'],['nand','FN'],['nor','FN'],['xor','XOR'],['and','AND'],['not','NOT'],['non','NOT'],['or','OR'],['et','AND'],['ou','OR']];
+var DEFAULT_VARS = ['a','b','c','d','w','x','y','z'];
+function tokenize(s, known){
+  known = known || DEFAULT_VARS;
+  var kl = known.slice().sort(function(p, q){ return q.length - p.length; });
+  var t = [], i = 0;
+  while (i < s.length){
+    var c = s.charAt(i);
+    if (/\s/.test(c)){ i++; continue; }
+    var low = s.slice(i).toLowerCase(), hit = null, w;
+    for (w = 0; w < WORDS.length; w++){
+      var word = WORDS[w][0];
+      if (low.indexOf(word) === 0 && !/[a-zà-ÿ0-9]/i.test(low.charAt(word.length))){ hit = WORDS[w]; break; }
+    }
+    if (hit){ t.push({t:hit[1], v:hit[0], p:i}); i += hit[0].length; continue; }
+    var vh = null;
+    for (w = 0; w < kl.length; w++){ if (low.indexOf(kl[w].toLowerCase()) === 0){ vh = kl[w]; break; } }
+    if (vh){ t.push({t:'VAR', v:vh, p:i}); i += vh.length; continue; }
+    if ('!~¬'.indexOf(c) >= 0){ t.push({t:'NOT', p:i}); i++; continue; }
+    if ("'’′".indexOf(c) >= 0){ t.push({t:'POST', p:i}); i++; continue; }
+    if ('.·*&∧×⋅'.indexOf(c) >= 0){ t.push({t:'AND', p:i}); i++; continue; }
+    if ('+|∨'.indexOf(c) >= 0){ t.push({t:'OR', p:i}); i++; continue; }
+    if ('^⊕'.indexOf(c) >= 0){ t.push({t:'XOR', p:i}); i++; continue; }
+    if (c === '(' || c === ')' || c === ','){ t.push({t:c, p:i}); i++; continue; }
+    if (c === '0' || c === '1'){ t.push({t:'CONST', v:+c, p:i}); i++; continue; }
+    if (/[a-zA-Z]/.test(c)) throw new PErr('« ' + c + ' » n\'est pas une entrée de ce circuit (entrées : ' + known.join(', ') + ')', i);
+    throw new PErr('symbole inconnu « ' + c + ' »', i);
+  }
+  return t;
+}
+function parseExpr(s, known){
+  var T = tokenize(s, known), k = 0;
+  if (!T.length) throw new PErr('l\'expression est vide', 0);
+  var at = function(x){ return k < T.length && T[k].t === x; };
+  var here = function(){ return k < T.length ? T[k].p : s.length; };
+  var startsUnary = function(){ return k < T.length && (T[k].t === 'VAR' || T[k].t === 'CONST' || T[k].t === '(' || T[k].t === 'NOT' || T[k].t === 'FN'); };
+  function chain(op, sub, test){
+    var first = sub(), args = [first];
+    while (test()){ if (at(op)) k++; args.push(sub()); }
+    return args.length === 1 ? first : {t:op.toLowerCase(), args:args};
+  }
+  function pOr(){ return chain('OR', pXor, function(){ return at('OR'); }); }
+  function pXor(){ return chain('XOR', pAnd, function(){ return at('XOR'); }); }
+  function pAnd(){ return chain('AND', pUnary, function(){ return at('AND') || startsUnary(); }); }
+  function pUnary(){ if (at('NOT')){ k++; return {t:'not', args:[pUnary()]}; } return pPost(); }
+  function pPost(){ var a = pAtom(); while (at('POST')){ k++; a = {t:'not', args:[a]}; } return a; }
+  function pAtom(){
+    var tk = T[k];
+    if (!tk) throw new PErr('l\'expression s\'arrête trop tôt', s.length);
+    if (tk.t === 'VAR'){ k++; return {t:'var', n:tk.v}; }
+    if (tk.t === 'CONST'){ k++; return {t:'const', v:tk.v}; }
+    if (tk.t === '('){ k++; var e = pOr(); if (!at(')')) throw new PErr('une parenthèse n\'est pas refermée', here()); k++; return e; }
+    if (tk.t === 'FN'){
+      k++;
+      if (!at('(')) throw new PErr(tk.v + ' s\'écrit comme une fonction : ' + tk.v + '(a, b)', here());
+      k++; var args = [pOr()];
+      while (at(',')){ k++; args.push(pOr()); }
+      if (!at(')')) throw new PErr('il manque « ) » après les arguments de ' + tk.v, here());
+      k++;
+      if (args.length < 2 && tk.v !== 'nand' && tk.v !== 'nor') throw new PErr(tk.v + ' demande au moins deux arguments', tk.p);
+      return {t:tk.v, args:args};
+    }
+    throw new PErr('j\'attendais une entrée, 0, 1 ou « ( »', tk.p);
+  }
+  var root = pOr();
+  if (k < T.length) throw new PErr('symbole en trop', T[k].p);
+  return root;
+}
+function parseProgram(src, known){
+  var parts = src.split(/[;\n]/).map(function(x){ return x.trim(); }).filter(function(x){ return x; });
+  if (!parts.length) throw new PErr('écris une expression', 0);
+  return parts.map(function(p, i){
+    var m = p.match(/^([A-Za-z][A-Za-z0-9]*)\s*=\s*(.*)$/);
+    var name = m ? m[1] : (parts.length > 1 ? 'S' + (i + 1) : 'S');
+    var e;
+    try { e = parseExpr(m ? m[2] : p, known); }
+    catch (err){ if (err instanceof PErr) err.msg = (parts.length > 1 ? 'sortie ' + name + ' : ' : '') + err.msg; throw err; }
+    return {name:name, ast:e};
+  });
+}
+function isLeaf(n){ return n.t === 'var' || n.t === 'const'; }
+function evalN(n, env){
+  switch (n.t){
+    case 'var': return env[n.n] ? 1 : 0;
+    case 'const': return n.v;
+    case 'not': return evalN(n.args[0], env) ? 0 : 1;
+  }
+  var v = n.args.map(function(x){ return evalN(x, env); });
+  var all = v.every(function(x){ return x; }), any = v.some(function(x){ return x; });
+  var odd = v.reduce(function(s, x){ return s ^ x; }, 0);
+  switch (n.t){
+    case 'and': return all ? 1 : 0;
+    case 'or': return any ? 1 : 0;
+    case 'xor': return odd;
+    case 'nand': return all ? 0 : 1;
+    case 'nor': return any ? 0 : 1;
+    case 'xnor': return odd ? 0 : 1;
+  }
+}
+function varsOf(list, order){
+  var acc = [];
+  (function walk(n){ if (n.t === 'var'){ if (acc.indexOf(n.n) < 0) acc.push(n.n); } else if (n.args) n.args.forEach(walk); })({args:list.map(function(o){ return o.ast; })});
+  if (order) return acc.sort(function(p, q){ var i = order.indexOf(p), j = order.indexOf(q); return (i < 0 ? 99 : i) - (j < 0 ? 99 : j); });
+  return acc.sort();
+}
+var PREC = {or:1, xor:2, and:3};
+function ovl(s, svg){ return svg ? '<tspan style="text-decoration:overline">' + s + '</tspan>' : '<span class="ov">' + s + '</span>'; }
+function disp(n, parent, svg){
+  if (n.t === 'var') return svg ? vnS(n.n) : vn(n.n);
+  if (n.t === 'const') return String(n.v);
+  if (n.t === 'not') return ovl(disp(n.args[0], null, svg), svg);
+  if (n.t === 'nand' || n.t === 'nor' || n.t === 'xnor'){
+    var sym = n.t === 'nand' ? '·' : (n.t === 'nor' ? ' + ' : ' ⊕ ');
+    return ovl(n.args.map(function(x){ return disp(x, n.t === 'nand' ? 'and' : (n.t === 'nor' ? 'or' : 'xor'), svg); }).join(sym), svg);
+  }
+  var s = n.args.map(function(x){ return disp(x, n.t, svg); }).join(n.t === 'and' ? '·' : (n.t === 'or' ? ' + ' : ' ⊕ '));
+  return (parent && PREC[parent] && PREC[n.t] < PREC[parent]) || (parent && parent !== n.t && PREC[parent] === PREC[n.t]) ? '(' + s + ')' : s;
+}
+function key(n){ return n.t === 'var' ? n.n : n.t === 'const' ? String(n.v) : n.t + '(' + n.args.map(key).join(',') + ')'; }
+function gatesOf(n, acc, seen){
+  if (isLeaf(n)) return acc;
+  n.args.forEach(function(x){ gatesOf(x, acc, seen); });
+  var k = key(n);
+  if (!seen[k]){ seen[k] = 1; acc.push(n); }
+  return acc;
+}
+
+/* ======================================================================
+   Dessin des portes et des circuits
+   ====================================================================== */
+var ROW = 30, PIN = 20, COLW = 104, GW = 46, BUB = 8;
+var INVERT = {not:1, nand:1, nor:1, xnor:1};
+var IECL = {not:'1', and:'&', or:'≥1', xor:'=1', nand:'&', nor:'≥1', xnor:'=1'};
+function bodyH(n){ var k = n.args.length; return n.t === 'not' ? 26 : Math.max(36, (k - 1) * PIN + 20); }
+function backX(n, gx, py, top, h){
+  if (SETTINGS.iec || n.t === 'not' || n.t === 'and' || n.t === 'nand') return gx;
+  var t = (py - top) / h, Wo = GW - (INVERT[n.t] ? BUB : 0) - ((n.t === 'xor' || n.t === 'xnor') ? 7 : 0);
+  return gx + 0.5 * Wo * t * (1 - t);
+}
+function shape(n, gx, top, h){
+  var b = INVERT[n.t] ? BUB : 0, W = GW, s = '', y2 = top + h, cy = top + h / 2;
+  if (SETTINGS.iec){
+    var w = 38;
+    s += '<rect class="gate" x="' + gx + '" y="' + top + '" width="' + w + '" height="' + h + '" rx="2"/>';
+    s += '<text class="iec" x="' + (gx + w / 2) + '" y="' + (top + 15) + '" text-anchor="middle">' + IECL[n.t] + '</text>';
+    if (b) s += '<circle class="gate" cx="' + (gx + w + 4) + '" cy="' + cy + '" r="4"/>';
+    return {s:s, out:gx + w + (b ? 8 : 0)};
+  }
+  if (n.t === 'not'){
+    s += '<path class="gate" d="M' + gx + ',' + top + ' L' + (gx + 30) + ',' + cy + ' L' + gx + ',' + y2 + ' Z"/>';
+    s += '<circle class="gate" cx="' + (gx + 34) + '" cy="' + cy + '" r="4"/>';
+    return {s:s, out:gx + 38};
+  }
+  var Wb = W - b;
+  if (n.t === 'and' || n.t === 'nand'){
+    var r = Math.min(h / 2, Wb * 0.55), flat = Wb - r;
+    s += '<path class="gate" d="M' + gx + ',' + top + ' H' + f1(gx + flat) + ' A' + f1(r) + ',' + f1(h / 2) + ' 0 0 1 ' + f1(gx + flat) + ',' + y2 + ' H' + gx + ' Z"/>';
+  } else {
+    var off = (n.t === 'xor' || n.t === 'xnor') ? 7 : 0, x0 = gx + off, Wo = Wb - off;
+    s += '<path class="gate" d="M' + x0 + ',' + top + ' Q' + f1(x0 + 0.25 * Wo) + ',' + cy + ' ' + x0 + ',' + y2 + ' Q' + f1(x0 + 0.62 * Wo) + ',' + y2 + ' ' + f1(x0 + Wo) + ',' + cy + ' Q' + f1(x0 + 0.62 * Wo) + ',' + top + ' ' + x0 + ',' + top + ' Z"/>';
+    if (off) s += '<path class="gate-l" d="M' + gx + ',' + top + ' Q' + f1(gx + 0.25 * Wo) + ',' + cy + ' ' + gx + ',' + y2 + '"/>';
+  }
+  if (b) s += '<circle class="gate" cx="' + (gx + Wb + 4) + '" cy="' + cy + '" r="4"/>';
+  return {s:s, out:gx + W};
+}
+/* une porte posée à la main : type, abscisse, ordonnée du centre, nombre d'entrées */
+function gateAt(t, gx, cy, k){
+  var n = {t:t, args:[]}, i;
+  for (i = 0; i < (t === 'not' ? 1 : (k || 2)); i++) n.args.push({});
+  var h = bodyH(n), top = cy - h / 2, sh = shape(n, gx, top, h), ins = [];
+  for (i = 0; i < n.args.length; i++){
+    var py = n.args.length === 1 ? cy : cy + (i - (n.args.length - 1) / 2) * PIN;
+    ins.push({x:backX(n, gx, py, top, h), y:py});
+  }
+  return {s:sh.s, out:sh.out, y:cy, ins:ins};
+}
+function wireCls(v){ return v === null || v === undefined ? 'w wn' : (v ? 'w w1' : 'w w0'); }
+function wp(d, v){ return '<path class="' + wireCls(v) + '" d="' + d + '"/>'; }
+function jdot(x, y, v){ return '<circle class="jn ' + (v ? 'on' : 'off') + '" cx="' + x + '" cy="' + y + '" r="3.6"/>'; }
+/* broche d'entrée cliquable (carré) et broche de sortie (rond) */
+function ipin(id, x, y, v, label, lpos){
+  var s = '<g class="ipin" data-id="' + id + '" tabindex="0" role="button" aria-label="entrée ' + esc(label.replace(/<[^>]*>/g, '')) + ', vaut ' + v + '"><rect class="ibox ' + (v ? 'on' : 'off') + '" x="' + (x - 12) + '" y="' + (y - 12) + '" width="24" height="24" rx="3"/><text class="pv" x="' + x + '" y="' + (y + 5) + '" text-anchor="middle">' + v + '</text></g>';
+  if (label){
+    var p = lpos || 'left';
+    if (p === 'left') s += '<text class="pn" x="' + (x - 18) + '" y="' + (y + 5) + '" text-anchor="end">' + label + '</text>';
+    else if (p === 'top') s += '<text class="pn" x="' + x + '" y="' + (y - 18) + '" text-anchor="middle">' + label + '</text>';
+    else if (p === 'bottom') s += '<text class="pn" x="' + x + '" y="' + (y + 31) + '" text-anchor="middle">' + label + '</text>';
+  }
+  return s;
+}
+function opin(x, y, v, label, lpos){
+  var s = '<circle class="opin ' + (v ? 'on' : 'off') + '" cx="' + x + '" cy="' + y + '" r="12"/><text class="pv" x="' + x + '" y="' + (y + 5) + '" text-anchor="middle">' + v + '</text>';
+  if (label){
+    var p = lpos || 'right';
+    if (p === 'right') s += '<text class="pn" x="' + (x + 18) + '" y="' + (y + 5) + '">' + label + '</text>';
+    else if (p === 'bottom') s += '<text class="pn" x="' + x + '" y="' + (y + 31) + '" text-anchor="middle">' + label + '</text>';
+    else if (p === 'top') s += '<text class="pn" x="' + x + '" y="' + (y - 18) + '" text-anchor="middle">' + label + '</text>';
+  }
+  return s;
+}
+/* relie les broches cliquables d'un SVG à une fonction */
+function bindPins(root, fn){
+  each(root.querySelectorAll('.ipin'), function(g){
+    var go = function(){ var id = g.getAttribute('data-id'); fn(id); var again = root.querySelector('.ipin[data-id="' + id + '"]'); if (again) again.focus({preventScroll:true}); };
+    g.addEventListener('click', go);
+    g.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); go(); } });
+  });
+}
+
+function draw(outputs, env, opt){
+  opt = opt || {};
+  var vars = varsOf(outputs, opt.order), nv = vars.length;
+  var railX = {};
+  vars.forEach(function(v, j){ railX[v] = 24 + j * 34; });
+  var x0 = 24 + nv * 34 + 8;
+  function height(n){ return isLeaf(n) ? 0 : 1 + Math.max.apply(null, n.args.map(height)); }
+  var H = 0; outputs.forEach(function(o){ H = Math.max(H, height(o.ast)); });
+  var gateX = function(col){ return x0 + (col - 1) * COLW + 46; };
+  var xOut = x0 + H * COLW + 46;
+  var slot = 0, nodes = [];
+  function place(n){
+    if (isLeaf(n)){ n._y = slot * ROW; slot++; return; }
+    n.args.forEach(place);
+    var ys = n.args.map(function(c){ return c._y; });
+    n._y = ys.reduce(function(a, b){ return a + b; }, 0) / ys.length;
+    n._h = height(n);
+    nodes.push(n);
+  }
+  outputs.forEach(function(o, oi){ if (oi) slot += 0.6; place(o.ast); });
+  var maxY = (slot - 1) * ROW;
+  var nameW = Math.max.apply(null, outputs.map(function(o){ return o.name.length; })) * 10 + 30;
+  var svgW = xOut + 40 + nameW, top = -64, svgH = maxY + 30 - top;
+  var parts = [], junctions = [], railBottom = {};
+  vars.forEach(function(v){ railBottom[v] = -26; });
+  var labels = [];
+  function srcOf(c){
+    if (c.t === 'var'){ junctions.push({x:railX[c.n], y:c._y, v:env[c.n] ? 1 : 0}); railBottom[c.n] = Math.max(railBottom[c.n], c._y); return {x:railX[c.n], y:c._y}; }
+    if (c.t === 'const'){ parts.push('<text class="cst" x="' + (x0 - 6) + '" y="' + (c._y + 4) + '" text-anchor="end">' + c.v + '</text>'); return {x:x0 - 2, y:c._y}; }
+    return {x:c._out, y:c._y};
+  }
+  nodes.sort(function(a, b){ return a._h - b._h; });
+  var gateSvg = [];
+  nodes.forEach(function(n){
+    var gx = gateX(n._h), h = bodyH(n), topY = n._y - h / 2, k = n.args.length;
+    var sh = shape(n, gx, topY, h);
+    n._out = sh.out;
+    gateSvg.push(sh.s);
+    n.args.forEach(function(c, j){
+      var py = k === 1 ? n._y : n._y + (j - (k - 1) / 2) * PIN;
+      var src = srcOf(c), cv = evalN(c, env);
+      var down = src.y < py;
+      var bend = gx - 12 - 8 * (down ? (k - 1 - j) : j);
+      var px = backX(n, gx, py, topY, h), d;
+      if (Math.abs(src.y - py) < 0.5) d = 'M' + f1(src.x) + ',' + f1(src.y) + ' H' + f1(px);
+      else d = 'M' + f1(src.x) + ',' + f1(src.y) + ' H' + f1(bend) + ' V' + f1(py) + ' H' + f1(px);
+      parts.push(wp(d, cv));
+    });
+    if (opt.labels) labels.push('<text class="wl" x="' + f1(n._out + 4) + '" y="' + f1(n._y - 6) + '">' + disp(n, null, true) + '</text>');
+  });
+  outputs.forEach(function(o){
+    var n = o.ast, src = srcOf(n), v = evalN(n, env);
+    parts.push(wp('M' + f1(src.x) + ',' + f1(src.y) + ' H' + (xOut + 10), v));
+    parts.push(opin(xOut + 22, f1(n._y), v, vnS(o.name)));
+  });
+  var rails = [];
+  vars.forEach(function(v){
+    var x = railX[v], val = env[v] ? 1 : 0;
+    rails.push(wp('M' + x + ',-26 V' + f1(railBottom[v]), val));
+    rails.push('<g class="ipin" data-v="' + esc(v) + '" tabindex="0" role="button" aria-label="entrée ' + esc(v) + ', vaut ' + val + '"><rect class="ibox ' + (val ? 'on' : 'off') + '" x="' + (x - 12) + '" y="-50" width="24" height="24" rx="3"/><text class="pv" x="' + x + '" y="-33" text-anchor="middle">' + val + '</text></g>');
+    rails.push('<text class="pn" x="' + x + '" y="-56" text-anchor="middle">' + vnS(v) + '</text>');
+  });
+  var jn = junctions.map(function(j){ return jdot(j.x, f1(j.y), j.v); });
+  return '<svg viewBox="0 ' + top + ' ' + svgW + ' ' + svgH + '" width="' + svgW + '" height="' + svgH + '" style="max-width:100%;height:auto;min-width:' + Math.min(svgW, 300) + 'px" role="img" aria-label="Circuit logique">'
+    + rails.join('') + parts.join('') + jn.join('') + gateSvg.join('') + labels.join('') + '</svg>';
+}
+
+/* ---------- table de vérité ---------- */
+function tableHTML(outputs, env, opt){
+  opt = opt || {};
+  var vars = varsOf(outputs, opt.order), cols = [], seen = {};
+  if (!opt.noSub) outputs.forEach(function(o){ gatesOf(o.ast, cols, seen); });
+  var outKeys = outputs.map(function(o){ return key(o.ast); });
+  cols = cols.filter(function(c){ return outKeys.indexOf(key(c)) < 0 && c.t !== 'not'; });
+  var h = '<div class="tw"><table class="c tight tt"><tr>';
+  vars.forEach(function(v){ h += '<th>' + vn(v) + '</th>'; });
+  cols.forEach(function(c){ h += '<th class="sub">' + disp(c, null) + '</th>'; });
+  outputs.forEach(function(o){ h += '<th class="outc">' + vn(o.name) + (isLeaf(o.ast) || opt.hideExpr ? '' : ' = ' + disp(o.ast, null)) + '</th>'; });
+  h += '</tr>';
+  var n = Math.pow(2, vars.length);
+  for (var r = 0; r < n; r++){
+    var e = {}, cur = true;
+    vars.forEach(function(v, j){ e[v] = (r >> (vars.length - 1 - j)) & 1; if (env && (env[v] ? 1 : 0) !== e[v]) cur = false; });
+    h += '<tr' + (env && cur ? ' class="hl"' : '') + '>';
+    vars.forEach(function(v){ h += '<td>' + e[v] + '</td>'; });
+    cols.forEach(function(c){ var x = evalN(c, e); h += '<td class="' + (x ? 'one' : 'zero') + '">' + x + '</td>'; });
+    outputs.forEach(function(o){ var x = evalN(o.ast, e); h += '<td class="outc ' + (x ? 'one' : 'zero') + '">' + x + '</td>'; });
+    h += '</tr>';
+  }
+  return h + '</table></div>';
+}
+function sameTable(o1, o2, order){
+  var vars = varsOf([o1, o2], order), n = Math.pow(2, vars.length);
+  for (var r = 0; r < n; r++){
+    var e = {};
+    vars.forEach(function(v, j){ e[v] = (r >> (vars.length - 1 - j)) & 1; });
+    if (evalN(o1.ast, e) !== evalN(o2.ast, e)) return e;
+  }
+  return null;
+}
+function countGates(list){ var seen = {}, acc = []; list.forEach(function(o){ gatesOf(o.ast, acc, seen); }); return acc.length; }
+function tooBig(outputs){
+  var g = 0, d = 0;
+  function walk(n, dep){ if (isLeaf(n)) return; g++; d = Math.max(d, dep); n.args.forEach(function(x){ walk(x, dep + 1); }); }
+  outputs.forEach(function(o){ walk(o.ast, 1); });
+  return g > 18 || d > 7;
+}
+
+/* ---------- un circuit vivant ---------- */
+function Circuit(root, outputs, opt){
+  opt = opt || {};
+  var env = {}, vars = varsOf(outputs, opt.order);
+  (opt.init || '').split('').forEach(function(ch, i){ if (vars[i]) env[vars[i]] = ch === '1' ? 1 : 0; });
+  vars.forEach(function(v){ if (env[v] === undefined) env[v] = 0; });
+  function render(){
+    var h = '';
+    if (tooBig(outputs)) h += '<div class="msg meh">Circuit trop grand pour le dessin : la table de vérité est quand même calculée.</div>';
+    else h += '<div class="circ-fig">' + draw(outputs, env, {order:opt.order}) + '</div>';
+    if (opt.verdict){
+      var diff = sameTable(outputs[0], outputs[1], opt.order);
+      h += diff ? '<div class="msg ko"><b>Pas équivalentes :</b> pour ' + Object.keys(diff).map(function(v){ return vn(v) + ' = ' + diff[v]; }).join(', ') + ', ' + vn(outputs[0].name) + ' et ' + vn(outputs[1].name) + ' diffèrent.</div>'
+                : '<div class="msg ok"><b>Équivalentes :</b> les deux sorties ont la même colonne dans la table.</div>';
+    }
+    if (!opt.noTable) h += tableHTML(outputs, env, {hideExpr:opt.hideExpr, noSub:opt.noSub, order:opt.order});
+    root.innerHTML = h;
+    each(root.querySelectorAll('.ipin'), function(g){
+      var tog = function(){ var v = g.getAttribute('data-v'); env[v] = env[v] ? 0 : 1; render(); var again = root.querySelector('.ipin[data-v="' + v + '"]'); if (again) again.focus({preventScroll:true}); };
+      g.addEventListener('click', tog);
+      g.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); tog(); } });
+    });
+  }
+  render();
+  REDRAW.push(render);
+  return {render:render, env:env};
+}
+function listVars(s){ return s ? s.split(',').map(function(x){ return x.trim(); }).filter(function(x){ return x; }) : null; }
+function initCirc(scope){
+  each((scope || document).querySelectorAll('.circ[data-expr]'), function(el){
+    if (el._init) return; el._init = true;
+    var known = listVars(el.getAttribute('data-vars')), outs;
+    try { outs = parseProgram(el.getAttribute('data-expr'), known); } catch (e){ el.textContent = 'Erreur : ' + (e.msg || e); return; }
+    Circuit(el, outs, {order:known, init:el.getAttribute('data-init') || '', noTable:el.hasAttribute('data-notable'), hideExpr:el.hasAttribute('data-hide'), noSub:el.hasAttribute('data-nosub') || el.hasAttribute('data-hide'), verdict:el.hasAttribute('data-verdict')});
+  });
+}
+
+/* ---------- choix des symboles ---------- */
+function initSym(){
+  each(document.querySelectorAll('.symtog'), function(box){
+    box.innerHTML = '<span class="note" style="margin:0">Symboles :</span><span class="seg" role="group" aria-label="Famille de symboles"><button type="button" data-s="us" aria-pressed="true">américains (Logisim)</button><button type="button" data-s="iec" aria-pressed="false">européens (CEI)</button></span>';
+  });
+  each(document.querySelectorAll('.symtog button'), function(b){
+    b.addEventListener('click', function(){
+      SETTINGS.iec = b.getAttribute('data-s') === 'iec';
+      each(document.querySelectorAll('.symtog button'), function(x){ x.setAttribute('aria-pressed', (x.getAttribute('data-s') === 'iec') === SETTINGS.iec ? 'true' : 'false'); });
+      REDRAW.forEach(function(f){ f(); });
+    });
+  });
+}
+
+/* ---------- exercices : expression à écrire ---------- */
+function initXck(){
+  each(document.querySelectorAll('.xck'), function(box){
+    var known = listVars(box.getAttribute('data-vars'));
+    var target = {name:'S', ast:parseExpr(box.getAttribute('data-target'), known)};
+    var id = box.getAttribute('data-id'), name = box.getAttribute('data-name') || 'S';
+    box.insertAdjacentHTML('beforeend', '<div class="row"><label class="fld" style="flex:1 1 240px">ta réponse : ' + vn(name) + ' =<input id="' + id + '" type="text" autocomplete="off" spellcheck="false"></label><button type="button" class="btn ghost">Vérifier</button></div><div class="xr" aria-live="polite"></div>');
+    var inp = $(id), r = box.querySelector('.xr');
+    function check(){
+      var mine;
+      try { mine = parseExpr(inp.value, known); }
+      catch (e){ if (!(e instanceof PErr)) throw e; r.innerHTML = '<div class="msg ko">Je n\'ai pas compris : ' + esc(e.msg) + '.</div>'; return; }
+      var mo = {name:'toi', ast:mine};
+      var diff = sameTable(target, mo, known);
+      if (diff){
+        var vs = Object.keys(diff);
+        r.innerHTML = '<div class="msg ko"><b>Pas encore.</b> Pour ' + vs.map(function(v){ return vn(v) + ' = ' + diff[v]; }).join(', ') + ', ton expression donne ' + evalN(mine, diff) + ' alors qu\'il faut ' + evalN(target.ast, diff) + '.</div>';
+        return;
+      }
+      r.innerHTML = '<div class="msg ok"><b>Juste :</b> ton expression a exactement la même table de vérité. ' + (box.hasAttribute('data-show') ? 'Une réponse possible : ' + vn(name) + ' = ' + disp(target.ast, null) + '.' : '') + '</div>';
+    }
+    box.querySelector('button').addEventListener('click', check);
+    inp.addEventListener('keydown', function(e){ if (e.key === 'Enter'){ e.preventDefault(); check(); } });
+  });
+}
+
+/* ---------- exercices : réponse courte (nombres, bits) ---------- */
+function normA(s){ return String(s).toLowerCase().replace(/[\s  ]+/g, '').replace(/[−–]/g, '-').replace(/,/g, '.'); }
+function initQA(){
+  each(document.querySelectorAll('.qa'), function(box, bi){
+    var fields = [];
+    if (box.getAttribute('data-fields')){
+      box.getAttribute('data-fields').split(';').forEach(function(p){ var i = p.indexOf('::'); fields.push({lab:p.slice(0, i).trim(), ans:p.slice(i + 2).split('|')}); });
+    } else fields.push({lab:box.getAttribute('data-label') || 'ta réponse', ans:(box.getAttribute('data-ans') || '').split('|')});
+    var num = box.hasAttribute('data-num'), tol = +(box.getAttribute('data-tol') || 1e-9);
+    var h = '<div class="qa-f">';
+    fields.forEach(function(f, i){ h += '<label class="fld" id="qa' + bi + '_' + i + 'l">' + f.lab + '<input id="qa' + bi + '_' + i + '" type="text" inputmode="' + (num ? 'decimal' : 'text') + '" autocomplete="off" spellcheck="false"></label>'; });
+    h += '<button type="button" class="btn ghost">Vérifier</button></div><div class="xr" aria-live="polite"></div>';
+    box.insertAdjacentHTML('beforeend', h);
+    var r = box.querySelector('.xr');
+    function good(f, v){
+      var x = normA(v);
+      if (!x) return false;
+      return f.ans.some(function(a){
+        if (num){ var p = parseFloat(x.replace(/[^0-9.\-e]/g, '')), q = parseFloat(a); return isFinite(p) && Math.abs(p - q) <= tol * Math.max(1, Math.abs(q)); }
+        return normA(a) === x;
+      });
+    }
+    function check(){
+      var bad = [], empty = false;
+      fields.forEach(function(f, i){
+        var inp = $('qa' + bi + '_' + i), lab = $('qa' + bi + '_' + i + 'l');
+        if (!normA(inp.value)) empty = true;
+        var ok = good(f, inp.value);
+        lab.classList.toggle('ok', ok); lab.classList.toggle('ko', !ok);
+        if (!ok) bad.push(f.lab.replace(/<[^>]*>/g, '').replace(/\s*=\s*$/, ''));
+      });
+      if (!bad.length) r.innerHTML = '<div class="msg ok"><b>Juste.</b> ' + (box.getAttribute('data-ok') || '') + '</div>';
+      else r.innerHTML = '<div class="msg ko"><b>Pas encore' + (fields.length > 1 ? ' pour : ' + bad.join(', ') : '') + '.</b> ' + (empty ? 'Remplis chaque case. ' : '') + (box.getAttribute('data-hint') || 'Reprends le calcul pas à pas.') + '</div>';
+    }
+    box.querySelector('button').addEventListener('click', check);
+    each(box.querySelectorAll('input'), function(inp){ inp.addEventListener('keydown', function(e){ if (e.key === 'Enter'){ e.preventDefault(); check(); } }); });
+  });
+}
+
+/* ---------- indices progressifs ---------- */
+function initHints(){
+  each(document.querySelectorAll('.hints'), function(hs){
+    var ps = hs.querySelectorAll('p'), n = 0;
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'btn ghost';
+    function lab(){ b.textContent = n < ps.length ? 'Indice ' + (n + 1) + ' sur ' + ps.length : 'Tous les indices sont affichés'; b.disabled = n >= ps.length; }
+    b.addEventListener('click', function(){ if (n < ps.length){ ps[n].classList.add('shown'); n++; lab(); } });
+    lab();
+    hs.appendChild(b);
+  });
+}
+
+/* ---------- boutons de bits ---------- */
+/* groups : [{label, names:['A3',...], get(i), set(i)}] ; crée des boutons .sbit */
+function bitButtons(container, groups, onChange){
+  container.innerHTML = '<div class="bitrow">' + groups.map(function(g, gi){
+    return '<div class="bitgrp"><span class="gl">' + g.label + '</span><span class="gb">' + g.names.map(function(nm, i){
+      return '<button type="button" class="sbit" data-g="' + gi + '" data-i="' + i + '" aria-label="' + esc(nm) + '"><span class="sn">' + vn(nm) + '</span><span class="sb"></span></button>';
+    }).join('') + '</span></div>';
+  }).join('') + '</div>';
+  function refresh(){
+    each(container.querySelectorAll('.sbit'), function(b){
+      var g = groups[+b.getAttribute('data-g')], v = g.get(+b.getAttribute('data-i'));
+      b.querySelector('.sb').textContent = v;
+      b.setAttribute('aria-pressed', v ? 'true' : 'false');
+      if (g.disabled) b.disabled = !!g.disabled();
+    });
+  }
+  each(container.querySelectorAll('.sbit'), function(b){
+    b.addEventListener('click', function(){ var g = groups[+b.getAttribute('data-g')], i = +b.getAttribute('data-i'); g.set(i, g.get(i) ? 0 : 1); refresh(); if (onChange) onChange(); });
+  });
+  refresh();
+  return refresh;
+}
+function segButtons(items, cur, label){
+  return '<span class="seg" role="group" aria-label="' + esc(label) + '">' + items.map(function(it){ return '<button type="button" data-v="' + esc(it[0]) + '" aria-pressed="' + (it[0] === cur) + '">' + it[1] + '</button>'; }).join('') + '</span>';
+}
+function bindSeg(scope, fn){
+  each(scope.querySelectorAll('.seg button'), function(b){
+    b.addEventListener('click', function(){
+      each(b.parentNode.querySelectorAll('button'), function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      fn(b.getAttribute('data-v'), b);
+    });
+  });
+}
+
+/* ---------- petits outils SVG ---------- */
+function svgOpen(W, H, label, minw){ return '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" style="max-width:100%;height:auto;min-width:' + (minw || Math.min(W, 320)) + 'px" role="img" aria-label="' + esc(label) + '">'; }
+function trap(x1, y1a, y1b, x2, y2a, y2b){ return '<path class="gate" d="M' + x1 + ',' + y1a + ' L' + x2 + ',' + y2a + ' L' + x2 + ',' + y2b + ' L' + x1 + ',' + y1b + ' Z"/>'; }
+/* ordonnée du bord haut ou bas d'un trapèze en x */
+function edgeY(x, x1, ya, x2, yb){ return ya + (yb - ya) * (x - x1) / (x2 - x1); }
+function txt(x, y, s, cls, anchor){ return '<text class="' + (cls || 'bs') + '" x="' + x + '" y="' + y + '"' + (anchor ? ' text-anchor="' + anchor + '"' : '') + '>' + s + '</text>'; }
+
+function initGeneric(){ initMQ(); initCirc(); initSym(); initXck(); initQA(); initHints(); }
+
+/* ======================================================================
+   Page 2 : logique séquentielle
+   ====================================================================== */
+var QB = ovl('Q', true);            /* Q barre, en SVG */
+function arr(s){ return s.split('').map(Number); }
+function clkStr(n){ var s = ''; for (var k = 0; k < n; k++) s += (k % 4 >= 2) ? '1' : '0'; return s; }
+
+/* ---------------- dessin d'un chronogramme ----------------
+   rows : [{label, type:'clk'|'bit'|'bus'|'bars', v:[...], cls, edit, bad:[...]}]
+   une valeur null est inconnue (pointillés) */
+function chronoSVG(rows, opt){
+  opt = opt || {};
+  var n = opt.n || 0; rows.forEach(function(r){ n = Math.max(n, r.v.length); });
+  var cw = opt.cw || 24, rh = 34, lw = opt.lw || 64, pad = opt.pad || 0;
+  var W = lw + n * cw + 12, H = rows.length * rh + 8 + pad;
+  var X = function(k){ return lw + k * cw; };
+  var s = '<svg class="chrono" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" style="max-width:100%;height:auto;min-width:' + Math.min(W, opt.minw || 420) + 'px" role="img" aria-label="' + esc(opt.label || 'Chronogramme') + '">';
+  var clk = null; rows.forEach(function(r){ if (r.type === 'clk' && !clk) clk = r; });
+  var k;
+  if (clk) for (k = 1; k < clk.v.length; k++) if (clk.v[k - 1] === 0 && clk.v[k] === 1) s += '<line class="ce" x1="' + X(k) + '" y1="4" x2="' + X(k) + '" y2="' + (rows.length * rh + 4) + '"/>';
+  rows.forEach(function(r, i){
+    var top = i * rh + 6, hi = top + 4, lo = top + rh - 10, mid = (hi + lo) / 2;
+    if (r.edit) s += '<rect class="rowbg" x="' + lw + '" y="' + (top - 1) + '" width="' + (n * cw) + '" height="' + (rh - 4) + '" rx="4"/>';
+    if (r.bad) r.bad.forEach(function(b, j){ if (b) s += '<rect class="bad" x="' + X(j) + '" y="' + (top - 1) + '" width="' + cw + '" height="' + (rh - 4) + '"/>'; });
+    s += '<text class="cl" x="' + (lw - 8) + '" y="' + (mid + 5) + '" text-anchor="end">' + r.label + '</text>';
+    if (r.type === 'bus'){
+      var a = 0;
+      while (a < r.v.length){
+        var b2 = a; while (b2 + 1 < r.v.length && r.v[b2 + 1] === r.v[a]) b2++;
+        var xa = X(a), xb = X(b2 + 1);
+        if (r.v[a] === null) s += '<line class="unk" x1="' + xa + '" y1="' + mid + '" x2="' + xb + '" y2="' + mid + '"/>';
+        else {
+          s += '<path class="bz" d="M' + xa + ',' + mid + ' L' + (xa + 4) + ',' + hi + ' H' + (xb - 4) + ' L' + xb + ',' + mid + ' L' + (xb - 4) + ',' + lo + ' H' + (xa + 4) + ' Z"/>';
+          if (xb - xa >= 22) s += '<text class="bzt" x="' + ((xa + xb) / 2) + '" y="' + (mid + 4) + '" text-anchor="middle">' + esc(r.v[a]) + '</text>';
+        }
+        a = b2 + 1;
+      }
+    } else if (r.type === 'bars'){
+      r.v.forEach(function(x, j){ if (x){ var h = (lo - hi) * x / 4; s += '<rect class="bar" x="' + (X(j) + 3) + '" y="' + (lo - h) + '" width="' + (cw - 6) + '" height="' + h + '"/>'; } });
+      s += '<line class="unk" x1="' + lw + '" y1="' + lo + '" x2="' + X(r.v.length) + '" y2="' + lo + '"/>';
+    } else {
+      var d = '', prev = null;
+      for (k = 0; k < r.v.length; k++){
+        var v = r.v[k];
+        if (v === null || v === undefined){ if (prev !== null) prev = null; s += '<line class="unk" x1="' + X(k) + '" y1="' + mid + '" x2="' + X(k + 1) + '" y2="' + mid + '"/>'; continue; }
+        var y = v ? hi : lo;
+        if (prev === null) d += 'M' + X(k) + ',' + y; else if (prev !== v) d += 'V' + y;
+        d += 'H' + X(k + 1); prev = v;
+      }
+      if (d) s += '<path class="wv' + (r.type === 'clk' ? ' ck' : '') + (r.cls ? ' ' + r.cls : '') + '" d="' + d + '"/>';
+      if (r.type === 'clk') for (k = 1; k < r.v.length; k++) if (r.v[k - 1] === 0 && r.v[k] === 1) s += '<path class="ca" d="M' + (X(k) - 4) + ',' + (mid + 4) + ' L' + X(k) + ',' + (mid - 3) + ' L' + (X(k) + 4) + ',' + (mid + 4) + '"/>';
+    }
+    if (r.edit){
+      s += '<g class="ed" data-row="' + r.edit.row + '" tabindex="0" role="group" aria-label="ligne ' + esc(r.edit.name) + ' à compléter : flèches gauche et droite pour choisir un instant, Entrée pour inverser la suite">';
+      for (k = 0; k < n; k++) s += '<rect class="hit" data-k="' + k + '" x="' + X(k) + '" y="' + (top - 1) + '" width="' + cw + '" height="' + (rh - 4) + '"/>';
+      s += '<rect class="cur" x="' + (X(r.edit.cur || 0) + 1) + '" y="' + top + '" width="' + (cw - 2) + '" height="' + (rh - 6) + '" style="visibility:' + (r.edit.focus ? 'visible' : 'hidden') + '"/>';
+      s += '</g>';
+    }
+  });
+  if (opt.extra) s += opt.extra(X, rh, lw);
+  return s + '</svg>';
+}
+function histRows(hist, defs, N){
+  var h = hist.slice(-N);
+  return defs.map(function(d){ return {label:d.label, type:d.type || 'bit', v:h.map(function(e){ return e[d.key]; })}; });
+}
+
+/* ---------------- deux inverseurs en boucle ---------------- */
+(function(){
+  var root = $('bist'); if (!root) return;
+  var Q = 1;
+  root.innerHTML = '<p class="lbl">Deux inverseurs en boucle</p><div class="row">' + segButtons([['1', 'état Q = 1'], ['0', 'état Q = 0']], '1', 'État') + '</div><div class="fig bi-fig"></div><p class="note bi-t" aria-live="polite"></p>';
+  var fig = root.querySelector('.bi-fig'), t = root.querySelector('.bi-t');
+  function render(){
+    var nq = 1 - Q, s = svgOpen(360, 180, 'Deux portes NON dont chaque sortie est reliée à l\'entrée de l\'autre');
+    var g1 = gateAt('not', 150, 50), g2 = gateAt('not', 150, 140);
+    s += wp('M188,50 H300', Q) + wp('M260,50 V140 H188', Q) + jdot(260, 50, Q) + opin(312, 50, Q, 'Q');
+    s += wp('M150,140 H90 V50 H150', nq);
+    s += g1.s + '<g transform="rotate(180 169 140)">' + g2.s + '</g>';
+    s += '<text class="tag" x="224" y="40">Q = ' + Q + '</text><text class="tag" x="70" y="100" text-anchor="end">' + QB + ' = ' + nq + '</text>';
+    fig.innerHTML = s + '</svg>';
+    t.innerHTML = 'La porte du bas reçoit Q = ' + Q + ' et sort ' + nq + ' ; la porte du haut reçoit ' + nq + ' et sort ' + Q + ' : on retombe sur Q = ' + Q + '. Cet état se maintient tout seul.';
+  }
+  bindSeg(root, function(v){ Q = +v; render(); });
+  render();
+})();
+
+/* ---------------- l'oscillateur en anneau ---------------- */
+(function(){
+  var root = $('ring'); if (!root) return;
+  var s = svgOpen(420, 120, 'Trois portes NON en anneau');
+  var xs = [80, 190, 300];
+  s += '<path class="w wn" d="M338,50 H370 V100 H40 V50 H80"/>';
+  s += '<path class="w wn" d="M118,50 H190"/><path class="w wn" d="M228,50 H300"/>';
+  xs.forEach(function(x){ s += gateAt('not', x, 50).s; });
+  s += '<text class="tag" x="150" y="40" text-anchor="middle">a</text><text class="tag" x="260" y="40" text-anchor="middle">b</text><text class="tag" x="354" y="40" text-anchor="middle">c</text>';
+  s += '</svg>';
+  var a = [0], b = [1], c = [0];
+  for (var t = 1; t < 18; t++){ a.push(1 - c[t - 1]); b.push(1 - a[t - 1]); c.push(1 - b[t - 1]); }
+  root.innerHTML = s + chronoSVG([{label:'a', v:a}, {label:'b', v:b}, {label:'c', v:c}], {cw:22, label:'Chronogramme des trois signaux de l\'anneau'});
+})();
+
+/* ---------------- le verrou RS ---------------- */
+(function(){
+  var root = $('srl'); if (!root) return;
+  var S = 0, R = 0, Q = 0, Qb = 1, hist = [], note = '';
+  root.innerHTML = '<p class="lbl">Le verrou RS à portes NOR</p><div class="fig sr-fig"></div><div class="row"><button type="button" class="btn ghost sr-rel">Relâcher S et R en même temps</button><button type="button" class="btn ghost sr-clr">Effacer le chronogramme</button></div><div class="sr-msg" aria-live="polite"></div><div class="fig sr-chr"></div>';
+  var fig = root.querySelector('.sr-fig'), msg = root.querySelector('.sr-msg'), chr = root.querySelector('.sr-chr'), rel = root.querySelector('.sr-rel');
+  function stepOnce(){ var nq = (R || Qb) ? 0 : 1, nb = (S || Q) ? 0 : 1, ch = nq !== Q || nb !== Qb; Q = nq; Qb = nb; return ch; }
+  function settle(){ for (var i = 0; i < 20; i++) if (!stepOnce()) return true; return false; }
+  function rec(){ hist.push({S:S, R:R, Q:Q, Qb:Qb}); if (hist.length > 40) hist.shift(); }
+  function render(){
+    var s = svgOpen(480, 230, 'Verrou RS : deux portes NOR croisées');
+    var top = gateAt('nor', 200, 70, 2), bot = gateAt('nor', 200, 160, 2);
+    s += wp('M62,60 H' + f1(top.ins[0].x), R) + ipin('R', 50, 60, R, 'R');
+    s += wp('M62,170 H' + f1(bot.ins[1].x), S) + ipin('S', 50, 170, S, 'S');
+    s += wp('M246,70 H400', Q) + opin(412, 70, Q, 'Q');
+    s += wp('M246,160 H400', Qb) + opin(412, 160, Qb, QB);
+    s += wp('M300,70 V100 L170,124 V150 H' + f1(bot.ins[0].x), Q) + jdot(300, 70, Q);
+    s += wp('M320,160 V128 L180,104 V80 H' + f1(top.ins[1].x), Qb) + jdot(320, 160, Qb);
+    s += top.s + bot.s;
+    fig.innerHTML = s + '</svg>';
+    bindPins(fig, function(id){ if (id === 'S') S ^= 1; else R ^= 1; note = ''; settle(); rec(); render(); });
+    rel.disabled = !(S && R);
+    var m;
+    if (note) m = note;
+    else if (S && R) m = '<div class="msg ko"><b>S = R = 1 : combinaison interdite.</b> Les deux portes reçoivent un 1, donc Q = <span class="ov">Q</span> = 0 : les deux sorties ne sont plus complémentaires. Essaie « relâcher S et R en même temps ».</div>';
+    else if (S) m = '<div class="msg ok"><b>S = 1 : mise à 1.</b> Q = 1. Remets S à 0 : Q restera à 1.</div>';
+    else if (R) m = '<div class="msg ok"><b>R = 1 : mise à 0.</b> Q = 0. Remets R à 0 : Q restera à 0.</div>';
+    else m = '<div class="msg info"><b>S = R = 0 : mémorisation.</b> Les deux NOR se comportent comme deux NON en boucle : Q garde sa valeur, ici ' + Q + '.</div>';
+    msg.innerHTML = m;
+    chr.innerHTML = hist.length ? chronoSVG(histRows(hist, [{label:'S', key:'S'}, {label:'R', key:'R'}, {label:'Q', key:'Q'}, {label:QB, key:'Qb'}], 16), {cw:28, n:16, label:'Chronogramme du verrou RS'}) : '';
+  }
+  rel.addEventListener('click', function(){
+    if (!(S && R)) return;
+    S = 0; R = 0;
+    for (var i = 0; i < 6; i++){ stepOnce(); rec(); }
+    var r = Math.random() < 0.5 ? 1 : 0; Q = r; Qb = 1 - r; rec();
+    note = '<div class="msg meh"><b>Métastabilité.</b> Avec deux portes parfaitement identiques, Q et <span class="ov">Q</span> passent ensemble à 1, puis ensemble à 0, sans fin : le chronogramme le montre. Dans un vrai circuit, une porte est toujours un peu plus rapide, et le verrou finit par tomber d\'un côté, au hasard. Cette fois, il est tombé sur Q = ' + r + '. Recommence : le résultat peut changer.</div>';
+    render();
+  });
+  root.querySelector('.sr-clr').addEventListener('click', function(){ hist = []; rec(); render(); });
+  rec();
+  render();
+})();
+
+/* ---------------- le verrou D ---------------- */
+(function(){
+  var root = $('dlat'); if (!root) return;
+  var D = 1, E = 0, Q = 0, view = 'bloc', hist = [];
+  root.innerHTML = '<p class="lbl">Le verrou D</p><div class="row">' + segButtons([['bloc', 'le symbole'], ['int', 'l\'intérieur']], view, 'Vue') + '</div><div class="fig dl-fig"></div><div class="dl-msg" aria-live="polite"></div><div class="fig dl-chr"></div>';
+  var fig = root.querySelector('.dl-fig'), msg = root.querySelector('.dl-msg'), chr = root.querySelector('.dl-chr');
+  function rec(){ hist.push({D:D, E:E, Q:Q}); if (hist.length > 40) hist.shift(); }
+  function upd(){ if (E) Q = D; rec(); }
+  function render(){
+    var s, Sv = D & E, Rv = (1 - D) & E;
+    if (view === 'bloc'){
+      s = svgOpen(420, 210, 'Symbole du verrou D');
+      s += '<rect class="blk' + (E ? ' on' : '') + '" x="180" y="40" width="120" height="130" rx="4"/>' + txt(240, 112, 'verrou D', 'bt', 'middle') + txt(240, 130, E ? 'transparent' : 'verrouillé', 'bs', 'middle');
+      s += wp('M72,70 H180', D) + ipin('D', 60, 70, D, 'D') + txt(188, 74, 'D', 'bs');
+      s += wp('M72,140 H180', E) + ipin('E', 60, 140, E, 'E') + txt(188, 144, 'E', 'bs');
+      s += wp('M300,70 H348', Q) + opin(360, 70, Q, 'Q') + txt(292, 74, 'Q', 'bs', 'end');
+      s += wp('M300,140 H348', 1 - Q) + opin(360, 140, 1 - Q, QB) + '<text class="bs" x="292" y="144" text-anchor="end">' + QB + '</text>';
+    } else {
+      s = svgOpen(510, 240, 'Intérieur du verrou D : deux portes ET, une porte NON et un verrou RS', 420);
+      var a1 = gateAt('and', 200, 70, 2), a2 = gateAt('and', 200, 160, 2), nt = gateAt('not', 110, 210);
+      s += wp('M52,60 H200', D) + wp('M90,60 V210 H110', D) + jdot(90, 60, D) + ipin('D', 40, 60, D, 'D');
+      s += wp('M52,135 H175', E) + wp('M175,135 V80 H200', E) + wp('M175,135 V150 H200', E) + jdot(175, 135, E) + ipin('E', 40, 135, E, 'E');
+      s += wp('M148,210 H185 V170 H200', 1 - D);
+      s += wp('M246,70 H290', Sv) + wp('M246,160 H290', Rv);
+      s += '<text class="tag" x="268" y="62" text-anchor="middle">S</text><text class="tag" x="268" y="152" text-anchor="middle">R</text>';
+      s += '<rect class="blk" x="290" y="40" width="90" height="150" rx="4"/>' + txt(335, 112, 'verrou', 'bt', 'middle') + txt(335, 128, 'RS', 'bt', 'middle');
+      s += txt(298, 74, 'S', 'bs') + txt(298, 164, 'R', 'bs') + txt(372, 74, 'Q', 'bs', 'end') + '<text class="bs" x="372" y="164" text-anchor="end">' + QB + '</text>';
+      s += wp('M380,70 H440', Q) + opin(452, 70, Q, 'Q') + wp('M380,160 H440', 1 - Q) + opin(452, 160, 1 - Q, QB);
+      s += a1.s + a2.s + nt.s;
+      s += '<text class="tag" x="160" y="226" text-anchor="middle">' + ovl('D', true) + '</text>';
+    }
+    fig.innerHTML = s + '</svg>';
+    bindPins(fig, function(id){ if (id === 'D') D ^= 1; else E ^= 1; upd(); render(); });
+    msg.innerHTML = E ? '<div class="msg ok"><b>E = 1 : transparent.</b> Q recopie D' + (view === 'int' ? ' (S = D·E = ' + Sv + ', R = D̄·E = ' + Rv + ')' : '') + '. Change D : Q suit.</div>'
+                      : '<div class="msg info"><b>E = 0 : verrouillé.</b> ' + (view === 'int' ? 'S = R = 0, le verrou RS mémorise. ' : '') + 'Q garde la valeur ' + Q + ', même si D change.</div>';
+    chr.innerHTML = chronoSVG(histRows(hist, [{label:'D', key:'D'}, {label:'E', key:'E'}, {label:'Q', key:'Q'}], 16), {cw:28, n:16, label:'Chronogramme du verrou D'});
+  }
+  bindSeg(root, function(v){ view = v; render(); });
+  rec(); render();
+})();
+
+/* ---------------- la bascule D ---------------- */
+(function(){
+  var root = $('dff'); if (!root) return;
+  var D = 1, C = 0, M = 1, Q = 0, view = 'bloc', hist = [];
+  root.innerHTML = '<p class="lbl">La bascule D</p><div class="row">' + segButtons([['bloc', 'le symbole'], ['int', 'l\'intérieur : maître et esclave']], view, 'Vue') + '</div><div class="fig df-fig"></div><div class="row"><button type="button" class="btn df-edge">Front montant</button></div><div class="df-msg" aria-live="polite"></div><div class="fig df-chr"></div>';
+  var fig = root.querySelector('.df-fig'), msg = root.querySelector('.df-msg'), chr = root.querySelector('.df-chr'), last = '';
+  function rec(){ hist.push({C:C, D:D, M:M, Q:Q}); if (hist.length > 40) hist.shift(); }
+  function setD(){ D ^= 1; if (!C) M = D; last = C ? 'D a changé pendant CLK = 1 : le maître est fermé, Q ne bouge pas.' : 'D a changé pendant CLK = 0 : le maître le suit, mais l\'esclave est fermé : Q ne bouge pas.'; rec(); }
+  function setC(){ C ^= 1; if (C){ Q = M; last = 'Front montant : le maître se ferme sur D = ' + M + ', l\'esclave s\'ouvre et le recopie. Q = ' + Q + '.'; } else { M = D; last = 'Front descendant : l\'esclave se ferme (Q reste à ' + Q + '), le maître se rouvre et suit D.'; } rec(); }
+  function render(){
+    var s;
+    if (view === 'bloc'){
+      s = svgOpen(420, 210, 'Symbole de la bascule D');
+      s += '<rect class="blk" x="170" y="40" width="120" height="130" rx="4"/>' + txt(230, 112, 'bascule D', 'bt', 'middle');
+      s += wp('M72,70 H170', D) + ipin('D', 60, 70, D, 'D') + txt(178, 74, 'D', 'bs');
+      s += wp('M72,140 H170', C) + ipin('C', 60, 140, C, 'CLK') + '<path class="tri" d="M170,130 L184,140 L170,150"/>';
+      s += wp('M290,70 H338', Q) + opin(350, 70, Q, 'Q') + txt(282, 74, 'Q', 'bs', 'end');
+      s += wp('M290,140 H338', 1 - Q) + opin(350, 140, 1 - Q, QB) + '<text class="bs" x="282" y="144" text-anchor="end">' + QB + '</text>';
+    } else {
+      s = svgOpen(560, 250, 'Bascule D maître-esclave : deux verrous D en série', 440);
+      var nt = gateAt('not', 80, 165);
+      s += wp('M42,70 H150', D) + ipin('D', 30, 70, D, 'D');
+      s += '<rect class="blk' + (C ? ' dim' : ' on') + '" x="150" y="40" width="100" height="110" rx="4"/>' + txt(200, 96, 'maître', 'bt', 'middle') + txt(200, 112, C ? 'verrouillé' : 'transparent', 'bs', 'middle') + txt(158, 74, 'D', 'bs') + txt(158, 124, 'E', 'bs') + txt(242, 74, 'Q', 'bs', 'end');
+      s += wp('M250,70 H350', M) + '<text class="tag" x="300" y="62" text-anchor="middle">M = ' + M + '</text>';
+      s += '<rect class="blk' + (C ? ' on' : ' dim') + '" x="350" y="40" width="100" height="110" rx="4"/>' + txt(400, 96, 'esclave', 'bt', 'middle') + txt(400, 112, C ? 'transparent' : 'verrouillé', 'bs', 'middle') + txt(358, 74, 'D', 'bs') + txt(358, 124, 'E', 'bs') + txt(442, 74, 'Q', 'bs', 'end');
+      s += wp('M450,70 H498', Q) + opin(510, 70, Q, 'Q');
+      s += wp('M42,215 H300 V120 H350', C) + wp('M70,215 V165 H80', C) + jdot(70, 215, C) + ipin('C', 30, 215, C, '');
+      s += txt(30, 245, 'CLK', 'pn', 'middle');
+      s += wp('M118,165 H130 V120 H150', 1 - C) + '<text class="tag" x="128" y="186">' + ovl('CLK', true) + '</text>';
+      s += nt.s;
+    }
+    fig.innerHTML = s + '</svg>';
+    bindPins(fig, function(id){ if (id === 'D') setD(); else setC(); render(); });
+    msg.innerHTML = last ? '<div class="msg info">' + last + '</div>' : '<div class="msg info">CLK = 0 : Q ne change pas. Clique sur « Front montant », ou mets CLK à 1.</div>';
+    chr.innerHTML = chronoSVG(histRows(hist, [{label:'CLK', key:'C', type:'clk'}, {label:'D', key:'D'}, {label:'M', key:'M'}, {label:'Q', key:'Q'}], 16), {cw:28, n:16, label:'Chronogramme de la bascule D'});
+  }
+  root.querySelector('.df-edge').addEventListener('click', function(){ if (C) setC(); setC(); render(); });
+  bindSeg(root, function(v){ view = v; render(); });
+  rec(); render();
+})();
+
+/* ---------------- verrou ou bascule : la comparaison ---------------- */
+(function(){
+  var root = $('cmp'); if (!root) return;
+  var CLK = arr(clkStr(24)), D = arr('000111100000111100011000');
+  var QL = [], QF = [], k, show = {L:false, F:false};
+  for (k = 0; k < 24; k++){ QL.push(CLK[k] ? D[k] : (k ? QL[k - 1] : 0)); QF.push(k && !CLK[k - 1] && CLK[k] ? D[k] : (k ? QF[k - 1] : 0)); }
+  root.innerHTML = '<p class="lbl">Même horloge, même D : verrou ou bascule ?</p><p class="note">Les deux sorties partent de 0. Le verrou reçoit CLK sur son entrée E.</p><div class="fig cm-fig"></div><div class="row"><button type="button" class="btn ghost" data-s="L">Montrer Q du verrou</button><button type="button" class="btn ghost" data-s="F">Montrer Q de la bascule</button></div><div class="cm-msg" aria-live="polite"></div>';
+  var fig = root.querySelector('.cm-fig'), msg = root.querySelector('.cm-msg');
+  function render(){
+    var nul = CLK.map(function(){ return null; });
+    fig.innerHTML = chronoSVG([{label:'CLK', type:'clk', v:CLK}, {label:'D', v:D}, {label:'Q verrou', v:show.L ? QL : nul, cls:'sol'}, {label:'Q bascule', v:show.F ? QF : nul, cls:'sol'}], {lw:90, label:'Comparaison du verrou D et de la bascule D'});
+    var m = '';
+    if (show.L) m += '<p><b>Le verrou</b> recopie D pendant tout le temps où CLK = 1 : regarde le deuxième créneau haut, où D retombe à 0 pendant que CLK vaut encore 1 : Q retombe aussi.</p>';
+    if (show.F) m += '<p><b>La bascule</b> ne change qu\'aux fronts montants (les pointillés) : entre deux fronts, Q est une ligne droite, quoi que fasse D.</p>';
+    msg.innerHTML = m ? '<div class="msg info">' + m + '</div>' : '';
+  }
+  each(root.querySelectorAll('[data-s]'), function(b){ b.addEventListener('click', function(){ show[b.getAttribute('data-s')] = true; render(); }); });
+  render();
+})();
+
+/* ---------------- figure de l'horloge ---------------- */
+(function(){
+  var root = $('clkfig'); if (!root) return;
+  var v = arr(clkStr(20)).slice(0, 18);
+  root.innerHTML = chronoSVG([{label:'CLK', type:'clk', v:v}], {cw:28, pad:68, label:'Signal d\'horloge, avec sa période, ses fronts montants et descendants', extra:function(X){
+    var y = 52, s = '';
+    s += '<path class="annl" d="M' + X(2) + ',' + y + ' H' + X(6) + '"/><path class="annf" d="M' + X(2) + ',' + y + ' l7,-4 v8 z M' + X(6) + ',' + y + ' l-7,-4 v8 z"/>';
+    s += '<text class="ann" x="' + ((X(2) + X(6)) / 2) + '" y="' + (y + 16) + '" text-anchor="middle">période T</text>';
+    s += '<path class="annl" d="M' + X(10) + ',' + 44 + ' V' + 66 + '"/><text class="ann" x="' + X(10) + '" y="80" text-anchor="middle">front montant</text>';
+    s += '<path class="annl" d="M' + X(12) + ',' + 44 + ' V' + 94 + '"/><text class="ann" x="' + (X(12) + 4) + '" y="100" text-anchor="start">front descendant</text>';
+    return s;
+  }});
+})();
+
+/* ---------------- le registre avec chargement ---------------- */
+(function(){
+  var root = $('reg'); if (!root) return;
+  var Q = 0, D = 5, L = 1, C = 0, hist = [];
+  function tick(){ var b = Q; if (L) Q = D; hist.push({L:L, D:D, b:b, a:Q}); if (hist.length > 30) hist.shift(); }
+  tick(); D = 12; L = 0; tick(); L = 1; tick(); D = 3; L = 0;
+  root.innerHTML = '<p class="lbl">Un registre de 4 bits avec commande de chargement</p><div class="rg-bits"></div><div class="row"><button type="button" class="btn rg-tick">Front d\'horloge</button><button type="button" class="btn ghost rg-clr">Remise à zéro</button></div><div class="fig rg-fig"></div><div class="rg-msg" aria-live="polite"></div><div class="fig rg-chr"></div><div class="tw rg-hist"></div>';
+  var fig = root.querySelector('.rg-fig'), msg = root.querySelector('.rg-msg'), ht = root.querySelector('.rg-hist'), chr = root.querySelector('.rg-chr');
+  var refresh = bitButtons(root.querySelector('.rg-bits'), [
+    {label:'D', names:['D3', 'D2', 'D1', 'D0'], get:function(i){ return (D >> (3 - i)) & 1; }, set:function(i, v){ D = (D & ~(1 << (3 - i))) | (v << (3 - i)); }},
+    {label:'Load', names:['Load'], get:function(){ return L; }, set:function(i, v){ L = v; }}
+  ], render);
+  function render(){
+    var s = svgOpen(720, 300, 'Registre de 4 bits : quatre bascules D, chacune précédée d\'un multiplexeur commandé par Load', 560);
+    s += wp('M74,160 H' + (110 + 145 * 3 + 25), L) + ipin('L', 62, 160, L, 'Load');
+    s += wp('M74,205 H' + (110 + 145 * 3 + 95), C) + ipin('C', 62, 205, C, 'CLK');
+    for (var j = 0; j < 4; j++){
+      var i = 3 - j, x = 110 + 145 * j, d = (D >> i) & 1, q = (Q >> i) & 1, mo = L ? d : q;
+      s += wp('M' + x + ',52 V85 H' + (x + 10), d) + ipin('D' + i, x, 40, d, vnS('D' + i), 'top');
+      s += trap(x + 10, 70, 140, x + 40, 80, 130) + txt(x + 15, 89, '1') + txt(x + 15, 129, '0');
+      s += wp('M' + (x + 25) + ',160 V' + f1(edgeY(x + 25, x + 10, 140, x + 40, 130)), L) + jdot(x + 25, 160, L);
+      s += wp('M' + (x + 40) + ',105 H' + (x + 70), mo);
+      s += '<rect class="blk" x="' + (x + 70) + '" y="75" width="50" height="70" rx="3"/>' + txt(x + 76, 109, 'D', 'bs') + txt(x + 114, 99, 'Q', 'bs', 'end') + '<path class="tri" d="M' + (x + 87) + ',145 L' + (x + 95) + ',135 L' + (x + 103) + ',145"/>';
+      s += wp('M' + (x + 95) + ',205 V145', C) + jdot(x + 95, 205, C);
+      s += wp('M' + (x + 120) + ',95 H' + (x + 130) + ' V250', q) + wp('M' + (x + 130) + ',185 H' + (x - 8) + ' V125 H' + (x + 10), q) + jdot(x + 130, 185, q);
+      s += opin(x + 130, 262, q, vnS('Q' + i), 'right');
+    }
+    fig.innerHTML = s + '</svg>';
+    bindPins(fig, function(id){
+      if (id === 'L') L ^= 1; else if (id === 'C') return doTick(); else if (id.charAt(0) === 'D') D ^= 1 << +id.slice(1);
+      refresh(); render();
+    });
+    var lastH = hist[hist.length - 1];
+    msg.innerHTML = '<div class="msg info">Le registre contient <span class="bits">' + bitsOf(Q, 4) + '</span>. Au prochain front, ' + (L ? 'Load = 1 : il chargera D = <span class="bits">' + bitsOf(D, 4) + '</span>.' : 'Load = 0 : chaque multiplexeur renvoie Q sur D, le registre gardera <span class="bits">' + bitsOf(Q, 4) + '</span>.') + '</div>';
+    var h = '<table class="c tight hist"><tr><th>front</th><th>Load</th><th>D</th><th>Q avant</th><th>Q après</th></tr>';
+    var first = Math.max(0, hist.length - 6);
+    for (var k = first; k < hist.length; k++){ var e = hist[k]; h += '<tr' + (k === hist.length - 1 ? ' class="hl"' : '') + '><td>' + (k + 1) + '</td><td>' + e.L + '</td><td class="bits">' + bitsOf(e.D, 4) + '</td><td class="bits">' + bitsOf(e.b, 4) + '</td><td class="bits">' + bitsOf(e.a, 4) + (e.L ? '' : ' <span class="note">gardé</span>') + '</td></tr>'; }
+    ht.innerHTML = h + '</table>';
+    var rows = [{label:'CLK', type:'clk', v:[]}, {label:'Load', v:[]}, {label:'D', type:'bus', v:[]}, {label:'Q', type:'bus', v:[]}];
+    hist.slice(-8).forEach(function(e){ rows[0].v.push(0, 1); rows[1].v.push(e.L, e.L); rows[2].v.push(bitsOf(e.D, 4), bitsOf(e.D, 4)); rows[3].v.push(bitsOf(e.b, 4), bitsOf(e.a, 4)); });
+    chr.innerHTML = chronoSVG(rows, {cw:30, n:16, minw:420, label:'Chronogramme du registre'});
+  }
+  function doTick(){ C = 1; tick(); render(); setTimeout(function(){ C = 0; render(); }, 350); }
+  root.querySelector('.rg-tick').addEventListener('click', doTick);
+  root.querySelector('.rg-clr').addEventListener('click', function(){ Q = 0; render(); });
+  render();
+})();
+
+/* ---------------- le compteur ---------------- */
+(function(){
+  var root = $('cnt'); if (!root) return;
+  var Q = 0, En = 1, mod = 16, C = 0, hist = [], timer = null;
+  function next(q){ return mod === 10 && q === 9 ? 0 : (q + 1) & 15; }
+  function tick(){ var b = Q; if (En) Q = next(Q); hist.push({b:b, a:Q}); if (hist.length > 40) hist.shift(); }
+  for (var i = 0; i < 6; i++) tick();
+  root.innerHTML = '<p class="lbl">Un compteur : un registre et un additionneur</p><div class="row"><span class="ct-bits"></span>' + segButtons([['16', 'modulo 16'], ['10', 'modulo 10']], '16', 'Modulo') + '</div><div class="row"><button type="button" class="btn ct-tick">Front d\'horloge</button><button type="button" class="btn ghost ct-auto">Lecture automatique</button><button type="button" class="btn ghost ct-rst">Remise à zéro</button></div><div class="fig ct-fig"></div><div class="ct-msg" aria-live="polite"></div><div class="fig ct-chr"></div>';
+  var fig = root.querySelector('.ct-fig'), msg = root.querySelector('.ct-msg'), chr = root.querySelector('.ct-chr'), auto = root.querySelector('.ct-auto');
+  bitButtons(root.querySelector('.ct-bits'), [{label:'En (validation)', names:['En'], get:function(){ return En; }, set:function(i, v){ En = v; }}], render);
+  function render(){
+    var q1 = (Q + 1) & 15, nx = next(Q), s = svgOpen(600, 230, 'Compteur : la sortie du registre passe dans un additionneur qui ajoute 1, et revient sur l\'entrée du registre', 480);
+    s += '<path class="bus" d="M250,125 H330"/><path class="bus" d="M410,125 H' + (mod === 10 ? 440 : 560) + '"/>';
+    if (mod === 10) s += '<path class="bus" d="M530,125 H560"/>';
+    s += '<path class="bus" d="M560,125 V40 H96 V105 H130"/>';
+    s += '<rect class="blk" x="130" y="80" width="120" height="90" rx="4"/>' + txt(190, 120, 'registre', 'bt', 'middle') + txt(190, 136, '4 bits', 'bs', 'middle') + txt(138, 109, 'D', 'bs') + txt(138, 154, 'WE', 'bs') + txt(242, 129, 'Q', 'bs', 'end') + '<path class="tri" d="M182,170 L190,160 L198,170"/>';
+    s += '<rect class="blk" x="330" y="95" width="80" height="60" rx="4"/>' + txt(370, 122, 'additionneur', 'bs', 'middle') + txt(370, 141, '+ 1', 'bt', 'middle');
+    if (mod === 10) s += '<rect class="blk" x="440" y="95" width="90" height="60" rx="4"/>' + txt(485, 120, 'si 10', 'bs', 'middle') + txt(485, 138, 'alors 0', 'bs', 'middle');
+    s += wp('M74,150 H130', En) + ipin('E', 62, 150, En, 'En');
+    s += wp('M74,205 H190 V170', C) + ipin('C', 62, 205, C, 'CLK');
+    s += txt(290, 115, bitsOf(Q, 4), 'bv', 'middle') + txt(330, 32, 'Q + 1 = ' + bitsOf(q1, 4) + (mod === 10 && q1 !== nx ? ' → ' + bitsOf(nx, 4) : ''), 'bv', 'middle');
+    fig.innerHTML = s + '</svg>';
+    bindPins(fig, function(id){ if (id === 'E'){ En ^= 1; render(); } else doTick(); });
+    var L = hist[hist.length - 1], fl = L ? popcount(L.b ^ L.a) : 0;
+    msg.innerHTML = '<div class="msg info">Q = <span class="bits">' + bitsOf(Q, 4) + '</span> = ' + Q + '. ' + (L ? 'Au dernier front : <span class="bits">' + bitsOf(L.b, 4) + '</span> → <span class="bits">' + bitsOf(L.a, 4) + '</span>, <span class="flip">' + fl + '</span> bit' + (fl > 1 ? 's ont' : ' a') + ' basculé.' : '') + (En ? '' : ' En = 0 : le compteur est arrêté, le registre garde sa valeur.') + '</div>';
+    var rows = [{label:'CLK', type:'clk', v:[]}, {label:'Q₀', v:[]}, {label:'Q₁', v:[]}, {label:'Q₂', v:[]}, {label:'Q₃', v:[]}, {label:'Q', type:'bus', v:[]}, {label:'bascules', type:'bars', v:[]}];
+    hist.slice(-16).forEach(function(e){
+      rows[0].v.push(0, 1);
+      for (var b = 0; b < 4; b++) rows[1 + b].v.push((e.b >> b) & 1, (e.a >> b) & 1);
+      rows[5].v.push(String(e.b), String(e.a));
+      rows[6].v.push(0, popcount(e.a ^ e.b));
+    });
+    chr.innerHTML = chronoSVG(rows, {cw:16, lw:74, n:32, label:'Chronogramme du compteur'}) + '<p class="note">La dernière ligne compte, à chaque front, les bits qui basculent (de 0 à 4).</p>';
+  }
+  function doTick(){ C = 1; tick(); render(); setTimeout(function(){ C = 0; render(); }, 250); }
+  root.querySelector('.ct-tick').addEventListener('click', doTick);
+  root.querySelector('.ct-rst').addEventListener('click', function(){ Q = 0; render(); });
+  auto.addEventListener('click', function(){
+    if (timer){ clearInterval(timer); timer = null; auto.textContent = 'Lecture automatique'; }
+    else { timer = setInterval(doTick, 700); auto.textContent = 'Pause'; }
+  });
+  bindSeg(root, function(v){ mod = +v; if (mod === 10 && Q > 9) Q = 0; hist = []; render(); });
+  render();
+})();
+
+/* ---------------- le LFSR ---------------- */
+(function(){
+  var root = $('lfsr'); if (!root) return;
+  var st = 1, n = 0, seq = ['0001'];
+  root.innerHTML = '<div class="row"><button type="button" class="btn lf-t">Front d\'horloge</button><button type="button" class="btn ghost lf-15">15 fronts d\'un coup</button><button type="button" class="btn ghost lf-r">Repartir de 0001</button></div><div class="fig lf-fig"></div><p class="lf-seq" aria-live="polite"></p>';
+  var fig = root.querySelector('.lf-fig'), sq = root.querySelector('.lf-seq');
+  function step(){ var fb = ((st >> 3) ^ (st >> 2)) & 1; st = ((st << 1) & 15) | fb; n++; seq.push(bitsOf(st, 4)); if (seq.length > 17) seq.shift(); }
+  function render(){
+    var s = svgOpen(520, 190, 'Registre à décalage de 4 bits dont le bit entrant est le XOR de Q3 et Q2');
+    var fb = ((st >> 3) ^ (st >> 2)) & 1, xs = [80, 190, 300, 410];
+    for (var i = 0; i < 4; i++){
+      var x = xs[i], q = (st >> i) & 1;
+      s += '<rect class="blk" x="' + x + '" y="90" width="60" height="50" rx="3"/>' + txt(x + 30, 112, vnS('Q' + i), 'bt', 'middle') + txt(x + 30, 130, String(q), 'pv', 'middle') + '<path class="tri" d="M' + (x + 22) + ',140 L' + (x + 30) + ',132 L' + (x + 38) + ',140"/>';
+      if (i < 3) s += wp('M' + (x + 60) + ',115 H' + xs[i + 1], q);
+    }
+    var q3 = (st >> 3) & 1, q2 = (st >> 2) & 1, px = 330, py = 40, g = gateAt('xor', px - 23, py, 2);
+    var ins = g.ins.map(function(p){ return {x:2 * px - p.x, y:2 * py - p.y}; });
+    s += wp('M470,115 H495 V' + f1(ins[1].y) + ' H' + f1(ins[1].x), q3);
+    s += wp('M375,115 V' + f1(ins[0].y) + ' H' + f1(ins[0].x), q2) + jdot(375, 115, q2);
+    s += '<g transform="rotate(180 ' + px + ' ' + py + ')">' + g.s + '</g>';
+    s += wp('M' + (px - 23) + ',' + py + ' H40 V115 H80', fb) + '<text class="tag" x="170" y="31" text-anchor="middle">Q₃ ⊕ Q₂ = ' + fb + '</text>';
+    s += '<path class="w wn" d="M40,170 H440"/>';
+    xs.forEach(function(x){ s += '<path class="w wn" d="M' + (x + 30) + ',170 V140"/>'; });
+    s += txt(36, 186, 'CLK', 'bs');
+    fig.innerHTML = s + '</svg>';
+    sq.innerHTML = 'État Q₃Q₂Q₁Q₀ = <span class="bits">' + bitsOf(st, 4) + '</span> ' + (n ? 'après ' + n + ' front' + (n > 1 ? 's' : '') : 'au départ') + '. Derniers états : <span class="bits">' + seq.join(' → ') + '</span>' + (n && n % 15 === 0 && st === 1 ? '. <b>Retour à 0001 après 15 fronts.</b>' : '.');
+  }
+  root.querySelector('.lf-t').addEventListener('click', function(){ step(); render(); });
+  root.querySelector('.lf-15').addEventListener('click', function(){ for (var i = 0; i < 15; i++) step(); render(); });
+  root.querySelector('.lf-r').addEventListener('click', function(){ st = 1; n = 0; seq = ['0001']; render(); });
+  render();
+})();
+
+/* ---------------- la machine séquentielle (figure) ---------------- */
+(function(){
+  var root = $('fsm'); if (!root) return;
+  var s = svgOpen(600, 210, 'Machine séquentielle synchrone : logique combinatoire, registre d\'état, rétroaction');
+  var ah = function(x, y){ return '<path class="arw" d="M' + x + ',' + y + ' l-10,-6 v12 z"/>'; };
+  s += '<path class="bus" d="M20,70 H112"/>' + ah(120, 70) + txt(20, 58, 'entrées', 'bs');
+  s += '<rect class="blk" x="120" y="40" width="170" height="90" rx="6"/>' + txt(205, 80, 'logique', 'bt', 'middle') + txt(205, 97, 'combinatoire', 'bt', 'middle');
+  s += '<path class="bus" d="M290,85 H352"/>' + ah(360, 85) + txt(325, 75, 'état suivant', 'bs', 'middle');
+  s += '<rect class="blk" x="360" y="55" width="120" height="60" rx="6"/>' + txt(420, 82, 'registre', 'bt', 'middle') + txt(420, 99, 'd\'état', 'bt', 'middle') + '<path class="tri" d="M412,115 L420,105 L428,115"/>';
+  s += '<path class="w wn" d="M420,180 V115"/>' + txt(420, 196, 'CLK', 'bs', 'middle');
+  s += '<path class="bus" d="M480,85 H572"/>' + ah(580, 85) + txt(548, 75, 'sorties', 'bs', 'middle');
+  s += '<path class="bus" d="M510,85 V160 H90 V110 H112"/>' + ah(120, 110) + '<circle cx="510" cy="85" r="5" style="fill:var(--ink)"/>' + txt(300, 152, 'état actuel', 'bs', 'middle');
+  root.innerHTML = s + '</svg>';
+})();
+
+/* ---------------- exercices de chronogramme ---------------- */
+var CHX = {
+  chx1:{rows:[['CLK', 'clk', clkStr(24)], ['D', 'bit', '111000011111000111100111']], ans:[{n:'Q', rule:'dff'}]},
+  chx2:{rows:[['E', 'bit', '001110000110001111000011'], ['D', 'bit', '111011001100111001100110']], ans:[{n:'Q', rule:'dlatch'}]},
+  chx3:{rows:[['S', 'bit', '001100000001000010000000'], ['R', 'bit', '000000100110001000001100']], ans:[{n:'Q', rule:'sr'}]},
+  chx4:{rows:[['CLK', 'clk', clkStr(24)], ['En', 'bit', '111100001111111100001111'], ['D', 'bit', '111100001001111000011111']], ans:[{n:'Q', rule:'en'}]},
+  chx5:{rows:[['CLK', 'clk', clkStr(24)]], ans:[{n:'Q₀', rule:'cnt', bit:0}, {n:'Q₁', rule:'cnt', bit:1}]}
+};
+function chxSolve(cfg){
+  var sig = {}; cfg.rows.forEach(function(r){ sig[r[0]] = arr(r[2]); });
+  var n = cfg.rows[0][2].length, clk = sig.CLK, e = [];
+  for (var k = 0; k < n; k++) e.push(!!(clk && k > 0 && clk[k - 1] === 0 && clk[k] === 1));
+  return cfg.ans.map(function(a){
+    var q = [], cnt = 0;
+    for (var k = 0; k < n; k++){
+      var p = k ? q[k - 1] : 0, v;
+      if (a.rule === 'dff') v = e[k] ? sig.D[k] : p;
+      else if (a.rule === 'dlatch') v = sig.E[k] ? sig.D[k] : p;
+      else if (a.rule === 'sr') v = sig.S[k] ? 1 : (sig.R[k] ? 0 : p);
+      else if (a.rule === 'en') v = e[k] && sig.En[k] ? sig.D[k] : p;
+      else { if (e[k]) cnt++; v = (cnt >> a.bit) & 1; }
+      q.push(v);
+    }
+    return q;
+  });
+}
+each(document.querySelectorAll('.chx'), function(root){
+  var cfg = CHX[root.id]; if (!cfg) return;
+  var sol = chxSolve(cfg), n = sol[0].length, ans = cfg.ans.map(function(){ var r = []; for (var k = 0; k < n; k++) r.push(0); return r; });
+  var cur = cfg.ans.map(function(){ return 0; }), showSol = false, bad = null, focusRow = null, busy = false, CW = 24, LW = 64;
+  root.innerHTML = '<div class="fig cx-fig"></div><div class="row"><button type="button" class="btn ghost cx-go">Vérifier</button><button type="button" class="btn ghost cx-sol" disabled>Montrer la correction</button><button type="button" class="btn ghost cx-clr">Recommencer</button></div><div class="cx-msg" aria-live="polite"></div>';
+  var fig = root.querySelector('.cx-fig'), msg = root.querySelector('.cx-msg'), bs = root.querySelector('.cx-sol');
+  function flip(r, k){ for (var j = k; j < n; j++) ans[r][j] ^= 1; bad = null; msg.innerHTML = ''; }
+  /* le curseur du clavier se déplace sans redessiner le chronogramme */
+  function placeCur(){
+    each(fig.querySelectorAll('.ed'), function(g){
+      var r = +g.getAttribute('data-row'), c = g.querySelector('.cur');
+      if (!c) return;
+      c.setAttribute('x', LW + cur[r] * CW + 1);
+      c.style.visibility = focusRow === r ? 'visible' : 'hidden';
+    });
+  }
+  function render(){
+    LW = showSol ? 84 : 64;
+    var rows = cfg.rows.map(function(r){ return {label:r[0], type:r[1], v:arr(r[2])}; });
+    cfg.ans.forEach(function(a, i){
+      rows.push({label:a.n, v:ans[i], cls:'ans', edit:{row:i, name:a.n, cur:cur[i], focus:focusRow === i}, bad:bad ? bad[i] : null});
+      if (showSol) rows.push({label:a.n + ' juste', v:sol[i], cls:'sol'});
+    });
+    busy = true;
+    fig.innerHTML = chronoSVG(rows, {lw:LW, cw:CW, minw:560, label:'Chronogramme à compléter'});
+    each(fig.querySelectorAll('.ed'), function(g){
+      var r = +g.getAttribute('data-row');
+      each(g.querySelectorAll('.hit'), function(h){ h.addEventListener('click', function(){ cur[r] = +h.getAttribute('data-k'); focusRow = r; flip(r, cur[r]); render(); }); });
+      g.addEventListener('focus', function(){ focusRow = r; placeCur(); });
+      g.addEventListener('keydown', function(ev){
+        if (ev.key === 'ArrowRight' || ev.key === 'ArrowLeft'){ ev.preventDefault(); cur[r] = Math.max(0, Math.min(n - 1, cur[r] + (ev.key === 'ArrowRight' ? 1 : -1))); placeCur(); }
+        else if (ev.key === 'Enter' || ev.key === ' '){ ev.preventDefault(); flip(r, cur[r]); render(); }
+      });
+    });
+    if (focusRow !== null){ var gg = fig.querySelector('.ed[data-row="' + focusRow + '"]'); if (gg) gg.focus({preventScroll:true}); }
+    busy = false;
+  }
+  root.addEventListener('focusout', function(ev){
+    if (busy) return;
+    var t = ev.relatedTarget;
+    if (!(t && root.contains(t) && t.classList && t.classList.contains('ed'))){ focusRow = null; placeCur(); }
+  });
+  root.querySelector('.cx-go').addEventListener('click', function(){
+    var tot = 0;
+    bad = ans.map(function(a, i){ return a.map(function(v, k){ var b = v !== sol[i][k]; if (b) tot++; return b; }); });
+    bs.disabled = false; focusRow = null;
+    msg.innerHTML = tot ? '<div class="msg ko"><b>Pas encore :</b> ' + tot + ' créneau' + (tot > 1 ? 'x sont faux' : ' est faux') + ' (en rouge). Reprends à partir du premier.</div>' : '<div class="msg ok"><b>Juste :</b> ton chronogramme est exact.</div>';
+    if (!tot) bad = null;
+    render();
+  });
+  bs.addEventListener('click', function(){ showSol = !showSol; bs.textContent = showSol ? 'Cacher la correction' : 'Montrer la correction'; render(); });
+  root.querySelector('.cx-clr').addEventListener('click', function(){ ans = ans.map(function(a){ return a.map(function(){ return 0; }); }); cur = cur.map(function(){ return 0; }); bad = null; showSol = false; bs.textContent = 'Montrer la correction'; bs.disabled = true; msg.innerHTML = ''; render(); });
+  render();
+});
+
+initGeneric();
+})();
+</script>
+</body>
+</html>

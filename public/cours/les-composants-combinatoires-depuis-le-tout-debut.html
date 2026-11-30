@@ -1,0 +1,1776 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>[hidden]{display:none!important}</style>
+<title>Les composants combinatoires, depuis le tout début</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Cahier à grands carreaux : même identité que les cours précédents (papier ligné, marge rouge, Atkinson + STIX),
+   une police à chasse fixe pour les bits, et les couleurs de fils de Logisim (vert vif = 1, vert sombre = 0). */
+:root{
+  --paper:#f8fafd; --card:#ffffff; --ink:#1c2748; --muted:#5d6784; --line:#dbe1ee;
+  --margin:#d8434b; --blue:#2350c4; --red:#c9302c; --green:#17835a; --amber:#a86b00;
+  --rule:rgba(35,80,196,.07);
+  --soft-b:rgba(35,80,196,.10); --soft-r:rgba(201,48,44,.10); --soft-g:rgba(23,131,90,.12); --soft-a:rgba(168,107,0,.13);
+  --w1:#1fbf4a; --w0:#0f5a2c; --wz:#2f6fe0; --wx:#d33a2c; --w-off:#c9d2e3;
+  --mono:'JetBrains Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+  --serif:'STIX Two Text','Cambria Math','Times New Roman',serif;
+  --sans:'Atkinson Hyperlegible',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0f1422; --card:#171e31; --ink:#e4e8f5; --muted:#9ba5c2; --line:#2a3350;
+    --margin:#ff6b73; --blue:#8aa9ff; --red:#ff8a80; --green:#5fd39b; --amber:#f2b64a;
+    --rule:rgba(138,169,255,.05);
+    --soft-b:rgba(138,169,255,.15); --soft-r:rgba(255,138,128,.15); --soft-g:rgba(95,211,155,.15); --soft-a:rgba(242,182,74,.16);
+    --w1:#4ee37a; --w0:#2f7a4a; --wz:#7ea6ff; --wx:#ff7b6e; --w-off:#3a4462;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0f1422; --card:#171e31; --ink:#e4e8f5; --muted:#9ba5c2; --line:#2a3350;
+  --margin:#ff6b73; --blue:#8aa9ff; --red:#ff8a80; --green:#5fd39b; --amber:#f2b64a;
+  --rule:rgba(138,169,255,.05);
+  --soft-b:rgba(138,169,255,.15); --soft-r:rgba(255,138,128,.15); --soft-g:rgba(95,211,155,.15); --soft-a:rgba(242,182,74,.16);
+  --w1:#4ee37a; --w0:#2f7a4a; --wz:#7ea6ff; --wx:#ff7b6e; --w-off:#3a4462;
+  color-scheme:dark;
+}
+:root{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background-color:var(--paper);background-image:linear-gradient(var(--rule) 1px,transparent 1px);background-size:100% 28px;color:var(--ink);
+  font-family:var(--sans);font-size:17px;line-height:1.65;-webkit-text-size-adjust:100%}
+a{color:var(--blue)}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--green);outline-offset:2px;border-radius:6px}
+.hero,main,footer{max-width:780px;margin:0 auto;position:relative;padding-left:max(30px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.hero{padding-block:44px 20px}
+main{padding-block:0 110px}
+footer{padding-block:0 60px;color:var(--muted);font-size:.9rem}
+.kicker{color:var(--margin);font-weight:700;margin:0 0 10px}
+h1{font-size:clamp(2rem,7vw,3rem);line-height:1.08;margin:0 0 14px;letter-spacing:-.02em;text-wrap:balance}
+h1 small{display:block;font-size:.5em;font-weight:400;color:var(--muted);letter-spacing:0;margin-top:8px}
+.lede{font-size:1.1rem;margin:0;max-width:62ch}
+main::before{content:"";position:absolute;top:0;bottom:0;left:13px;width:2px;background:var(--margin);opacity:.6}
+@media (min-width:720px){
+  .hero,main,footer{padding-left:max(64px,env(safe-area-inset-left,0px))}
+  main::before{left:34px}
+  h2 .num{position:absolute;left:-54px;width:36px;text-align:right}
+}
+h2,h3{line-height:1.2;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:1.65rem;margin:64px 0 10px;position:relative}
+h2 .num{color:var(--margin);margin-right:.4em;font-family:var(--serif)}
+h3{font-size:1.2rem;margin:36px 0 6px}
+h4{font-size:1.05rem;margin:26px 0 4px;color:var(--blue)}
+p{margin:12px 0}
+ul,ol{padding-left:1.3em}
+li{margin:6px 0}
+.mr{font-family:var(--serif);font-size:1.1em}
+.eq{font-family:var(--serif);font-size:1.25rem;text-align:center;margin:18px 0;padding:6px 0;overflow-x:auto;line-height:1.5}
+code,.bits{font-family:var(--mono);font-size:.86em}
+code{background:var(--soft-b);padding:.1em .35em;border-radius:5px;word-break:break-word}
+.bits{white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+sub{font-size:.7em}
+.c-b{color:var(--blue);font-weight:700}.c-r{color:var(--red);font-weight:700}.c-g{color:var(--green);font-weight:700}.c-m{color:var(--muted)}.c-a{color:var(--amber);font-weight:700}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:18px 0}
+.box>:first-child{margin-top:0}.box>:last-child{margin-bottom:0}
+.lbl{font-weight:700;margin:0 0 4px}
+.key{border:2px solid var(--red)}.key .lbl{color:var(--red)}
+.img{border-left:5px solid var(--green)}.img .lbl{color:var(--green)}
+.nts{border-left:5px solid var(--blue)}.nts .lbl{color:var(--blue)}
+.warn{border-left:5px solid var(--amber)}.warn .lbl{color:var(--amber)}
+.cry{border-left:5px solid var(--margin)}.cry .lbl{color:var(--margin)}
+figure{margin:22px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 12px}
+figure .fig{overflow-x:auto}
+figure svg{display:block;max-width:100%;height:auto;margin:0 auto}
+figcaption{font-size:.92rem;color:var(--muted);margin-top:10px;text-align:center}
+.tw{overflow-x:auto;margin:16px 0}
+table{border-collapse:collapse;width:100%;background:var(--card);font-size:.96rem}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft-b)}
+table.c td,table.c th{text-align:center;white-space:nowrap}
+table.tight{width:auto;margin:0 auto}
+table.c tr.hl td{background:var(--soft-a)}
+td.one{color:var(--green);font-weight:700}
+td.zero{color:var(--muted)}
+.blk{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin:14px 0;padding:0;list-style:none}
+.blk li{margin:0}
+.blk a{display:flex;gap:10px;align-items:baseline;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px;text-decoration:none;color:var(--ink);height:100%}
+.blk a b{color:var(--margin);min-width:1.4em;font-family:var(--serif)}
+.blk a:hover{border-color:var(--blue)}
+details.check{margin:22px 0 8px;background:var(--card);border:1.5px dashed var(--muted);border-radius:12px;padding:4px 16px}
+details.check>summary{font-weight:700;cursor:pointer;padding:10px 0}
+details.sol{margin:10px 0 0}
+details.sol>summary{color:var(--blue);cursor:pointer;font-size:.95rem;font-weight:700}
+details.sol>div{background:var(--soft-g);border-radius:8px;padding:8px 12px;margin-top:6px;font-size:.97rem;overflow-x:auto}
+details.sol>div>:first-child{margin-top:0}details.sol>div>:last-child{margin-bottom:0}
+.steps{font-family:var(--serif);font-size:1.08rem;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;align-items:baseline;overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:16px 0}
+.steps .why{font-family:var(--sans);font-size:.88rem;color:var(--muted);grid-column:2;margin:-2px 0 8px}
+.steps .op{color:var(--blue);text-align:right;font-size:1.05em;font-family:var(--sans);font-weight:700}
+pre.code{background:var(--soft-b);border-radius:8px;padding:10px 14px;overflow-x:auto;margin:14px 0;line-height:1.5}
+pre.code code{background:none;padding:0;font-size:.9rem;word-break:normal}
+.note{font-size:.92rem;color:var(--muted)}
+.top{position:fixed;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));width:46px;height:46px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;text-decoration:none;font-size:20px;box-shadow:0 4px 14px rgba(0,0,0,.18);z-index:5}
+
+/* questions guidées */
+.drill{margin:24px 0 8px;padding:8px 16px 12px;border:1.5px dashed var(--muted);border-radius:12px;background:var(--card)}
+.drill>.lbl{margin:6px 0 2px}
+.mq{border-top:1px solid var(--line);padding:10px 0 6px}
+.mq-q{margin:0 0 8px;font-weight:700}
+.mq-c{display:flex;flex-wrap:wrap;gap:8px}
+.mq-c button{font:inherit;font-size:.98rem;text-align:left;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;padding:6px 12px;min-height:40px;cursor:pointer;max-width:100%}
+.mq-c button:hover{border-color:var(--blue)}
+.mq-c button.good{border-color:var(--green);background:var(--soft-g)}
+.mq-c button.bad{border-color:var(--red);background:var(--soft-r)}
+.mq-fb{margin:8px 0 0;color:var(--red);font-size:.95rem}
+.mq-fb:empty{display:none}
+.mq-ok{margin-top:8px;background:var(--soft-g);border-radius:8px;padding:8px 12px;font-size:.97rem}
+
+/* boutons et champs communs aux laboratoires */
+.lab{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:18px 0}
+.lab>.lbl{color:var(--blue)}
+.btn{font:inherit;font-weight:700;border:0;background:var(--blue);color:var(--paper);border-radius:999px;padding:8px 18px;cursor:pointer;min-height:40px}
+.btn.ghost{background:transparent;color:var(--blue);border:1.5px solid var(--blue)}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:8px 0}
+.row>*{min-width:0}
+.fld{display:flex;flex-direction:column;gap:2px;font-size:.88rem;color:var(--muted);font-weight:700}
+.fld input,.fld select{font-family:var(--mono);font-size:1.05rem;padding:7px 10px;border-radius:8px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);min-height:42px;min-width:0;width:100%}
+.seg{display:inline-flex;flex-wrap:wrap;border:1.5px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{font:inherit;font-size:.92rem;border:0;background:transparent;color:var(--ink);padding:6px 12px;min-height:38px;cursor:pointer}
+.seg button+button{border-left:1.5px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--soft-b);color:var(--blue);font-weight:700}
+.out{margin-top:10px}
+.msg{border-radius:10px;padding:10px 14px;margin:8px 0;font-size:.98rem}
+.msg>:first-child{margin-top:0}.msg>:last-child{margin-bottom:0}
+.msg.ok{background:var(--soft-g)}.msg.ko{background:var(--soft-r)}.msg.info{background:var(--soft-b)}.msg.meh{background:var(--soft-a)}
+.pill{display:inline-block;font-size:.82rem;font-weight:700;border-radius:999px;padding:1px 10px;white-space:nowrap}
+.pill.v{background:var(--soft-g);color:var(--green)}.pill.f{background:var(--soft-r);color:var(--red)}.pill.n{background:var(--soft-b);color:var(--blue)}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
+.presets button{font:inherit;font-size:.86rem;border:1px dashed var(--blue);background:transparent;color:var(--blue);border-radius:999px;padding:4px 12px;cursor:pointer;min-height:34px}
+.presets button:hover{background:var(--soft-b)}
+.chk{font-size:.93rem;display:flex;gap:8px;align-items:center;cursor:pointer}
+.chk input{width:18px;height:18px;accent-color:var(--blue)}
+.swatch{display:inline-block;width:28px;height:5px;border-radius:3px;vertical-align:middle}
+
+/* boutons de bits (entrées des laboratoires) */
+.bitrow{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-end}
+.bitgrp{display:flex;flex-direction:column;gap:4px;margin-right:10px}
+.bitgrp>.gl{font-size:.86rem;font-weight:700;color:var(--muted)}
+.bitgrp>.gb{display:flex;gap:4px}
+.sbit{display:inline-flex;flex-direction:column;align-items:center;gap:1px;border:2px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;padding:3px 8px;min-width:44px;min-height:44px;cursor:pointer;font:inherit}
+.sbit .sn{font-family:var(--serif);font-style:italic;font-size:.88rem;color:var(--blue)}
+.sbit .sb{font-family:var(--mono);font-size:1.2rem;font-weight:700;line-height:1.1}
+.sbit[aria-pressed="true"]{border-color:var(--w1);background:var(--soft-g)}
+.sbit:disabled{cursor:default;opacity:.8}
+
+/* ---- circuits ---- */
+.circ{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:16px 0}
+.circ-fig{overflow-x:auto;padding:4px 0}
+.circ-fig svg{display:block;margin:0 auto}
+svg .gate{fill:var(--card);stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
+svg .gate-l{fill:none;stroke:var(--ink);stroke-width:2}
+svg .w{fill:none;stroke-width:3;stroke-linejoin:round}
+svg .w1{stroke:var(--w1)}
+svg .w0{stroke:var(--w0)}
+svg .wn{stroke:var(--w-off)}
+svg .bus{fill:none;stroke:var(--ink);stroke-width:5;stroke-linejoin:round}
+svg .jn.on{fill:var(--w1)} svg .jn.off{fill:var(--w0)}
+svg .ipin{cursor:pointer}
+svg .ipin:focus{outline:none}
+svg .ipin:focus-visible .ibox{stroke:var(--blue);stroke-width:3}
+svg .ibox{stroke-width:2}
+svg .ibox.on{fill:var(--soft-g);stroke:var(--w1)}
+svg .ibox.off{fill:var(--card);stroke:var(--w0)}
+svg .ipin:hover .ibox{stroke:var(--blue)}
+svg .opin{stroke-width:2.5}
+svg .opin.on{fill:var(--soft-g);stroke:var(--w1)}
+svg .opin.off{fill:var(--card);stroke:var(--w0)}
+svg .pv{font-family:var(--mono);font-size:14px;font-weight:700;fill:var(--ink)}
+svg .pn{font-family:var(--sans);font-size:14px;font-weight:700;fill:var(--blue)}
+svg .iec{font-family:var(--sans);font-size:13px;font-weight:700;fill:var(--ink)}
+svg .wl{font-family:var(--serif);font-size:13px;fill:var(--amber);paint-order:stroke;stroke:var(--card);stroke-width:4px}
+svg .cst{font-family:var(--mono);font-size:13px;font-weight:700;fill:var(--ink)}
+svg .blk{fill:var(--card);stroke:var(--ink);stroke-width:2}
+svg .blk.on{stroke:var(--green);stroke-width:3}
+svg .blk.hot{stroke:var(--amber);stroke-width:3}
+svg .blk.dim{stroke:var(--muted);stroke-dasharray:5 4}
+svg .bt{font-family:var(--sans);font-size:13px;font-weight:700;fill:var(--ink)}
+svg .bs{font-family:var(--sans);font-size:11px;fill:var(--muted)}
+svg .bm{font-family:var(--mono);font-size:12px;fill:var(--ink)}
+svg .bv{font-family:var(--mono);font-size:13px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:4px}
+svg .tag{font-family:var(--serif);font-style:italic;font-size:13px;fill:var(--amber);paint-order:stroke;stroke:var(--card);stroke-width:4px}
+svg .lamp{stroke-width:2}
+svg .lamp.on{fill:var(--w1);stroke:var(--w1)}
+svg .lamp.off{fill:var(--card);stroke:var(--w0)}
+.ov{border-top:1.5px solid currentColor;padding-top:1px}
+.ov:has(.ov){padding-top:4px}
+table.tt th.sub{font-weight:400;color:var(--muted)}
+table.tt th.outc,table.tt td.outc{background:var(--soft-b)}
+table.tt th{font-family:var(--serif);font-size:1.02rem}
+table.tt td{font-family:var(--mono);padding:4px 12px}
+table.tt tr.hl td{background:var(--soft-a)}
+.symtog{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+
+/* ---- exercices ---- */
+.ex{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px 16px 14px;margin:18px 0}
+.ex h3{margin-top:14px}
+.ex .circ{border:0;padding:0;margin:8px 0}
+.hints p{display:none;background:var(--soft-b);border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.96rem}
+.hints p.shown{display:block}
+.hints .btn{margin-top:6px}
+.qa-f{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:flex-end}
+.qa-f .fld{flex:1 1 140px;max-width:260px}
+.qa-f .fld.ok input{border-color:var(--green);background:var(--soft-g)}
+.qa-f .fld.ko input{border-color:var(--red);background:var(--soft-r)}
+
+/* ---- deux colonnes (schéma + table) ---- */
+.duo{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;align-items:start;margin-top:8px}
+@media (max-width:700px){.duo{grid-template-columns:minmax(0,1fr)}}
+.duo>*{min-width:0}
+.fig{overflow-x:auto}
+.fig svg{display:block;margin:0 auto;max-width:100%;height:auto}
+</style>
+</head>
+<body>
+<div id="haut"></div>
+<header class="hero">
+<p class="kicker">Architecture des ordinateurs, séance du 19 octobre</p>
+<h1>Les composants combinatoires, depuis le tout début<small>Multiplexeurs, décodeurs, additionneurs sur plusieurs bits, soustraction et unité arithmétique et logique : les briques avec lesquelles un processeur choisit et calcule.</small></h1>
+<p class="lede">Avec les portes et les tableaux de Karnaugh, tu sais transformer n'importe quelle table de vérité en circuit. Cette page monte d'un étage : on assemble des portes en composants réutilisables, comme on assemble des instructions en fonctions. À la fin, tu auras construit, morceau par morceau, la partie du processeur qui fait les calculs. C'est la matière de ton TP sur l'additionneur, et elle compte pour l'évaluation finale du 14 décembre.</p>
+</header>
+
+<main>
+
+<!-- ============ 0 ============ -->
+<section id="p0">
+<h2><span class="num">0</span>Mode d'emploi</h2>
+<div class="box">
+<p class="lbl">Comment travailler</p>
+<ul>
+<li><b>Clique sur les carrés d'entrée</b> des circuits pour basculer leur valeur. Comme dans Logisim, un fil <span class="swatch" style="background:var(--w1)"></span> vert vif vaut 1, un fil <span class="swatch" style="background:var(--w0)"></span> vert sombre vaut 0, et un trait noir épais transporte plusieurs bits.</li>
+<li><b>Fais chaque table et chaque calcul sur ta feuille</b> avant de regarder la réponse de la page.</li>
+<li><b>Réponds aux questions « Vérifie-toi » avant de cliquer.</b></li>
+<li><b>Rythme conseillé :</b> sections 1 à 3 (choisir une donnée), puis 4 à 6 (calculer), la section 7 (l'UAL), la section 8 avant de retourner dans Logisim, et les exercices de la section 9.</li>
+</ul>
+</div>
+<div class="box nts">
+<p class="lbl">Ce que tu sais déjà</p>
+<p>L'addition binaire, le complément à deux, la retenue et le débordement sont dans ta page <a target="_blank" rel="noopener" href="https://claude.ai/artifact/Jk1cLjvFtNNsWqrjH3NpJN">Le binaire, depuis le tout début</a>. Le demi-additionneur et le premier multiplexeur (la fonction a·b + <span class="ov">a</span>·c) sont dans <a target="_blank" rel="noopener" href="https://claude.ai/artifact/Qu6Qq1xDuxR2SzvBEoh2Bv">Les portes logiques, depuis le tout début</a>. Les mintermes et l'additionneur complet sont dans <a target="_blank" rel="noopener" href="https://claude.ai/artifact/K56b8N8ecmhLWD3r9dechs">Boole et Karnaugh, depuis le tout début</a>. Cette page s'appuie sur les trois.</p>
+</div>
+<h3>Les mots, et où ils sont expliqués</h3>
+<ul class="blk">
+<li><a href="#p1"><b>•</b>Combinatoire, boîte noire</a></li>
+<li><a href="#p1-bus"><b>•</b>Bus et répartiteur</a></li>
+<li><a href="#p2"><b>•</b>Multiplexeur (MUX)</a></li>
+<li><a href="#p2-lut"><b>•</b>Table de correspondance (LUT)</a></li>
+<li><a href="#p3"><b>•</b>Décodeur et validation</a></li>
+<li><a href="#p3-enc"><b>•</b>Encodeur de priorité</a></li>
+<li><a href="#p4"><b>•</b>Additionneur complet</a></li>
+<li><a href="#p5"><b>•</b>Propagation des retenues</a></li>
+<li><a href="#p5-cv"><b>•</b>Indicateurs C et V</a></li>
+<li><a href="#p6"><b>•</b>Additionneur-soustracteur</a></li>
+<li><a href="#p7"><b>•</b>UAL et indicateurs Z, N</a></li>
+<li><a href="#p8"><b>•</b>Logisim : la pratique</a></li>
+<li><a href="#p9"><b>•</b>Exercices</a></li>
+</ul>
+</section>
+
+<!-- ============ 1 ============ -->
+<section id="p1">
+<h2><span class="num">1</span>Des portes aux composants</h2>
+<h3>1.1 Un circuit combinatoire</h3>
+<p>Un circuit est <b>combinatoire</b> (<i>combinational</i>) quand ses sorties ne dépendent que de la valeur <b>actuelle</b> de ses entrées. Il n'a aucune mémoire : avec les mêmes entrées, il donne toujours les mêmes sorties, quoi qu'il se soit passé avant. Tous les circuits que tu as construits jusqu'ici sont combinatoires.</p>
+<p>En Racket, c'est une <b>fonction pure</b> : <code>(majorite 1 0 1)</code> renvoie toujours la même valeur, quel que soit le nombre de fois où tu l'appelles. Une télécommande avec un seul bouton « marche-arrêt » n'est pas combinatoire : le même appui allume ou éteint selon l'état précédent. Pour ça, il faut de la mémoire : c'est le sujet de la séance suivante, la logique séquentielle.</p>
+
+<h3>1.2 Penser en boîtes noires</h3>
+<p>Une fois qu'un circuit est construit et testé, on n'a plus besoin de regarder ses portes : on l'utilise par ses entrées et ses sorties, comme une <b>boîte noire</b> (<i>black box</i>). C'est exactement ce que tu fais en programmation : pour appeler <code>len(liste)</code>, tu as besoin de savoir ce qu'elle prend et ce qu'elle renvoie, pas comment elle est écrite.</p>
+<p>Dans Logisim, une boîte noire s'appelle un <b>sous-circuit</b>. Tu l'as fait dans ton TP : tu as dessiné le demi-additionneur une fois, puis tu l'as posé deux fois (DA1 et DA2) dans l'additionneur complet. Les broches A, B, S, R du sous-circuit sont ses paramètres ; les fils P, R1, R2 sont les valeurs que tu lui passes et qu'il te rend, comme lors de deux appels de la même fonction.</p>
+
+<h3 id="p1-bus">1.3 Les bus : des fils de plusieurs bits</h3>
+<p>Pour transporter un nombre de 4 bits, il faut 4 fils. On les regroupe en un <b>bus</b> (<i>bus</i>), dessiné comme un trait épais barré d'une petite oblique, avec le nombre de fils écrit à côté.</p>
+<figure>
+<div class="fig"><svg viewBox="0 0 420 92" width="420" height="92" role="img" aria-label="Un bus de 4 fils : à gauche, quatre fils séparés A3 A2 A1 A0 ; à droite, le même bus dessiné comme un trait épais avec une oblique et le chiffre 4">
+<text class="pn" x="8" y="20">A₃</text><text class="pn" x="8" y="38">A₂</text><text class="pn" x="8" y="56">A₁</text><text class="pn" x="8" y="74">A₀</text>
+<path class="w w1" d="M36,15 H150"/><path class="w w0" d="M36,33 H150"/><path class="w w1" d="M36,51 H150"/><path class="w w1" d="M36,69 H150"/>
+<text class="bs" x="160" y="48">=</text>
+<path class="bus" d="M190,42 H400"/><path d="M285,56 L305,28" style="stroke:var(--ink);stroke-width:2"/>
+<text class="bt" x="309" y="26">4</text><text class="pn" x="190" y="30">A</text><text class="bv" x="345" y="66">1011</text>
+</svg></div>
+<figcaption>Quatre fils A₃ A₂ A₁ A₀, ou un seul bus A de 4 bits qui transporte <span class="bits">1011</span>.</figcaption>
+</figure>
+<p>On écrit un nombre de 4 bits A = A₃A₂A₁A₀. Le bit A₀ est le <b>bit de poids faible</b> (poids 1), A₃ le <b>bit de poids fort</b> (poids 8), comme dans ta page sur le binaire. Dans Logisim, un fil prend la largeur de ce qu'il relie (attribut <i>Data Bits</i>), et un fil de plusieurs bits est dessiné en noir. Le <b>répartiteur</b> (<i>splitter</i>, bibliothèque <i>Wiring</i>) sépare un bus en fils, ou regroupe des fils en bus.</p>
+
+<div class="drill">
+<p class="lbl">Vérifie-toi (section 1)</p>
+<div class="mq" data-a="1">
+<p class="mq-q">Un circuit donne parfois 0, parfois 1, pour exactement les mêmes entrées. Est-il combinatoire ?</p>
+<div class="mq-c"><button type="button" data-fb="Un circuit combinatoire donne toujours la même sortie pour les mêmes entrées.">oui</button><button type="button">non</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Si la sortie change sans que les entrées changent, le circuit dépend d'autre chose : d'un état mémorisé. Il est séquentiel.</div>
+</div>
+<div class="mq" data-a="2">
+<p class="mq-q">Combien de valeurs différentes un bus de 8 fils peut-il transporter ?</p>
+<div class="mq-c"><button type="button" data-fb="8 fils, c'est 8 bits : chaque fil double le nombre de possibilités.">8</button><button type="button" data-fb="16, c'est 2⁴ : le nombre de valeurs de 4 bits.">16</button><button type="button">256</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">2⁸ = 256 valeurs, de 0 à 255 en non signé : un octet.</div>
+</div>
+</div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="p2">
+<h2><span class="num">2</span>Le multiplexeur : choisir une entrée</h2>
+<h3>2.1 L'aiguillage</h3>
+<p>Ta télévision a plusieurs prises (HDMI 1, HDMI 2…) et un seul écran. Le bouton « source » choisit quelle prise est affichée. Un <b>multiplexeur</b> (<i>multiplexer</i>, abrégé <b>MUX</b>) fait la même chose avec des bits : il a plusieurs <b>entrées de données</b>, une ou plusieurs <b>entrées de sélection</b> (<i>select</i>), et une seule sortie. La sélection dit quelle entrée de données est recopiée sur la sortie. On parle aussi de sélecteur ou d'aiguillage, comme un aiguillage de chemin de fer.</p>
+<p>Le plus petit, le <b>MUX 2 vers 1</b>, a deux entrées de données D₀ et D₁, une entrée de sélection s et une sortie Y :</p>
+<div class="tw"><table class="c tight tt"><tr><th>s</th><th class="outc">Y</th></tr><tr><td>0</td><td class="outc">D₀</td></tr><tr><td>1</td><td class="outc">D₁</td></tr></table></div>
+<p>En Python, c'est <code>y = d1 if s else d0</code> ; en C, <code>y = s ? d1 : d0;</code>. Cette table « compacte » met des noms d'entrées dans la colonne Y ; la vraie table de vérité a 8 lignes, une par combinaison de s, D₀ et D₁. Elle est sous le circuit.</p>
+
+<h4>L'équation, et la porte ET comme robinet</h4>
+<p class="eq">Y = <span class="ov">s</span>·D₀ + s·D₁</p>
+<p>Pour la comprendre, regarde ce que fait une porte ET dont une entrée sert de commande : x·1 = x (la valeur passe) et x·0 = 0 (la valeur est bloquée). Une porte ET est un <b>robinet</b> : la commande l'ouvre ou le ferme. Le terme <span class="ov">s</span>·D₀ laisse passer D₀ quand s = 0, le terme s·D₁ laisse passer D₁ quand s = 1. Un seul robinet est ouvert à la fois, et le OU réunit les deux tuyaux.</p>
+<div class="circ" data-expr="Y = !s.D0 + s.D1" data-vars="s,D0,D1" data-init="010" data-nosub></div>
+<p class="note">C'est exactement le circuit S = a·b + <span class="ov">a</span>·c de la page sur les portes (section 4.3), avec a = s : tu avais déjà construit un multiplexeur sans le savoir.</p>
+
+<h3>2.2 Plus d'entrées : le MUX 4 vers 1</h3>
+<p>Pour choisir parmi 4 entrées D₀ à D₃, il faut un numéro de 0 à 3, donc <b>2 bits de sélection</b> s₁s₀. La sortie vaut D<sub>k</sub>, où k = 2·s₁ + s₀ est le nombre écrit en binaire par s₁s₀. En Python : <code>Y = D[2*s1 + s0]</code>. Un multiplexeur, c'est l'<b>indexation d'un tableau</b> (<i>array indexing</i>) faite par des portes.</p>
+<p class="eq">Y = <span class="ov">s₁</span>·<span class="ov">s₀</span>·D₀ + <span class="ov">s₁</span>·s₀·D₁ + s₁·<span class="ov">s₀</span>·D₂ + s₁·s₀·D₃</p>
+<p>Chaque terme contient un <b>minterme</b> des bits de sélection (ta page sur Karnaugh) : un « détecteur de numéro » qui ouvre le robinet d'une seule entrée.</p>
+<div class="box key">
+<p class="lbl">La règle de taille</p>
+<p>Un multiplexeur à 2<sup>n</sup> entrées de données a besoin de <b>n bits de sélection</b> : 2 entrées → 1 bit, 4 → 2, 8 → 3, 16 → 4. C'est le « n bits donnent 2<sup>n</sup> valeurs » de ta page sur le binaire.</p>
+</div>
+<p>Clique sur les entrées de données et sur les bits de sélection. La vue « intérieur » montre qu'un MUX 4 vers 1 se construit avec trois MUX 2 vers 1 : s₀ fait un premier tri dans chaque paire, puis s₁ choisit entre les deux gagnants, comme les demi-finales puis la finale d'un tournoi.</p>
+<div class="lab" id="mux4"></div>
+
+<h3>2.3 Choisir entre deux nombres</h3>
+<p>Pour choisir entre deux nombres de 4 bits A et B, on met <b>quatre MUX 2 vers 1 côte à côte</b>, un par bit, qui partagent la même sélection s : le bit i de la sortie vaut A<sub>i</sub> ou B<sub>i</sub>, selon s. Dans Logisim, le composant <i>Plexers › Multiplexer</i> fait tout ça d'un coup, avec deux attributs : <i>Select Bits</i> (le nombre de bits de sélection) et <i>Data Bits</i> (la largeur de chaque entrée de données). Ce montage revient trois fois dans la suite : dans l'UAL (section 7), dans le registre avec commande de chargement et dans le compteur (séance suivante).</p>
+
+<h3>2.4 Le démultiplexeur</h3>
+<p>Le <b>démultiplexeur</b> (<i>demultiplexer</i>, DEMUX) fait l'inverse : une seule entrée de données X, et la sélection choisit <b>vers quelle sortie</b> elle part ; les autres sorties valent 0. Pense au centre de tri du courrier : une lettre arrive, le code postal décide dans quel bac elle tombe. Pour 1 vers 2 : Y₀ = <span class="ov">s</span>·X et Y₁ = s·X. Il sert, par exemple, à écrire une valeur dans un registre choisi parmi plusieurs (séance sur la mémoire, le 9 novembre).</p>
+
+<h3 id="p2-lut">2.5 Le multiplexeur, fabrique à fonctions</h3>
+<p>Branche les variables a, b, c sur les 3 bits de sélection d'un MUX 8 vers 1, et mets sur ses 8 entrées de données des <b>constantes</b> : la colonne de sortie de la table de vérité. Pour chaque ligne, le MUX va chercher la bonne case : il réalise la fonction. Pour la majorité (S = 1 si au moins deux entrées valent 1), on met 0, 0, 0, 1, 0, 1, 1, 1 sur D₀ à D₇.</p>
+<p>On appelle ça une <b>table de correspondance</b> (<i>lookup table</i>, LUT) : le circuit ne calcule pas, il <b>lit la réponse</b> dans une table. C'est la brique de base des <b>FPGA</b>, les puces reprogrammables : elles contiennent des milliers de petites LUT (4 entrées sur les puces Lattice iCE40, 6 sur les puces récentes d'AMD Xilinx), et « programmer » un FPGA, c'est en grande partie écrire les constantes de toutes ces tables.</p>
+<div class="box img">
+<p class="lbl">L'astuce du MUX plus petit</p>
+<p>Avec un MUX 4 vers 1, on peut quand même réaliser n'importe quelle fonction de 3 variables : on met a et b sur la sélection, et sur chaque entrée de données l'une des quatre valeurs <b>0, 1, c ou <span class="ov">c</span></b>. Pourquoi ça marche : une fois a et b fixés, il reste une fonction de c seul, et il n'en existe que quatre (toujours 0, toujours 1, recopier c, inverser c). Pour la majorité : D₀ = 0 (a = b = 0 : jamais deux voix), D₁ = c, D₂ = c, D₃ = 1. Tu le feras à l'exercice 6.</p>
+</div>
+<div class="box cry">
+<p class="lbl">En cryptographie : choisir sans if</p>
+<p>Dans un programme de chiffrement, un <code>if</code> qui dépend d'une valeur secrète (un bit de la clé) peut prendre un temps différent selon la branche suivie. En mesurant les temps d'exécution, un attaquant peut alors retrouver le secret : c'est une <b>attaque temporelle</b> (<i>timing attack</i>). Les bibliothèques cryptographiques remplacent donc certains <code>if</code> par… un multiplexeur écrit avec des opérations sur les bits :</p>
+<pre class="code"><code>#include &lt;stdint.h&gt;
+/* renvoie b si s vaut 1, a si s vaut 0, sans branchement */
+uint32_t ct_select(uint32_t s, uint32_t a, uint32_t b) {
+    uint32_t masque = -s;        /* s = 1 : 0xFFFFFFFF ; s = 0 : 0x00000000 */
+    return (masque &amp; b) | (~masque &amp; a);
+}</code></pre>
+<p>C'est l'équation Y = s·D₁ + <span class="ov">s</span>·D₀ appliquée aux 32 bits à la fois : <code>masque</code> est le bit s recopié 32 fois, <code>~masque</code> est <span class="ov">s</span> recopié 32 fois, <code>&amp;</code> est le robinet et <code>|</code> le OU. Le calcul fait les mêmes opérations quelle que soit la valeur de s : il est en <b>temps constant</b>. Et <code>-s</code> vaut <span class="bits">1111…1</span> quand s = 1 : c'est −1 en complément à deux. OpenSSL, par exemple, contient des fonctions de ce genre ; les vraies bibliothèques ajoutent des précautions pour que le compilateur ne remplace pas ce calcul par un <code>if</code>.</p>
+<p>À l'inverse, un tableau indexé par une valeur secrète (comme les tables qui accélèrent l'AES en logiciel) peut fuir par le cache du processeur : en 2005, Daniel J. Bernstein a retrouvé une clé AES à partir des temps de réponse d'un serveur. Dans un circuit, une table de correspondance est un arbre de multiplexeurs qui met toujours le même temps.</p>
+</div>
+
+<div class="drill">
+<p class="lbl">Vérifie-toi (section 2)</p>
+<div class="mq" data-a="1">
+<p class="mq-q">Combien de bits de sélection faut-il pour un MUX 16 vers 1 ?</p>
+<div class="mq-c"><button type="button" data-fb="Avec 2 bits, on ne numérote que 4 entrées.">2</button><button type="button">4</button><button type="button" data-fb="16 est le nombre d'entrées de données, pas de bits de sélection.">16</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">2⁴ = 16 : il faut 4 bits pour écrire un numéro de 0 à 15.</div>
+</div>
+<div class="mq" data-a="2">
+<p class="mq-q">Un MUX 4 vers 1 reçoit s₁s₀ = 10. Quelle entrée passe sur la sortie ?</p>
+<div class="mq-c"><button type="button" data-fb="10 n'est pas lu comme « dix » ni comme le chiffre 1 : c'est un nombre binaire.">D₁</button><button type="button" data-fb="Pour D₀, il faudrait s₁s₀ = 00.">D₀</button><button type="button">D₂</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">(10)₂ = 2 : c'est D₂.</div>
+</div>
+<div class="mq" data-a="0">
+<p class="mq-q">Dans Y = <span class="ov">s</span>·D₀ + s·D₁, avec s = 1, D₀ = 1 et D₁ = 0, que vaut Y ?</p>
+<div class="mq-c"><button type="button">0</button><button type="button" data-fb="s = 1 ferme le robinet de D₀ : seul D₁ passe.">1</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok"><span class="ov">1</span>·1 + 1·0 = 0 + 0 = 0 : on recopie D₁.</div>
+</div>
+</div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="p3">
+<h2><span class="num">3</span>Le décodeur : un fil par valeur</h2>
+<h3>3.1 Le principe</h3>
+<p>Dans un ascenseur, le panneau a un voyant par étage : l'ascenseur connaît son étage sous la forme d'un nombre, et un seul voyant s'allume. Un <b>décodeur</b> (<i>decoder</i>) fait cette traduction : il reçoit un nombre sur <b>n bits</b> et a <b>2<sup>n</sup> sorties</b> Y₀, Y₁, … ; seule la sortie dont le numéro est égal au nombre d'entrée vaut 1. On parle de code « un parmi n » (<i>one-hot</i>) : un seul fil à 1.</p>
+<p>Pour un décodeur 2 vers 4, d'entrées A₁A₀ :</p>
+<div class="tw"><table class="c tight tt">
+<tr><th>A₁</th><th>A₀</th><th class="outc">Y₀</th><th class="outc">Y₁</th><th class="outc">Y₂</th><th class="outc">Y₃</th></tr>
+<tr><td>0</td><td>0</td><td class="outc one">1</td><td class="outc zero">0</td><td class="outc zero">0</td><td class="outc zero">0</td></tr>
+<tr><td>0</td><td>1</td><td class="outc zero">0</td><td class="outc one">1</td><td class="outc zero">0</td><td class="outc zero">0</td></tr>
+<tr><td>1</td><td>0</td><td class="outc zero">0</td><td class="outc zero">0</td><td class="outc one">1</td><td class="outc zero">0</td></tr>
+<tr><td>1</td><td>1</td><td class="outc zero">0</td><td class="outc zero">0</td><td class="outc zero">0</td><td class="outc one">1</td></tr>
+</table></div>
+<p>Chaque sortie vaut 1 sur une seule ligne : <b>chaque sortie est un minterme</b>. Y₀ = <span class="ov">A₁</span>·<span class="ov">A₀</span>, Y₁ = <span class="ov">A₁</span>·A₀, Y₂ = A₁·<span class="ov">A₀</span>, Y₃ = A₁·A₀. Un décodeur, c'est la liste de tous les mintermes de ses entrées, calculés en même temps.</p>
+<div class="circ" data-expr="Y0 = !A1.!A0 ; Y1 = !A1.A0 ; Y2 = A1.!A0 ; Y3 = A1.A0" data-vars="A1,A0" data-init="10" data-notable></div>
+
+<h3>3.2 L'entrée de validation</h3>
+<p>Beaucoup de décodeurs ont une entrée de <b>validation</b> (<i>enable</i>), notée E : si E = 0, toutes les sorties valent 0, quoi qu'il arrive sur A ; si E = 1, le décodeur fonctionne normalement. Chaque sortie devient Y<sub>k</sub> = E·m<sub>k</sub> : on ajoute E dans chaque porte ET. La validation sert à combiner des décodeurs : deux décodeurs 2 vers 4 et un inverseur font un décodeur 3 vers 8, le bit A₂ choisissant lequel des deux est validé (exercice 5).</p>
+<div class="lab" id="deco"></div>
+
+<h3>3.3 À quoi sert un décodeur</h3>
+<ul>
+<li><b>Choisir une case mémoire.</b> Une mémoire de 2<sup>n</sup> mots reçoit une adresse de n bits ; un décodeur allume le fil du seul mot concerné. C'est le « décodage d'adresses » de la séance du 9 novembre.</li>
+<li><b>Lire une instruction.</b> Dans un processeur, une partie de l'instruction (le code de l'opération) est décodée pour activer la bonne unité. C'est l'unité de commande, séance du 16 novembre.</li>
+<li><b>Fabriquer n'importe quelle fonction.</b> Puisque les sorties sont les mintermes, il suffit de relier à une porte OU les sorties des lignes où la fonction vaut 1 : c'est la somme de produits canonique, câblée. Avec A, B et Cin sur les entrées, l'additionneur complet s'obtient avec un décodeur 3 vers 8 et deux portes OU (exercice 7).</li>
+</ul>
+<div class="box warn">
+<p class="lbl">Deux sens du mot « décodeur »</p>
+<p>Le « décodeur 7 segments » de ta page sur Karnaugh n'allume pas une seule sortie : il traduit un chiffre en BCD vers le code des 7 segments. C'est, au sens strict, un <b>transcodeur</b> (<i>code converter</i>). Dans la pratique, on dit « décodeur » pour les deux ; quand ta prof parle de décodeur n vers 2<sup>n</sup>, c'est celui de cette section.</p>
+</div>
+
+<h3>3.4 Le multiplexeur, vu de l'intérieur</h3>
+<p>Regarde à nouveau l'équation du MUX 4 vers 1 : chaque terme est un minterme de s₁s₀ multiplié par une entrée de données. Un MUX 4 vers 1, c'est donc <b>un décodeur 2 vers 4</b> (qui fabrique les mintermes de la sélection), <b>quatre portes ET</b> (les robinets, un par entrée de données) et <b>une porte OU</b>. Les deux composants de cette page sont cousins.</p>
+
+<h3 id="p3-enc">3.5 L'encodeur et l'encodeur de priorité</h3>
+<p>L'<b>encodeur</b> (<i>encoder</i>) fait l'inverse du décodeur : 2<sup>n</sup> entrées dont une seule vaut 1, et il donne son numéro sur n bits. Si plusieurs entrées valent 1 en même temps, un encodeur simple donne n'importe quoi. L'<b>encodeur de priorité</b> (<i>priority encoder</i>) règle ce cas : il donne le numéro de l'entrée active la plus prioritaire (ici, celle de plus grand numéro), et une sortie V dit si au moins une entrée est active.</p>
+<div class="tw"><table class="c tight tt">
+<tr><th>I₃</th><th>I₂</th><th>I₁</th><th>I₀</th><th class="outc">A₁</th><th class="outc">A₀</th><th class="outc">V</th></tr>
+<tr><td>0</td><td>0</td><td>0</td><td>0</td><td class="outc">0</td><td class="outc">0</td><td class="outc">0</td></tr>
+<tr><td>0</td><td>0</td><td>0</td><td>1</td><td class="outc">0</td><td class="outc">0</td><td class="outc">1</td></tr>
+<tr><td>0</td><td>0</td><td>1</td><td>X</td><td class="outc">0</td><td class="outc">1</td><td class="outc">1</td></tr>
+<tr><td>0</td><td>1</td><td>X</td><td>X</td><td class="outc">1</td><td class="outc">0</td><td class="outc">1</td></tr>
+<tr><td>1</td><td>X</td><td>X</td><td>X</td><td class="outc">1</td><td class="outc">1</td><td class="outc">1</td></tr>
+</table></div>
+<p>Ici, X veut dire « peu importe la valeur de cette entrée » : chaque ligne de ce tableau en résume plusieurs de la vraie table. C'est le principe des <b>interruptions</b> (séance du 7 décembre) : quand plusieurs périphériques demandent l'attention du processeur en même temps, on sert d'abord le plus prioritaire.</p>
+
+<div class="drill">
+<p class="lbl">Vérifie-toi (section 3)</p>
+<div class="mq" data-a="1">
+<p class="mq-q">Un décodeur 3 vers 8 reçoit A₂A₁A₀ = 101. Quelles sorties valent 1 ?</p>
+<div class="mq-c"><button type="button" data-fb="Un décodeur n'allume qu'une seule sortie.">Y₀ et Y₂</button><button type="button">Y₅ seulement</button><button type="button" data-fb="101 se lit en binaire : 4 + 0 + 1.">Y₁ seulement</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">(101)₂ = 5 : seule Y₅ vaut 1.</div>
+</div>
+<div class="mq" data-a="0">
+<p class="mq-q">Combien de sorties a un décodeur à 4 entrées ?</p>
+<div class="mq-c"><button type="button">16</button><button type="button" data-fb="Il y a une sortie par valeur possible de l'entrée.">4</button><button type="button" data-fb="Une par valeur : 4 bits donnent 2⁴ valeurs.">8</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">2⁴ = 16 sorties, Y₀ à Y₁₅.</div>
+</div>
+<div class="mq" data-a="2">
+<p class="mq-q">Un décodeur 2 vers 4 a son entrée de validation E à 0 et reçoit A₁A₀ = 11. Que vaut Y₃ ?</p>
+<div class="mq-c"><button type="button" data-fb="Avec E = 0, le décodeur est éteint.">1</button><button type="button" data-fb="Les sorties ont toujours une valeur : ici, elles sont forcées.">on ne peut pas savoir</button><button type="button">0</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Y₃ = E·A₁·A₀ = 0·1·1 = 0. Toutes les sorties sont à 0.</div>
+</div>
+</div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="p4">
+<h2><span class="num">4</span>Additionner deux bits, puis trois</h2>
+<h3>4.1 Le demi-additionneur</h3>
+<p>Tu l'as construit en TP. Il additionne deux bits A et B, et le résultat tient sur deux bits : la retenue R (poids 2) et la somme S (poids 1).</p>
+<div class="circ" data-expr="S = A ^ B ; R = A.B" data-vars="A,B" data-init="11" data-nosub></div>
+<p>S = A ⊕ B et R = A·B. On l'appelle « demi » parce qu'il ne sait pas ajouter la retenue qui arrive de la colonne de droite.</p>
+
+<h3>4.2 L'additionneur complet</h3>
+<p>Pose une addition de deux nombres de 4 bits. Dans chaque colonne, sauf celle de droite, il faut additionner <b>trois</b> bits : A<sub>i</sub>, B<sub>i</sub> et la retenue qui vient de la colonne précédente.</p>
+<div class="steps">
+<span class="op">retenues</span><span class="bits">0 1 1 0 ·</span>
+<span class="op"></span><span class="bits">· 0 1 1 0</span>
+<span class="op">+</span><span class="bits">· 0 1 1 1</span>
+<span class="op">=</span><span class="bits">· 1 1 0 1</span>
+<span class="why">6 + 7 = 13. Dans la deuxième colonne en partant de la droite : 1 + 1 + 0 = 10, on écrit 0 et on retient 1. Dans la troisième : 1 + 1 + 1 = 11, on écrit 1 et on retient 1.</span>
+</div>
+<p>L'<b>additionneur complet</b> (<i>full adder</i>) fait le travail d'une colonne : il a trois entrées A, B, Cin (la <b>retenue entrante</b>, <i>carry in</i>) et deux sorties S et Cout (la <b>retenue sortante</b>, <i>carry out</i>). La somme de trois bits va de 0 à 3, donc elle tient sur deux bits :</p>
+<p class="eq">A + B + Cin = 2·Cout + S</p>
+<div class="tw"><table class="c tight tt">
+<tr><th>A</th><th>B</th><th>Cin</th><th class="sub">A + B + Cin</th><th class="outc">Cout</th><th class="outc">S</th></tr>
+<tr><td>0</td><td>0</td><td>0</td><td class="zero">0</td><td class="outc zero">0</td><td class="outc zero">0</td></tr>
+<tr><td>0</td><td>0</td><td>1</td><td class="zero">1</td><td class="outc zero">0</td><td class="outc one">1</td></tr>
+<tr><td>0</td><td>1</td><td>0</td><td class="zero">1</td><td class="outc zero">0</td><td class="outc one">1</td></tr>
+<tr><td>0</td><td>1</td><td>1</td><td class="zero">2</td><td class="outc one">1</td><td class="outc zero">0</td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td class="zero">1</td><td class="outc zero">0</td><td class="outc one">1</td></tr>
+<tr><td>1</td><td>0</td><td>1</td><td class="zero">2</td><td class="outc one">1</td><td class="outc zero">0</td></tr>
+<tr><td>1</td><td>1</td><td>0</td><td class="zero">2</td><td class="outc one">1</td><td class="outc zero">0</td></tr>
+<tr><td>1</td><td>1</td><td>1</td><td class="zero">3</td><td class="outc one">1</td><td class="outc one">1</td></tr>
+</table></div>
+<ul>
+<li><b>S = A ⊕ B ⊕ Cin</b> : S vaut 1 quand le nombre de 1 est impair. C'est la parité de la page sur les portes (section 3.2).</li>
+<li><b>Cout = A·B + A·Cin + B·Cin</b> : Cout vaut 1 quand au moins deux des trois bits valent 1. C'est la fonction majorité de la page sur Karnaugh.</li>
+</ul>
+
+<h3>4.3 Avec deux demi-additionneurs : ton TP</h3>
+<p>Ton TP construisait l'additionneur complet en deux temps : d'abord A + B, puis on ajoute Cin.</p>
+<div class="steps">
+<span class="op">1</span><span>P = A ⊕ B, &nbsp; R1 = A·B</span>
+<span class="why">premier demi-additionneur : la somme partielle P et une première retenue</span>
+<span class="op">2</span><span>S = P ⊕ Cin, &nbsp; R2 = P·Cin</span>
+<span class="why">second demi-additionneur : on ajoute la retenue entrante à P</span>
+<span class="op">3</span><span>Cout = R1 + R2</span>
+<span class="why">la colonne déborde si l'un des deux demi-additionneurs a produit une retenue (ta prof l'écrit R1 ∨ R2 : ∨ est un autre symbole du OU)</span>
+</div>
+<div class="circ" data-expr="S = A ^ B ^ Cin ; Cout = A.B + Cin.(A ^ B)" data-vars="A,B,Cin" data-init="110" data-nosub></div>
+<p>On vérifie que c'est la même fonction que la majorité : Cout = A·B + Cin·(A ⊕ B). Si A et B valent 1, R1 = 1. Sinon, la colonne ne déborde que si exactement un des deux vaut 1 (P = 1) et que la retenue arrive (Cin = 1) : c'est R2.</p>
+<div class="box img">
+<p class="lbl">R1 et R2 ne valent jamais 1 en même temps</p>
+<p>Tu l'as remarqué dans ta table de TP. Si R1 = 1, alors A = B = 1, donc P = A ⊕ B = 0, donc R2 = P·Cin = 0. Les deux retenues s'excluent : la porte OU pourrait même être remplacée par un XOR. Le dessin automatique ci-dessus recopie la porte A ⊕ B pour chaque sortie ; dans ton circuit, une seule porte alimente les deux.</p>
+</div>
+
+<div class="drill">
+<p class="lbl">Vérifie-toi (section 4)</p>
+<div class="mq" data-a="2">
+<p class="mq-q">Un additionneur complet reçoit A = 1, B = 1, Cin = 1. Que valent Cout et S ?</p>
+<div class="mq-c"><button type="button" data-fb="1 + 1 + 1 = 3, qui ne s'écrit pas 10 en binaire.">Cout = 1, S = 0</button><button type="button" data-fb="La somme vaut 3 : elle ne tient pas sur un seul bit.">Cout = 0, S = 1</button><button type="button">Cout = 1, S = 1</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">1 + 1 + 1 = 3 = (11)₂ : Cout = 1 et S = 1. On vérifie : 2·1 + 1 = 3.</div>
+</div>
+<div class="mq" data-a="0">
+<p class="mq-q">Pourquoi ne peut-on pas additionner deux nombres de 4 bits avec quatre demi-additionneurs ?</p>
+<div class="mq-c"><button type="button">Parce qu'ils ne savent pas ajouter la retenue de la colonne précédente.</button><button type="button" data-fb="Un demi-additionneur produit bien une retenue (R) : le problème est qu'il ne peut pas en recevoir une.">Parce qu'ils ne produisent pas de retenue.</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Seule la colonne de droite n'a pas de retenue entrante : toutes les autres ont trois bits à additionner.</div>
+</div>
+</div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="p5">
+<h2><span class="num">5</span>Additionner deux nombres : la propagation des retenues</h2>
+<h3>5.1 Chaîner les additionneurs complets</h3>
+<p>Pour additionner deux nombres de n bits, on met <b>n additionneurs complets côte à côte</b>, un par colonne, et on relie la retenue sortante de chaque étage à la retenue entrante de l'étage de gauche : c<sub>i+1</sub> = Cout de l'étage i. La retenue entrante de l'étage 0 vaut 0. La retenue sortante du dernier étage s'appelle <b>C</b> (<i>carry</i>).</p>
+<p>Ce montage s'appelle l'<b>additionneur à propagation de retenue</b> (<i>ripple-carry adder</i>) : la retenue se propage de droite à gauche, d'étage en étage, comme une vague dans un stade. Dans le laboratoire ci-dessous, les boîtes AC sont les additionneurs complets, rangés comme dans une addition posée : le bit de poids faible à droite.</p>
+<div class="lab" id="add4"></div>
+
+<h3>5.2 Le temps de propagation</h3>
+<p>Chaque porte met un petit temps à réagir, le <b>temps de propagation</b> (<i>propagation delay</i>). Un étage ne peut donner sa retenue que lorsque la retenue de l'étage de droite est arrivée. Dans le pire cas, par exemple <span class="bits">0111 + 0001</span>, la retenue doit traverser tous les étages, l'un après l'autre : le temps total est n fois le temps d'un étage. Coche « ralenti » dans le laboratoire et essaie ce préréglage : pendant que la retenue voyage, les bits de somme passent par des valeurs fausses, qu'on appelle des <b>transitoires</b> (<i>glitches</i>).</p>
+<p>Pour 4 bits, ce n'est rien. Pour 64 bits, la vague est 16 fois plus longue, et c'est un problème : la séance suivante montrera que la fréquence de l'horloge d'un processeur est limitée par le plus long trajet combinatoire. Les processeurs utilisent donc des additionneurs plus astucieux.</p>
+<details class="check"><summary>Pour aller plus loin : l'additionneur à anticipation de retenue</summary>
+<p>Pour chaque colonne, on calcule deux signaux qui ne dépendent pas des retenues : g<sub>i</sub> = A<sub>i</sub>·B<sub>i</sub> (la colonne <b>génère</b> une retenue toute seule) et p<sub>i</sub> = A<sub>i</sub> ⊕ B<sub>i</sub> (la colonne <b>propage</b> la retenue qu'elle reçoit). Alors c<sub>i+1</sub> = g<sub>i</sub> + p<sub>i</sub>·c<sub>i</sub>, et en remplaçant c<sub>i</sub> par sa propre formule :</p>
+<p class="eq">c₂ = g₁ + p₁·g₀ + p₁·p₀·c₀</p>
+<p>Chaque retenue se calcule directement à partir des entrées, avec deux couches de portes, sans attendre les étages précédents. C'est l'<b>additionneur à anticipation de retenue</b> (<i>carry-lookahead adder</i>) : plus de portes, mais beaucoup moins de temps. Tu as déjà ces signaux dans ton TP : g<sub>i</sub>, c'est R1, et p<sub>i</sub>, c'est P. La formule Cout = R1 + P·Cin est exactement c<sub>i+1</sub> = g<sub>i</sub> + p<sub>i</sub>·c<sub>i</sub>.</p>
+</details>
+
+<h3 id="p5-cv">5.3 Retenue et débordement : les indicateurs C et V</h3>
+<p>Ta page sur le binaire distinguait deux problèmes. Le circuit les détecte avec deux bits qu'on appelle des <b>indicateurs</b> (<i>flags</i>) :</p>
+<ul>
+<li><b>C</b> (retenue, <i>carry</i>) est la retenue sortante du dernier étage. En <b>non signé</b>, C = 1 veut dire que le vrai résultat ne tient pas sur n bits.</li>
+<li><b>V</b> (débordement, <i>overflow</i>) concerne les nombres <b>signés</b> en complément à deux : V = 1 quand le vrai résultat sort de l'intervalle −8 à 7 (pour 4 bits). Il se calcule avec un XOR des deux dernières retenues : <b>V = c₄ ⊕ c₃</b>, la retenue qui sort du bit de signe et celle qui y entre.</li>
+</ul>
+<div class="tw"><table class="c tight">
+<tr><th>calcul</th><th>résultat</th><th>C</th><th>V</th><th>en non signé</th><th>en signé</th></tr>
+<tr><td class="bits">0111 + 0001</td><td class="bits">1000</td><td>0</td><td>1</td><td>7 + 1 = 8, juste</td><td>7 + 1 donne −8 : faux</td></tr>
+<tr><td class="bits">1111 + 0001</td><td class="bits">0000</td><td>1</td><td>0</td><td>15 + 1 donne 0 : faux</td><td>−1 + 1 = 0, juste</td></tr>
+<tr><td class="bits">1000 + 1000</td><td class="bits">0000</td><td>1</td><td>1</td><td>8 + 8 donne 0 : faux</td><td>−8 + (−8) donne 0 : faux</td></tr>
+<tr><td class="bits">0110 + 0111</td><td class="bits">1101</td><td>0</td><td>1</td><td>6 + 7 = 13, juste</td><td>6 + 7 donne −3 : faux</td></tr>
+</table></div>
+<p>Le circuit ne sait pas si tes nombres sont signés : il fait la même addition dans les deux cas et calcule les deux indicateurs. C'est au programme de regarder le bon.</p>
+<details class="check"><summary>Pourquoi V = c₄ ⊕ c₃ ?</summary>
+<p>Regarde la dernière colonne, celle des bits de signe : elle additionne A₃, B₃ et la retenue c₃.</p>
+<ul>
+<li><b>Deux positifs</b> (A₃ = B₃ = 0) : la colonne fait 0 + 0 + c₃, donc c₄ = 0 et le bit de signe du résultat vaut c₃. Si c₃ = 1, le résultat paraît négatif : débordement. Et justement c₄ ⊕ c₃ = 0 ⊕ 1 = 1.</li>
+<li><b>Deux négatifs</b> (A₃ = B₃ = 1) : la colonne fait 1 + 1 + c₃, donc c₄ = 1 et le bit de signe vaut c₃. Si c₃ = 0, le résultat paraît positif : débordement, et c₄ ⊕ c₃ = 1 ⊕ 0 = 1.</li>
+<li><b>Signes différents</b> : la colonne fait 1 + 0 + c₃, donc c₄ = c₃ et V = 0. C'est normal : un positif plus un négatif ne peut pas sortir de l'intervalle.</li>
+</ul>
+<p>Dans les trois cas, c₄ ⊕ c₃ vaut 1 exactement quand il y a débordement. C'est une démonstration par disjonction de cas, comme dans ton cours de logique.</p>
+</details>
+
+<div class="drill">
+<p class="lbl">Vérifie-toi (section 5)</p>
+<div class="mq" data-a="1">
+<p class="mq-q">Combien d'additionneurs complets faut-il pour additionner deux nombres de 8 bits ?</p>
+<div class="mq-c"><button type="button" data-fb="Il en faut un par colonne.">4</button><button type="button">8</button><button type="button" data-fb="Il n'y a qu'un étage par colonne, pas un par bit d'entrée.">16</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Un par colonne : 8. La colonne 0 pourrait se contenter d'un demi-additionneur, mais garder un additionneur complet permet d'utiliser sa retenue entrante (section 6).</div>
+</div>
+<div class="mq" data-a="0">
+<p class="mq-q">Une addition de 4 bits donne C = 1 et V = 0. Les nombres sont signés. Le résultat est-il juste ?</p>
+<div class="mq-c"><button type="button">oui</button><button type="button" data-fb="C concerne les nombres non signés. En signé, c'est V qu'on regarde.">non, puisque C = 1</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">En signé, seul V compte : V = 0, donc le résultat sur 4 bits est juste. Exemple : −1 + 1 = 0.</div>
+</div>
+</div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="p6">
+<h2><span class="num">6</span>Soustraire avec le même circuit</h2>
+<h3>6.1 L'idée</h3>
+<p>Ta page sur le binaire l'a montré : en complément à deux, −B s'obtient en inversant tous les bits de B, puis en ajoutant 1. Donc :</p>
+<p class="eq">A − B = A + (−B) = A + <span class="ov">B</span> + 1</p>
+<p>Inverser les bits de B, c'est une porte NON par bit. Ajouter 1, c'est mettre la retenue entrante de l'étage 0 à 1 au lieu de 0. Pas besoin d'un « soustracteur » : l'additionneur suffit, à condition de pouvoir inverser B à la demande.</p>
+
+<h3>6.2 Le XOR, un inverseur commandé</h3>
+<p>Regarde la table du XOR avec une entrée de commande M : B ⊕ 0 = B, et B ⊕ 1 = <span class="ov">B</span>. Quand M = 0, le XOR recopie B ; quand M = 1, il l'inverse.</p>
+<div class="circ" data-expr="Y = B ^ M" data-vars="M,B" data-init="10"></div>
+
+<h3>6.3 L'additionneur-soustracteur</h3>
+<p>On met un XOR sur chaque bit de B, tous commandés par le même bit M, et on relie aussi M à la retenue entrante c₀ :</p>
+<ul>
+<li><b>M = 0</b> : les XOR recopient B et c₀ = 0. Le circuit calcule A + B.</li>
+<li><b>M = 1</b> : les XOR inversent B et c₀ = 1. Le circuit calcule A + <span class="ov">B</span> + 1 = A − B.</li>
+</ul>
+<p>Un seul bit de commande change l'opération : c'est la « commande de soustraction » que ton TP propose d'ajouter.</p>
+<div class="lab" id="addsub"></div>
+
+<h3>6.4 Les indicateurs après une soustraction</h3>
+<ul>
+<li><b>V</b> garde le même sens et la même formule, V = c₄ ⊕ c₃ : le résultat signé est faux quand V = 1.</li>
+<li><b>C</b> change de sens. Le circuit calcule A + (15 − B) + 1 = A − B + 16. Ce nombre atteint 16, et produit donc une retenue, exactement quand A − B ≥ 0. En non signé, <b>C = 1 veut dire A ≥ B</b> (pas d'emprunt), et <b>C = 0 veut dire A &lt; B</b> : il y a eu un emprunt, et le résultat non signé est faux.</li>
+</ul>
+<div class="box warn">
+<p class="lbl">Une convention qui dépend du processeur</p>
+<p>Les processeurs ARM (ceux de ta future carte STM32) gardent C tel que le circuit le calcule : après une soustraction, C = 1 veut dire « pas d'emprunt ». Les processeurs x86 de ton ordinateur portable stockent l'inverse : leur indicateur vaut 1 quand il y a eu un emprunt. Le circuit est le même ; seul le bit rangé change.</p>
+</div>
+
+<h3>6.5 Comparer, c'est soustraire</h3>
+<p>Pour tester <code>if (a &lt; b)</code>, un processeur calcule a − b sans garder le résultat, puis il regarde les indicateurs. Le résultat vaut 0 exactement quand a = b ; pour le reste, il faut savoir si les nombres sont signés :</p>
+<div class="tw"><table>
+<tr><th>condition</th><th>ce qu'on regarde après a − b (convention ARM)</th></tr>
+<tr><td><code>a == b</code></td><td>le résultat vaut 0 (indicateur Z = 1, section 7)</td></tr>
+<tr><td><code>a &lt; b</code>, non signés</td><td>il y a eu un emprunt : C = 0</td></tr>
+<tr><td><code>a &lt; b</code>, signés</td><td>le bit de signe du résultat est différent de V</td></tr>
+</table></div>
+<p>Tu retrouveras ce mécanisme dans la séance du 30 novembre, avec la traduction des conditions et des boucles en instructions.</p>
+
+<div class="drill">
+<p class="lbl">Vérifie-toi (section 6)</p>
+<div class="mq" data-a="1">
+<p class="mq-q">Dans l'additionneur-soustracteur, M = 1. Que vaut la retenue entrante c₀ ?</p>
+<div class="mq-c"><button type="button" data-fb="Sans ce 1, on calculerait A + B̄, c'est-à-dire A − B − 1.">0</button><button type="button">1</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">c₀ = M = 1 : c'est le « + 1 » du complément à deux.</div>
+</div>
+<div class="mq" data-a="0">
+<p class="mq-q">Le circuit calcule 0011 − 0101 en non signé et donne C = 0. Qu'est-ce que ça veut dire ?</p>
+<div class="mq-c"><button type="button">Il y a eu un emprunt : 3 &lt; 5, le résultat non signé est faux.</button><button type="button" data-fb="Après une soustraction, c'est C = 1 qui veut dire « pas d'emprunt ».">Tout va bien : pas de retenue, pas de problème.</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">C = 0 après une soustraction veut dire A &lt; B. Le résultat <span class="bits">1110</span> vaut −2 en signé, ce qui est juste (V = 0), mais 14 en non signé, ce qui est faux.</div>
+</div>
+</div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="p7">
+<h2><span class="num">7</span>L'unité arithmétique et logique</h2>
+<h3>7.1 Tout calculer, puis choisir</h3>
+<p>L'<b>unité arithmétique et logique</b> (UAL, <i>arithmetic logic unit</i>, ALU) est la partie du processeur qui fait les calculs. Son principe tient en une phrase : <b>tous les calculs sont faits en même temps, et un multiplexeur choisit celui qui sort</b>. Un nombre de quelques bits, le <b>code d'opération</b> (<i>opcode</i>), est envoyé sur la sélection du multiplexeur.</p>
+<p>Pense à un buffet où tous les plats sont prêts en même temps, et où le numéro du ticket décide de l'assiette qu'on te tend. Préparer tous les plats semble du gaspillage ; dans un circuit, ça ne fait pas perdre de temps, puisque toutes les portes travaillent en parallèle. Ça coûte seulement des transistors et de l'énergie.</p>
+
+<h3>7.2 Une petite UAL de 4 bits</h3>
+<p>Voici une UAL de 4 bits avec un code d'opération de 3 bits, donc 8 opérations. Les quatre premières (codes 000 à 011) forment la petite UAL que la séance propose de construire en prolongement (section 8.3) : addition et soustraction ne diffèrent que par un bit du code, qui commande le M de l'additionneur-soustracteur.</p>
+<div class="tw"><table class="c tight">
+<tr><th>code</th><th>opération</th><th>code</th><th>opération</th></tr>
+<tr><td class="bits">000</td><td>A + B</td><td class="bits">100</td><td>A ⊕ B (XOR bit à bit)</td></tr>
+<tr><td class="bits">001</td><td>A − B</td><td class="bits">101</td><td>NON A (bit à bit)</td></tr>
+<tr><td class="bits">010</td><td>A ET B (bit à bit)</td><td class="bits">110</td><td>A + 1</td></tr>
+<tr><td class="bits">011</td><td>A OU B (bit à bit)</td><td class="bits">111</td><td>A − 1</td></tr>
+</table></div>
+<p>« Bit à bit » veut dire que l'opération est faite colonne par colonne, sans retenue : <span class="bits">0110</span> ET <span class="bits">0101</span> = <span class="bits">0100</span>. C'est le <code>&amp;</code>, <code>|</code>, <code>^</code> et <code>~</code> de Python et du C.</p>
+<div class="lab" id="alu"></div>
+
+<h3>7.3 Les quatre indicateurs</h3>
+<p>En plus du résultat R, l'UAL fournit des indicateurs, que le processeur range dans un registre d'état (sur ARM, ce sont les bits N, Z, C, V) :</p>
+<div class="tw"><table>
+<tr><th>indicateur</th><th>vaut 1 quand…</th><th>se calcule avec</th></tr>
+<tr><td><b>Z</b> (zéro)</td><td>le résultat vaut 0</td><td>un NOR de tous les bits de R</td></tr>
+<tr><td><b>N</b> (négatif)</td><td>le résultat est négatif en complément à deux</td><td>le bit de poids fort R₃</td></tr>
+<tr><td><b>C</b> (retenue)</td><td>une opération arithmétique produit une retenue sortante</td><td>c₄</td></tr>
+<tr><td><b>V</b> (débordement)</td><td>le résultat signé est faux</td><td>c₄ ⊕ c₃</td></tr>
+</table></div>
+<p>Pour les opérations logiques, C et V n'ont pas de sens ; notre UAL les met à 0. Les vrais processeurs ont chacun leur règle pour ce cas.</p>
+
+<h3>7.4 L'UAL dans le processeur</h3>
+<p>Le 16 novembre, tu verras le <b>chemin de données</b> (<i>datapath</i>) : des registres envoient deux nombres à l'UAL, l'UAL calcule, et le résultat retourne dans un registre. L'<b>unité de commande</b> lit l'instruction et envoie le bon code d'opération sur la sélection du multiplexeur. Le décodeur, le multiplexeur et l'additionneur de cette page sont exactement les pièces de ce schéma.</p>
+<div class="box cry">
+<p class="lbl">En cryptographie : XOR et addition</p>
+<p>Le <b>XOR</b> est l'opération reine du chiffrement symétrique. Avec un masque jetable (<i>one-time pad</i>), on chiffre un message M avec une clé K de même longueur : C = M ⊕ K ; on déchiffre avec C ⊕ K = M ⊕ K ⊕ K = M, puisque K ⊕ K = 0. L'AES fait un XOR avec une clé de tour à chaque tour (l'étape <i>AddRoundKey</i>).</p>
+<p>Le chiffrement <b>ChaCha20</b>, utilisé dans TLS 1.3 et dans le VPN WireGuard, n'utilise que trois opérations : des additions sur 32 bits, des rotations de bits et des XOR. On l'appelle un chiffrement ARX (<i>Add, Rotate, XOR</i>). Ses additions sont faites modulo 2³² : c'est un additionneur de 32 bits dont on ignore la retenue C. Ces trois opérations sont rapides sur un microcontrôleur, et leur temps d'exécution ne dépend pas des données.</p>
+</div>
+
+<div class="drill">
+<p class="lbl">Vérifie-toi (section 7)</p>
+<div class="mq" data-a="1">
+<p class="mq-q">Dans une UAL, qui décide quelle opération sort ?</p>
+<div class="mq-c"><button type="button" data-fb="Toutes les opérations sont calculées, quel que soit le code.">Seule l'opération demandée est calculée.</button><button type="button">Un multiplexeur, commandé par le code d'opération.</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Toutes les unités calculent en parallèle ; le code d'opération est la sélection du multiplexeur de sortie.</div>
+</div>
+<div class="mq" data-a="2">
+<p class="mq-q">Le résultat de l'UAL est <span class="bits">1000</span>. Que valent Z et N ?</p>
+<div class="mq-c"><button type="button" data-fb="Z vaut 1 seulement si tous les bits sont à 0.">Z = 1, N = 1</button><button type="button" data-fb="N recopie le bit de poids fort.">Z = 0, N = 0</button><button type="button">Z = 0, N = 1</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Le résultat n'est pas nul (Z = 0) et son bit de poids fort vaut 1 (N = 1) : en signé, c'est −8.</div>
+</div>
+</div>
+</section>
+
+<!-- ============ 8 ============ -->
+<section id="p8">
+<h2><span class="num">8</span>Mise en pratique dans Logisim</h2>
+<p>La pratique de la séance : construire un additionneur sur plusieurs bits, réutiliser des sous-circuits, ajouter la commande de soustraction, puis former une petite UAL. Les captures de ton TP montrent Logisim-evolution 5.0 ; les noms ci-dessous sont ceux de cette version, en anglais.</p>
+<h3>8.1 L'additionneur 4 bits</h3>
+<ol>
+<li><b>Garde ton additionneur complet</b> comme sous-circuit (celui de ton TP, avec A, B, Cin en entrée et S, Cout en sortie). L'ordre et le côté de ses broches décident de la forme de la boîte : place les entrées à gauche et les sorties à droite.</li>
+<li><b>Ajoute un circuit</b> <i>additionneur_4bits</i> (<i>Project › Add Circuit</i>). Place deux entrées A et B avec <i>Data Bits</i> = 4, et une sortie S de 4 bits.</li>
+<li><b>Sépare les bus</b> avec deux répartiteurs (<i>Wiring › Splitter</i>, <i>Fan Out</i> = 4, <i>Bit Width In</i> = 4). Vérifie dans les attributs <i>Bit 0</i>, <i>Bit 1</i>… quelle branche transporte quel bit : le bit 0 est le bit de poids faible.</li>
+<li><b>Pose quatre additionneurs complets</b> et relie A<sub>i</sub>, B<sub>i</sub> à l'étage i. Donne-leur des labels AC0 à AC3, comme DA1 et DA2 dans ton TP.</li>
+<li><b>Chaîne les retenues</b> : Cout de AC<sub>i</sub> vers Cin de AC<sub>i+1</sub>. Le Cin de AC0 reçoit une constante 0 (<i>Wiring › Constant</i>) ; le Cout de AC3 va sur une sortie C.</li>
+<li><b>Regroupe les quatre bits de somme</b> avec un troisième répartiteur, tourné dans l'autre sens, vers la sortie S.</li>
+<li><b>Teste</b> au moins ces cas, et remplis la table sur ta feuille avant de regarder Logisim :</li>
+</ol>
+<div class="tw"><table class="c tight">
+<tr><th>A</th><th>B</th><th>S attendu</th><th>C attendu</th><th>ce que ça teste</th></tr>
+<tr><td class="bits">0000</td><td class="bits">0000</td><td class="bits">0000</td><td>0</td><td>le cas le plus simple</td></tr>
+<tr><td class="bits">0101</td><td class="bits">0010</td><td class="bits">0111</td><td>0</td><td>aucune retenue</td></tr>
+<tr><td class="bits">0111</td><td class="bits">0001</td><td class="bits">1000</td><td>0</td><td>la retenue traverse trois étages</td></tr>
+<tr><td class="bits">1111</td><td class="bits">0001</td><td class="bits">0000</td><td>1</td><td>la retenue sort : 15 + 1 = 16</td></tr>
+<tr><td class="bits">1010</td><td class="bits">0101</td><td class="bits">1111</td><td>0</td><td>chaque colonne fait 1 + 0</td></tr>
+<tr><td class="bits">1111</td><td class="bits">1111</td><td class="bits">1110</td><td>1</td><td>toutes les colonnes ont une retenue</td></tr>
+</table></div>
+<p class="note">Une bonne table de tests ne recopie pas les sorties de Logisim : on écrit d'abord ce qu'on attend, puis on compare. Un écart, c'est un fil mal relié, ou une erreur dans ta table.</p>
+
+<h3>8.2 La commande de soustraction</h3>
+<ol>
+<li>Ajoute une entrée M de 1 bit.</li>
+<li>Mets un XOR sur chaque fil B<sub>i</sub> avant l'étage i, avec M sur l'autre entrée.</li>
+<li>Remplace la constante 0 du Cin de AC0 par M.</li>
+</ol>
+<p>Raccourci : les portes de Logisim ont elles aussi un attribut <i>Data Bits</i>. Un seul XOR de 4 bits fait 4 XOR à la fois, colonne par colonne. Pour lui donner M sur 4 bits, utilise un <i>Wiring › Bit Extender</i> (de 1 vers 4 bits, extension <i>Sign</i>) : il transforme M = 1 en <span class="bits">1111</span> et M = 0 en <span class="bits">0000</span>. C'est exactement le <code>masque = -s</code> de la section 2.5.</p>
+<p>Teste <span class="bits">0101 − 0011</span> (S = <span class="bits">0010</span>, C = 1) et <span class="bits">0011 − 0101</span> (S = <span class="bits">1110</span>, C = 0).</p>
+
+<h3>8.3 Une petite UAL</h3>
+<ol>
+<li>Ajoute une porte ET et une porte OU de 4 bits (<i>Data Bits</i> = 4) qui reçoivent A et B.</li>
+<li>Pose un multiplexeur (<i>Plexers › Multiplexer</i>, <i>Select Bits</i> = 2, <i>Data Bits</i> = 4).</li>
+<li>Relie le résultat de l'additionneur-soustracteur aux entrées 0 et 1 du multiplexeur, la porte ET à l'entrée 2 et la porte OU à l'entrée 3.</li>
+<li>Prends un code d'opération op₁op₀ de 2 bits : il va sur la sélection du multiplexeur, et <b>op₀ va aussi sur M</b>. Code 00 : A + B ; 01 : A − B ; 10 : ET ; 11 : OU.</li>
+<li>Pour l'indicateur Z, sépare le résultat en 4 fils et branche-les sur une porte NOR à 4 entrées.</li>
+</ol>
+<div class="box warn">
+<p class="lbl">Les pièges</p>
+<ul>
+<li><b>Un fil orange</b> : les deux bouts n'ont pas la même largeur (un bus de 4 bits branché sur une broche de 1 bit). Vérifie <i>Data Bits</i>.</li>
+<li><b>Un bit à l'envers</b> : si 0001 + 0001 donne 1000, ton répartiteur range les bits dans l'autre ordre.</li>
+<li><b>Les composants tout faits</b> : <i>Arithmetic › Adder</i> est un additionneur complet de n bits. Ton TP demande de le construire toi-même, mais tu peux t'en servir pour vérifier ton circuit.</li>
+</ul>
+</div>
+</section>
+
+<!-- ============ 9 ============ -->
+<section id="p9">
+<h2><span class="num">9</span>Exercices</h2>
+<p>Ces exercices ne viennent pas de ta feuille : la page te dit si ta réponse est juste. Pour les expressions, toute réponse qui a la bonne table de vérité est acceptée. Écris tes calculs sur ta feuille avant de vérifier.</p>
+<p class="note">Notation : <code>!s</code> ou <code>s'</code> pour NON, <code>a.b</code> pour ET, <code>a + b</code> pour OU, <code>a ^ b</code> pour XOR. Les noms à indice s'écrivent sans espace : <code>D0</code>, <code>A1</code>, <code>Cin</code>.</p>
+
+<h3>9.1 Multiplexeurs et décodeurs</h3>
+<div class="ex">
+<p><b>1.</b> Écris l'équation du MUX 2 vers 1 (entrées D0, D1, sélection s), sans regarder la section 2.</p>
+<div class="xck" data-id="e1" data-target="!s.D0 + s.D1" data-vars="s,D0,D1" data-name="Y" data-show></div>
+</div>
+<div class="ex">
+<p><b>2.</b> Un MUX 4 vers 1 reçoit D₀ = 1, D₁ = 0, D₂ = 0, D₃ = 1.</p>
+<div class="qa" data-fields="Y pour s₁s₀ = 10 ::0;Y pour s₁s₀ = 11 ::1;Y pour s₁s₀ = 01 ::0" data-hint="Lis s₁s₀ comme un numéro en binaire, puis va chercher l'entrée de ce numéro."></div>
+<div class="mq" data-a="2">
+<p class="mq-q">Quelle porte à deux entrées ce montage réalise-t-il, avec s₁ et s₀ comme entrées ?</p>
+<div class="mq-c"><button type="button" data-fb="XOR vaudrait 1 pour 01 et 10.">XOR</button><button type="button" data-fb="ET vaudrait 0 pour 00.">ET</button><button type="button">XNOR (détecteur d'égalité)</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Y vaut 1 pour 00 et 11, quand s₁ = s₀ : c'est un XNOR. Les constantes sur D₀ à D₃ sont sa table de vérité.</div>
+</div>
+</div>
+<div class="ex">
+<p><b>3.</b> Écris l'équation de la sortie Y₆ d'un décodeur 3 vers 8 d'entrées A2, A1, A0.</p>
+<div class="xck" data-id="e3" data-target="A2.A1.!A0" data-vars="A2,A1,A0" data-name="Y6" data-show></div>
+<div class="hints"><p>6 s'écrit 110 en binaire. Y₆ est le minterme de cette ligne.</p></div>
+</div>
+<div class="ex">
+<p><b>4.</b> Même question pour la sortie Y₂ d'un décodeur 2 vers 4 qui a une entrée de validation E.</p>
+<div class="xck" data-id="e4" data-target="E.A1.!A0" data-vars="E,A1,A0" data-name="Y2" data-show></div>
+</div>
+<div class="ex">
+<p><b>5.</b> On fabrique un décodeur 3 vers 8 avec deux décodeurs 2 vers 4 (le premier donne Y₀ à Y₃, le second Y₄ à Y₇), qui reçoivent tous les deux A₁A₀.</p>
+<div class="mq" data-a="1">
+<p class="mq-q">Que faut-il brancher sur leurs entrées de validation ?</p>
+<div class="mq-c"><button type="button" data-fb="Les deux décodeurs seraient actifs en même temps : deux sorties à 1.">E = 1 pour les deux</button><button type="button">E = <span class="ov">A₂</span> pour le premier, E = A₂ pour le second</button><button type="button" data-fb="A₀ est déjà utilisé à l'intérieur des deux décodeurs.">E = A₀ pour le premier, E = <span class="ov">A₀</span> pour le second</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Les nombres 0 à 3 ont A₂ = 0, les nombres 4 à 7 ont A₂ = 1 : A₂ choisit le décodeur, A₁A₀ choisit la sortie dans ce décodeur.</div>
+</div>
+</div>
+<div class="ex">
+<p><b>6.</b> Le multiplexeur fabrique à fonctions. a et b sont sur la sélection d'un MUX 4 vers 1 (k = 2a + b). Choisis ce qu'il faut mettre sur chaque entrée de données pour réaliser la fonction demandée.</p>
+<div class="lab" id="muxf"></div>
+</div>
+<div class="ex">
+<p><b>7.</b> Le décodeur fabrique à fonctions. Les entrées A, B, Cin d'un additionneur complet arrivent sur un décodeur 3 vers 8 (numéro = 4A + 2B + Cin). Clique sur les sorties à relier à la porte OU pour obtenir la sortie demandée.</p>
+<div class="lab" id="decor"></div>
+</div>
+
+<h3>9.2 Additionneurs</h3>
+<div class="ex">
+<p><b>8.</b> Écris Cout, la retenue sortante de l'additionneur complet, en fonction de A, B et Cin.</p>
+<div class="xck" data-id="e8" data-target="A.B + A.Cin + B.Cin" data-vars="A,B,Cin" data-name="Cout" data-show></div>
+</div>
+<div class="ex">
+<p><b>9.</b> Pose l'addition 4 bits <span class="bits">1011 + 0110</span>.</p>
+<div class="qa" data-fields="S (4 bits) =::0001;C =::1;V =::0" data-hint="Pose l'addition colonne par colonne, en écrivant les retenues au-dessus. V = c₄ ⊕ c₃."></div>
+<details class="sol"><summary>Voir la correction</summary><div>
+<p>Colonne 0 : 1 + 0 = 1, c₁ = 0. Colonne 1 : 1 + 1 + 0 = 10, on écrit 0, c₂ = 1. Colonne 2 : 0 + 1 + 1 = 10, on écrit 0, c₃ = 1. Colonne 3 : 1 + 0 + 1 = 10, on écrit 0, c₄ = 1.</p>
+<p>S = <span class="bits">0001</span>, C = 1, V = c₄ ⊕ c₃ = 1 ⊕ 1 = 0. En non signé, 11 + 6 = 17 ne tient pas sur 4 bits (C = 1). En signé, −5 + 6 = 1 est juste (V = 0).</p>
+</div></details>
+</div>
+<div class="ex">
+<p><b>10.</b> Pose l'addition 4 bits <span class="bits">0110 + 0011</span>, puis lis le résultat en complément à deux.</p>
+<div class="qa" data-fields="S (4 bits) =::1001;C =::0;V =::1;S lu en signé =::-7" data-hint="Lis S en complément à deux : le bit de poids fort vaut −8."></div>
+<details class="sol"><summary>Voir la correction</summary><div>
+<p>S = <span class="bits">1001</span>, C = 0, c₃ = 1, c₄ = 0, donc V = 1. En non signé, 6 + 3 = 9 est juste. En signé, <span class="bits">1001</span> = −8 + 1 = −7 : deux positifs donnent un négatif, c'est le débordement que V signale.</p>
+</div></details>
+</div>
+<div class="ex">
+<p><b>11.</b> On calcule <span class="bits">0100 − 0110</span> avec l'additionneur-soustracteur (M = 1).</p>
+<div class="qa" data-fields="B inversé (4 bits) =::1001;S (4 bits) =::1110;C =::0;V =::0" data-hint="Le circuit calcule A + B̄ + 1 : inverse chaque bit de B, puis additionne avec une retenue entrante de 1."></div>
+<details class="sol"><summary>Voir la correction</summary><div>
+<p><span class="ov">B</span> = <span class="bits">1001</span>. <span class="bits">0100 + 1001 + 1</span> = <span class="bits">1110</span>, sans retenue sortante : C = 0. En non signé, 4 &lt; 6, il y a eu un emprunt. En signé, <span class="bits">1110</span> = −2 = 4 − 6 : le résultat est juste, V = 0.</p>
+</div></details>
+</div>
+<div class="ex">
+<p><b>12.</b> Dans un additionneur à propagation de retenue de 32 bits, chaque étage donne sa retenue 1 ns après avoir reçu la retenue de droite.</p>
+<div class="qa" data-num data-tol="0.01" data-fields="pire temps pour la retenue finale (en ns) =::32;fréquence maximale (en MHz) =::31.25" data-hint="Dans le pire cas, la retenue traverse les 32 étages l'un après l'autre. Une fréquence est l'inverse d'une durée : 1 / (1 ns) = 1 GHz = 1000 MHz."></div>
+<details class="sol"><summary>Voir la correction</summary><div>
+<p>Pire cas : 32 × 1 ns = 32 ns. Si un calcul doit tenir dans un cycle d'horloge, la période doit faire au moins 32 ns, donc la fréquence vaut au plus 1 / 32 ns = 0,03125 GHz = 31,25 MHz. C'est très lent : c'est pour ça que les processeurs utilisent des additionneurs à anticipation de retenue.</p>
+</div></details>
+</div>
+
+<h3>9.3 L'UAL</h3>
+<div class="ex">
+<p><b>13.</b> L'UAL de la section 7 reçoit A = <span class="bits">0010</span>, B = <span class="bits">0011</span> et le code <span class="bits">001</span>.</p>
+<div class="qa" data-fields="R =::1111;Z =::0;N =::1;C =::0;V =::0" data-hint="Le code 001 est A − B. Calcule A + B̄ + 1, puis lis les indicateurs."></div>
+<details class="sol"><summary>Voir la correction</summary><div>
+<p>A − B = <span class="bits">0010 + 1100 + 1</span> = <span class="bits">1111</span>, sans retenue sortante. R = <span class="bits">1111</span>, Z = 0, N = 1, C = 0 (emprunt : 2 &lt; 3), V = 0 (2 − 3 = −1, qui tient en signé).</p>
+</div></details>
+</div>
+<div class="ex">
+<p><b>14.</b> Écris la condition « les nombres de 2 bits A = A1A0 et B = B1B0 sont égaux » : c'est le début d'un comparateur.</p>
+<div class="xck" data-id="e14" data-target="!(A1 ^ B1).!(A0 ^ B0)" data-vars="A1,A0,B1,B0" data-name="E" data-show></div>
+<div class="hints"><p>Deux nombres sont égaux quand chaque bit est égal à son voisin du même poids.</p><p>Quelle porte détecte que deux bits sont égaux ? Il en faut une par colonne, puis un ET.</p></div>
+</div>
+<div class="ex">
+<p><b>15.</b> Dans la fonction <code>ct_select</code> de la section 2.5, avec s = 0 :</p>
+<div class="mq" data-a="0">
+<p class="mq-q">Que valent <code>masque</code> et le résultat ?</p>
+<div class="mq-c"><button type="button">masque = 0x00000000, et la fonction renvoie a</button><button type="button" data-fb="-0 vaut 0 : aucun bit n'est à 1.">masque = 0xFFFFFFFF, et la fonction renvoie b</button><button type="button" data-fb="Calcule (0 &amp; b) | (~0 &amp; a).">masque = 0x00000000, et la fonction renvoie 0</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">(0 &amp; b) = 0 et (~0 &amp; a) = (0xFFFFFFFF &amp; a) = a. Le robinet de a est ouvert, celui de b est fermé.</div>
+</div>
+</div>
+</section>
+
+<!-- ============ 10 ============ -->
+<section id="p10">
+<h2><span class="num">10</span>Bilan</h2>
+<div class="box key">
+<p class="lbl">Pour l'évaluation, tu dois pouvoir, sans tes notes…</p>
+<ul>
+<li>dire ce qu'est un circuit combinatoire, et ce qu'est un bus ;</li>
+<li>écrire la table et l'équation d'un MUX 2 vers 1, et dire combien de bits de sélection a un MUX 2<sup>n</sup> vers 1 ;</li>
+<li>réaliser une fonction avec un multiplexeur (table de correspondance) ;</li>
+<li>écrire la table et les équations d'un décodeur, avec ou sans validation, et dire à quoi il sert ;</li>
+<li>écrire la table de l'additionneur complet, ses équations S = A ⊕ B ⊕ Cin et Cout = A·B + A·Cin + B·Cin, et le construire avec deux demi-additionneurs ;</li>
+<li>chaîner n additionneurs complets, et expliquer la propagation des retenues et son coût en temps ;</li>
+<li>calculer C et V après une addition ou une soustraction, et dire ce qu'ils signifient ;</li>
+<li>transformer un additionneur en additionneur-soustracteur avec des XOR et la retenue entrante ;</li>
+<li>expliquer le principe d'une UAL : toutes les opérations en parallèle, un multiplexeur, un code d'opération, des indicateurs Z, N, C, V.</li>
+</ul>
+</div>
+<p>La suite : la séance du 2 novembre ajoute la mémoire. Un registre, c'est des bascules et des multiplexeurs ; un compteur, c'est un registre et l'additionneur de cette page. C'est la page <a id="lien-seq" target="_blank" rel="noopener" href="https://claude.ai/artifact/6JqPFqH3sn9iztL3AjBvZ7">La logique séquentielle, depuis le tout début</a>.</p>
+</section>
+</main>
+
+<footer>Cours préparé à partir du plan de séances d'Architecture des ordinateurs de ta prof, de ton TP sur l'additionneur et de la documentation de Logisim-evolution, Paris 8, 2026-2027.</footer>
+<a class="top" href="#haut" aria-label="Revenir en haut">↑</a>
+
+<script>
+(function(){
+"use strict";
+/* ======================================================================
+   Cœur commun : questions, expressions booléennes, circuits, exercices
+   ====================================================================== */
+var $ = function(id){ return document.getElementById(id); };
+var each = function(list, fn){ Array.prototype.forEach.call(list, fn); };
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+var SETTINGS = {iec:false};
+var REDRAW = [];
+var SUBD = '₀₁₂₃₄₅₆₇₈₉';
+/* nom de variable : les chiffres finaux passent en indice (D0 -> D₀) */
+function vn(name){ var m = /^([A-Za-z]+?)(\d+)$/.exec(name); return m ? esc(m[1]) + '<sub>' + m[2] + '</sub>' : esc(name); }
+function vnS(name){ var m = /^([A-Za-z]+?)(\d+)$/.exec(name); return m ? esc(m[1]) + m[2].split('').map(function(d){ return SUBD.charAt(+d); }).join('') : esc(name); }
+function bitsOf(i, n){ var s = ''; for (var j = n - 1; j >= 0; j--) s += (i >> j) & 1; return s; }
+function sgn(v, n){ return v >= (1 << (n - 1)) ? v - (1 << n) : v; }
+function popcount(x){ var k = 0; while (x){ k += x & 1; x >>>= 1; } return k; }
+function f1(x){ return Math.round(x * 10) / 10; }
+function num(x){ return x < 0 ? '−' + (-x) : String(x); }
+function pn(x){ return x < 0 ? '(' + num(x) + ')' : num(x); }
+
+/* ---------- questions « Vérifie-toi » ---------- */
+function initMQ(scope){
+  each((scope || document).querySelectorAll('.mq'), function(mq){
+    if (mq._init) return; mq._init = true;
+    var a = +mq.getAttribute('data-a'), fb = mq.querySelector('.mq-fb'), ok = mq.querySelector('.mq-ok');
+    if (ok) ok.hidden = true;
+    each(mq.querySelectorAll('.mq-c button'), function(b, i){
+      b.addEventListener('click', function(){
+        if (i === a){ b.classList.add('good'); if (fb) fb.textContent = ''; if (ok) ok.hidden = false; }
+        else { b.classList.add('bad'); if (fb) fb.textContent = b.getAttribute('data-fb') || 'Pas tout à fait. Relis la section juste au-dessus, et réessaie.'; }
+      });
+    });
+  });
+}
+
+/* ======================================================================
+   Expressions booléennes : analyse
+   ====================================================================== */
+function PErr(msg, pos){ this.msg = msg; this.pos = pos; }
+var WORDS = [['xnor','FN'],['nand','FN'],['nor','FN'],['xor','XOR'],['and','AND'],['not','NOT'],['non','NOT'],['or','OR'],['et','AND'],['ou','OR']];
+var DEFAULT_VARS = ['a','b','c','d','w','x','y','z'];
+function tokenize(s, known){
+  known = known || DEFAULT_VARS;
+  var kl = known.slice().sort(function(p, q){ return q.length - p.length; });
+  var t = [], i = 0;
+  while (i < s.length){
+    var c = s.charAt(i);
+    if (/\s/.test(c)){ i++; continue; }
+    var low = s.slice(i).toLowerCase(), hit = null, w;
+    for (w = 0; w < WORDS.length; w++){
+      var word = WORDS[w][0];
+      if (low.indexOf(word) === 0 && !/[a-zà-ÿ0-9]/i.test(low.charAt(word.length))){ hit = WORDS[w]; break; }
+    }
+    if (hit){ t.push({t:hit[1], v:hit[0], p:i}); i += hit[0].length; continue; }
+    var vh = null;
+    for (w = 0; w < kl.length; w++){ if (low.indexOf(kl[w].toLowerCase()) === 0){ vh = kl[w]; break; } }
+    if (vh){ t.push({t:'VAR', v:vh, p:i}); i += vh.length; continue; }
+    if ('!~¬'.indexOf(c) >= 0){ t.push({t:'NOT', p:i}); i++; continue; }
+    if ("'’′".indexOf(c) >= 0){ t.push({t:'POST', p:i}); i++; continue; }
+    if ('.·*&∧×⋅'.indexOf(c) >= 0){ t.push({t:'AND', p:i}); i++; continue; }
+    if ('+|∨'.indexOf(c) >= 0){ t.push({t:'OR', p:i}); i++; continue; }
+    if ('^⊕'.indexOf(c) >= 0){ t.push({t:'XOR', p:i}); i++; continue; }
+    if (c === '(' || c === ')' || c === ','){ t.push({t:c, p:i}); i++; continue; }
+    if (c === '0' || c === '1'){ t.push({t:'CONST', v:+c, p:i}); i++; continue; }
+    if (/[a-zA-Z]/.test(c)) throw new PErr('« ' + c + ' » n\'est pas une entrée de ce circuit (entrées : ' + known.join(', ') + ')', i);
+    throw new PErr('symbole inconnu « ' + c + ' »', i);
+  }
+  return t;
+}
+function parseExpr(s, known){
+  var T = tokenize(s, known), k = 0;
+  if (!T.length) throw new PErr('l\'expression est vide', 0);
+  var at = function(x){ return k < T.length && T[k].t === x; };
+  var here = function(){ return k < T.length ? T[k].p : s.length; };
+  var startsUnary = function(){ return k < T.length && (T[k].t === 'VAR' || T[k].t === 'CONST' || T[k].t === '(' || T[k].t === 'NOT' || T[k].t === 'FN'); };
+  function chain(op, sub, test){
+    var first = sub(), args = [first];
+    while (test()){ if (at(op)) k++; args.push(sub()); }
+    return args.length === 1 ? first : {t:op.toLowerCase(), args:args};
+  }
+  function pOr(){ return chain('OR', pXor, function(){ return at('OR'); }); }
+  function pXor(){ return chain('XOR', pAnd, function(){ return at('XOR'); }); }
+  function pAnd(){ return chain('AND', pUnary, function(){ return at('AND') || startsUnary(); }); }
+  function pUnary(){ if (at('NOT')){ k++; return {t:'not', args:[pUnary()]}; } return pPost(); }
+  function pPost(){ var a = pAtom(); while (at('POST')){ k++; a = {t:'not', args:[a]}; } return a; }
+  function pAtom(){
+    var tk = T[k];
+    if (!tk) throw new PErr('l\'expression s\'arrête trop tôt', s.length);
+    if (tk.t === 'VAR'){ k++; return {t:'var', n:tk.v}; }
+    if (tk.t === 'CONST'){ k++; return {t:'const', v:tk.v}; }
+    if (tk.t === '('){ k++; var e = pOr(); if (!at(')')) throw new PErr('une parenthèse n\'est pas refermée', here()); k++; return e; }
+    if (tk.t === 'FN'){
+      k++;
+      if (!at('(')) throw new PErr(tk.v + ' s\'écrit comme une fonction : ' + tk.v + '(a, b)', here());
+      k++; var args = [pOr()];
+      while (at(',')){ k++; args.push(pOr()); }
+      if (!at(')')) throw new PErr('il manque « ) » après les arguments de ' + tk.v, here());
+      k++;
+      if (args.length < 2 && tk.v !== 'nand' && tk.v !== 'nor') throw new PErr(tk.v + ' demande au moins deux arguments', tk.p);
+      return {t:tk.v, args:args};
+    }
+    throw new PErr('j\'attendais une entrée, 0, 1 ou « ( »', tk.p);
+  }
+  var root = pOr();
+  if (k < T.length) throw new PErr('symbole en trop', T[k].p);
+  return root;
+}
+function parseProgram(src, known){
+  var parts = src.split(/[;\n]/).map(function(x){ return x.trim(); }).filter(function(x){ return x; });
+  if (!parts.length) throw new PErr('écris une expression', 0);
+  return parts.map(function(p, i){
+    var m = p.match(/^([A-Za-z][A-Za-z0-9]*)\s*=\s*(.*)$/);
+    var name = m ? m[1] : (parts.length > 1 ? 'S' + (i + 1) : 'S');
+    var e;
+    try { e = parseExpr(m ? m[2] : p, known); }
+    catch (err){ if (err instanceof PErr) err.msg = (parts.length > 1 ? 'sortie ' + name + ' : ' : '') + err.msg; throw err; }
+    return {name:name, ast:e};
+  });
+}
+function isLeaf(n){ return n.t === 'var' || n.t === 'const'; }
+function evalN(n, env){
+  switch (n.t){
+    case 'var': return env[n.n] ? 1 : 0;
+    case 'const': return n.v;
+    case 'not': return evalN(n.args[0], env) ? 0 : 1;
+  }
+  var v = n.args.map(function(x){ return evalN(x, env); });
+  var all = v.every(function(x){ return x; }), any = v.some(function(x){ return x; });
+  var odd = v.reduce(function(s, x){ return s ^ x; }, 0);
+  switch (n.t){
+    case 'and': return all ? 1 : 0;
+    case 'or': return any ? 1 : 0;
+    case 'xor': return odd;
+    case 'nand': return all ? 0 : 1;
+    case 'nor': return any ? 0 : 1;
+    case 'xnor': return odd ? 0 : 1;
+  }
+}
+function varsOf(list, order){
+  var acc = [];
+  (function walk(n){ if (n.t === 'var'){ if (acc.indexOf(n.n) < 0) acc.push(n.n); } else if (n.args) n.args.forEach(walk); })({args:list.map(function(o){ return o.ast; })});
+  if (order) return acc.sort(function(p, q){ var i = order.indexOf(p), j = order.indexOf(q); return (i < 0 ? 99 : i) - (j < 0 ? 99 : j); });
+  return acc.sort();
+}
+var PREC = {or:1, xor:2, and:3};
+function ovl(s, svg){ return svg ? '<tspan style="text-decoration:overline">' + s + '</tspan>' : '<span class="ov">' + s + '</span>'; }
+function disp(n, parent, svg){
+  if (n.t === 'var') return svg ? vnS(n.n) : vn(n.n);
+  if (n.t === 'const') return String(n.v);
+  if (n.t === 'not') return ovl(disp(n.args[0], null, svg), svg);
+  if (n.t === 'nand' || n.t === 'nor' || n.t === 'xnor'){
+    var sym = n.t === 'nand' ? '·' : (n.t === 'nor' ? ' + ' : ' ⊕ ');
+    return ovl(n.args.map(function(x){ return disp(x, n.t === 'nand' ? 'and' : (n.t === 'nor' ? 'or' : 'xor'), svg); }).join(sym), svg);
+  }
+  var s = n.args.map(function(x){ return disp(x, n.t, svg); }).join(n.t === 'and' ? '·' : (n.t === 'or' ? ' + ' : ' ⊕ '));
+  return (parent && PREC[parent] && PREC[n.t] < PREC[parent]) || (parent && parent !== n.t && PREC[parent] === PREC[n.t]) ? '(' + s + ')' : s;
+}
+function key(n){ return n.t === 'var' ? n.n : n.t === 'const' ? String(n.v) : n.t + '(' + n.args.map(key).join(',') + ')'; }
+function gatesOf(n, acc, seen){
+  if (isLeaf(n)) return acc;
+  n.args.forEach(function(x){ gatesOf(x, acc, seen); });
+  var k = key(n);
+  if (!seen[k]){ seen[k] = 1; acc.push(n); }
+  return acc;
+}
+
+/* ======================================================================
+   Dessin des portes et des circuits
+   ====================================================================== */
+var ROW = 30, PIN = 20, COLW = 104, GW = 46, BUB = 8;
+var INVERT = {not:1, nand:1, nor:1, xnor:1};
+var IECL = {not:'1', and:'&', or:'≥1', xor:'=1', nand:'&', nor:'≥1', xnor:'=1'};
+function bodyH(n){ var k = n.args.length; return n.t === 'not' ? 26 : Math.max(36, (k - 1) * PIN + 20); }
+function backX(n, gx, py, top, h){
+  if (SETTINGS.iec || n.t === 'not' || n.t === 'and' || n.t === 'nand') return gx;
+  var t = (py - top) / h, Wo = GW - (INVERT[n.t] ? BUB : 0) - ((n.t === 'xor' || n.t === 'xnor') ? 7 : 0);
+  return gx + 0.5 * Wo * t * (1 - t);
+}
+function shape(n, gx, top, h){
+  var b = INVERT[n.t] ? BUB : 0, W = GW, s = '', y2 = top + h, cy = top + h / 2;
+  if (SETTINGS.iec){
+    var w = 38;
+    s += '<rect class="gate" x="' + gx + '" y="' + top + '" width="' + w + '" height="' + h + '" rx="2"/>';
+    s += '<text class="iec" x="' + (gx + w / 2) + '" y="' + (top + 15) + '" text-anchor="middle">' + IECL[n.t] + '</text>';
+    if (b) s += '<circle class="gate" cx="' + (gx + w + 4) + '" cy="' + cy + '" r="4"/>';
+    return {s:s, out:gx + w + (b ? 8 : 0)};
+  }
+  if (n.t === 'not'){
+    s += '<path class="gate" d="M' + gx + ',' + top + ' L' + (gx + 30) + ',' + cy + ' L' + gx + ',' + y2 + ' Z"/>';
+    s += '<circle class="gate" cx="' + (gx + 34) + '" cy="' + cy + '" r="4"/>';
+    return {s:s, out:gx + 38};
+  }
+  var Wb = W - b;
+  if (n.t === 'and' || n.t === 'nand'){
+    var r = Math.min(h / 2, Wb * 0.55), flat = Wb - r;
+    s += '<path class="gate" d="M' + gx + ',' + top + ' H' + f1(gx + flat) + ' A' + f1(r) + ',' + f1(h / 2) + ' 0 0 1 ' + f1(gx + flat) + ',' + y2 + ' H' + gx + ' Z"/>';
+  } else {
+    var off = (n.t === 'xor' || n.t === 'xnor') ? 7 : 0, x0 = gx + off, Wo = Wb - off;
+    s += '<path class="gate" d="M' + x0 + ',' + top + ' Q' + f1(x0 + 0.25 * Wo) + ',' + cy + ' ' + x0 + ',' + y2 + ' Q' + f1(x0 + 0.62 * Wo) + ',' + y2 + ' ' + f1(x0 + Wo) + ',' + cy + ' Q' + f1(x0 + 0.62 * Wo) + ',' + top + ' ' + x0 + ',' + top + ' Z"/>';
+    if (off) s += '<path class="gate-l" d="M' + gx + ',' + top + ' Q' + f1(gx + 0.25 * Wo) + ',' + cy + ' ' + gx + ',' + y2 + '"/>';
+  }
+  if (b) s += '<circle class="gate" cx="' + (gx + Wb + 4) + '" cy="' + cy + '" r="4"/>';
+  return {s:s, out:gx + W};
+}
+/* une porte posée à la main : type, abscisse, ordonnée du centre, nombre d'entrées */
+function gateAt(t, gx, cy, k){
+  var n = {t:t, args:[]}, i;
+  for (i = 0; i < (t === 'not' ? 1 : (k || 2)); i++) n.args.push({});
+  var h = bodyH(n), top = cy - h / 2, sh = shape(n, gx, top, h), ins = [];
+  for (i = 0; i < n.args.length; i++){
+    var py = n.args.length === 1 ? cy : cy + (i - (n.args.length - 1) / 2) * PIN;
+    ins.push({x:backX(n, gx, py, top, h), y:py});
+  }
+  return {s:sh.s, out:sh.out, y:cy, ins:ins};
+}
+function wireCls(v){ return v === null || v === undefined ? 'w wn' : (v ? 'w w1' : 'w w0'); }
+function wp(d, v){ return '<path class="' + wireCls(v) + '" d="' + d + '"/>'; }
+function jdot(x, y, v){ return '<circle class="jn ' + (v ? 'on' : 'off') + '" cx="' + x + '" cy="' + y + '" r="3.6"/>'; }
+/* broche d'entrée cliquable (carré) et broche de sortie (rond) */
+function ipin(id, x, y, v, label, lpos){
+  var s = '<g class="ipin" data-id="' + id + '" tabindex="0" role="button" aria-label="entrée ' + esc(label.replace(/<[^>]*>/g, '')) + ', vaut ' + v + '"><rect class="ibox ' + (v ? 'on' : 'off') + '" x="' + (x - 12) + '" y="' + (y - 12) + '" width="24" height="24" rx="3"/><text class="pv" x="' + x + '" y="' + (y + 5) + '" text-anchor="middle">' + v + '</text></g>';
+  if (label){
+    var p = lpos || 'left';
+    if (p === 'left') s += '<text class="pn" x="' + (x - 18) + '" y="' + (y + 5) + '" text-anchor="end">' + label + '</text>';
+    else if (p === 'top') s += '<text class="pn" x="' + x + '" y="' + (y - 18) + '" text-anchor="middle">' + label + '</text>';
+    else if (p === 'bottom') s += '<text class="pn" x="' + x + '" y="' + (y + 31) + '" text-anchor="middle">' + label + '</text>';
+  }
+  return s;
+}
+function opin(x, y, v, label, lpos){
+  var s = '<circle class="opin ' + (v ? 'on' : 'off') + '" cx="' + x + '" cy="' + y + '" r="12"/><text class="pv" x="' + x + '" y="' + (y + 5) + '" text-anchor="middle">' + v + '</text>';
+  if (label){
+    var p = lpos || 'right';
+    if (p === 'right') s += '<text class="pn" x="' + (x + 18) + '" y="' + (y + 5) + '">' + label + '</text>';
+    else if (p === 'bottom') s += '<text class="pn" x="' + x + '" y="' + (y + 31) + '" text-anchor="middle">' + label + '</text>';
+    else if (p === 'top') s += '<text class="pn" x="' + x + '" y="' + (y - 18) + '" text-anchor="middle">' + label + '</text>';
+  }
+  return s;
+}
+/* relie les broches cliquables d'un SVG à une fonction */
+function bindPins(root, fn){
+  each(root.querySelectorAll('.ipin'), function(g){
+    var go = function(){ var id = g.getAttribute('data-id'); fn(id); var again = root.querySelector('.ipin[data-id="' + id + '"]'); if (again) again.focus({preventScroll:true}); };
+    g.addEventListener('click', go);
+    g.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); go(); } });
+  });
+}
+
+function draw(outputs, env, opt){
+  opt = opt || {};
+  var vars = varsOf(outputs, opt.order), nv = vars.length;
+  var railX = {};
+  vars.forEach(function(v, j){ railX[v] = 24 + j * 34; });
+  var x0 = 24 + nv * 34 + 8;
+  function height(n){ return isLeaf(n) ? 0 : 1 + Math.max.apply(null, n.args.map(height)); }
+  var H = 0; outputs.forEach(function(o){ H = Math.max(H, height(o.ast)); });
+  var gateX = function(col){ return x0 + (col - 1) * COLW + 46; };
+  var xOut = x0 + H * COLW + 46;
+  var slot = 0, nodes = [];
+  function place(n){
+    if (isLeaf(n)){ n._y = slot * ROW; slot++; return; }
+    n.args.forEach(place);
+    var ys = n.args.map(function(c){ return c._y; });
+    n._y = ys.reduce(function(a, b){ return a + b; }, 0) / ys.length;
+    n._h = height(n);
+    nodes.push(n);
+  }
+  outputs.forEach(function(o, oi){ if (oi) slot += 0.6; place(o.ast); });
+  var maxY = (slot - 1) * ROW;
+  var nameW = Math.max.apply(null, outputs.map(function(o){ return o.name.length; })) * 10 + 30;
+  var svgW = xOut + 40 + nameW, top = -64, svgH = maxY + 30 - top;
+  var parts = [], junctions = [], railBottom = {};
+  vars.forEach(function(v){ railBottom[v] = -26; });
+  var labels = [];
+  function srcOf(c){
+    if (c.t === 'var'){ junctions.push({x:railX[c.n], y:c._y, v:env[c.n] ? 1 : 0}); railBottom[c.n] = Math.max(railBottom[c.n], c._y); return {x:railX[c.n], y:c._y}; }
+    if (c.t === 'const'){ parts.push('<text class="cst" x="' + (x0 - 6) + '" y="' + (c._y + 4) + '" text-anchor="end">' + c.v + '</text>'); return {x:x0 - 2, y:c._y}; }
+    return {x:c._out, y:c._y};
+  }
+  nodes.sort(function(a, b){ return a._h - b._h; });
+  var gateSvg = [];
+  nodes.forEach(function(n){
+    var gx = gateX(n._h), h = bodyH(n), topY = n._y - h / 2, k = n.args.length;
+    var sh = shape(n, gx, topY, h);
+    n._out = sh.out;
+    gateSvg.push(sh.s);
+    n.args.forEach(function(c, j){
+      var py = k === 1 ? n._y : n._y + (j - (k - 1) / 2) * PIN;
+      var src = srcOf(c), cv = evalN(c, env);
+      var down = src.y < py;
+      var bend = gx - 12 - 8 * (down ? (k - 1 - j) : j);
+      var px = backX(n, gx, py, topY, h), d;
+      if (Math.abs(src.y - py) < 0.5) d = 'M' + f1(src.x) + ',' + f1(src.y) + ' H' + f1(px);
+      else d = 'M' + f1(src.x) + ',' + f1(src.y) + ' H' + f1(bend) + ' V' + f1(py) + ' H' + f1(px);
+      parts.push(wp(d, cv));
+    });
+    if (opt.labels) labels.push('<text class="wl" x="' + f1(n._out + 4) + '" y="' + f1(n._y - 6) + '">' + disp(n, null, true) + '</text>');
+  });
+  outputs.forEach(function(o){
+    var n = o.ast, src = srcOf(n), v = evalN(n, env);
+    parts.push(wp('M' + f1(src.x) + ',' + f1(src.y) + ' H' + (xOut + 10), v));
+    parts.push(opin(xOut + 22, f1(n._y), v, vnS(o.name)));
+  });
+  var rails = [];
+  vars.forEach(function(v){
+    var x = railX[v], val = env[v] ? 1 : 0;
+    rails.push(wp('M' + x + ',-26 V' + f1(railBottom[v]), val));
+    rails.push('<g class="ipin" data-v="' + esc(v) + '" tabindex="0" role="button" aria-label="entrée ' + esc(v) + ', vaut ' + val + '"><rect class="ibox ' + (val ? 'on' : 'off') + '" x="' + (x - 12) + '" y="-50" width="24" height="24" rx="3"/><text class="pv" x="' + x + '" y="-33" text-anchor="middle">' + val + '</text></g>');
+    rails.push('<text class="pn" x="' + x + '" y="-56" text-anchor="middle">' + vnS(v) + '</text>');
+  });
+  var jn = junctions.map(function(j){ return jdot(j.x, f1(j.y), j.v); });
+  return '<svg viewBox="0 ' + top + ' ' + svgW + ' ' + svgH + '" width="' + svgW + '" height="' + svgH + '" style="max-width:100%;height:auto;min-width:' + Math.min(svgW, 300) + 'px" role="img" aria-label="Circuit logique">'
+    + rails.join('') + parts.join('') + jn.join('') + gateSvg.join('') + labels.join('') + '</svg>';
+}
+
+/* ---------- table de vérité ---------- */
+function tableHTML(outputs, env, opt){
+  opt = opt || {};
+  var vars = varsOf(outputs, opt.order), cols = [], seen = {};
+  if (!opt.noSub) outputs.forEach(function(o){ gatesOf(o.ast, cols, seen); });
+  var outKeys = outputs.map(function(o){ return key(o.ast); });
+  cols = cols.filter(function(c){ return outKeys.indexOf(key(c)) < 0 && c.t !== 'not'; });
+  var h = '<div class="tw"><table class="c tight tt"><tr>';
+  vars.forEach(function(v){ h += '<th>' + vn(v) + '</th>'; });
+  cols.forEach(function(c){ h += '<th class="sub">' + disp(c, null) + '</th>'; });
+  outputs.forEach(function(o){ h += '<th class="outc">' + vn(o.name) + (isLeaf(o.ast) || opt.hideExpr ? '' : ' = ' + disp(o.ast, null)) + '</th>'; });
+  h += '</tr>';
+  var n = Math.pow(2, vars.length);
+  for (var r = 0; r < n; r++){
+    var e = {}, cur = true;
+    vars.forEach(function(v, j){ e[v] = (r >> (vars.length - 1 - j)) & 1; if (env && (env[v] ? 1 : 0) !== e[v]) cur = false; });
+    h += '<tr' + (env && cur ? ' class="hl"' : '') + '>';
+    vars.forEach(function(v){ h += '<td>' + e[v] + '</td>'; });
+    cols.forEach(function(c){ var x = evalN(c, e); h += '<td class="' + (x ? 'one' : 'zero') + '">' + x + '</td>'; });
+    outputs.forEach(function(o){ var x = evalN(o.ast, e); h += '<td class="outc ' + (x ? 'one' : 'zero') + '">' + x + '</td>'; });
+    h += '</tr>';
+  }
+  return h + '</table></div>';
+}
+function sameTable(o1, o2, order){
+  var vars = varsOf([o1, o2], order), n = Math.pow(2, vars.length);
+  for (var r = 0; r < n; r++){
+    var e = {};
+    vars.forEach(function(v, j){ e[v] = (r >> (vars.length - 1 - j)) & 1; });
+    if (evalN(o1.ast, e) !== evalN(o2.ast, e)) return e;
+  }
+  return null;
+}
+function countGates(list){ var seen = {}, acc = []; list.forEach(function(o){ gatesOf(o.ast, acc, seen); }); return acc.length; }
+function tooBig(outputs){
+  var g = 0, d = 0;
+  function walk(n, dep){ if (isLeaf(n)) return; g++; d = Math.max(d, dep); n.args.forEach(function(x){ walk(x, dep + 1); }); }
+  outputs.forEach(function(o){ walk(o.ast, 1); });
+  return g > 18 || d > 7;
+}
+
+/* ---------- un circuit vivant ---------- */
+function Circuit(root, outputs, opt){
+  opt = opt || {};
+  var env = {}, vars = varsOf(outputs, opt.order);
+  (opt.init || '').split('').forEach(function(ch, i){ if (vars[i]) env[vars[i]] = ch === '1' ? 1 : 0; });
+  vars.forEach(function(v){ if (env[v] === undefined) env[v] = 0; });
+  function render(){
+    var h = '';
+    if (tooBig(outputs)) h += '<div class="msg meh">Circuit trop grand pour le dessin : la table de vérité est quand même calculée.</div>';
+    else h += '<div class="circ-fig">' + draw(outputs, env, {order:opt.order}) + '</div>';
+    if (opt.verdict){
+      var diff = sameTable(outputs[0], outputs[1], opt.order);
+      h += diff ? '<div class="msg ko"><b>Pas équivalentes :</b> pour ' + Object.keys(diff).map(function(v){ return vn(v) + ' = ' + diff[v]; }).join(', ') + ', ' + vn(outputs[0].name) + ' et ' + vn(outputs[1].name) + ' diffèrent.</div>'
+                : '<div class="msg ok"><b>Équivalentes :</b> les deux sorties ont la même colonne dans la table.</div>';
+    }
+    if (!opt.noTable) h += tableHTML(outputs, env, {hideExpr:opt.hideExpr, noSub:opt.noSub, order:opt.order});
+    root.innerHTML = h;
+    each(root.querySelectorAll('.ipin'), function(g){
+      var tog = function(){ var v = g.getAttribute('data-v'); env[v] = env[v] ? 0 : 1; render(); var again = root.querySelector('.ipin[data-v="' + v + '"]'); if (again) again.focus({preventScroll:true}); };
+      g.addEventListener('click', tog);
+      g.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); tog(); } });
+    });
+  }
+  render();
+  REDRAW.push(render);
+  return {render:render, env:env};
+}
+function listVars(s){ return s ? s.split(',').map(function(x){ return x.trim(); }).filter(function(x){ return x; }) : null; }
+function initCirc(scope){
+  each((scope || document).querySelectorAll('.circ[data-expr]'), function(el){
+    if (el._init) return; el._init = true;
+    var known = listVars(el.getAttribute('data-vars')), outs;
+    try { outs = parseProgram(el.getAttribute('data-expr'), known); } catch (e){ el.textContent = 'Erreur : ' + (e.msg || e); return; }
+    Circuit(el, outs, {order:known, init:el.getAttribute('data-init') || '', noTable:el.hasAttribute('data-notable'), hideExpr:el.hasAttribute('data-hide'), noSub:el.hasAttribute('data-nosub') || el.hasAttribute('data-hide'), verdict:el.hasAttribute('data-verdict')});
+  });
+}
+
+/* ---------- choix des symboles ---------- */
+function initSym(){
+  each(document.querySelectorAll('.symtog'), function(box){
+    box.innerHTML = '<span class="note" style="margin:0">Symboles :</span><span class="seg" role="group" aria-label="Famille de symboles"><button type="button" data-s="us" aria-pressed="true">américains (Logisim)</button><button type="button" data-s="iec" aria-pressed="false">européens (CEI)</button></span>';
+  });
+  each(document.querySelectorAll('.symtog button'), function(b){
+    b.addEventListener('click', function(){
+      SETTINGS.iec = b.getAttribute('data-s') === 'iec';
+      each(document.querySelectorAll('.symtog button'), function(x){ x.setAttribute('aria-pressed', (x.getAttribute('data-s') === 'iec') === SETTINGS.iec ? 'true' : 'false'); });
+      REDRAW.forEach(function(f){ f(); });
+    });
+  });
+}
+
+/* ---------- exercices : expression à écrire ---------- */
+function initXck(){
+  each(document.querySelectorAll('.xck'), function(box){
+    var known = listVars(box.getAttribute('data-vars'));
+    var target = {name:'S', ast:parseExpr(box.getAttribute('data-target'), known)};
+    var id = box.getAttribute('data-id'), name = box.getAttribute('data-name') || 'S';
+    box.insertAdjacentHTML('beforeend', '<div class="row"><label class="fld" style="flex:1 1 240px">ta réponse : ' + vn(name) + ' =<input id="' + id + '" type="text" autocomplete="off" spellcheck="false"></label><button type="button" class="btn ghost">Vérifier</button></div><div class="xr" aria-live="polite"></div>');
+    var inp = $(id), r = box.querySelector('.xr');
+    function check(){
+      var mine;
+      try { mine = parseExpr(inp.value, known); }
+      catch (e){ if (!(e instanceof PErr)) throw e; r.innerHTML = '<div class="msg ko">Je n\'ai pas compris : ' + esc(e.msg) + '.</div>'; return; }
+      var mo = {name:'toi', ast:mine};
+      var diff = sameTable(target, mo, known);
+      if (diff){
+        var vs = Object.keys(diff);
+        r.innerHTML = '<div class="msg ko"><b>Pas encore.</b> Pour ' + vs.map(function(v){ return vn(v) + ' = ' + diff[v]; }).join(', ') + ', ton expression donne ' + evalN(mine, diff) + ' alors qu\'il faut ' + evalN(target.ast, diff) + '.</div>';
+        return;
+      }
+      r.innerHTML = '<div class="msg ok"><b>Juste :</b> ton expression a exactement la même table de vérité. ' + (box.hasAttribute('data-show') ? 'Une réponse possible : ' + vn(name) + ' = ' + disp(target.ast, null) + '.' : '') + '</div>';
+    }
+    box.querySelector('button').addEventListener('click', check);
+    inp.addEventListener('keydown', function(e){ if (e.key === 'Enter'){ e.preventDefault(); check(); } });
+  });
+}
+
+/* ---------- exercices : réponse courte (nombres, bits) ---------- */
+function normA(s){ return String(s).toLowerCase().replace(/[\s  ]+/g, '').replace(/[−–]/g, '-').replace(/,/g, '.'); }
+function initQA(){
+  each(document.querySelectorAll('.qa'), function(box, bi){
+    var fields = [];
+    if (box.getAttribute('data-fields')){
+      box.getAttribute('data-fields').split(';').forEach(function(p){ var i = p.indexOf('::'); fields.push({lab:p.slice(0, i).trim(), ans:p.slice(i + 2).split('|')}); });
+    } else fields.push({lab:box.getAttribute('data-label') || 'ta réponse', ans:(box.getAttribute('data-ans') || '').split('|')});
+    var num = box.hasAttribute('data-num'), tol = +(box.getAttribute('data-tol') || 1e-9);
+    var h = '<div class="qa-f">';
+    fields.forEach(function(f, i){ h += '<label class="fld" id="qa' + bi + '_' + i + 'l">' + f.lab + '<input id="qa' + bi + '_' + i + '" type="text" inputmode="' + (num ? 'decimal' : 'text') + '" autocomplete="off" spellcheck="false"></label>'; });
+    h += '<button type="button" class="btn ghost">Vérifier</button></div><div class="xr" aria-live="polite"></div>';
+    box.insertAdjacentHTML('beforeend', h);
+    var r = box.querySelector('.xr');
+    function good(f, v){
+      var x = normA(v);
+      if (!x) return false;
+      return f.ans.some(function(a){
+        if (num){ var p = parseFloat(x.replace(/[^0-9.\-e]/g, '')), q = parseFloat(a); return isFinite(p) && Math.abs(p - q) <= tol * Math.max(1, Math.abs(q)); }
+        return normA(a) === x;
+      });
+    }
+    function check(){
+      var bad = [], empty = false;
+      fields.forEach(function(f, i){
+        var inp = $('qa' + bi + '_' + i), lab = $('qa' + bi + '_' + i + 'l');
+        if (!normA(inp.value)) empty = true;
+        var ok = good(f, inp.value);
+        lab.classList.toggle('ok', ok); lab.classList.toggle('ko', !ok);
+        if (!ok) bad.push(f.lab.replace(/<[^>]*>/g, '').replace(/\s*=\s*$/, ''));
+      });
+      if (!bad.length) r.innerHTML = '<div class="msg ok"><b>Juste.</b> ' + (box.getAttribute('data-ok') || '') + '</div>';
+      else r.innerHTML = '<div class="msg ko"><b>Pas encore' + (fields.length > 1 ? ' pour : ' + bad.join(', ') : '') + '.</b> ' + (empty ? 'Remplis chaque case. ' : '') + (box.getAttribute('data-hint') || 'Reprends le calcul pas à pas.') + '</div>';
+    }
+    box.querySelector('button').addEventListener('click', check);
+    each(box.querySelectorAll('input'), function(inp){ inp.addEventListener('keydown', function(e){ if (e.key === 'Enter'){ e.preventDefault(); check(); } }); });
+  });
+}
+
+/* ---------- indices progressifs ---------- */
+function initHints(){
+  each(document.querySelectorAll('.hints'), function(hs){
+    var ps = hs.querySelectorAll('p'), n = 0;
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'btn ghost';
+    function lab(){ b.textContent = n < ps.length ? 'Indice ' + (n + 1) + ' sur ' + ps.length : 'Tous les indices sont affichés'; b.disabled = n >= ps.length; }
+    b.addEventListener('click', function(){ if (n < ps.length){ ps[n].classList.add('shown'); n++; lab(); } });
+    lab();
+    hs.appendChild(b);
+  });
+}
+
+/* ---------- boutons de bits ---------- */
+/* groups : [{label, names:['A3',...], get(i), set(i)}] ; crée des boutons .sbit */
+function bitButtons(container, groups, onChange){
+  container.innerHTML = '<div class="bitrow">' + groups.map(function(g, gi){
+    return '<div class="bitgrp"><span class="gl">' + g.label + '</span><span class="gb">' + g.names.map(function(nm, i){
+      return '<button type="button" class="sbit" data-g="' + gi + '" data-i="' + i + '" aria-label="' + esc(nm) + '"><span class="sn">' + vn(nm) + '</span><span class="sb"></span></button>';
+    }).join('') + '</span></div>';
+  }).join('') + '</div>';
+  function refresh(){
+    each(container.querySelectorAll('.sbit'), function(b){
+      var g = groups[+b.getAttribute('data-g')], v = g.get(+b.getAttribute('data-i'));
+      b.querySelector('.sb').textContent = v;
+      b.setAttribute('aria-pressed', v ? 'true' : 'false');
+      if (g.disabled) b.disabled = !!g.disabled();
+    });
+  }
+  each(container.querySelectorAll('.sbit'), function(b){
+    b.addEventListener('click', function(){ var g = groups[+b.getAttribute('data-g')], i = +b.getAttribute('data-i'); g.set(i, g.get(i) ? 0 : 1); refresh(); if (onChange) onChange(); });
+  });
+  refresh();
+  return refresh;
+}
+function segButtons(items, cur, label){
+  return '<span class="seg" role="group" aria-label="' + esc(label) + '">' + items.map(function(it){ return '<button type="button" data-v="' + esc(it[0]) + '" aria-pressed="' + (it[0] === cur) + '">' + it[1] + '</button>'; }).join('') + '</span>';
+}
+function bindSeg(scope, fn){
+  each(scope.querySelectorAll('.seg button'), function(b){
+    b.addEventListener('click', function(){
+      each(b.parentNode.querySelectorAll('button'), function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      fn(b.getAttribute('data-v'), b);
+    });
+  });
+}
+
+/* ---------- petits outils SVG ---------- */
+function svgOpen(W, H, label, minw){ return '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" style="max-width:100%;height:auto;min-width:' + (minw || Math.min(W, 320)) + 'px" role="img" aria-label="' + esc(label) + '">'; }
+function trap(x1, y1a, y1b, x2, y2a, y2b){ return '<path class="gate" d="M' + x1 + ',' + y1a + ' L' + x2 + ',' + y2a + ' L' + x2 + ',' + y2b + ' L' + x1 + ',' + y1b + ' Z"/>'; }
+/* ordonnée du bord haut ou bas d'un trapèze en x */
+function edgeY(x, x1, ya, x2, yb){ return ya + (yb - ya) * (x - x1) / (x2 - x1); }
+function txt(x, y, s, cls, anchor){ return '<text class="' + (cls || 'bs') + '" x="' + x + '" y="' + y + '"' + (anchor ? ' text-anchor="' + anchor + '"' : '') + '>' + s + '</text>'; }
+
+function initGeneric(){ initMQ(); initCirc(); initSym(); initXck(); initQA(); initHints(); }
+
+/* ======================================================================
+   Page 1 : composants combinatoires
+   ====================================================================== */
+
+/* ---------------- le MUX 4 vers 1 ---------------- */
+(function(){
+  var root = $('mux4'); if (!root) return;
+  var D = [1, 0, 1, 1], s1 = 1, s0 = 0, view = 'bloc';
+  root.innerHTML = '<p class="lbl">Le multiplexeur 4 vers 1</p><div class="row">' + segButtons([['bloc', 'le symbole'], ['arbre', 'l\'intérieur : trois MUX 2 vers 1']], view, 'Vue') + '</div><div class="duo"><div class="fig m4-fig"></div><div class="m4-info"></div></div>';
+  var fig = root.querySelector('.m4-fig'), info = root.querySelector('.m4-info');
+  function toggle(id){
+    if (id.charAt(0) === 'D') D[+id.slice(1)] ^= 1;
+    else if (id === 's1') s1 ^= 1; else if (id === 's0') s0 ^= 1;
+    render();
+  }
+  function block(){
+    var k = 2 * s1 + s0, y = [60, 105, 150, 195], s = svgOpen(420, 340, 'Multiplexeur 4 vers 1 : quatre entrées de données, deux bits de sélection, une sortie');
+    for (var i = 0; i < 4; i++){
+      s += wp('M52,' + y[i] + ' H160', D[i]);
+      s += ipin('D' + i, 40, y[i], D[i], vnS('D' + i));
+    }
+    s += trap(160, 30, 270, 280, 75, 225);
+    for (i = 0; i < 4; i++){
+      s += txt(168, y[i] + 4, String(i), 'bs');
+      if (i !== k) s += '<path d="M176,' + y[i] + ' L196,' + y[i] + '" style="stroke:var(--line);stroke-width:2"/>';
+    }
+    s += wp('M176,' + y[k] + ' L280,150', D[k]);
+    s += txt(232, 214, 'MUX', 'bt', 'middle');
+    s += wp('M280,150 H350', D[k]) + opin(362, 150, D[k], 'Y');
+    var xs1 = 195, xs0 = 245;
+    s += wp('M' + xs1 + ',288 V' + f1(edgeY(xs1, 160, 270, 280, 225)), s1) + ipin('s1', xs1, 300, s1, vnS('s1'), 'bottom');
+    s += wp('M' + xs0 + ',288 V' + f1(edgeY(xs0, 160, 270, 280, 225)), s0) + ipin('s0', xs0, 300, s0, vnS('s0'), 'bottom');
+    return s + '</svg>';
+  }
+  function tree(){
+    var u = s0 ? D[1] : D[0], v = s0 ? D[3] : D[2], Y = s1 ? v : u, s = svgOpen(460, 340, 'Un multiplexeur 4 vers 1 construit avec trois multiplexeurs 2 vers 1');
+    var yD = [50, 100, 190, 240];
+    for (var i = 0; i < 4; i++){ s += wp('M52,' + yD[i] + ' H150', D[i]) + ipin('D' + i, 40, yD[i], D[i], vnS('D' + i)); }
+    /* deux MUX du premier niveau, puis le MUX final */
+    s += trap(150, 30, 130, 200, 45, 115) + txt(156, 54, '0') + txt(156, 104, '1');
+    s += trap(150, 170, 270, 200, 185, 255) + txt(156, 194, '0') + txt(156, 244, '1');
+    s += '<path d="M158,' + (s0 ? 100 : 50) + ' L200,80" class="' + wireCls(u) + '"/>';
+    s += '<path d="M158,' + (s0 ? 240 : 190) + ' L200,220" class="' + wireCls(v) + '"/>';
+    s += wp('M200,80 H250 V125 H300', u) + wp('M200,220 H262 V175 H300', v);
+    s += '<text class="tag" x="226" y="72">u</text><text class="tag" x="226" y="212">v</text>';
+    s += trap(300, 100, 200, 350, 115, 185) + txt(306, 129, '0') + txt(306, 179, '1');
+    s += '<path d="M308,' + (s1 ? 175 : 125) + ' L350,150" class="' + wireCls(Y) + '"/>';
+    s += wp('M350,150 H398', Y) + opin(410, 150, Y, 'Y');
+    s += wp('M107,150 H175', s0) + wp('M175,150 V' + f1(edgeY(175, 150, 130, 200, 115)), s0) + wp('M175,150 V' + f1(edgeY(175, 150, 170, 200, 185)), s0) + jdot(175, 150, s0);
+    s += ipin('s0', 95, 150, s0, vnS('s0'));
+    s += wp('M325,278 V' + f1(edgeY(325, 300, 200, 350, 185)), s1) + ipin('s1', 325, 290, s1, vnS('s1'), 'bottom');
+    return s + '</svg>';
+  }
+  function render(){
+    fig.innerHTML = view === 'bloc' ? block() : tree();
+    bindPins(fig, toggle);
+    var k = 2 * s1 + s0, h = '<div class="tw"><table class="c tight tt"><tr><th>s₁</th><th>s₀</th><th class="outc">Y</th></tr>';
+    for (var r = 0; r < 4; r++) h += '<tr' + (r === k ? ' class="hl"' : '') + '><td>' + (r >> 1) + '</td><td>' + (r & 1) + '</td><td class="outc">D<sub>' + r + '</sub></td></tr>';
+    h += '</table></div><p>s₁s₀ = <span class="bits">' + s1 + s0 + '</span> = ' + k + ', donc Y = D<sub>' + k + '</sub> = <b>' + D[k] + '</b>.</p>';
+    if (view === 'arbre') h += '<p class="note">s₀ choisit u parmi D₀, D₁ et v parmi D₂, D₃ ; puis s₁ choisit entre u et v.</p>';
+    info.innerHTML = h;
+  }
+  bindSeg(root, function(v){ view = v; render(); });
+  render();
+})();
+
+/* ---------------- le décodeur ---------------- */
+(function(){
+  var root = $('deco'); if (!root) return;
+  var n = 2, A = [1, 0, 1], E = 1, withE = false;
+  root.innerHTML = '<p class="lbl">Le décodeur</p><div class="row">' + segButtons([['2', '2 vers 4'], ['3', '3 vers 8']], '2', 'Taille') + '<label class="chk"><input type="checkbox" id="deco-e"> avec une entrée de validation E</label></div><div class="duo"><div class="fig dc-fig"></div><div class="dc-info"></div></div>';
+  var fig = root.querySelector('.dc-fig'), info = root.querySelector('.dc-info');
+  function val(){ var k = 0; for (var j = 0; j < n; j++) k = 2 * k + A[3 - n + j]; return k; }
+  function names(){ var r = []; for (var j = n - 1; j >= 0; j--) r.push('A' + j); return r; }
+  function toggle(id){ if (id === 'E') E ^= 1; else A[3 - n + names().indexOf(id)] ^= 1; render(); }
+  function render(){
+    var m = 1 << n, k = val(), on = !withE || E, top = 20, bot = top + m * 30 + 30, H = bot + (withE ? 80 : 20);
+    var s = svgOpen(400, H, 'Décodeur ' + n + ' vers ' + m);
+    s += '<rect class="blk" x="150" y="' + top + '" width="110" height="' + (bot - top) + '" rx="4"/>';
+    s += txt(205, top + 20, 'décodeur', 'bt', 'middle') + txt(205, top + 36, n + ' vers ' + m, 'bs', 'middle');
+    names().forEach(function(nm, j){
+      var y = f1(top + 46 + (bot - top - 46) * (j + 0.5) / n), v = A[3 - n + j];
+      s += wp('M72,' + y + ' H150', v) + ipin(nm, 60, y, v, vnS(nm));
+    });
+    for (var i = 0; i < m; i++){
+      var yy = top + 45 + i * 30, v2 = on && i === k ? 1 : 0;
+      s += txt(252, yy + 4, vnS('Y' + i), 'bs', 'end');
+      s += wp('M260,' + yy + ' H300', v2) + '<circle class="lamp ' + (v2 ? 'on' : 'off') + '" cx="312" cy="' + yy + '" r="10"/>' + txt(330, yy + 5, String(v2), 'pv');
+    }
+    if (withE) s += wp('M205,' + (bot + 38) + ' V' + bot, E) + ipin('E', 205, bot + 50, E, 'E', 'left');
+    fig.innerHTML = s + '</svg>';
+    bindPins(fig, toggle);
+    var h = '<div class="tw"><table class="c tight tt"><tr>' + names().map(function(x){ return '<th>' + vn(x) + '</th>'; }).join('') + '<th class="outc">sortie à 1</th></tr>';
+    for (var r = 0; r < m; r++) h += '<tr' + (r === k && on ? ' class="hl"' : '') + '>' + bitsOf(r, n).split('').map(function(b){ return '<td>' + b + '</td>'; }).join('') + '<td class="outc">Y<sub>' + r + '</sub></td></tr>';
+    h += '</table></div>';
+    h += on ? '<p>Entrée <span class="bits">' + bitsOf(k, n) + '</span> = ' + k + ' : seule Y<sub>' + k + '</sub> vaut 1. C\'est le minterme m' + k + '.</p>'
+            : '<p>E = 0 : le décodeur est désactivé, toutes les sorties valent 0, quelle que soit l\'entrée.</p>';
+    info.innerHTML = h;
+  }
+  bindSeg(root, function(v){ n = +v; render(); });
+  $('deco-e').addEventListener('change', function(){ withE = this.checked; render(); });
+  render();
+})();
+
+/* ---------------- exercice 7 : décodeur + OU ---------------- */
+(function(){
+  var root = $('decor'); if (!root) return;
+  var T = {Cout:[3, 5, 6, 7], S:[1, 2, 4, 7]}, target = 'Cout', con = [], inp = [0, 1, 1];
+  root.innerHTML = '<div class="row"><span class="note" style="margin:0">Sortie à obtenir :</span>' + segButtons([['Cout', 'la retenue Cout'], ['S', 'la somme S']], target, 'Sortie à obtenir') + '</div><p class="note">Clique sur le rond d\'une sortie Y<sub>k</sub> pour la relier (ou la détacher) de la porte OU. Les carrés A, B, Cin servent à essayer une ligne.</p><div class="fig dr-fig"></div><div class="row"><button type="button" class="btn ghost dr-go">Vérifier</button><button type="button" class="btn ghost dr-clr">Tout détacher</button></div><div class="dr-out" aria-live="polite"></div>';
+  var fig = root.querySelector('.dr-fig'), out = root.querySelector('.dr-out');
+  function F(k){ return con.indexOf(k) >= 0 ? 1 : 0; }
+  function render(){
+    var k = 4 * inp[0] + 2 * inp[1] + inp[2], s = svgOpen(520, 310, 'Décodeur 3 vers 8 dont certaines sorties sont reliées à une porte OU', 420);
+    ['A', 'B', 'Cin'].forEach(function(nm, j){ var y = 105 + j * 60; s += wp('M62,' + y + ' H110', inp[j]) + ipin('i' + j, 50, y, inp[j], nm); });
+    s += '<rect class="blk" x="110" y="20" width="100" height="270" rx="4"/>' + txt(160, 40, 'décodeur', 'bt', 'middle') + txt(160, 56, '3 vers 8', 'bs', 'middle');
+    var sorted = con.slice().sort(function(a, b){ return a - b; }), cnt = sorted.length, f = F(k) && 1;
+    var fv = sorted.indexOf(k) >= 0 ? 1 : 0;
+    for (var i = 0; i < 8; i++){
+      var y = 60 + i * 30, v = i === k ? 1 : 0, c = con.indexOf(i) >= 0;
+      s += txt(202, y + 4, vnS('Y' + i), 'bs', 'end') + wp('M210,' + y + ' H244', v);
+      s += '<g class="ipin" data-id="c' + i + '" tabindex="0" role="button" aria-label="sortie Y' + i + (c ? ', reliée' : ', non reliée') + ' à la porte OU"><circle class="lamp ' + (c ? 'on' : 'off') + '" cx="254" cy="' + y + '" r="10"/></g>';
+      if (c){
+        var idx = sorted.indexOf(i), yin = cnt > 1 ? 127 + idx * 76 / (cnt - 1) : 165;
+        s += wp('M264,' + y + ' H320 L360,' + f1(yin) + ' H380', v);
+      }
+    }
+    s += '<rect class="gate" x="380" y="115" width="50" height="100" rx="2"/>' + txt(405, 137, '≥1', 'iec', 'middle');
+    s += wp('M430,165 H466', fv) + opin(478, 165, fv, 'F');
+    fig.innerHTML = s + '</svg>';
+    bindPins(fig, function(id){
+      if (id.charAt(0) === 'c'){ var j = +id.slice(1), p = con.indexOf(j); if (p >= 0) con.splice(p, 1); else con.push(j); }
+      else inp[+id.slice(1)] ^= 1;
+      out.innerHTML = ''; render();
+    });
+  }
+  function check(){
+    var want = T[target], bad = [];
+    for (var r = 0; r < 8; r++) if ((con.indexOf(r) >= 0) !== (want.indexOf(r) >= 0)) bad.push(r);
+    var h = '<div class="tw"><table class="c tight tt"><tr><th>n°</th><th>A</th><th>B</th><th>Cin</th><th class="outc">F (ton circuit)</th><th class="outc">' + target + ' attendu</th></tr>';
+    for (r = 0; r < 8; r++){ var a = F(r), b = want.indexOf(r) >= 0 ? 1 : 0; h += '<tr' + (a !== b ? ' class="hl"' : '') + '><td class="zero">' + r + '</td>' + bitsOf(r, 3).split('').map(function(x){ return '<td>' + x + '</td>'; }).join('') + '<td class="outc ' + (a ? 'one' : 'zero') + '">' + a + '</td><td class="outc ' + (b ? 'one' : 'zero') + '">' + b + '</td></tr>'; }
+    h += '</table></div>';
+    out.innerHTML = (bad.length ? '<div class="msg ko"><b>Pas encore :</b> ' + bad.length + ' ligne' + (bad.length > 1 ? 's diffèrent' : ' diffère') + ' (surlignée' + (bad.length > 1 ? 's' : '') + ' dans la table). Relie exactement les sorties des lignes où ' + target + ' vaut 1.</div>'
+      : '<div class="msg ok"><b>Juste :</b> ' + target + ' = ' + want.map(function(x){ return 'Y<sub>' + x + '</sub>'; }).join(' + ') + '. C\'est la somme de produits canonique Σm(' + want.join(', ') + '), câblée.</div>') + h;
+  }
+  root.querySelector('.dr-go').addEventListener('click', check);
+  root.querySelector('.dr-clr').addEventListener('click', function(){ con = []; out.innerHTML = ''; render(); });
+  bindSeg(root, function(v){ target = v; out.innerHTML = ''; });
+  render();
+})();
+
+/* ---------------- exercice 6 : le MUX fabrique à fonctions ---------------- */
+(function(){
+  var root = $('muxf'); if (!root) return;
+  var CH = [['0', '0'], ['1', '1'], ['c', 'c'], ['!c', '<span class="ov">c</span>']];
+  var TG = {maj:{name:'la majorité', f:function(a, b, c){ return a + b + c >= 2 ? 1 : 0; }}, par:{name:'la parité a ⊕ b ⊕ c (la somme S de l\'additionneur complet)', f:function(a, b, c){ return a ^ b ^ c; }}};
+  var target = 'maj', D = ['0', '0', '0', '0'];
+  var h = '<div class="row"><span class="note" style="margin:0">Fonction à réaliser :</span>' + segButtons([['maj', 'majorité'], ['par', 'parité']], target, 'Fonction') + '</div><div class="tw"><table class="c tight"><tr><th>entrée</th><th>a</th><th>b</th><th>valeur à mettre</th></tr>';
+  for (var k = 0; k < 4; k++) h += '<tr><td>D<sub>' + k + '</sub></td><td>' + (k >> 1) + '</td><td>' + (k & 1) + '</td><td><span class="seg mf-seg" data-k="' + k + '" role="group" aria-label="valeur de D' + k + '">' + CH.map(function(c){ return '<button type="button" data-v="' + c[0] + '" aria-pressed="' + (c[0] === '0') + '">' + c[1] + '</button>'; }).join('') + '</span></td></tr>';
+  h += '</table></div><div class="row"><button type="button" class="btn ghost mf-go">Vérifier</button></div><div class="mf-out" aria-live="polite"></div>';
+  root.innerHTML = h;
+  var out = root.querySelector('.mf-out');
+  function v(ch, c){ return ch === '0' ? 0 : ch === '1' ? 1 : ch === 'c' ? c : 1 - c; }
+  each(root.querySelectorAll('.mf-seg button'), function(b){
+    b.addEventListener('click', function(){
+      var k = +b.parentNode.getAttribute('data-k'); D[k] = b.getAttribute('data-v');
+      each(b.parentNode.querySelectorAll('button'), function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      out.innerHTML = '';
+    });
+  });
+  each(root.querySelector('.row').querySelectorAll('.seg button'), function(b){
+    b.addEventListener('click', function(){ each(b.parentNode.querySelectorAll('button'), function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); target = b.getAttribute('data-v'); out.innerHTML = ''; });
+  });
+  root.querySelector('.mf-go').addEventListener('click', function(){
+    var t = TG[target], bad = 0, rows = '';
+    for (var r = 0; r < 8; r++){
+      var a = r >> 2, b = (r >> 1) & 1, c = r & 1, mine = v(D[2 * a + b], c), want = t.f(a, b, c);
+      if (mine !== want) bad++;
+      rows += '<tr' + (mine !== want ? ' class="hl"' : '') + '><td>' + a + '</td><td>' + b + '</td><td>' + c + '</td><td class="outc ' + (mine ? 'one' : 'zero') + '">' + mine + '</td><td class="outc ' + (want ? 'one' : 'zero') + '">' + want + '</td></tr>';
+    }
+    out.innerHTML = (bad ? '<div class="msg ko"><b>Pas encore :</b> ' + bad + ' ligne' + (bad > 1 ? 's' : '') + ' sur 8 ' + (bad > 1 ? 'sont fausses' : 'est fausse') + ' (surlignée' + (bad > 1 ? 's' : '') + '). Pour chaque paire (a, b), regarde les deux lignes c = 0 et c = 1 de la fonction : la valeur à mettre est 0, 1, c ou c̄.</div>'
+      : '<div class="msg ok"><b>Juste :</b> ton multiplexeur réalise ' + t.name + '.</div>') + '<div class="tw"><table class="c tight tt"><tr><th>a</th><th>b</th><th>c</th><th class="outc">ton MUX</th><th class="outc">attendu</th></tr>' + rows + '</table></div>';
+  });
+})();
+
+/* ---------------- additionneur 4 bits (et additionneur-soustracteur) ---------------- */
+function maj(a, b, c){ return (a & b) | (a & c) | (b & c); }
+function Adder(root, sub){
+  var A = 7, B = 1, M = sub ? 1 : 0, slow = false, cur = null, timer = null, hot = [], step = 0, settling = false;
+  if (sub){ A = 5; B = 3; }
+  var PRE = sub ? [[5, 3, 1, '0101 − 0011'], [3, 5, 1, '0011 − 0101'], [8, 1, 1, '1000 − 0001'], [6, 2, 0, '0110 + 0010']]
+                : [[7, 1, 0, '0111 + 0001'], [15, 1, 0, '1111 + 0001'], [6, 7, 0, '0110 + 0111'], [8, 8, 0, '1000 + 1000'], [5, 2, 0, '0101 + 0010']];
+  root.innerHTML = '<p class="lbl">' + (sub ? 'L\'additionneur-soustracteur 4 bits' : 'L\'additionneur 4 bits') + '</p>'
+    + '<div class="ad-bits"></div>'
+    + '<div class="presets">' + PRE.map(function(p, i){ return '<button type="button" data-p="' + i + '">' + p[3] + '</button>'; }).join('') + '</div>'
+    + '<div class="row"><label class="chk"><input type="checkbox" class="ad-slow"> ralenti : voir la retenue se propager</label></div>'
+    + '<div class="fig ad-fig"></div><div class="ad-info" aria-live="polite"></div>';
+  var fig = root.querySelector('.ad-fig'), info = root.querySelector('.ad-info');
+  var groups = [{label:'A', names:['A3', 'A2', 'A1', 'A0'], get:function(i){ return (A >> (3 - i)) & 1; }, set:function(i, v){ A = (A & ~(1 << (3 - i))) | (v << (3 - i)); }},
+                {label:'B', names:['B3', 'B2', 'B1', 'B0'], get:function(i){ return (B >> (3 - i)) & 1; }, set:function(i, v){ B = (B & ~(1 << (3 - i))) | (v << (3 - i)); }}];
+  if (sub) groups.push({label:'M (0 : addition, 1 : soustraction)', names:['M'], get:function(){ return M; }, set:function(i, v){ M = v; }});
+  var refreshBits = bitButtons(root.querySelector('.ad-bits'), groups, changed);
+  function bb(i){ return ((B >> i) & 1) ^ M; }
+  function stable(){
+    var c = [M], s = [];
+    for (var i = 0; i < 4; i++){ var a = (A >> i) & 1, b = bb(i); s.push(a ^ b ^ c[i]); c.push(maj(a, b, c[i])); }
+    return {c:c, s:s};
+  }
+  function stepOnce(st){
+    var c = [M], s = [];
+    for (var i = 0; i < 4; i++){ var a = (A >> i) & 1, b = bb(i); s.push(a ^ b ^ st.c[i]); c.push(maj(a, b, st.c[i])); }
+    return {c:c, s:s};
+  }
+  function same(p, q){ return p.c.join('') === q.c.join('') && p.s.join('') === q.s.join(''); }
+  function changed(){
+    if (timer){ clearInterval(timer); timer = null; }
+    if (!slow || !cur){ cur = stable(); hot = []; settling = false; render(); return; }
+    step = 0; settling = true; hot = [];
+    render();
+    timer = setInterval(function(){
+      var nx = stepOnce(cur);
+      if (same(nx, cur)){ clearInterval(timer); timer = null; settling = false; hot = []; render(); return; }
+      hot = [];
+      for (var i = 0; i < 4; i++) if (nx.c[i + 1] !== cur.c[i + 1] || nx.s[i] !== cur.s[i]) hot.push(i);
+      cur = nx; step++; render();
+    }, 700);
+  }
+  function render(){
+    var st = cur, W = 690, H = 300, s = svgOpen(W, H, (sub ? 'Additionneur-soustracteur' : 'Additionneur') + ' à propagation de retenue de 4 bits', 520);
+    if (sub){
+      s += wp('M648,70 H' + (520 - 450 + 80), M) + wp('M660,82 V178 H620', M) + ipin('M', 660, 70, M, 'M', 'top');
+    } else {
+      s += txt(640, 182, '0', 'cst') + wp('M632,178 H620', 0);
+    }
+    for (var i = 0; i < 4; i++){
+      var x = 520 - 150 * i, a = (A >> i) & 1, b = (B >> i) & 1, b2 = bb(i);
+      s += wp('M' + (x + 30) + ',52 V140', a) + ipin('A' + i, x + 30, 40, a, vnS('A' + i), 'top');
+      if (sub){
+        var px = x + 70, py = 96, g = gateAt('xor', px - 23, py, 2);
+        var ins = g.ins.map(function(p){ return {x:px - (p.y - py), y:py + (p.x - px)}; });
+        s += wp('M' + (x + 60) + ',52 V' + f1(ins[1].y), b) + ipin('B' + i, x + 60, 40, b, vnS('B' + i), 'top');
+        s += wp('M' + (x + 80) + ',70 V' + f1(ins[0].y), M) + jdot(x + 80, 70, M);
+        s += '<g transform="rotate(90 ' + px + ' ' + py + ')">' + g.s + '</g>';
+        s += wp('M' + px + ',' + (py + 23) + ' V140', b2);
+      } else {
+        s += wp('M' + (x + 70) + ',52 V140', b) + ipin('B' + i, x + 70, 40, b, vnS('B' + i), 'top');
+      }
+      var cls = 'blk' + (hot.indexOf(i) >= 0 ? ' hot' : '');
+      s += '<rect class="' + cls + '" x="' + x + '" y="140" width="100" height="76" rx="6"/>';
+      s += txt(x + 50, 172, 'AC' + SUBD.charAt(i), 'bt', 'middle');
+      s += txt(x + 50, 205, a + '+' + b2 + '+' + st.c[i] + ' = ' + st.c[i + 1] + st.s[i], 'bm', 'middle');
+      s += wp('M' + (x + 50) + ',216 V252', st.s[i]) + opin(x + 50, 264, st.s[i], vnS('S' + i), 'right');
+      if (i < 3){ s += wp('M' + x + ',178 H' + (x - 50), st.c[i + 1]) + '<text class="tag" x="' + (x - 25) + '" y="170" text-anchor="middle">c' + SUBD.charAt(i + 1) + '</text>'; }
+    }
+    s += wp('M70,178 H36', st.c[4]) + opin(24, 178, st.c[4], 'C', 'bottom');
+    s += '<text class="tag" x="' + (sub ? 640 : 626) + '" y="170" text-anchor="middle">c₀</text>';
+    s += '<text class="tag" x="52" y="170" text-anchor="middle">c₄</text>';
+    fig.innerHTML = s + '</svg>';
+    bindPins(fig, function(id){
+      if (id === 'M') M ^= 1;
+      else { var i = +id.slice(1); if (id.charAt(0) === 'A') A ^= 1 << i; else B ^= 1 << i; }
+      refreshBits(); changed();
+    });
+    renderInfo(st);
+  }
+  function renderInfo(st){
+    var bb4 = 0; for (var i = 0; i < 4; i++) bb4 |= bb(i) << i;
+    var S = 0; for (i = 0; i < 4; i++) S |= st.s[i] << i;
+    var C = st.c[4], V = st.c[4] ^ st.c[3];
+    var row = function(lab, cells, cls){ return '<tr><th class="sub" style="text-align:right">' + lab + '</th>' + cells.map(function(x){ return '<td' + (cls ? ' class="' + cls + '"' : '') + '>' + x + '</td>'; }).join('') + '</tr>'; };
+    var h = '<div class="tw"><table class="c tight tt">';
+    h += row('retenues', [st.c[4], st.c[3], st.c[2], st.c[1], st.c[0]], 'zero');
+    h += row('A', [''].concat(bitsOf(A, 4).split('')));
+    if (sub && M) h += row('<span class="ov">B</span> (B inversé)', [''].concat(bitsOf(bb4, 4).split('')));
+    else h += row('B', [''].concat(bitsOf(B, 4).split('')));
+    h += row('résultat', [C].concat(bitsOf(S, 4).split('')), 'outc');
+    h += '</table></div>';
+    if (settling){ info.innerHTML = h + '<div class="msg meh"><b>Étape ' + step + ' :</b> les retenues sont en route. Les boîtes encadrées en orange viennent de changer ; les bits de somme ne sont pas encore tous justes.</div>'; return; }
+    var ua = A, ub = B, sa = sgn(A, 4), sb = sgn(B, 4), sr = sgn(S, 4), subOp = sub && M;
+    var op = subOp ? ' − ' : ' + ';
+    var u = subOp ? (C ? 'C = 1 : pas d\'emprunt, A ≥ B. ' + ua + op + ub + ' = ' + S + ', juste.' : 'C = 0 : il y a eu un emprunt (A &lt; B). ' + ua + op + ub + ' = ' + num(ua - ub) + ' est négatif : le résultat non signé ' + S + ' est faux.')
+                  : (C ? 'C = 1 : ' + ua + op + ub + ' = ' + (ua + ub) + ' ne tient pas sur 4 bits (maximum 15). Le résultat ' + S + ' est faux.' : 'C = 0 : ' + ua + op + ub + ' = ' + S + ', le résultat tient sur 4 bits.');
+    var trueS = subOp ? sa - sb : sa + sb;
+    var sg = V ? 'V = ' + st.c[4] + ' ⊕ ' + st.c[3] + ' = 1 : ' + num(sa) + op + pn(sb) + ' = ' + num(trueS) + ' sort de l\'intervalle −8 à 7. Le résultat lu en signé, ' + num(sr) + ', est faux.'
+               : 'V = ' + st.c[4] + ' ⊕ ' + st.c[3] + ' = 0 : ' + num(sa) + op + pn(sb) + ' = ' + num(sr) + ', le résultat signé est juste.';
+    h += '<div class="msg ' + ((subOp ? C : !C) ? 'ok' : 'ko') + '"><b>Sans signe :</b> ' + u + '</div>';
+    h += '<div class="msg ' + (V ? 'ko' : 'ok') + '"><b>En complément à deux :</b> ' + sg + '</div>';
+    if (sub) h += '<p class="note">' + (M ? 'M = 1 : les XOR inversent B et la retenue entrante c₀ vaut 1, donc le circuit calcule A + B̄ + 1 = A − B.' : 'M = 0 : les XOR recopient B et c₀ = 0, donc le circuit calcule A + B.') + '</p>';
+    info.innerHTML = h;
+  }
+  root.querySelector('.ad-slow').addEventListener('change', function(){ slow = this.checked; if (!slow) changed(); });
+  each(root.querySelectorAll('.presets button'), function(b){
+    b.addEventListener('click', function(){ var p = PRE[+b.getAttribute('data-p')]; A = p[0]; B = p[1]; if (sub) M = p[2]; refreshBits(); changed(); });
+  });
+  cur = stable();
+  render();
+}
+if ($('add4')) Adder($('add4'), false);
+if ($('addsub')) Adder($('addsub'), true);
+
+/* ---------------- l'UAL ---------------- */
+function addN(a, b, cin){ var t = a + b + cin, c4 = (t >> 4) & 1, c3 = (((a & 7) + (b & 7) + cin) >> 3) & 1; return {r:t & 15, c:c4, v:c4 ^ c3}; }
+var OPS = [
+  {name:'A + B', f:function(a, b){ return addN(a, b, 0); }, useB:true},
+  {name:'A − B', f:function(a, b){ return addN(a, (~b) & 15, 1); }, useB:true},
+  {name:'A ET B', f:function(a, b){ return {r:a & b, c:0, v:0}; }, useB:true},
+  {name:'A OU B', f:function(a, b){ return {r:a | b, c:0, v:0}; }, useB:true},
+  {name:'A ⊕ B', f:function(a, b){ return {r:a ^ b, c:0, v:0}; }, useB:true},
+  {name:'NON A', f:function(a){ return {r:(~a) & 15, c:0, v:0}; }, useB:false},
+  {name:'A + 1', f:function(a){ return addN(a, 1, 0); }, useB:false},
+  {name:'A − 1', f:function(a){ return addN(a, 15, 0); }, useB:false}
+];
+(function(){
+  var root = $('alu'); if (!root) return;
+  var A = 6, B = 5, op = 1;
+  root.innerHTML = '<p class="lbl">Une UAL de 4 bits</p><div class="al-bits"></div><div class="fig al-fig"></div><div class="al-info" aria-live="polite"></div>';
+  var fig = root.querySelector('.al-fig'), info = root.querySelector('.al-info');
+  bitButtons(root.querySelector('.al-bits'), [
+    {label:'A', names:['A3', 'A2', 'A1', 'A0'], get:function(i){ return (A >> (3 - i)) & 1; }, set:function(i, v){ A = (A & ~(1 << (3 - i))) | (v << (3 - i)); }},
+    {label:'B', names:['B3', 'B2', 'B1', 'B0'], get:function(i){ return (B >> (3 - i)) & 1; }, set:function(i, v){ B = (B & ~(1 << (3 - i))) | (v << (3 - i)); }},
+    {label:'code d\'opération', names:['op2', 'op1', 'op0'], get:function(i){ return (op >> (2 - i)) & 1; }, set:function(i, v){ op = (op & ~(1 << (2 - i))) | (v << (2 - i)); }}
+  ], render);
+  function render(){
+    var s = svgOpen(600, 372, 'UAL : huit unités calculent en parallèle, un multiplexeur choisit le résultat', 460);
+    s += '<path class="bus" d="M96,14 V296"/><path class="bus" d="M124,14 V296"/>' + txt(96, 10, 'A', 'pn', 'middle') + txt(124, 10, 'B', 'pn', 'middle');
+    OPS.forEach(function(o, k){
+      var y = 20 + 36 * k, res = o.f(A, B), sel = k === op;
+      s += '<path class="bus" d="M96,' + (y + 9) + ' H150"' + (sel ? '' : ' style="stroke:var(--line)"') + '/>';
+      if (o.useB) s += '<path class="bus" d="M124,' + (y + 19) + ' H150"' + (sel ? '' : ' style="stroke:var(--line)"') + '/>';
+      s += '<rect class="blk' + (sel ? ' on' : '') + '" x="150" y="' + y + '" width="190" height="28" rx="4"/>';
+      s += txt(160, y + 19, bitsOf(k, 3), 'bs') + txt(196, y + 19, o.name, 'bt') + txt(330, y + 19, bitsOf(res.r, 4), 'bm', 'end');
+      s += '<path class="bus" d="M340,' + (y + 14) + ' H400"' + (sel ? ' style="stroke:var(--green)"' : ' style="stroke:var(--line)"') + '/>';
+    });
+    s += trap(400, 10, 320, 460, 50, 280) + txt(430, 168, 'MUX', 'bt', 'middle');
+    var R = OPS[op].f(A, B);
+    s += '<path class="bus" d="M460,165 H520" style="stroke:var(--green)"/>' + txt(528, 170, 'R = ' + bitsOf(R.r, 4), 'bt');
+    s += '<path class="bus" d="M430,350 V' + f1(edgeY(430, 400, 320, 460, 280)) + '"/>' + txt(440, 352, 'op = ' + bitsOf(op, 3), 'bt');
+    fig.innerHTML = s + '</svg>';
+    var Z = R.r === 0 ? 1 : 0, N = (R.r >> 3) & 1, arith = [0, 1, 6, 7].indexOf(op) >= 0;
+    var pill = function(n, v, why){ return '<li><span class="pill ' + (v ? 'v' : 'n') + '">' + n + ' = ' + v + '</span> ' + why + '</li>'; };
+    var h = '<p><b>' + OPS[op].name + '</b> (code <span class="bits">' + bitsOf(op, 3) + '</span>) : R = <span class="bits">' + bitsOf(R.r, 4) + '</span>, soit ' + R.r + ' sans signe et ' + num(sgn(R.r, 4)) + ' en complément à deux.</p><ul style="list-style:none;padding-left:0">';
+    h += pill('Z', Z, Z ? 'le résultat est nul.' : 'le résultat n\'est pas nul.');
+    h += pill('N', N, 'bit de poids fort de R' + (N ? ' : négatif en signé.' : ' : positif ou nul en signé.'));
+    h += pill('C', R.c, arith ? (R.c ? 'une retenue sort du dernier étage.' : 'pas de retenue sortante.') + (op === 1 || op === 7 ? ' Pour une soustraction, C = 1 veut dire « pas d\'emprunt ».' : '') : 'opération logique : mis à 0.');
+    h += pill('V', R.v, arith ? (R.v ? 'débordement : le résultat signé est faux.' : 'pas de débordement signé.') : 'opération logique : mis à 0.');
+    info.innerHTML = h + '</ul><p class="note">Les huit unités calculent en même temps (leurs résultats sont dans les boîtes) ; le code d\'opération choisit, par le multiplexeur, celui qui sort.</p>';
+  }
+  render();
+})();
+
+initGeneric();
+})();
+</script>
+</body>
+</html>
