@@ -1,0 +1,4455 @@
+[
+ {
+  "id": "zh-car-sens-01",
+  "ch": "2.1",
+  "th": "Caractères",
+  "expl": "Un oiseau (鸟) posé sur une montagne (山) au milieu de la mer.",
+  "t": "mcq",
+  "opts": [
+   "île",
+   "ours",
+   "oiseau",
+   "montagne"
+  ],
+  "a": 0,
+  "zo": false,
+  "q": "Que veut dire ce caractère ?",
+  "zh": "岛",
+  "cours": "entrainement-a1-2",
+  "section": "2.1 Caractères",
+  "ancre": "car",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-car-sens-02",
+  "ch": "2.1",
+  "th": "Caractères",
+  "expl": "熊猫 = panda, « l'ours-chat ».",
+  "t": "mcq",
+  "opts": [
+   "poisson",
+   "ours",
+   "cheval",
+   "chat"
+  ],
+  "a": 1,
+  "zo": false,
+  "q": "Que veut dire ce caractère ?",
+  "zh": "熊",
+  "cours": "entrainement-a1-2",
+  "section": "2.1 Caractères",
+  "ancre": "car",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-car-sens-03",
+  "ch": "2.1",
+  "th": "Caractères",
+  "expl": "鸟 a un point (l'œil) que 马 n'a pas.",
+  "t": "mcq",
+  "opts": [
+   "oiseau",
+   "cheval",
+   "poisson",
+   "île"
+  ],
+  "a": 0,
+  "zo": false,
+  "q": "Que veut dire ce caractère ?",
+  "zh": "鸟",
+  "cours": "entrainement-a1-2",
+  "section": "2.1 Caractères",
+  "ancre": "car",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-car-sens-04",
+  "ch": "2.1",
+  "th": "Caractères",
+  "expl": "马 donne le son à 妈 (maman) et à 吗.",
+  "t": "mcq",
+  "opts": [
+   "maman",
+   "cheval",
+   "mouton",
+   "oiseau"
+  ],
+  "a": 1,
+  "zo": false,
+  "q": "Que veut dire ce caractère ?",
+  "zh": "马",
+  "cours": "entrainement-a1-2",
+  "section": "2.1 Caractères",
+  "ancre": "car",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-car-sens-05",
+  "ch": "2.1",
+  "th": "Caractères",
+  "expl": "周末 = la fin de la semaine. 木 = arbre.",
+  "t": "mcq",
+  "opts": [
+   "soleil",
+   "arbre",
+   "fin, bout",
+   "pas encore"
+  ],
+  "a": 2,
+  "zo": false,
+  "q": "Que veut dire ce caractère ?",
+  "zh": "末",
+  "cours": "entrainement-a1-2",
+  "section": "2.1 Caractères",
+  "ancre": "car",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-car-sens-06",
+  "ch": "2.1",
+  "th": "Caractères",
+  "expl": "星期 = semaine. Même son que 七 (qī).",
+  "t": "mcq",
+  "opts": [
+   "période",
+   "sept",
+   "année",
+   "lune"
+  ],
+  "a": 0,
+  "zo": false,
+  "q": "Que veut dire ce caractère ?",
+  "zh": "期",
+  "cours": "entrainement-a1-2",
+  "section": "2.1 Caractères",
+  "ancre": "car",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-car-sens-07",
+  "ch": "2.1",
+  "th": "Caractères",
+  "expl": "La pluie (雨) en haut. 零下 = en dessous de zéro.",
+  "t": "mcq",
+  "opts": [
+   "zéro",
+   "pluie",
+   "dix",
+   "mille"
+  ],
+  "a": 0,
+  "zo": false,
+  "q": "Que veut dire ce caractère ?",
+  "zh": "零",
+  "cours": "entrainement-a1-2",
+  "section": "2.1 Caractères",
+  "ancre": "car",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-car-sens-08",
+  "ch": "2.1",
+  "th": "Caractères",
+  "expl": "第五课 = la leçon 5. 弟 = petit frère.",
+  "t": "mcq",
+  "opts": [
+   "bambou",
+   "sol",
+   "petit frère",
+   "préfixe des ordinaux (第一 : premier)"
+  ],
+  "a": 3,
+  "zo": false,
+  "q": "Que veut dire ce caractère ?",
+  "zh": "第",
+  "cours": "entrainement-a1-2",
+  "section": "2.1 Caractères",
+  "ancre": "car",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-car-sens-09",
+  "ch": "2.1",
+  "th": "Caractères",
+  "expl": "Deux feux (火 + 火).",
+  "t": "mcq",
+  "opts": [
+   "brûlant",
+   "lumineux",
+   "éteindre",
+   "feu"
+  ],
+  "a": 0,
+  "zo": false,
+  "q": "Que veut dire ce caractère ?",
+  "zh": "炎",
+  "cours": "entrainement-a1-2",
+  "section": "2.1 Caractères",
+  "ancre": "car",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-car-sens-10",
+  "ch": "2.1",
+  "th": "Caractères",
+  "expl": "鱼 + 羊 ; 新鲜 = frais.",
+  "t": "mcq",
+  "opts": [
+   "beau",
+   "poisson",
+   "mouton",
+   "frais"
+  ],
+  "a": 3,
+  "zo": false,
+  "q": "Que veut dire ce caractère ?",
+  "zh": "鲜",
+  "cours": "entrainement-a1-2",
+  "section": "2.1 Caractères",
+  "ancre": "car",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-car-sens-11",
+  "ch": "2.1",
+  "th": "Caractères",
+  "expl": "洲 a l'eau (氵) ; 州 = région (广州).",
+  "t": "mcq",
+  "opts": [
+   "île",
+   "eau",
+   "continent",
+   "région, préfecture"
+  ],
+  "a": 2,
+  "zo": false,
+  "q": "Que veut dire ce caractère ?",
+  "zh": "洲",
+  "cours": "entrainement-a1-2",
+  "section": "2.1 Caractères",
+  "ancre": "car",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-car-sens-12",
+  "ch": "2.1",
+  "th": "Caractères",
+  "expl": "同学 = camarade de classe.",
+  "t": "mcq",
+  "opts": [
+   "école",
+   "petit",
+   "pays",
+   "même, ensemble"
+  ],
+  "a": 3,
+  "zo": false,
+  "q": "Que veut dire ce caractère ?",
+  "zh": "同",
+  "cours": "entrainement-a1-2",
+  "section": "2.1 Caractères",
+  "ancre": "car",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-car-sens-13",
+  "ch": "2.1",
+  "th": "Caractères",
+  "expl": "家里 = à la maison ; 书包里 = dans le sac.",
+  "t": "mcq",
+  "opts": [
+   "sur",
+   "dans, à l'intérieur",
+   "devant",
+   "à côté"
+  ],
+  "a": 1,
+  "zo": false,
+  "q": "Que veut dire ce caractère ?",
+  "zh": "里",
+  "cours": "entrainement-a1-2",
+  "section": "2.1 Caractères",
+  "ancre": "car",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-car-sens-14",
+  "ch": "2.1",
+  "th": "Caractères",
+  "expl": "两个哥哥 ; on ne dit pas 二个.",
+  "t": "mcq",
+  "opts": [
+   "trois",
+   "cent",
+   "deux (devant un classificateur)",
+   "dix"
+  ],
+  "a": 2,
+  "zo": false,
+  "q": "Que veut dire ce caractère ?",
+  "zh": "两",
+  "cours": "entrainement-a1-2",
+  "section": "2.1 Caractères",
+  "ancre": "car",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-car-sens-15",
+  "ch": "2.1",
+  "th": "Caractères",
+  "expl": "一条鱼, 一条狗 ; 匹 pour les chevaux, 口 pour la famille.",
+  "t": "mcq",
+  "opts": [
+   "classificateur de la famille",
+   "classificateur des chevaux",
+   "classificateur des livres",
+   "classificateur des choses longues"
+  ],
+  "a": 3,
+  "zo": false,
+  "q": "Que veut dire ce caractère ?",
+  "zh": "条",
+  "cours": "entrainement-a1-2",
+  "section": "2.1 Caractères",
+  "ancre": "car",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-car-sens-16",
+  "ch": "2.1",
+  "th": "Caractères",
+  "expl": "星期 = semaine ; 明星 = vedette.",
+  "t": "mcq",
+  "opts": [
+   "semaine",
+   "étoile",
+   "soleil",
+   "naître"
+  ],
+  "a": 1,
+  "zo": false,
+  "q": "Que veut dire ce caractère ?",
+  "zh": "星",
+  "cours": "entrainement-a1-2",
+  "section": "2.1 Caractères",
+  "ancre": "car",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-car-clavier-01",
+  "ch": "2.1",
+  "th": "Caractères",
+  "expl": "她 (avec 女) pour une femme, 他 pour un homme, 它 pour un animal ou une chose.",
+  "t": "mcq",
+  "opts": [
+   "她",
+   "他",
+   "它"
+  ],
+  "a": 0,
+  "zo": true,
+  "q": "Le piège du clavier : quel caractère va dans le trou ?",
+  "zh": "＿是我妹妹。（tā）",
+  "cours": "entrainement-a1-2",
+  "section": "2.1 Caractères",
+  "ancre": "car",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-car-clavier-02",
+  "ch": "2.1",
+  "th": "Caractères",
+  "expl": "朋友 = ami ; 有 = avoir ; 又 = de nouveau.",
+  "t": "mcq",
+  "opts": [
+   "有",
+   "友",
+   "又"
+  ],
+  "a": 1,
+  "zo": true,
+  "q": "Le piège du clavier : quel caractère va dans le trou ?",
+  "zh": "我有很多朋＿。（yǒu）",
+  "cours": "entrainement-a1-2",
+  "section": "2.1 Caractères",
+  "ancre": "car",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-car-clavier-03",
+  "ch": "2.1",
+  "th": "Caractères",
+  "expl": "第 + nombre = ordinal ; 弟 = petit frère ; 地 = sol.",
+  "t": "mcq",
+  "opts": [
+   "第",
+   "弟",
+   "地"
+  ],
+  "a": 0,
+  "zo": true,
+  "q": "Le piège du clavier : quel caractère va dans le trou ?",
+  "zh": "这是＿五课。（dì）",
+  "cours": "entrainement-a1-2",
+  "section": "2.1 Caractères",
+  "ancre": "car",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-car-clavier-04",
+  "ch": "2.1",
+  "th": "Caractères",
+  "expl": "在 = être à (un lieu) ; 再 = de nouveau (再见).",
+  "t": "mcq",
+  "opts": [
+   "在",
+   "再"
+  ],
+  "a": 0,
+  "zo": true,
+  "q": "Le piège du clavier : quel caractère va dans le trou ?",
+  "zh": "我＿法国学中文。（zài）",
+  "cours": "entrainement-a1-2",
+  "section": "2.1 Caractères",
+  "ancre": "car",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-car-clavier-05",
+  "ch": "2.1",
+  "th": "Caractères",
+  "expl": "再见 = « se revoir » : au revoir.",
+  "t": "mcq",
+  "opts": [
+   "在",
+   "再"
+  ],
+  "a": 1,
+  "zo": true,
+  "q": "Le piège du clavier : quel caractère va dans le trou ?",
+  "zh": "＿见！（zài）, « au revoir »",
+  "cours": "entrainement-a1-2",
+  "section": "2.1 Caractères",
+  "ancre": "car",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-car-clavier-06",
+  "ch": "2.1",
+  "th": "Caractères",
+  "expl": "坐 = s'asseoir, prendre un transport ; 做 = faire.",
+  "t": "mcq",
+  "opts": [
+   "做",
+   "坐",
+   "作"
+  ],
+  "a": 1,
+  "zo": true,
+  "q": "Le piège du clavier : quel caractère va dans le trou ?",
+  "zh": "我们＿船看风景。（zuò）",
+  "cours": "entrainement-a1-2",
+  "section": "2.1 Caractères",
+  "ancre": "car",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-car-clavier-07",
+  "ch": "2.1",
+  "th": "Caractères",
+  "expl": "做菜 = cuisiner.",
+  "t": "mcq",
+  "opts": [
+   "作",
+   "做",
+   "坐"
+  ],
+  "a": 1,
+  "zo": true,
+  "q": "Le piège du clavier : quel caractère va dans le trou ?",
+  "zh": "全家一起学＿菜。（zuò）",
+  "cours": "entrainement-a1-2",
+  "section": "2.1 Caractères",
+  "ancre": "car",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-car-clavier-08",
+  "ch": "2.1",
+  "th": "Caractères",
+  "expl": "Verbe + 得 + appréciation : 吃得很好 (TOP 5), 过得怎么样 (Guilin).",
+  "t": "mcq",
+  "opts": [
+   "得",
+   "的",
+   "地"
+  ],
+  "a": 0,
+  "zo": true,
+  "q": "Le piège du clavier : quel caractère va dans le trou ?",
+  "zh": "吃＿很好。（de）",
+  "cours": "entrainement-a1-2",
+  "section": "2.1 Caractères",
+  "ancre": "car",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-car-clavier-09",
+  "ch": "2.1",
+  "th": "Caractères",
+  "expl": "的 marque la possession : 我的名片.",
+  "t": "mcq",
+  "opts": [
+   "得",
+   "的",
+   "地"
+  ],
+  "a": 1,
+  "zo": true,
+  "q": "Le piège du clavier : quel caractère va dans le trou ?",
+  "zh": "这是我＿名片。（de）",
+  "cours": "entrainement-a1-2",
+  "section": "2.1 Caractères",
+  "ancre": "car",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-car-clavier-10",
+  "ch": "2.1",
+  "th": "Caractères",
+  "expl": "是 = être.",
+  "t": "mcq",
+  "opts": [
+   "事",
+   "试",
+   "是"
+  ],
+  "a": 2,
+  "zo": true,
+  "q": "Le piège du clavier : quel caractère va dans le trou ?",
+  "zh": "你＿哪国人？（shì）",
+  "cours": "entrainement-a1-2",
+  "section": "2.1 Caractères",
+  "ancre": "car",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-car-clavier-11",
+  "ch": "2.1",
+  "th": "Caractères",
+  "expl": "故事 = histoire, conte.",
+  "t": "mcq",
+  "opts": [
+   "是",
+   "时",
+   "事"
+  ],
+  "a": 2,
+  "zo": true,
+  "q": "Le piège du clavier : quel caractère va dans le trou ?",
+  "zh": "小孩子听老人讲故＿。（shi）",
+  "cours": "entrainement-a1-2",
+  "section": "2.1 Caractères",
+  "ancre": "car",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-car-clavier-12",
+  "ch": "2.1",
+  "th": "Caractères",
+  "expl": "参观 = visiter.",
+  "t": "mcq",
+  "opts": [
+   "观",
+   "馆",
+   "关"
+  ],
+  "a": 0,
+  "zo": true,
+  "q": "Le piège du clavier : quel caractère va dans le trou ?",
+  "zh": "我们参＿了几个地方。（guān）",
+  "cours": "entrainement-a1-2",
+  "section": "2.1 Caractères",
+  "ancre": "car",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-car-clavier-13",
+  "ch": "2.1",
+  "th": "Caractères",
+  "expl": "馆 = bâtiment public : 博物馆, 餐馆.",
+  "t": "mcq",
+  "opts": [
+   "观",
+   "管",
+   "馆"
+  ],
+  "a": 2,
+  "zo": true,
+  "q": "Le piège du clavier : quel caractère va dans le trou ?",
+  "zh": "我们看了几个小博物＿。（guǎn）",
+  "cours": "entrainement-a1-2",
+  "section": "2.1 Caractères",
+  "ancre": "car",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-car-clavier-14",
+  "ch": "2.1",
+  "th": "Caractères",
+  "expl": "那儿 (nà) = là-bas ; 哪儿 (nǎ) = où ?",
+  "t": "mcq",
+  "opts": [
+   "那",
+   "哪"
+  ],
+  "a": 0,
+  "zo": true,
+  "q": "Le piège du clavier : quel caractère va dans le trou ?",
+  "zh": "＿儿的女孩子也很漂亮。（nà）",
+  "cours": "entrainement-a1-2",
+  "section": "2.1 Caractères",
+  "ancre": "car",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-car-clavier-15",
+  "ch": "2.1",
+  "th": "Caractères",
+  "expl": "几 = combien ; 自己 = soi-même ; 手机 = téléphone.",
+  "t": "mcq",
+  "opts": [
+   "己",
+   "机",
+   "几"
+  ],
+  "a": 2,
+  "zo": true,
+  "q": "Le piège du clavier : quel caractère va dans le trou ?",
+  "zh": "你们去了＿天？（jǐ）",
+  "cours": "entrainement-a1-2",
+  "section": "2.1 Caractères",
+  "ancre": "car",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-car-clavier-16",
+  "ch": "2.1",
+  "th": "Caractères",
+  "expl": "喝 = boire (avec 口, la bouche) ; 和 = et ; 河 = rivière.",
+  "t": "mcq",
+  "opts": [
+   "和",
+   "喝",
+   "河"
+  ],
+  "a": 1,
+  "zo": true,
+  "q": "Le piège du clavier : quel caractère va dans le trou ?",
+  "zh": "大人们＿茶聊天。（hē）",
+  "cours": "entrainement-a1-2",
+  "section": "2.1 Caractères",
+  "ancre": "car",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-car-clavier-17",
+  "ch": "2.1",
+  "th": "Caractères",
+  "expl": "买 (mǎi, 3e ton) = acheter ; 卖 (mài, 4e ton) = vendre.",
+  "t": "mcq",
+  "opts": [
+   "买",
+   "卖"
+  ],
+  "a": 0,
+  "zo": true,
+  "q": "Le piège du clavier : quel caractère va dans le trou ?",
+  "zh": "妈妈去＿东西。（mǎi）",
+  "cours": "entrainement-a1-2",
+  "section": "2.1 Caractères",
+  "ancre": "car",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-car-clavier-18",
+  "ch": "2.1",
+  "th": "Caractères",
+  "expl": "天气 = le temps qu'il fait ; 七 (qī) = sept.",
+  "t": "mcq",
+  "opts": [
+   "汽",
+   "七",
+   "气"
+  ],
+  "a": 2,
+  "zo": true,
+  "q": "Le piège du clavier : quel caractère va dans le trou ?",
+  "zh": "今天天＿很好。（qì）",
+  "cours": "entrainement-a1-2",
+  "section": "2.1 Caractères",
+  "ancre": "car",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-car-papier-01",
+  "ch": "2.1",
+  "th": "Caractères",
+  "expl": "",
+  "t": "paper",
+  "q": "Écris ce mot de mémoire, sur papier.",
+  "zh": "zhōumò : week-end",
+  "sol": "周末",
+  "cours": "entrainement-a1-2",
+  "section": "2.1 Caractères",
+  "ancre": "car",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-car-papier-02",
+  "ch": "2.1",
+  "th": "Caractères",
+  "expl": "",
+  "t": "paper",
+  "q": "Écris ce mot de mémoire, sur papier.",
+  "zh": "cānguān : visiter",
+  "sol": "参观",
+  "cours": "entrainement-a1-2",
+  "section": "2.1 Caractères",
+  "ancre": "car",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-car-papier-03",
+  "ch": "2.1",
+  "th": "Caractères",
+  "expl": "",
+  "t": "paper",
+  "q": "Écris ce mot de mémoire, sur papier.",
+  "zh": "zhǎnlǎn : exposition",
+  "sol": "展览",
+  "cours": "entrainement-a1-2",
+  "section": "2.1 Caractères",
+  "ancre": "car",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-car-papier-04",
+  "ch": "2.1",
+  "th": "Caractères",
+  "expl": "",
+  "t": "paper",
+  "q": "Écris ce mot de mémoire, sur papier.",
+  "zh": "xiāngxià : campagne",
+  "sol": "乡下",
+  "cours": "entrainement-a1-2",
+  "section": "2.1 Caractères",
+  "ancre": "car",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-car-papier-05",
+  "ch": "2.1",
+  "th": "Caractères",
+  "expl": "",
+  "t": "paper",
+  "q": "Écris ce mot de mémoire, sur papier.",
+  "zh": "cān : repas (中餐, 西餐)",
+  "sol": "餐",
+  "cours": "entrainement-a1-2",
+  "section": "2.1 Caractères",
+  "ancre": "car",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-car-papier-06",
+  "ch": "2.1",
+  "th": "Caractères",
+  "expl": "",
+  "t": "paper",
+  "q": "Écris ce mot de mémoire, sur papier.",
+  "zh": "Zhōngqiūjié : fête de la mi-automne",
+  "sol": "中秋节",
+  "cours": "entrainement-a1-2",
+  "section": "2.1 Caractères",
+  "ancre": "car",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-car-papier-07",
+  "ch": "2.1",
+  "th": "Caractères",
+  "expl": "",
+  "t": "paper",
+  "q": "Écris ce mot de mémoire, sur papier.",
+  "zh": "yuèbǐng : gâteau de lune",
+  "sol": "月饼",
+  "cours": "entrainement-a1-2",
+  "section": "2.1 Caractères",
+  "ancre": "car",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-car-papier-08",
+  "ch": "2.1",
+  "th": "Caractères",
+  "expl": "",
+  "t": "paper",
+  "q": "Écris ce mot de mémoire, sur papier.",
+  "zh": "shēngrì : anniversaire",
+  "sol": "生日",
+  "cours": "entrainement-a1-2",
+  "section": "2.1 Caractères",
+  "ancre": "car",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-car-papier-09",
+  "ch": "2.1",
+  "th": "Caractères",
+  "expl": "",
+  "t": "paper",
+  "q": "Écris ce mot de mémoire, sur papier.",
+  "zh": "péngyou : ami",
+  "sol": "朋友",
+  "cours": "entrainement-a1-2",
+  "section": "2.1 Caractères",
+  "ancre": "car",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-car-papier-10",
+  "ch": "2.1",
+  "th": "Caractères",
+  "expl": "",
+  "t": "paper",
+  "q": "Écris ce mot de mémoire, sur papier.",
+  "zh": "xǐhuan : aimer",
+  "sol": "喜欢",
+  "cours": "entrainement-a1-2",
+  "section": "2.1 Caractères",
+  "ancre": "car",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-car-papier-11",
+  "ch": "2.1",
+  "th": "Caractères",
+  "expl": "",
+  "t": "paper",
+  "q": "Écris ce mot de mémoire, sur papier.",
+  "zh": "xuéxiào : école",
+  "sol": "学校",
+  "cours": "entrainement-a1-2",
+  "section": "2.1 Caractères",
+  "ancre": "car",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-car-papier-12",
+  "ch": "2.1",
+  "th": "Caractères",
+  "expl": "",
+  "t": "paper",
+  "q": "Écris ce mot de mémoire, sur papier.",
+  "zh": "fēngjǐng : paysage",
+  "sol": "风景",
+  "cours": "entrainement-a1-2",
+  "section": "2.1 Caractères",
+  "ancre": "car",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-voc-moi-01",
+  "ch": "2.2",
+  "th": "Se présenter, la famille",
+  "expl": "我叫卢爽 ; 姓 = avoir pour nom de famille.",
+  "t": "mcq",
+  "opts": [
+   "姓",
+   "叫",
+   "是",
+   "住"
+  ],
+  "a": 1,
+  "zo": true,
+  "q": "Comment dit-on en chinois ?",
+  "zh": "s'appeler",
+  "cours": "entrainement-a1-2",
+  "section": "2.2 Vocabulaire",
+  "ancre": "voc",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-voc-moi-02",
+  "ch": "2.2",
+  "th": "Se présenter, la famille",
+  "expl": "我姓卢 : mon nom de famille est Lu.",
+  "t": "mcq",
+  "opts": [
+   "名",
+   "家",
+   "叫",
+   "姓"
+  ],
+  "a": 3,
+  "zo": true,
+  "q": "Comment dit-on en chinois ?",
+  "zh": "avoir pour nom de famille",
+  "cours": "entrainement-a1-2",
+  "section": "2.2 Vocabulaire",
+  "ancre": "voc",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-voc-moi-03",
+  "ch": "2.2",
+  "th": "Se présenter, la famille",
+  "expl": "我住在巴黎.",
+  "t": "mcq",
+  "opts": [
+   "来",
+   "住在",
+   "在",
+   "去"
+  ],
+  "a": 1,
+  "zo": true,
+  "q": "Comment dit-on en chinois ?",
+  "zh": "habiter à",
+  "cours": "entrainement-a1-2",
+  "section": "2.2 Vocabulaire",
+  "ancre": "voc",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-voc-moi-04",
+  "ch": "2.2",
+  "th": "Se présenter, la famille",
+  "expl": "哥哥姐姐 ne désigne que les aînés.",
+  "t": "mcq",
+  "opts": [
+   "家人",
+   "朋友",
+   "哥哥姐姐",
+   "兄弟姐妹"
+  ],
+  "a": 3,
+  "zo": true,
+  "q": "Comment dit-on en chinois ?",
+  "zh": "frères et sœurs",
+  "cours": "entrainement-a1-2",
+  "section": "2.2 Vocabulaire",
+  "ancre": "voc",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-voc-moi-05",
+  "ch": "2.2",
+  "th": "Se présenter, la famille",
+  "expl": "Un fils unique : 独生子.",
+  "t": "mcq",
+  "opts": [
+   "女儿",
+   "独生女",
+   "妹妹",
+   "女孩子"
+  ],
+  "a": 1,
+  "zo": true,
+  "q": "Comment dit-on en chinois ?",
+  "zh": "fille unique",
+  "cours": "entrainement-a1-2",
+  "section": "2.2 Vocabulaire",
+  "ancre": "voc",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-voc-moi-06",
+  "ch": "2.2",
+  "th": "Se présenter, la famille",
+  "expl": "过生日 = fêter son anniversaire.",
+  "t": "mcq",
+  "opts": [
+   "生日",
+   "星期",
+   "假期",
+   "节日"
+  ],
+  "a": 0,
+  "zo": true,
+  "q": "Comment dit-on en chinois ?",
+  "zh": "anniversaire",
+  "cours": "entrainement-a1-2",
+  "section": "2.2 Vocabulaire",
+  "ancre": "voc",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-voc-moi-07",
+  "ch": "2.2",
+  "th": "Se présenter, la famille",
+  "expl": "外国 = pays étranger.",
+  "t": "mcq",
+  "opts": [
+   "中国人",
+   "法国人",
+   "外国人",
+   "大人"
+  ],
+  "a": 2,
+  "zo": true,
+  "q": "Comment dit-on en chinois ?",
+  "zh": "étranger (une personne)",
+  "cours": "entrainement-a1-2",
+  "section": "2.2 Vocabulaire",
+  "ancre": "voc",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-voc-loisirs-01",
+  "ch": "2.2",
+  "th": "Les loisirs",
+  "expl": "",
+  "t": "mcq",
+  "opts": [
+   "听音乐",
+   "上网",
+   "看电视",
+   "看电影"
+  ],
+  "a": 0,
+  "zo": true,
+  "q": "Comment dit-on en chinois ?",
+  "zh": "écouter de la musique",
+  "cours": "entrainement-a1-2",
+  "section": "2.2 Vocabulaire",
+  "ancre": "voc",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-voc-loisirs-02",
+  "ch": "2.2",
+  "th": "Les loisirs",
+  "expl": "东西 = chose ; 学东西 = apprendre des choses (TOP 5).",
+  "t": "mcq",
+  "opts": [
+   "带东西",
+   "吃东西",
+   "学东西",
+   "买东西"
+  ],
+  "a": 3,
+  "zo": true,
+  "q": "Comment dit-on en chinois ?",
+  "zh": "faire des courses",
+  "cours": "entrainement-a1-2",
+  "section": "2.2 Vocabulaire",
+  "ancre": "voc",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-voc-loisirs-03",
+  "ch": "2.2",
+  "th": "Les loisirs",
+  "expl": "",
+  "t": "mcq",
+  "opts": [
+   "玩电脑",
+   "打网球",
+   "看电视",
+   "上网"
+  ],
+  "a": 0,
+  "zo": true,
+  "q": "Comment dit-on en chinois ?",
+  "zh": "jouer à l'ordinateur",
+  "cours": "entrainement-a1-2",
+  "section": "2.2 Vocabulaire",
+  "ancre": "voc",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-voc-loisirs-04",
+  "ch": "2.2",
+  "th": "Les loisirs",
+  "expl": "",
+  "t": "mcq",
+  "opts": [
+   "旅游",
+   "散步",
+   "参观",
+   "运动"
+  ],
+  "a": 0,
+  "zo": true,
+  "q": "Comment dit-on en chinois ?",
+  "zh": "voyager",
+  "cours": "entrainement-a1-2",
+  "section": "2.2 Vocabulaire",
+  "ancre": "voc",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-voc-loisirs-05",
+  "ch": "2.2",
+  "th": "Les loisirs",
+  "expl": "",
+  "t": "mcq",
+  "opts": [
+   "喜欢",
+   "不常",
+   "讨厌",
+   "没意思"
+  ],
+  "a": 2,
+  "zo": true,
+  "q": "Comment dit-on en chinois ?",
+  "zh": "détester",
+  "cours": "entrainement-a1-2",
+  "section": "2.2 Vocabulaire",
+  "ancre": "voc",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-voc-loisirs-06",
+  "ch": "2.2",
+  "th": "Les loisirs",
+  "expl": "",
+  "t": "mcq",
+  "opts": [
+   "没意思",
+   "有点儿",
+   "有意思",
+   "有名"
+  ],
+  "a": 2,
+  "zo": true,
+  "q": "Comment dit-on en chinois ?",
+  "zh": "intéressant",
+  "cours": "entrainement-a1-2",
+  "section": "2.2 Vocabulaire",
+  "ancre": "voc",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-voc-loisirs-07",
+  "ch": "2.2",
+  "th": "Les loisirs",
+  "expl": "La fiche dit 看书 ; 读书 veut souvent dire « faire des études ».",
+  "t": "mcq",
+  "opts": [
+   "看书",
+   "聊天",
+   "看电视",
+   "听音乐"
+  ],
+  "a": 0,
+  "zo": true,
+  "q": "Comment dit-on en chinois ?",
+  "zh": "lire (un livre)",
+  "cours": "entrainement-a1-2",
+  "section": "2.2 Vocabulaire",
+  "ancre": "voc",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-voc-loisirs-08",
+  "ch": "2.2",
+  "th": "Les loisirs",
+  "expl": "我不太喜欢运动 : je n'aime pas trop le sport.",
+  "t": "mcq",
+  "opts": [
+   "很",
+   "不常",
+   "不太",
+   "太"
+  ],
+  "a": 2,
+  "zo": true,
+  "q": "Comment dit-on en chinois ?",
+  "zh": "ne pas trop (aimer)",
+  "cours": "entrainement-a1-2",
+  "section": "2.2 Vocabulaire",
+  "ancre": "voc",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-voc-temps-01",
+  "ch": "2.2",
+  "th": "Le temps : jours, saisons, moments",
+  "expl": "",
+  "t": "mcq",
+  "opts": [
+   "星期一",
+   "周末",
+   "星期天",
+   "星期六"
+  ],
+  "a": 3,
+  "zo": true,
+  "q": "Comment dit-on en chinois ?",
+  "zh": "samedi",
+  "cours": "entrainement-a1-2",
+  "section": "2.2 Vocabulaire",
+  "ancre": "voc",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-voc-temps-02",
+  "ch": "2.2",
+  "th": "Le temps : jours, saisons, moments",
+  "expl": "上个 = dernier, 下个 = prochain.",
+  "t": "mcq",
+  "opts": [
+   "下个周末",
+   "每个周末",
+   "这个周末",
+   "上个周末"
+  ],
+  "a": 3,
+  "zo": true,
+  "q": "Comment dit-on en chinois ?",
+  "zh": "le week-end dernier",
+  "cours": "entrainement-a1-2",
+  "section": "2.2 Vocabulaire",
+  "ancre": "voc",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-voc-temps-03",
+  "ch": "2.2",
+  "th": "Le temps : jours, saisons, moments",
+  "expl": "",
+  "t": "mcq",
+  "opts": [
+   "冬天",
+   "夏天",
+   "春天",
+   "秋天"
+  ],
+  "a": 0,
+  "zo": true,
+  "q": "Comment dit-on en chinois ?",
+  "zh": "l'hiver",
+  "cours": "entrainement-a1-2",
+  "section": "2.2 Vocabulaire",
+  "ancre": "voc",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-voc-temps-04",
+  "ch": "2.2",
+  "th": "Le temps : jours, saisons, moments",
+  "expl": "晚饭 = le dîner.",
+  "t": "mcq",
+  "opts": [
+   "上午",
+   "晚上",
+   "明天",
+   "晚饭"
+  ],
+  "a": 1,
+  "zo": true,
+  "q": "Comment dit-on en chinois ?",
+  "zh": "le soir",
+  "cours": "entrainement-a1-2",
+  "section": "2.2 Vocabulaire",
+  "ancre": "voc",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-voc-temps-05",
+  "ch": "2.2",
+  "th": "Le temps : jours, saisons, moments",
+  "expl": "",
+  "t": "mcq",
+  "opts": [
+   "一天",
+   "今天",
+   "每天",
+   "半天"
+  ],
+  "a": 2,
+  "zo": true,
+  "q": "Comment dit-on en chinois ?",
+  "zh": "chaque jour",
+  "cours": "entrainement-a1-2",
+  "section": "2.2 Vocabulaire",
+  "ancre": "voc",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-voc-temps-06",
+  "ch": "2.2",
+  "th": "Le temps : jours, saisons, moments",
+  "expl": "花半天的时间 (TOP 5) ; 一半 = la moitié.",
+  "t": "mcq",
+  "opts": [
+   "每天",
+   "一天",
+   "半天",
+   "一半"
+  ],
+  "a": 2,
+  "zo": true,
+  "q": "Comment dit-on en chinois ?",
+  "zh": "une demi-journée",
+  "cours": "entrainement-a1-2",
+  "section": "2.2 Vocabulaire",
+  "ancre": "voc",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-voc-temps-07",
+  "ch": "2.2",
+  "th": "Le temps : jours, saisons, moments",
+  "expl": "",
+  "t": "mcq",
+  "opts": [
+   "去年",
+   "明年",
+   "今年",
+   "每年"
+  ],
+  "a": 2,
+  "zo": true,
+  "q": "Comment dit-on en chinois ?",
+  "zh": "cette année",
+  "cours": "entrainement-a1-2",
+  "section": "2.2 Vocabulaire",
+  "ancre": "voc",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-voc-temps-08",
+  "ch": "2.2",
+  "th": "Le temps : jours, saisons, moments",
+  "expl": "暑假的时候 = pendant les vacances d'été.",
+  "t": "mcq",
+  "opts": [
+   "然后",
+   "以后",
+   "的时候",
+   "每天"
+  ],
+  "a": 2,
+  "zo": true,
+  "q": "Comment dit-on en chinois ?",
+  "zh": "au moment de, pendant",
+  "cours": "entrainement-a1-2",
+  "section": "2.2 Vocabulaire",
+  "ancre": "voc",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-voc-sorties-01",
+  "ch": "2.2",
+  "th": "Sorties et vacances",
+  "expl": "",
+  "t": "mcq",
+  "opts": [
+   "气候",
+   "地方",
+   "风景",
+   "天气"
+  ],
+  "a": 2,
+  "zo": true,
+  "q": "Comment dit-on en chinois ?",
+  "zh": "paysage",
+  "cours": "entrainement-a1-2",
+  "section": "2.2 Vocabulaire",
+  "ancre": "voc",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-voc-sorties-02",
+  "ch": "2.2",
+  "th": "Sorties et vacances",
+  "expl": "天气 = la météo du jour ; 气候 = le climat.",
+  "t": "mcq",
+  "opts": [
+   "天气",
+   "气候",
+   "风景",
+   "时间"
+  ],
+  "a": 0,
+  "zo": true,
+  "q": "Comment dit-on en chinois ?",
+  "zh": "le temps qu'il fait (météo)",
+  "cours": "entrainement-a1-2",
+  "section": "2.2 Vocabulaire",
+  "ancre": "voc",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-voc-sorties-03",
+  "ch": "2.2",
+  "th": "Sorties et vacances",
+  "expl": "",
+  "t": "mcq",
+  "opts": [
+   "爬山",
+   "钓鱼",
+   "坐船",
+   "散步"
+  ],
+  "a": 2,
+  "zo": true,
+  "q": "Comment dit-on en chinois ?",
+  "zh": "prendre le bateau",
+  "cours": "entrainement-a1-2",
+  "section": "2.2 Vocabulaire",
+  "ancre": "voc",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-voc-sorties-04",
+  "ch": "2.2",
+  "th": "Sorties et vacances",
+  "expl": "",
+  "t": "mcq",
+  "opts": [
+   "热闹",
+   "放松",
+   "无聊",
+   "有名"
+  ],
+  "a": 1,
+  "zo": true,
+  "q": "Comment dit-on en chinois ?",
+  "zh": "reposant, détendu",
+  "cours": "entrainement-a1-2",
+  "section": "2.2 Vocabulaire",
+  "ancre": "voc",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-voc-sorties-05",
+  "ch": "2.2",
+  "th": "Sorties et vacances",
+  "expl": "",
+  "t": "mcq",
+  "opts": [
+   "放松",
+   "暖和",
+   "不错",
+   "无聊"
+  ],
+  "a": 3,
+  "zo": true,
+  "q": "Comment dit-on en chinois ?",
+  "zh": "ennuyeux",
+  "cours": "entrainement-a1-2",
+  "section": "2.2 Vocabulaire",
+  "ancre": "voc",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-voc-sorties-06",
+  "ch": "2.2",
+  "th": "Sorties et vacances",
+  "expl": "",
+  "t": "mcq",
+  "opts": [
+   "参观",
+   "旅游",
+   "看见",
+   "出去"
+  ],
+  "a": 0,
+  "zo": true,
+  "q": "Comment dit-on en chinois ?",
+  "zh": "visiter (un lieu)",
+  "cours": "entrainement-a1-2",
+  "section": "2.2 Vocabulaire",
+  "ancre": "voc",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-voc-sorties-07",
+  "ch": "2.2",
+  "th": "Sorties et vacances",
+  "expl": "",
+  "t": "mcq",
+  "opts": [
+   "乡下",
+   "城市",
+   "公园",
+   "森林"
+  ],
+  "a": 0,
+  "zo": true,
+  "q": "Comment dit-on en chinois ?",
+  "zh": "campagne",
+  "cours": "entrainement-a1-2",
+  "section": "2.2 Vocabulaire",
+  "ancre": "voc",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-voc-sorties-08",
+  "ch": "2.2",
+  "th": "Sorties et vacances",
+  "expl": "",
+  "t": "mcq",
+  "opts": [
+   "餐馆",
+   "工作间",
+   "展览",
+   "博物馆"
+  ],
+  "a": 2,
+  "zo": true,
+  "q": "Comment dit-on en chinois ?",
+  "zh": "exposition",
+  "cours": "entrainement-a1-2",
+  "section": "2.2 Vocabulaire",
+  "ancre": "voc",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-voc-sorties-09",
+  "ch": "2.2",
+  "th": "Sorties et vacances",
+  "expl": "",
+  "t": "mcq",
+  "opts": [
+   "摘水果",
+   "坐船",
+   "野餐",
+   "钓鱼"
+  ],
+  "a": 3,
+  "zo": true,
+  "q": "Comment dit-on en chinois ?",
+  "zh": "pêcher",
+  "cours": "entrainement-a1-2",
+  "section": "2.2 Vocabulaire",
+  "ancre": "voc",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-voc-sorties-10",
+  "ch": "2.2",
+  "th": "Sorties et vacances",
+  "expl": "气候也很舒服 (Guilin).",
+  "t": "mcq",
+  "opts": [
+   "有名",
+   "暖和",
+   "舒服",
+   "漂亮"
+  ],
+  "a": 2,
+  "zo": true,
+  "q": "Comment dit-on en chinois ?",
+  "zh": "agréable, confortable",
+  "cours": "entrainement-a1-2",
+  "section": "2.2 Vocabulaire",
+  "ancre": "voc",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-voc-fetes-01",
+  "ch": "2.2",
+  "th": "Les fêtes",
+  "expl": "国庆节 = la Fête nationale (le 1er octobre en Chine).",
+  "t": "mcq",
+  "opts": [
+   "生日",
+   "新年",
+   "国庆节",
+   "中秋节"
+  ],
+  "a": 3,
+  "zo": true,
+  "q": "Comment dit-on en chinois ?",
+  "zh": "fête de la mi-automne",
+  "cours": "entrainement-a1-2",
+  "section": "2.2 Vocabulaire",
+  "ancre": "voc",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-voc-fetes-02",
+  "ch": "2.2",
+  "th": "Les fêtes",
+  "expl": "",
+  "t": "mcq",
+  "opts": [
+   "甜点",
+   "月饼",
+   "月亮",
+   "蛋糕"
+  ],
+  "a": 1,
+  "zo": true,
+  "q": "Comment dit-on en chinois ?",
+  "zh": "gâteau de lune",
+  "cours": "entrainement-a1-2",
+  "section": "2.2 Vocabulaire",
+  "ancre": "voc",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-voc-fetes-03",
+  "ch": "2.2",
+  "th": "Les fêtes",
+  "expl": "过 = passer, fêter : 过节, 过生日.",
+  "t": "mcq",
+  "opts": [
+   "节日",
+   "过节",
+   "热闹",
+   "放假"
+  ],
+  "a": 1,
+  "zo": true,
+  "q": "Comment dit-on en chinois ?",
+  "zh": "fêter (une fête)",
+  "cours": "entrainement-a1-2",
+  "section": "2.2 Vocabulaire",
+  "ancre": "voc",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-voc-fetes-04",
+  "ch": "2.2",
+  "th": "Les fêtes",
+  "expl": "放一天假 = avoir un jour de congé.",
+  "t": "mcq",
+  "opts": [
+   "放假",
+   "回家",
+   "出去",
+   "过节"
+  ],
+  "a": 0,
+  "zo": true,
+  "q": "Comment dit-on en chinois ?",
+  "zh": "être en congé",
+  "cours": "entrainement-a1-2",
+  "section": "2.2 Vocabulaire",
+  "ancre": "voc",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-voc-fetes-05",
+  "ch": "2.2",
+  "th": "Les fêtes",
+  "expl": "",
+  "t": "mcq",
+  "opts": [
+   "漂亮",
+   "好吃",
+   "热闹",
+   "有名"
+  ],
+  "a": 2,
+  "zo": true,
+  "q": "Comment dit-on en chinois ?",
+  "zh": "animé (ambiance)",
+  "cours": "entrainement-a1-2",
+  "section": "2.2 Vocabulaire",
+  "ancre": "voc",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-voc-fetes-06",
+  "ch": "2.2",
+  "th": "Les fêtes",
+  "expl": "老家 = la ville ou la région d'où l'on vient.",
+  "t": "mcq",
+  "opts": [
+   "回老家",
+   "出去",
+   "老人",
+   "回家"
+  ],
+  "a": 0,
+  "zo": true,
+  "q": "Comment dit-on en chinois ?",
+  "zh": "rentrer dans sa ville natale",
+  "cours": "entrainement-a1-2",
+  "section": "2.2 Vocabulaire",
+  "ancre": "voc",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-voc-fetes-07",
+  "ch": "2.2",
+  "th": "Les fêtes",
+  "expl": "",
+  "t": "mcq",
+  "opts": [
+   "晚上",
+   "吃晚饭",
+   "吃月饼",
+   "喝茶"
+  ],
+  "a": 1,
+  "zo": true,
+  "q": "Comment dit-on en chinois ?",
+  "zh": "dîner (prendre le repas du soir)",
+  "cours": "entrainement-a1-2",
+  "section": "2.2 Vocabulaire",
+  "ancre": "voc",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-voc-fetes-08",
+  "ch": "2.2",
+  "th": "Les fêtes",
+  "expl": "",
+  "t": "mcq",
+  "opts": [
+   "月亮",
+   "龙",
+   "灯",
+   "烟花"
+  ],
+  "a": 3,
+  "zo": true,
+  "q": "Comment dit-on en chinois ?",
+  "zh": "feux d'artifice",
+  "cours": "entrainement-a1-2",
+  "section": "2.2 Vocabulaire",
+  "ancre": "voc",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-voc-fetes-09",
+  "ch": "2.2",
+  "th": "Les fêtes",
+  "expl": "",
+  "t": "mcq",
+  "opts": [
+   "灯",
+   "月饼",
+   "月亮",
+   "太阳"
+  ],
+  "a": 2,
+  "zo": true,
+  "q": "Comment dit-on en chinois ?",
+  "zh": "la lune",
+  "cours": "entrainement-a1-2",
+  "section": "2.2 Vocabulaire",
+  "ancre": "voc",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-g1-01",
+  "ch": "2.3",
+  "th": "G1",
+  "expl": "Moment, puis lieu, puis verbe.",
+  "rap": [
+   "Ordre de base : sujet + moment + lieu + verbe + complément.",
+   "Le moment peut aussi ouvrir la phrase, avant le sujet. Il ne va jamais à la fin.",
+   "星期六我在家看书。 / 我星期六在家看书。 — Samedi, je lis à la maison."
+  ],
+  "gt": "G1 · L'ordre des mots : qui, quand, où, quoi",
+  "t": "zh",
+  "q": "Remets les mots dans l'ordre, puis tape la phrase.",
+  "zh": "Dimanche, je regarde la télévision à la maison.",
+  "tok": [
+   "星期天",
+   "我",
+   "在家",
+   "看电视"
+  ],
+  "acc": [
+   "我星期天在家看电视",
+   "星期天我在家看电视"
+  ],
+  "cours": "entrainement-a1-2",
+  "section": "2.3 Grammaire",
+  "ancre": "gra",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-g1-02",
+  "ch": "2.3",
+  "th": "G1",
+  "expl": "每天都 avant le verbe, comme dans le dialogue de Guilin.",
+  "rap": [
+   "Ordre de base : sujet + moment + lieu + verbe + complément.",
+   "Le moment peut aussi ouvrir la phrase, avant le sujet. Il ne va jamais à la fin.",
+   "星期六我在家看书。 / 我星期六在家看书。 — Samedi, je lis à la maison."
+  ],
+  "gt": "G1 · L'ordre des mots : qui, quand, où, quoi",
+  "t": "zh",
+  "q": "Remets les mots dans l'ordre, puis tape la phrase.",
+  "zh": "Tous les jours, nous sortons nous promener.",
+  "tok": [
+   "每天",
+   "我们",
+   "都",
+   "出去",
+   "散步"
+  ],
+  "acc": [
+   "我们每天都出去散步",
+   "每天我们都出去散步"
+  ],
+  "cours": "entrainement-a1-2",
+  "section": "2.3 Grammaire",
+  "ancre": "gra",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-g1-03",
+  "ch": "2.3",
+  "th": "G1",
+  "expl": "一起 juste avant le verbe.",
+  "rap": [
+   "Ordre de base : sujet + moment + lieu + verbe + complément.",
+   "Le moment peut aussi ouvrir la phrase, avant le sujet. Il ne va jamais à la fin.",
+   "星期六我在家看书。 / 我星期六在家看书。 — Samedi, je lis à la maison."
+  ],
+  "gt": "G1 · L'ordre des mots : qui, quand, où, quoi",
+  "t": "zh",
+  "q": "Remets les mots dans l'ordre, puis tape la phrase.",
+  "zh": "Le week-end, toute la famille va ensemble au parc forestier.",
+  "tok": [
+   "周末",
+   "森林公园",
+   "去",
+   "一起",
+   "全家"
+  ],
+  "acc": [
+   "周末全家一起去森林公园",
+   "全家周末一起去森林公园"
+  ],
+  "cours": "entrainement-a1-2",
+  "section": "2.3 Grammaire",
+  "ancre": "gra",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-g1-04",
+  "ch": "2.3",
+  "th": "G1",
+  "expl": "在 + lieu avant le verbe 工作.",
+  "rap": [
+   "Ordre de base : sujet + moment + lieu + verbe + complément.",
+   "Le moment peut aussi ouvrir la phrase, avant le sujet. Il ne va jamais à la fin.",
+   "星期六我在家看书。 / 我星期六在家看书。 — Samedi, je lis à la maison."
+  ],
+  "gt": "G1 · L'ordre des mots : qui, quand, où, quoi",
+  "t": "zh",
+  "q": "Remets les mots dans l'ordre, puis tape la phrase.",
+  "zh": "Pendant les vacances d'été, je travaille dans un entrepôt.",
+  "tok": [
+   "暑假",
+   "工作",
+   "一个仓库",
+   "在",
+   "我"
+  ],
+  "acc": [
+   "暑假我在一个仓库工作",
+   "我暑假在一个仓库工作"
+  ],
+  "cours": "entrainement-a1-2",
+  "section": "2.3 Grammaire",
+  "ancre": "gra",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-g1-05",
+  "ch": "2.3",
+  "th": "G1",
+  "expl": "想 (vouloir), puis le lieu, puis le verbe.",
+  "rap": [
+   "Ordre de base : sujet + moment + lieu + verbe + complément.",
+   "Le moment peut aussi ouvrir la phrase, avant le sujet. Il ne va jamais à la fin.",
+   "星期六我在家看书。 / 我星期六在家看书。 — Samedi, je lis à la maison."
+  ],
+  "gt": "G1 · L'ordre des mots : qui, quand, où, quoi",
+  "t": "zh",
+  "q": "Remets les mots dans l'ordre, puis tape la phrase.",
+  "zh": "Elle veut fêter son anniversaire en Chine.",
+  "tok": [
+   "她",
+   "在中国",
+   "过生日",
+   "想"
+  ],
+  "acc": [
+   "她想在中国过生日"
+  ],
+  "cours": "entrainement-a1-2",
+  "section": "2.3 Grammaire",
+  "ancre": "gra",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-g1-06",
+  "ch": "2.3",
+  "th": "G1",
+  "expl": "Le lieu avant le verbe.",
+  "rap": [
+   "Ordre de base : sujet + moment + lieu + verbe + complément.",
+   "Le moment peut aussi ouvrir la phrase, avant le sujet. Il ne va jamais à la fin.",
+   "星期六我在家看书。 / 我星期六在家看书。 — Samedi, je lis à la maison."
+  ],
+  "gt": "G1 · L'ordre des mots : qui, quand, où, quoi",
+  "t": "zh",
+  "q": "Remets les mots dans l'ordre, puis tape la phrase.",
+  "zh": "Mon ami apprend le chinois à Canton.",
+  "tok": [
+   "在",
+   "学",
+   "广州",
+   "中文",
+   "我朋友"
+  ],
+  "acc": [
+   "我朋友在广州学中文"
+  ],
+  "cours": "entrainement-a1-2",
+  "section": "2.3 Grammaire",
+  "ancre": "gra",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-g2-01",
+  "ch": "2.3",
+  "th": "G2",
+  "expl": "Adjectif (舒服) : 很, pas 是.",
+  "rap": [
+   "Un adjectif s'emploie sans 是 : 风景很漂亮.",
+   "很 sert souvent juste de lien : il veut à peine dire « très ».",
+   "是 relie deux noms : 他是老师."
+  ],
+  "gt": "G2 · 很 devant l'adjectif, 是 devant le nom",
+  "t": "mcq",
+  "opts": [
+   "有",
+   "是",
+   "很"
+  ],
+  "a": 2,
+  "zo": true,
+  "q": "Choisis la bonne réponse.",
+  "zh": "气候也＿舒服。",
+  "cours": "entrainement-a1-2",
+  "section": "2.3 Grammaire",
+  "ancre": "gra",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-g2-02",
+  "ch": "2.3",
+  "th": "G2",
+  "expl": "Deux noms : 是.",
+  "rap": [
+   "Un adjectif s'emploie sans 是 : 风景很漂亮.",
+   "很 sert souvent juste de lien : il veut à peine dire « très ».",
+   "是 relie deux noms : 他是老师."
+  ],
+  "gt": "G2 · 很 devant l'adjectif, 是 devant le nom",
+  "t": "mcq",
+  "opts": [
+   "很",
+   "是",
+   "有"
+  ],
+  "a": 1,
+  "zo": true,
+  "q": "Choisis la bonne réponse.",
+  "zh": "我爸爸＿老师。",
+  "cours": "entrainement-a1-2",
+  "section": "2.3 Grammaire",
+  "ancre": "gra",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-g2-03",
+  "ch": "2.3",
+  "th": "G2",
+  "expl": "Adjectif (热闹) : 很.",
+  "rap": [
+   "Un adjectif s'emploie sans 是 : 风景很漂亮.",
+   "很 sert souvent juste de lien : il veut à peine dire « très ».",
+   "是 relie deux noms : 他是老师."
+  ],
+  "gt": "G2 · 很 devant l'adjectif, 是 devant le nom",
+  "t": "mcq",
+  "opts": [
+   "在",
+   "是",
+   "很"
+  ],
+  "a": 2,
+  "zo": true,
+  "q": "Choisis la bonne réponse.",
+  "zh": "这个节日＿热闹。",
+  "cours": "entrainement-a1-2",
+  "section": "2.3 Grammaire",
+  "ancre": "gra",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-g2-04",
+  "ch": "2.3",
+  "th": "G2",
+  "expl": "太…了 = trop… (Guilin).",
+  "rap": [
+   "Un adjectif s'emploie sans 是 : 风景很漂亮.",
+   "很 sert souvent juste de lien : il veut à peine dire « très ».",
+   "是 relie deux noms : 他是老师."
+  ],
+  "gt": "G2 · 很 devant l'adjectif, 是 devant le nom",
+  "t": "mcq",
+  "opts": [
+   "有",
+   "太",
+   "是"
+  ],
+  "a": 1,
+  "zo": true,
+  "q": "Choisis la bonne réponse.",
+  "zh": "桂林＿有名了，人太多了。",
+  "cours": "entrainement-a1-2",
+  "section": "2.3 Grammaire",
+  "ancre": "gra",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-g2-05",
+  "ch": "2.3",
+  "th": "G2",
+  "expl": "Adjectif (暖和) : 很.",
+  "rap": [
+   "Un adjectif s'emploie sans 是 : 风景很漂亮.",
+   "很 sert souvent juste de lien : il veut à peine dire « très ».",
+   "是 relie deux noms : 他是老师."
+  ],
+  "gt": "G2 · 很 devant l'adjectif, 是 devant le nom",
+  "t": "mcq",
+  "opts": [
+   "很",
+   "是",
+   "都"
+  ],
+  "a": 0,
+  "zo": true,
+  "q": "Choisis la bonne réponse.",
+  "zh": "南方的冬天＿暖和。",
+  "cours": "entrainement-a1-2",
+  "section": "2.3 Grammaire",
+  "ancre": "gra",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-g3-01",
+  "ch": "2.3",
+  "th": "G3",
+  "expl": "我家有五口人 : la formule pour compter les membres de la famille.",
+  "rap": [
+   "Entre un nombre et un nom, il faut un classificateur : 一个人.",
+   "个 par défaut ; 只 petits animaux ; 条 choses longues (poisson, chien, rivière) ; 匹 chevaux ; 头 bœufs ; 口 membres de la famille.",
+   "Devant un classificateur, « deux » se dit 两, jamais 二."
+  ],
+  "gt": "G3 · Les classificateurs, et 两",
+  "t": "mcq",
+  "opts": [
+   "个",
+   "只",
+   "口"
+  ],
+  "a": 2,
+  "zo": true,
+  "q": "Choisis la bonne réponse.",
+  "zh": "我家有五＿人。",
+  "cours": "entrainement-a1-2",
+  "section": "2.3 Grammaire",
+  "ancre": "gra",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-g3-02",
+  "ch": "2.3",
+  "th": "G3",
+  "expl": "两 devant un classificateur.",
+  "rap": [
+   "Entre un nombre et un nom, il faut un classificateur : 一个人.",
+   "个 par défaut ; 只 petits animaux ; 条 choses longues (poisson, chien, rivière) ; 匹 chevaux ; 头 bœufs ; 口 membres de la famille.",
+   "Devant un classificateur, « deux » se dit 两, jamais 二."
+  ],
+  "gt": "G3 · Les classificateurs, et 两",
+  "t": "mcq",
+  "opts": [
+   "二",
+   "两",
+   "双"
+  ],
+  "a": 1,
+  "zo": true,
+  "q": "Choisis la bonne réponse.",
+  "zh": "我有＿个哥哥。",
+  "cours": "entrainement-a1-2",
+  "section": "2.3 Grammaire",
+  "ancre": "gra",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-g3-03",
+  "ch": "2.3",
+  "th": "G3",
+  "expl": "头 pour les bœufs et les vaches.",
+  "rap": [
+   "Entre un nombre et un nom, il faut un classificateur : 一个人.",
+   "个 par défaut ; 只 petits animaux ; 条 choses longues (poisson, chien, rivière) ; 匹 chevaux ; 头 bœufs ; 口 membres de la famille.",
+   "Devant un classificateur, « deux » se dit 两, jamais 二."
+  ],
+  "gt": "G3 · Les classificateurs, et 两",
+  "t": "mcq",
+  "opts": [
+   "匹",
+   "条",
+   "头"
+  ],
+  "a": 2,
+  "zo": true,
+  "q": "Choisis la bonne réponse.",
+  "zh": "山上有一＿牛。",
+  "cours": "entrainement-a1-2",
+  "section": "2.3 Grammaire",
+  "ancre": "gra",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-g3-04",
+  "ch": "2.3",
+  "th": "G3",
+  "expl": "条 pour les poissons.",
+  "rap": [
+   "Entre un nombre et un nom, il faut un classificateur : 一个人.",
+   "个 par défaut ; 只 petits animaux ; 条 choses longues (poisson, chien, rivière) ; 匹 chevaux ; 头 bœufs ; 口 membres de la famille.",
+   "Devant un classificateur, « deux » se dit 两, jamais 二."
+  ],
+  "gt": "G3 · Les classificateurs, et 两",
+  "t": "mcq",
+  "opts": [
+   "只",
+   "条",
+   "个"
+  ],
+  "a": 1,
+  "zo": true,
+  "q": "Choisis la bonne réponse.",
+  "zh": "水里有三＿鱼。",
+  "cours": "entrainement-a1-2",
+  "section": "2.3 Grammaire",
+  "ancre": "gra",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-g3-05",
+  "ch": "2.3",
+  "th": "G3",
+  "expl": "匹 pour les chevaux.",
+  "rap": [
+   "Entre un nombre et un nom, il faut un classificateur : 一个人.",
+   "个 par défaut ; 只 petits animaux ; 条 choses longues (poisson, chien, rivière) ; 匹 chevaux ; 头 bœufs ; 口 membres de la famille.",
+   "Devant un classificateur, « deux » se dit 两, jamais 二."
+  ],
+  "gt": "G3 · Les classificateurs, et 两",
+  "t": "mcq",
+  "opts": [
+   "匹",
+   "头",
+   "只"
+  ],
+  "a": 0,
+  "zo": true,
+  "q": "Choisis la bonne réponse.",
+  "zh": "他有一＿马。",
+  "cours": "entrainement-a1-2",
+  "section": "2.3 Grammaire",
+  "ancre": "gra",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-g3-06",
+  "ch": "2.3",
+  "th": "G3",
+  "expl": "只 pour les oiseaux, les chats, les moutons.",
+  "rap": [
+   "Entre un nombre et un nom, il faut un classificateur : 一个人.",
+   "个 par défaut ; 只 petits animaux ; 条 choses longues (poisson, chien, rivière) ; 匹 chevaux ; 头 bœufs ; 口 membres de la famille.",
+   "Devant un classificateur, « deux » se dit 两, jamais 二."
+  ],
+  "gt": "G3 · Les classificateurs, et 两",
+  "t": "mcq",
+  "opts": [
+   "头",
+   "条",
+   "只"
+  ],
+  "a": 2,
+  "zo": true,
+  "q": "Choisis la bonne réponse.",
+  "zh": "天上有一＿鸟。",
+  "cours": "entrainement-a1-2",
+  "section": "2.3 Grammaire",
+  "ancre": "gra",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-g3-07",
+  "ch": "2.3",
+  "th": "G3",
+  "expl": "个 par défaut : 几个地方.",
+  "rap": [
+   "Entre un nombre et un nom, il faut un classificateur : 一个人.",
+   "个 par défaut ; 只 petits animaux ; 条 choses longues (poisson, chien, rivière) ; 匹 chevaux ; 头 bœufs ; 口 membres de la famille.",
+   "Devant un classificateur, « deux » se dit 两, jamais 二."
+  ],
+  "gt": "G3 · Les classificateurs, et 两",
+  "t": "mcq",
+  "opts": [
+   "条",
+   "个",
+   "口"
+  ],
+  "a": 1,
+  "zo": true,
+  "q": "Choisis la bonne réponse.",
+  "zh": "我们参观了几＿有名的地方。",
+  "cours": "entrainement-a1-2",
+  "section": "2.3 Grammaire",
+  "ancre": "gra",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-g3-08",
+  "ch": "2.3",
+  "th": "G3",
+  "expl": "天 (jour) et 年 (année) se comptent directement : 五天, 两年.",
+  "rap": [
+   "Entre un nombre et un nom, il faut un classificateur : 一个人.",
+   "个 par défaut ; 只 petits animaux ; 条 choses longues (poisson, chien, rivière) ; 匹 chevaux ; 头 bœufs ; 口 membres de la famille.",
+   "Devant un classificateur, « deux » se dit 两, jamais 二."
+  ],
+  "gt": "G3 · Les classificateurs, et 两",
+  "t": "mcq",
+  "opts": [
+   "个",
+   "只",
+   "rien : 五天"
+  ],
+  "a": 2,
+  "zo": true,
+  "q": "Choisis la bonne réponse.",
+  "zh": "我们去了五＿天。",
+  "cours": "entrainement-a1-2",
+  "section": "2.3 Grammaire",
+  "ancre": "gra",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-g4-01",
+  "ch": "2.3",
+  "th": "G4",
+  "expl": "La négation de 有 est 没.",
+  "rap": [
+   "不 nie une habitude, un état, un projet, et le verbe 是 : 我不喜欢…, 他不是….",
+   "没 nie 有 (没有, jamais 不有) et une action qui n'a pas eu lieu : 我没去.",
+   "Après 没, pas de 了."
+  ],
+  "gt": "G4 · 不 ou 没 ?",
+  "t": "mcq",
+  "opts": [
+   "没",
+   "不"
+  ],
+  "a": 0,
+  "zo": true,
+  "q": "Choisis la bonne réponse.",
+  "zh": "我＿有兄弟姐妹。",
+  "cours": "entrainement-a1-2",
+  "section": "2.3 Grammaire",
+  "ancre": "gra",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-g4-02",
+  "ch": "2.3",
+  "th": "G4",
+  "expl": "Un goût, une habitude : 不.",
+  "rap": [
+   "不 nie une habitude, un état, un projet, et le verbe 是 : 我不喜欢…, 他不是….",
+   "没 nie 有 (没有, jamais 不有) et une action qui n'a pas eu lieu : 我没去.",
+   "Après 没, pas de 了."
+  ],
+  "gt": "G4 · 不 ou 没 ?",
+  "t": "mcq",
+  "opts": [
+   "不",
+   "没"
+  ],
+  "a": 0,
+  "zo": true,
+  "q": "Choisis la bonne réponse.",
+  "zh": "我＿喜欢玩电脑。",
+  "cours": "entrainement-a1-2",
+  "section": "2.3 Grammaire",
+  "ancre": "gra",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-g4-03",
+  "ch": "2.3",
+  "th": "G4",
+  "expl": "Une action passée qui n'a pas eu lieu : 没 + verbe.",
+  "rap": [
+   "不 nie une habitude, un état, un projet, et le verbe 是 : 我不喜欢…, 他不是….",
+   "没 nie 有 (没有, jamais 不有) et une action qui n'a pas eu lieu : 我没去.",
+   "Après 没, pas de 了."
+  ],
+  "gt": "G4 · 不 ou 没 ?",
+  "t": "mcq",
+  "opts": [
+   "不",
+   "没"
+  ],
+  "a": 1,
+  "zo": true,
+  "q": "Choisis la bonne réponse.",
+  "zh": "上个周末我＿去博物馆。",
+  "cours": "entrainement-a1-2",
+  "section": "2.3 Grammaire",
+  "ancre": "gra",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-g4-04",
+  "ch": "2.3",
+  "th": "G4",
+  "expl": "Une appréciation : 不 (Guilin : 不好也不坏).",
+  "rap": [
+   "不 nie une habitude, un état, un projet, et le verbe 是 : 我不喜欢…, 他不是….",
+   "没 nie 有 (没有, jamais 不有) et une action qui n'a pas eu lieu : 我没去.",
+   "Après 没, pas de 了."
+  ],
+  "gt": "G4 · 不 ou 没 ?",
+  "t": "mcq",
+  "opts": [
+   "没 … 没",
+   "不 … 不"
+  ],
+  "a": 1,
+  "zo": true,
+  "q": "Choisis la bonne réponse.",
+  "zh": "还可以，＿好也＿坏。",
+  "cours": "entrainement-a1-2",
+  "section": "2.3 Grammaire",
+  "ancre": "gra",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-g4-05",
+  "ch": "2.3",
+  "th": "G4",
+  "expl": "没有 : il n'y a pas.",
+  "rap": [
+   "不 nie une habitude, un état, un projet, et le verbe 是 : 我不喜欢…, 他不是….",
+   "没 nie 有 (没有, jamais 不有) et une action qui n'a pas eu lieu : 我没去.",
+   "Après 没, pas de 了."
+  ],
+  "gt": "G4 · 不 ou 没 ?",
+  "t": "mcq",
+  "opts": [
+   "没",
+   "不"
+  ],
+  "a": 0,
+  "zo": true,
+  "q": "Choisis la bonne réponse.",
+  "zh": "除了这个，也＿有别的有意思的事儿。",
+  "cours": "entrainement-a1-2",
+  "section": "2.3 Grammaire",
+  "ancre": "gra",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-g4-06",
+  "ch": "2.3",
+  "th": "G4",
+  "expl": "Avec 是, toujours 不.",
+  "rap": [
+   "不 nie une habitude, un état, un projet, et le verbe 是 : 我不喜欢…, 他不是….",
+   "没 nie 有 (没有, jamais 不有) et une action qui n'a pas eu lieu : 我没去.",
+   "Après 没, pas de 了."
+  ],
+  "gt": "G4 · 不 ou 没 ?",
+  "t": "mcq",
+  "opts": [
+   "没",
+   "不"
+  ],
+  "a": 1,
+  "zo": true,
+  "q": "Choisis la bonne réponse.",
+  "zh": "他＿是中国人，他是法国人。",
+  "cours": "entrainement-a1-2",
+  "section": "2.3 Grammaire",
+  "ancre": "gra",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-g5-01",
+  "ch": "2.3",
+  "th": "G5",
+  "expl": "几 prend la place de 五 ; pas de 吗.",
+  "rap": [
+   "Question oui/non : 吗 en fin de phrase.",
+   "Avec un mot interrogatif (什么, 哪儿, 几, 谁, 怎么样), pas de 吗 : le mot se met à la place de la réponse.",
+   "有没有 pose aussi une question oui/non, sans 吗."
+  ],
+  "gt": "G5 · Poser une question",
+  "t": "mcq",
+  "opts": [
+   "你们几天去了？",
+   "你们去了几天吗？",
+   "你们去了几天？"
+  ],
+  "a": 2,
+  "zo": true,
+  "q": "Choisis la bonne réponse.",
+  "zh": "Réponse : 我们去了五天。 Quelle était la question ?",
+  "cours": "entrainement-a1-2",
+  "section": "2.3 Grammaire",
+  "ancre": "gra",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-g5-02",
+  "ch": "2.3",
+  "th": "G5",
+  "expl": "怎么样 = comment est… ?",
+  "rap": [
+   "Question oui/non : 吗 en fin de phrase.",
+   "Avec un mot interrogatif (什么, 哪儿, 几, 谁, 怎么样), pas de 吗 : le mot se met à la place de la réponse.",
+   "有没有 pose aussi une question oui/non, sans 吗."
+  ],
+  "gt": "G5 · Poser une question",
+  "t": "mcq",
+  "opts": [
+   "桂林怎么样吗？",
+   "桂林什么？",
+   "桂林怎么样？"
+  ],
+  "a": 2,
+  "zo": true,
+  "q": "Choisis la bonne réponse.",
+  "zh": "Réponse : 桂林的风景很漂亮。 La question ?",
+  "cours": "entrainement-a1-2",
+  "section": "2.3 Grammaire",
+  "ancre": "gra",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-g5-03",
+  "ch": "2.3",
+  "th": "G5",
+  "expl": "哪儿 prend la place de 广州.",
+  "rap": [
+   "Question oui/non : 吗 en fin de phrase.",
+   "Avec un mot interrogatif (什么, 哪儿, 几, 谁, 怎么样), pas de 吗 : le mot se met à la place de la réponse.",
+   "有没有 pose aussi une question oui/non, sans 吗."
+  ],
+  "gt": "G5 · Poser une question",
+  "t": "mcq",
+  "opts": [
+   "你老家在哪儿？",
+   "你老家哪儿在？",
+   "你老家在哪儿吗？"
+  ],
+  "a": 0,
+  "zo": true,
+  "q": "Choisis la bonne réponse.",
+  "zh": "Réponse : 我老家在广州。 La question ?",
+  "cours": "entrainement-a1-2",
+  "section": "2.3 Grammaire",
+  "ancre": "gra",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-g5-04",
+  "ch": "2.3",
+  "th": "G5",
+  "expl": "什么 prend la place de l'objet, après le verbe.",
+  "rap": [
+   "Question oui/non : 吗 en fin de phrase.",
+   "Avec un mot interrogatif (什么, 哪儿, 几, 谁, 怎么样), pas de 吗 : le mot se met à la place de la réponse.",
+   "有没有 pose aussi une question oui/non, sans 吗."
+  ],
+  "gt": "G5 · Poser une question",
+  "t": "mcq",
+  "opts": [
+   "你们参观了什么？",
+   "你们什么参观了？",
+   "你们参观了什么吗？"
+  ],
+  "a": 0,
+  "zo": true,
+  "q": "Choisis la bonne réponse.",
+  "zh": "Réponse : 我们参观了一个博物馆。 La question ?",
+  "cours": "entrainement-a1-2",
+  "section": "2.3 Grammaire",
+  "ancre": "gra",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-g5-05",
+  "ch": "2.3",
+  "th": "G5",
+  "expl": "谁 = qui ; 什么 = quoi.",
+  "rap": [
+   "Question oui/non : 吗 en fin de phrase.",
+   "Avec un mot interrogatif (什么, 哪儿, 几, 谁, 怎么样), pas de 吗 : le mot se met à la place de la réponse.",
+   "有没有 pose aussi une question oui/non, sans 吗."
+  ],
+  "gt": "G5 · Poser une question",
+  "t": "mcq",
+  "opts": [
+   "他是谁？",
+   "谁是他吗？",
+   "他是什么？"
+  ],
+  "a": 0,
+  "zo": true,
+  "q": "Choisis la bonne réponse.",
+  "zh": "Réponse : 他是我的同学。 La question ?",
+  "cours": "entrainement-a1-2",
+  "section": "2.3 Grammaire",
+  "ancre": "gra",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-g5-06",
+  "ch": "2.3",
+  "th": "G5",
+  "expl": "有没有 + nom, sans 吗.",
+  "rap": [
+   "Question oui/non : 吗 en fin de phrase.",
+   "Avec un mot interrogatif (什么, 哪儿, 几, 谁, 怎么样), pas de 吗 : le mot se met à la place de la réponse.",
+   "有没有 pose aussi une question oui/non, sans 吗."
+  ],
+  "gt": "G5 · Poser une question",
+  "t": "mcq",
+  "opts": [
+   "你没有有兄弟姐妹？",
+   "你有没有兄弟姐妹吗？",
+   "你有没有兄弟姐妹？"
+  ],
+  "a": 2,
+  "zo": true,
+  "q": "Choisis la bonne réponse.",
+  "zh": "« Tu as des frères et sœurs ? »",
+  "cours": "entrainement-a1-2",
+  "section": "2.3 Grammaire",
+  "ancre": "gra",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-g5-07",
+  "ch": "2.3",
+  "th": "G5",
+  "expl": "吗 à la fin.",
+  "rap": [
+   "Question oui/non : 吗 en fin de phrase.",
+   "Avec un mot interrogatif (什么, 哪儿, 几, 谁, 怎么样), pas de 吗 : le mot se met à la place de la réponse.",
+   "有没有 pose aussi une question oui/non, sans 吗."
+  ],
+  "gt": "G5 · Poser une question",
+  "t": "mcq",
+  "opts": [
+   "你喜欢运动吗？",
+   "吗你喜欢运动？",
+   "你喜欢什么运动吗？"
+  ],
+  "a": 0,
+  "zo": true,
+  "q": "Choisis la bonne réponse.",
+  "zh": "« Tu aimes le sport ? »",
+  "cours": "entrainement-a1-2",
+  "section": "2.3 Grammaire",
+  "ancre": "gra",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-g6-01",
+  "ch": "2.3",
+  "th": "G6",
+  "expl": "Le mois, puis le jour.",
+  "rap": [
+   "Du plus grand au plus petit : année, mois, jour (年, 月, 日).",
+   "Les jours : 星期 + chiffre ; dimanche : 星期天.",
+   "上个 (dernier), 这个 (ce), 下个 (prochain) + 星期, 周末, 月 ; … 的时候 = au moment de."
+  ],
+  "gt": "G6 · Dates, jours et moments",
+  "t": "mcq",
+  "opts": [
+   "十二月二十日",
+   "二十日十二月",
+   "二十十二月日"
+  ],
+  "a": 0,
+  "zo": true,
+  "q": "Choisis la bonne réponse.",
+  "zh": "le 20 décembre",
+  "cours": "entrainement-a1-2",
+  "section": "2.3 Grammaire",
+  "ancre": "gra",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-g6-02",
+  "ch": "2.3",
+  "th": "G6",
+  "expl": "下个 = prochain, devant le mot.",
+  "rap": [
+   "Du plus grand au plus petit : année, mois, jour (年, 月, 日).",
+   "Les jours : 星期 + chiffre ; dimanche : 星期天.",
+   "上个 (dernier), 这个 (ce), 下个 (prochain) + 星期, 周末, 月 ; … 的时候 = au moment de."
+  ],
+  "gt": "G6 · Dates, jours et moments",
+  "t": "mcq",
+  "opts": [
+   "下个星期六",
+   "星期六下个",
+   "上个星期六"
+  ],
+  "a": 0,
+  "zo": true,
+  "q": "Choisis la bonne réponse.",
+  "zh": "samedi prochain",
+  "cours": "entrainement-a1-2",
+  "section": "2.3 Grammaire",
+  "ancre": "gra",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-g6-03",
+  "ch": "2.3",
+  "th": "G6",
+  "expl": "上个 = dernier.",
+  "rap": [
+   "Du plus grand au plus petit : année, mois, jour (年, 月, 日).",
+   "Les jours : 星期 + chiffre ; dimanche : 星期天.",
+   "上个 (dernier), 这个 (ce), 下个 (prochain) + 星期, 周末, 月 ; … 的时候 = au moment de."
+  ],
+  "gt": "G6 · Dates, jours et moments",
+  "t": "mcq",
+  "opts": [
+   "下个月",
+   "上个月",
+   "这个月"
+  ],
+  "a": 1,
+  "zo": true,
+  "q": "Choisis la bonne réponse.",
+  "zh": "le mois dernier",
+  "cours": "entrainement-a1-2",
+  "section": "2.3 Grammaire",
+  "ancre": "gra",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-g6-04",
+  "ch": "2.3",
+  "th": "G6",
+  "expl": "… 的时候 se place après ce qu'il précise.",
+  "rap": [
+   "Du plus grand au plus petit : année, mois, jour (年, 月, 日).",
+   "Les jours : 星期 + chiffre ; dimanche : 星期天.",
+   "上个 (dernier), 这个 (ce), 下个 (prochain) + 星期, 周末, 月 ; … 的时候 = au moment de."
+  ],
+  "gt": "G6 · Dates, jours et moments",
+  "t": "mcq",
+  "opts": [
+   "的时候暑假",
+   "暑假的时候",
+   "暑假时候的"
+  ],
+  "a": 1,
+  "zo": true,
+  "q": "Choisis la bonne réponse.",
+  "zh": "pendant les vacances d'été",
+  "cours": "entrainement-a1-2",
+  "section": "2.3 Grammaire",
+  "ancre": "gra",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-g6-05",
+  "ch": "2.3",
+  "th": "G6",
+  "expl": "星期天 (ou 星期日).",
+  "rap": [
+   "Du plus grand au plus petit : année, mois, jour (年, 月, 日).",
+   "Les jours : 星期 + chiffre ; dimanche : 星期天.",
+   "上个 (dernier), 这个 (ce), 下个 (prochain) + 星期, 周末, 月 ; … 的时候 = au moment de."
+  ],
+  "gt": "G6 · Dates, jours et moments",
+  "t": "mcq",
+  "opts": [
+   "星期零",
+   "星期七",
+   "星期天"
+  ],
+  "a": 2,
+  "zo": true,
+  "q": "Choisis la bonne réponse.",
+  "zh": "dimanche",
+  "cours": "entrainement-a1-2",
+  "section": "2.3 Grammaire",
+  "ancre": "gra",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-g6-06",
+  "ch": "2.3",
+  "th": "G6",
+  "expl": "Fiche de Lu Shuang : 我的生日是八月十八日.",
+  "rap": [
+   "Du plus grand au plus petit : année, mois, jour (年, 月, 日).",
+   "Les jours : 星期 + chiffre ; dimanche : 星期天.",
+   "上个 (dernier), 这个 (ce), 下个 (prochain) + 星期, 周末, 月 ; … 的时候 = au moment de."
+  ],
+  "gt": "G6 · Dates, jours et moments",
+  "t": "mcq",
+  "opts": [
+   "我的生日是八月十八日。",
+   "我的生日八月是十八日。",
+   "我的生日是十八日八月。"
+  ],
+  "a": 0,
+  "zo": true,
+  "q": "Choisis la bonne réponse.",
+  "zh": "« Mon anniversaire est le 18 août. »",
+  "cours": "entrainement-a1-2",
+  "section": "2.3 Grammaire",
+  "ancre": "gra",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-g6-07",
+  "ch": "2.3",
+  "th": "G6",
+  "expl": "L'année se lit chiffre par chiffre (Fête nationale).",
+  "rap": [
+   "Du plus grand au plus petit : année, mois, jour (年, 月, 日).",
+   "Les jours : 星期 + chiffre ; dimanche : 星期天.",
+   "上个 (dernier), 这个 (ce), 下个 (prochain) + 星期, 周末, 月 ; … 的时候 = au moment de."
+  ],
+  "gt": "G6 · Dates, jours et moments",
+  "t": "mcq",
+  "opts": [
+   "十月一日一九四九年",
+   "一九四九年十月一日",
+   "一千九百四十九年十月一日"
+  ],
+  "a": 1,
+  "zo": true,
+  "q": "Choisis la bonne réponse.",
+  "zh": "le 1er octobre 1949",
+  "cours": "entrainement-a1-2",
+  "section": "2.3 Grammaire",
+  "ancre": "gra",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-g7-01",
+  "ch": "2.3",
+  "th": "G7",
+  "expl": "Une opposition entre deux phrases : 可是.",
+  "rap": [
+   "和 relie deux noms (爸爸和妈妈), jamais deux phrases.",
+   "Pour enchaîner deux phrases : une virgule, 也, 可是, 所以, 因为… ; 也 et 都 vont avant le verbe.",
+   "然后 = ensuite ; verbe + 完 + 以后 = après avoir fait (做完以后)."
+  ],
+  "gt": "G7 · Relier les idées",
+  "t": "mcq",
+  "opts": [
+   "也",
+   "可是",
+   "和"
+  ],
+  "a": 1,
+  "zo": true,
+  "q": "Choisis la bonne réponse.",
+  "zh": "我喜欢旅游，＿我不喜欢运动。",
+  "cours": "entrainement-a1-2",
+  "section": "2.3 Grammaire",
+  "ancre": "gra",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-g7-02",
+  "ch": "2.3",
+  "th": "G7",
+  "expl": "Deux noms : 和.",
+  "rap": [
+   "和 relie deux noms (爸爸和妈妈), jamais deux phrases.",
+   "Pour enchaîner deux phrases : une virgule, 也, 可是, 所以, 因为… ; 也 et 都 vont avant le verbe.",
+   "然后 = ensuite ; verbe + 完 + 以后 = après avoir fait (做完以后)."
+  ],
+  "gt": "G7 · Relier les idées",
+  "t": "mcq",
+  "opts": [
+   "也",
+   "和",
+   "可是"
+  ],
+  "a": 1,
+  "zo": true,
+  "q": "Choisis la bonne réponse.",
+  "zh": "我爸爸＿妈妈都是老师。",
+  "cours": "entrainement-a1-2",
+  "section": "2.3 Grammaire",
+  "ancre": "gra",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-g7-03",
+  "ch": "2.3",
+  "th": "G7",
+  "expl": "也 = aussi, après le sujet.",
+  "rap": [
+   "和 relie deux noms (爸爸和妈妈), jamais deux phrases.",
+   "Pour enchaîner deux phrases : une virgule, 也, 可是, 所以, 因为… ; 也 et 都 vont avant le verbe.",
+   "然后 = ensuite ; verbe + 完 + 以后 = après avoir fait (做完以后)."
+  ],
+  "gt": "G7 · Relier les idées",
+  "t": "mcq",
+  "opts": [
+   "也",
+   "都",
+   "和"
+  ],
+  "a": 0,
+  "zo": true,
+  "q": "Choisis la bonne réponse.",
+  "zh": "你喜欢看书？我＿喜欢看书！",
+  "cours": "entrainement-a1-2",
+  "section": "2.3 Grammaire",
+  "ancre": "gra",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-g7-04",
+  "ch": "2.3",
+  "th": "G7",
+  "expl": "所以 = c'est pourquoi (texte de la mi-automne).",
+  "rap": [
+   "和 relie deux noms (爸爸和妈妈), jamais deux phrases.",
+   "Pour enchaîner deux phrases : une virgule, 也, 可是, 所以, 因为… ; 也 et 都 vont avant le verbe.",
+   "然后 = ensuite ; verbe + 完 + 以后 = après avoir fait (做完以后)."
+  ],
+  "gt": "G7 · Relier les idées",
+  "t": "mcq",
+  "opts": [
+   "因为",
+   "可是",
+   "所以"
+  ],
+  "a": 2,
+  "zo": true,
+  "q": "Choisis la bonne réponse.",
+  "zh": "八月十五日是秋天的一半，＿叫中秋节。",
+  "cours": "entrainement-a1-2",
+  "section": "2.3 Grammaire",
+  "ancre": "gra",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-g7-05",
+  "ch": "2.3",
+  "th": "G7",
+  "expl": "先…，然后… = d'abord…, ensuite…",
+  "rap": [
+   "和 relie deux noms (爸爸和妈妈), jamais deux phrases.",
+   "Pour enchaîner deux phrases : une virgule, 也, 可是, 所以, 因为… ; 也 et 都 vont avant le verbe.",
+   "然后 = ensuite ; verbe + 完 + 以后 = après avoir fait (做完以后)."
+  ],
+  "gt": "G7 · Relier les idées",
+  "t": "mcq",
+  "opts": [
+   "以后",
+   "和",
+   "然后"
+  ],
+  "a": 2,
+  "zo": true,
+  "q": "Choisis la bonne réponse.",
+  "zh": "我们先吃晚饭，＿去外面看月亮。",
+  "cours": "entrainement-a1-2",
+  "section": "2.3 Grammaire",
+  "ancre": "gra",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-g7-06",
+  "ch": "2.3",
+  "th": "G7",
+  "expl": "Verbe + 完 + 以后 = après avoir…",
+  "rap": [
+   "和 relie deux noms (爸爸和妈妈), jamais deux phrases.",
+   "Pour enchaîner deux phrases : une virgule, 也, 可是, 所以, 因为… ; 也 et 都 vont avant le verbe.",
+   "然后 = ensuite ; verbe + 完 + 以后 = après avoir fait (做完以后)."
+  ],
+  "gt": "G7 · Relier les idées",
+  "t": "mcq",
+  "opts": [
+   "然后",
+   "以后",
+   "所以"
+  ],
+  "a": 1,
+  "zo": true,
+  "q": "Choisis la bonne réponse.",
+  "zh": "吃完晚饭＿，我们去外面。",
+  "cours": "entrainement-a1-2",
+  "section": "2.3 Grammaire",
+  "ancre": "gra",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-g7-07",
+  "ch": "2.3",
+  "th": "G7",
+  "expl": "都 = tous, avant le verbe ; 一起 = ensemble (on fait la même chose au même endroit).",
+  "rap": [
+   "和 relie deux noms (爸爸和妈妈), jamais deux phrases.",
+   "Pour enchaîner deux phrases : une virgule, 也, 可是, 所以, 因为… ; 也 et 都 vont avant le verbe.",
+   "然后 = ensuite ; verbe + 完 + 以后 = après avoir fait (做完以后)."
+  ],
+  "gt": "G7 · Relier les idées",
+  "t": "mcq",
+  "opts": [
+   "都",
+   "和",
+   "一起"
+  ],
+  "a": 0,
+  "zo": true,
+  "q": "Choisis la bonne réponse.",
+  "zh": "我们＿喜欢中秋节。（nous l'aimons tous）",
+  "cours": "entrainement-a1-2",
+  "section": "2.3 Grammaire",
+  "ancre": "gra",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-g7-08",
+  "ch": "2.3",
+  "th": "G7",
+  "expl": "因为 = parce que.",
+  "rap": [
+   "和 relie deux noms (爸爸和妈妈), jamais deux phrases.",
+   "Pour enchaîner deux phrases : une virgule, 也, 可是, 所以, 因为… ; 也 et 都 vont avant le verbe.",
+   "然后 = ensuite ; verbe + 完 + 以后 = après avoir fait (做完以后)."
+  ],
+  "gt": "G7 · Relier les idées",
+  "t": "mcq",
+  "opts": [
+   "所以",
+   "可是",
+   "因为"
+  ],
+  "a": 2,
+  "zo": true,
+  "q": "Choisis la bonne réponse.",
+  "zh": "＿我爸爸很喜欢，我们看了几个博物馆。",
+  "cours": "entrainement-a1-2",
+  "section": "2.3 Grammaire",
+  "ancre": "gra",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-g8-01",
+  "ch": "2.3",
+  "th": "G8",
+  "expl": "Verbe + 了 + durée.",
+  "rap": [
+   "Action terminée : verbe + 了, souvent suivi d'une durée ou d'une quantité : 去了五天, 参观了几个地方.",
+   "Au passé, la négation est 没 + verbe, sans 了 : 我没去.",
+   "了 en fin de phrase signale un changement : 下雨了 (il s'est mis à pleuvoir)."
+  ],
+  "gt": "G8 · Raconter au passé avec 了",
+  "t": "mcq",
+  "opts": [
+   "我们去了五天。",
+   "我们五天去了。",
+   "我们了去五天。"
+  ],
+  "a": 0,
+  "zo": true,
+  "q": "Choisis la bonne réponse.",
+  "zh": "« Nous y sommes restés cinq jours. »",
+  "cours": "entrainement-a1-2",
+  "section": "2.3 Grammaire",
+  "ancre": "gra",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-g8-02",
+  "ch": "2.3",
+  "th": "G8",
+  "expl": "了 juste après le verbe.",
+  "rap": [
+   "Action terminée : verbe + 了, souvent suivi d'une durée ou d'une quantité : 去了五天, 参观了几个地方.",
+   "Au passé, la négation est 没 + verbe, sans 了 : 我没去.",
+   "了 en fin de phrase signale un changement : 下雨了 (il s'est mis à pleuvoir)."
+  ],
+  "gt": "G8 · Raconter au passé avec 了",
+  "t": "mcq",
+  "opts": [
+   "我们了参观几个有名的地方。",
+   "我们参观了几个有名的地方。",
+   "我们参观几个了有名的地方。"
+  ],
+  "a": 1,
+  "zo": true,
+  "q": "Choisis la bonne réponse.",
+  "zh": "« Nous avons visité quelques endroits célèbres. »",
+  "cours": "entrainement-a1-2",
+  "section": "2.3 Grammaire",
+  "ancre": "gra",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-g8-03",
+  "ch": "2.3",
+  "th": "G8",
+  "expl": "没 + verbe, sans 了.",
+  "rap": [
+   "Action terminée : verbe + 了, souvent suivi d'une durée ou d'une quantité : 去了五天, 参观了几个地方.",
+   "Au passé, la négation est 没 + verbe, sans 了 : 我没去.",
+   "了 en fin de phrase signale un changement : 下雨了 (il s'est mis à pleuvoir)."
+  ],
+  "gt": "G8 · Raconter au passé avec 了",
+  "t": "mcq",
+  "opts": [
+   "我没去了博物馆。",
+   "我不去了博物馆。",
+   "我没去博物馆。"
+  ],
+  "a": 2,
+  "zo": true,
+  "q": "Choisis la bonne réponse.",
+  "zh": "« Je ne suis pas allé au musée. »",
+  "cours": "entrainement-a1-2",
+  "section": "2.3 Grammaire",
+  "ancre": "gra",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-g8-04",
+  "ch": "2.3",
+  "th": "G8",
+  "expl": "La question de Guilin : 玩儿了什么？",
+  "rap": [
+   "Action terminée : verbe + 了, souvent suivi d'une durée ou d'une quantité : 去了五天, 参观了几个地方.",
+   "Au passé, la négation est 没 + verbe, sans 了 : 我没去.",
+   "了 en fin de phrase signale un changement : 下雨了 (il s'est mis à pleuvoir)."
+  ],
+  "gt": "G8 · Raconter au passé avec 了",
+  "t": "mcq",
+  "opts": [
+   "你们玩儿什么了吗？",
+   "你们了玩儿什么？",
+   "你们玩儿了什么？"
+  ],
+  "a": 2,
+  "zo": true,
+  "q": "Choisis la bonne réponse.",
+  "zh": "« Qu'est-ce que vous avez fait ? »",
+  "cours": "entrainement-a1-2",
+  "section": "2.3 Grammaire",
+  "ancre": "gra",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-g8-05",
+  "ch": "2.3",
+  "th": "G8",
+  "expl": "了 en fin de phrase : un changement.",
+  "rap": [
+   "Action terminée : verbe + 了, souvent suivi d'une durée ou d'une quantité : 去了五天, 参观了几个地方.",
+   "Au passé, la négation est 没 + verbe, sans 了 : 我没去.",
+   "了 en fin de phrase signale un changement : 下雨了 (il s'est mis à pleuvoir)."
+  ],
+  "gt": "G8 · Raconter au passé avec 了",
+  "t": "mcq",
+  "opts": [
+   "了下雨。",
+   "下雨了。",
+   "雨下了了。"
+  ],
+  "a": 1,
+  "zo": true,
+  "q": "Choisis la bonne réponse.",
+  "zh": "« Il s'est mis à pleuvoir. »",
+  "cours": "entrainement-a1-2",
+  "section": "2.3 Grammaire",
+  "ancre": "gra",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-g8-06",
+  "ch": "2.3",
+  "th": "G8",
+  "expl": "吃了 + quantité.",
+  "rap": [
+   "Action terminée : verbe + 了, souvent suivi d'une durée ou d'une quantité : 去了五天, 参观了几个地方.",
+   "Au passé, la négation est 没 + verbe, sans 了 : 我没去.",
+   "了 en fin de phrase signale un changement : 下雨了 (il s'est mis à pleuvoir)."
+  ],
+  "gt": "G8 · Raconter au passé avec 了",
+  "t": "mcq",
+  "opts": [
+   "小孩子吃很多了月饼。",
+   "小孩子了吃很多月饼。",
+   "小孩子吃了很多月饼。"
+  ],
+  "a": 2,
+  "zo": true,
+  "q": "Choisis la bonne réponse.",
+  "zh": "« Les enfants ont mangé beaucoup de gâteaux de lune. »",
+  "cours": "entrainement-a1-2",
+  "section": "2.3 Grammaire",
+  "ancre": "gra",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-g9-01",
+  "ch": "2.3",
+  "th": "G9",
+  "expl": "一边 devant chacun des deux verbes.",
+  "rap": [
+   "在 + date : 中秋节在农历八月十五日.",
+   "一边 V1 一边 V2 : deux actions en même temps ; 比如…等等 : par exemple…, etc.",
+   "会 + verbe : ce qu'on fait d'habitude ; 如果…，就… : si…, alors…"
+  ],
+  "gt": "G9 · Les structures de la mi-automne",
+  "t": "mcq",
+  "opts": [
+   "看月亮一边吃月饼一边",
+   "一边看月亮一边吃月饼",
+   "一边看月亮和吃月饼"
+  ],
+  "a": 1,
+  "zo": true,
+  "q": "Choisis la bonne réponse.",
+  "zh": "« On regarde la lune en mangeant des gâteaux de lune. »",
+  "cours": "entrainement-a1-2",
+  "section": "2.3 Grammaire",
+  "ancre": "gra",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-g9-02",
+  "ch": "2.3",
+  "th": "G9",
+  "expl": "如果 ouvre la condition, 就 ouvre la suite.",
+  "rap": [
+   "在 + date : 中秋节在农历八月十五日.",
+   "一边 V1 一边 V2 : deux actions en même temps ; 比如…等等 : par exemple…, etc.",
+   "会 + verbe : ce qu'on fait d'habitude ; 如果…，就… : si…, alors…"
+  ],
+  "gt": "G9 · Les structures de la mi-automne",
+  "t": "mcq",
+  "opts": [
+   "如果天气好，就出去。",
+   "如果天气好，出去就。",
+   "就天气好，如果出去。"
+  ],
+  "a": 0,
+  "zo": true,
+  "q": "Choisis la bonne réponse.",
+  "zh": "« S'il fait beau, on sort. »",
+  "cours": "entrainement-a1-2",
+  "section": "2.3 Grammaire",
+  "ancre": "gra",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-g9-03",
+  "ch": "2.3",
+  "th": "G9",
+  "expl": "比如 au début, 等等 à la fin.",
+  "rap": [
+   "在 + date : 中秋节在农历八月十五日.",
+   "一边 V1 一边 V2 : deux actions en même temps ; 比如…等等 : par exemple…, etc.",
+   "会 + verbe : ce qu'on fait d'habitude ; 如果…，就… : si…, alors…"
+  ],
+  "gt": "G9 · Les structures de la mi-automne",
+  "t": "mcq",
+  "opts": [
+   "等等小狗、小猫、龙比如",
+   "比如小狗、小猫、龙等等",
+   "比如等等小狗、小猫、龙"
+  ],
+  "a": 1,
+  "zo": true,
+  "q": "Choisis la bonne réponse.",
+  "zh": "« par exemple des chiens, des chats, des dragons, etc. »",
+  "cours": "entrainement-a1-2",
+  "section": "2.3 Grammaire",
+  "ancre": "gra",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-g9-04",
+  "ch": "2.3",
+  "th": "G9",
+  "expl": "La phrase du manuel : 在 + date.",
+  "rap": [
+   "在 + date : 中秋节在农历八月十五日.",
+   "一边 V1 一边 V2 : deux actions en même temps ; 比如…等等 : par exemple…, etc.",
+   "会 + verbe : ce qu'on fait d'habitude ; 如果…，就… : si…, alors…"
+  ],
+  "gt": "G9 · Les structures de la mi-automne",
+  "t": "mcq",
+  "opts": [
+   "中秋节在农历八月十五日。",
+   "在中秋节农历八月十五日。",
+   "中秋节农历八月十五日在。"
+  ],
+  "a": 0,
+  "zo": true,
+  "q": "Choisis la bonne réponse.",
+  "zh": "« La fête de la mi-automne a lieu le 15 du 8e mois lunaire. »",
+  "cours": "entrainement-a1-2",
+  "section": "2.3 Grammaire",
+  "ancre": "gra",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-g9-05",
+  "ch": "2.3",
+  "th": "G9",
+  "expl": "会 juste avant le groupe verbal.",
+  "rap": [
+   "在 + date : 中秋节在农历八月十五日.",
+   "一边 V1 一边 V2 : deux actions en même temps ; 比如…等等 : par exemple…, etc.",
+   "会 + verbe : ce qu'on fait d'habitude ; 如果…，就… : si…, alors…"
+  ],
+  "gt": "G9 · Les structures de la mi-automne",
+  "t": "mcq",
+  "opts": [
+   "晚上大家会去看烟花。",
+   "晚上大家去会看烟花。",
+   "会晚上大家去看烟花。"
+  ],
+  "a": 0,
+  "zo": true,
+  "q": "Choisis la bonne réponse.",
+  "zh": "« Le soir, les gens vont (d'habitude) voir les feux d'artifice. »",
+  "cours": "entrainement-a1-2",
+  "section": "2.3 Grammaire",
+  "ancre": "gra",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-g9-06",
+  "ch": "2.3",
+  "th": "G9",
+  "expl": "一起 avant le verbe.",
+  "rap": [
+   "在 + date : 中秋节在农历八月十五日.",
+   "一边 V1 一边 V2 : deux actions en même temps ; 比如…等等 : par exemple…, etc.",
+   "会 + verbe : ce qu'on fait d'habitude ; 如果…，就… : si…, alors…"
+  ],
+  "gt": "G9 · Les structures de la mi-automne",
+  "t": "mcq",
+  "opts": [
+   "全家一起吃晚饭。",
+   "一起全家吃晚饭。",
+   "全家吃晚饭一起。"
+  ],
+  "a": 0,
+  "zo": true,
+  "q": "Choisis la bonne réponse.",
+  "zh": "« Toute la famille dîne ensemble. »",
+  "cours": "entrainement-a1-2",
+  "section": "2.3 Grammaire",
+  "ancre": "gra",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-g10-01",
+  "ch": "2.3",
+  "th": "G10",
+  "expl": "Repère (桌子) avant 下边.",
+  "rap": [
+   "A 在 B (的) X边 : A se trouve à X de B.",
+   "B (的) X边 有 A : à X de B, il y a A.",
+   "Le repère vient toujours avant le mot en 边 : 桌子下边."
+  ],
+  "gt": "G10 · Situer avec 边",
+  "t": "mcq",
+  "opts": [
+   "猫在桌子下边。",
+   "下边桌子有猫。",
+   "猫在下边桌子。"
+  ],
+  "a": 0,
+  "zo": true,
+  "q": "Choisis la bonne réponse.",
+  "zh": "« Le chat est sous la table. »",
+  "cours": "entrainement-a1-2",
+  "section": "2.3 Grammaire",
+  "ancre": "gra",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-g10-02",
+  "ch": "2.3",
+  "th": "G10",
+  "expl": "Lieu + 有 + objet nouveau.",
+  "rap": [
+   "A 在 B (的) X边 : A se trouve à X de B.",
+   "B (的) X边 有 A : à X de B, il y a A.",
+   "Le repère vient toujours avant le mot en 边 : 桌子下边."
+  ],
+  "gt": "G10 · Situer avec 边",
+  "t": "mcq",
+  "opts": [
+   "学校旁边有一个商店。",
+   "有一个商店在旁边学校。",
+   "旁边学校有一个商店。"
+  ],
+  "a": 0,
+  "zo": true,
+  "q": "Choisis la bonne réponse.",
+  "zh": "« À côté de l'école, il y a un magasin. »",
+  "cours": "entrainement-a1-2",
+  "section": "2.3 Grammaire",
+  "ancre": "gra",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-g10-03",
+  "ch": "2.3",
+  "th": "G10",
+  "expl": "Sans nom devant, la forme longue : 外边.",
+  "rap": [
+   "A 在 B (的) X边 : A se trouve à X de B.",
+   "B (的) X边 有 A : à X de B, il y a A.",
+   "Le repère vient toujours avant le mot en 边 : 桌子下边."
+  ],
+  "gt": "G10 · Situer avec 边",
+  "t": "mcq",
+  "opts": [
+   "外下雨了。",
+   "下雨了外边。",
+   "外边下雨了。"
+  ],
+  "a": 2,
+  "zo": true,
+  "q": "Choisis la bonne réponse.",
+  "zh": "« Dehors, il pleut. »",
+  "cours": "entrainement-a1-2",
+  "section": "2.3 Grammaire",
+  "ancre": "gra",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-g10-04",
+  "ch": "2.3",
+  "th": "G10",
+  "expl": "Après un nom, 里 suffit : 书包里 (ou 书包里边).",
+  "rap": [
+   "A 在 B (的) X边 : A se trouve à X de B.",
+   "B (的) X边 有 A : à X de B, il y a A.",
+   "Le repère vient toujours avant le mot en 边 : 桌子下边."
+  ],
+  "gt": "G10 · Situer avec 边",
+  "t": "mcq",
+  "opts": [
+   "我的手机书包在里。",
+   "我的手机在书包里。",
+   "我的手机在里书包。"
+  ],
+  "a": 1,
+  "zo": true,
+  "q": "Choisis la bonne réponse.",
+  "zh": "« Mon téléphone est dans mon sac. »",
+  "cours": "entrainement-a1-2",
+  "section": "2.3 Grammaire",
+  "ancre": "gra",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-g11-01",
+  "ch": "2.3",
+  "th": "G11",
+  "expl": "Ce qui précise vient avant 的.",
+  "rap": [
+   "Ordre : possesseur ou précision + 的 + nom : 桂林的风景.",
+   "Avec la famille proche, 的 tombe souvent : 我妈妈.",
+   "… 的时候 = au moment où…"
+  ],
+  "gt": "G11 · 的 : de qui, de quoi",
+  "t": "mcq",
+  "opts": [
+   "桂林风景的",
+   "桂林的风景",
+   "风景的桂林"
+  ],
+  "a": 1,
+  "zo": true,
+  "q": "Choisis la bonne réponse.",
+  "zh": "les paysages de Guilin",
+  "cours": "entrainement-a1-2",
+  "section": "2.3 Grammaire",
+  "ancre": "gra",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-g11-02",
+  "ch": "2.3",
+  "th": "G11",
+  "expl": "广州的月饼很有名 (mi-automne).",
+  "rap": [
+   "Ordre : possesseur ou précision + 的 + nom : 桂林的风景.",
+   "Avec la famille proche, 的 tombe souvent : 我妈妈.",
+   "… 的时候 = au moment où…"
+  ],
+  "gt": "G11 · 的 : de qui, de quoi",
+  "t": "mcq",
+  "opts": [
+   "广州的月饼",
+   "月饼的广州",
+   "广州月饼的"
+  ],
+  "a": 0,
+  "zo": true,
+  "q": "Choisis la bonne réponse.",
+  "zh": "les gâteaux de lune de Canton",
+  "cours": "entrainement-a1-2",
+  "section": "2.3 Grammaire",
+  "ancre": "gra",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-g11-03",
+  "ch": "2.3",
+  "th": "G11",
+  "expl": "Le possesseur (我爸爸) avant 的.",
+  "rap": [
+   "Ordre : possesseur ou précision + 的 + nom : 桂林的风景.",
+   "Avec la famille proche, 的 tombe souvent : 我妈妈.",
+   "… 的时候 = au moment où…"
+  ],
+  "gt": "G11 · 的 : de qui, de quoi",
+  "t": "mcq",
+  "opts": [
+   "朋友的我爸爸",
+   "我爸爸的朋友",
+   "我的朋友爸爸"
+  ],
+  "a": 1,
+  "zo": true,
+  "q": "Choisis la bonne réponse.",
+  "zh": "l'ami de mon père",
+  "cours": "entrainement-a1-2",
+  "section": "2.3 Grammaire",
+  "ancre": "gra",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-g11-04",
+  "ch": "2.3",
+  "th": "G11",
+  "expl": "… 的时候 à la fin du groupe (Guilin).",
+  "rap": [
+   "Ordre : possesseur ou précision + 的 + nom : 桂林的风景.",
+   "Avec la famille proche, 的 tombe souvent : 我妈妈.",
+   "… 的时候 = au moment où…"
+  ],
+  "gt": "G11 · 的 : de qui, de quoi",
+  "t": "mcq",
+  "opts": [
+   "的时候我们坐船",
+   "我们坐船的时候",
+   "我们的时候坐船"
+  ],
+  "a": 1,
+  "zo": true,
+  "q": "Choisis la bonne réponse.",
+  "zh": "quand nous prenions le bateau",
+  "cours": "entrainement-a1-2",
+  "section": "2.3 Grammaire",
+  "ancre": "gra",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-err-1-01",
+  "ch": "2.4",
+  "th": "Erreurs",
+  "expl": "Pas de 是 devant un adjectif.",
+  "t": "zh",
+  "q": "Cette phrase contient une erreur : tape-la corrigée.",
+  "zh": "桂林的风景是很漂亮。",
+  "acc": [
+   "桂林的风景很漂亮。"
+  ],
+  "cours": "entrainement-a1-2",
+  "section": "2.4 Corriger les erreurs",
+  "ancre": "err",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-err-1-02",
+  "ch": "2.4",
+  "th": "Erreurs",
+  "expl": "是 est en trop. 我是住在巴黎的… n'est correct que suivi d'un nom : 我是住在巴黎的法国人.",
+  "t": "zh",
+  "q": "Cette phrase contient une erreur : tape-la corrigée.",
+  "zh": "我是住在巴黎。",
+  "acc": [
+   "我住在巴黎。"
+  ],
+  "cours": "entrainement-a1-2",
+  "section": "2.4 Corriger les erreurs",
+  "ancre": "err",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-err-1-03",
+  "ch": "2.4",
+  "th": "Erreurs",
+  "expl": "和 ne relie que des noms ; deux phrases s'enchaînent avec une virgule (ou 也).",
+  "t": "zh",
+  "q": "Cette phrase contient une erreur : tape-la corrigée.",
+  "zh": "我住在巴黎和我喜欢看书。",
+  "acc": [
+   "我住在巴黎，我喜欢看书。",
+   "我住在巴黎，也喜欢看书。",
+   "我住在巴黎，我也喜欢看书。"
+  ],
+  "cours": "entrainement-a1-2",
+  "section": "2.4 Corriger les erreurs",
+  "ancre": "err",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-err-1-04",
+  "ch": "2.4",
+  "th": "Erreurs",
+  "expl": "La négation de 有 est toujours 没.",
+  "t": "zh",
+  "q": "Cette phrase contient une erreur : tape-la corrigée.",
+  "zh": "我不有兄弟姐妹。",
+  "acc": [
+   "我没有兄弟姐妹。"
+  ],
+  "cours": "entrainement-a1-2",
+  "section": "2.4 Corriger les erreurs",
+  "ancre": "err",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-err-1-05",
+  "ch": "2.4",
+  "th": "Erreurs",
+  "expl": "两 devant un classificateur.",
+  "t": "zh",
+  "q": "Cette phrase contient une erreur : tape-la corrigée.",
+  "zh": "我有二个哥哥。",
+  "acc": [
+   "我有两个哥哥。"
+  ],
+  "cours": "entrainement-a1-2",
+  "section": "2.4 Corriger les erreurs",
+  "ancre": "err",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-err-1-06",
+  "ch": "2.4",
+  "th": "Erreurs",
+  "expl": "Le moment se place avant le verbe.",
+  "t": "zh",
+  "q": "Cette phrase contient une erreur : tape-la corrigée.",
+  "zh": "我们去公园星期六。",
+  "acc": [
+   "星期六我们去公园。",
+   "我们星期六去公园。"
+  ],
+  "cours": "entrainement-a1-2",
+  "section": "2.4 Corriger les erreurs",
+  "ancre": "err",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-err-1-07",
+  "ch": "2.4",
+  "th": "Erreurs",
+  "expl": "Le lieu (在 + lieu) se place avant le verbe.",
+  "t": "zh",
+  "q": "Cette phrase contient une erreur : tape-la corrigée.",
+  "zh": "我工作在一个大仓库。",
+  "acc": [
+   "我在一个大仓库工作。"
+  ],
+  "cours": "entrainement-a1-2",
+  "section": "2.4 Corriger les erreurs",
+  "ancre": "err",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-err-1-08",
+  "ch": "2.4",
+  "th": "Erreurs",
+  "expl": "Pas de 吗 avec un mot interrogatif (几).",
+  "t": "zh",
+  "q": "Cette phrase contient une erreur : tape-la corrigée.",
+  "zh": "你们去了几天吗？",
+  "acc": [
+   "你们去了几天？"
+  ],
+  "cours": "entrainement-a1-2",
+  "section": "2.4 Corriger les erreurs",
+  "ancre": "err",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-err-1-09",
+  "ch": "2.4",
+  "th": "Erreurs",
+  "expl": "Le mois avant le jour.",
+  "t": "zh",
+  "q": "Cette phrase contient une erreur : tape-la corrigée.",
+  "zh": "我的生日是十六日十二月。",
+  "acc": [
+   "我的生日是十二月十六日。",
+   "我的生日是十二月十六号。"
+  ],
+  "cours": "entrainement-a1-2",
+  "section": "2.4 Corriger les erreurs",
+  "ancre": "err",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-err-1-10",
+  "ch": "2.4",
+  "th": "Erreurs",
+  "expl": "也 se place après le sujet, avant le verbe.",
+  "t": "zh",
+  "q": "Cette phrase contient une erreur : tape-la corrigée.",
+  "zh": "也我喜欢散步。",
+  "acc": [
+   "我也喜欢散步。"
+  ],
+  "cours": "entrainement-a1-2",
+  "section": "2.4 Corriger les erreurs",
+  "ancre": "err",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-err-1-11",
+  "ch": "2.4",
+  "th": "Erreurs",
+  "expl": "一边 devant chacun des deux verbes.",
+  "t": "zh",
+  "q": "Cette phrase contient une erreur : tape-la corrigée.",
+  "zh": "我们一边吃月饼和看月亮。",
+  "acc": [
+   "我们一边吃月饼一边看月亮。",
+   "我们一边看月亮一边吃月饼。"
+  ],
+  "cours": "entrainement-a1-2",
+  "section": "2.4 Corriger les erreurs",
+  "ancre": "err",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-err-1-12",
+  "ch": "2.4",
+  "th": "Erreurs",
+  "expl": "Après 没, pas de 了.",
+  "t": "zh",
+  "q": "Cette phrase contient une erreur : tape-la corrigée.",
+  "zh": "上个周末我没去了博物馆。",
+  "acc": [
+   "上个周末我没去博物馆。",
+   "我上个周末没去博物馆。"
+  ],
+  "cours": "entrainement-a1-2",
+  "section": "2.4 Corriger les erreurs",
+  "ancre": "err",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-err-1-13",
+  "ch": "2.4",
+  "th": "Erreurs",
+  "expl": "和 + personne (avec qui) se place avant le verbe.",
+  "t": "zh",
+  "q": "Cette phrase contient une erreur : tape-la corrigée.",
+  "zh": "周末我常常踢足球和朋友。",
+  "acc": [
+   "周末我常常和朋友踢足球。",
+   "我周末常常和朋友踢足球。"
+  ],
+  "cours": "entrainement-a1-2",
+  "section": "2.4 Corriger les erreurs",
+  "ancre": "err",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-lec-1-01",
+  "ch": "2.5",
+  "th": "Lecture",
+  "expl": "我是住在巴黎的中国人 : elle habite à Paris, mais elle est chinoise.",
+  "t": "mcq",
+  "opts": [
+   "中国人",
+   "美国人",
+   "法国人"
+  ],
+  "a": 0,
+  "zo": true,
+  "q": "李安是哪国人？",
+  "lec": 1,
+  "cours": "entrainement-a1-2",
+  "section": "2.5 Lecture",
+  "ancre": "lec",
+  "source": "genere",
+  "origine": "hub",
+  "lecture": [
+   "我叫李安，我是住在巴黎的中国人。",
+   "我家有四口人：爸爸、妈妈、哥哥和我。",
+   "我是大学生，我在大学学法语。",
+   "今年暑假，我和哥哥回中国看爷爷奶奶。",
+   "我们去了十天。",
+   "北京的夏天很热，可是很热闹。",
+   "我们每天都出去玩儿，参观了几个有名的博物馆，也去了几个公园。",
+   "哥哥最喜欢中国菜，他每天都说：“中国菜太好吃了！”",
+   "九月，我们回法国了。",
+   "中秋节的时候，我们在巴黎和朋友们一起吃月饼，一边聊天一边看月亮。"
+  ],
+  "lectureTitre": "Le texte : Li An rentre de Chine"
+ },
+ {
+  "id": "zh-lec-1-02",
+  "ch": "2.5",
+  "th": "Lecture",
+  "expl": "我家有四口人.",
+  "t": "mcq",
+  "opts": [
+   "trois",
+   "cinq",
+   "quatre"
+  ],
+  "a": 2,
+  "zo": false,
+  "q": "Combien sont-ils dans la famille de Li An ?",
+  "lec": 1,
+  "cours": "entrainement-a1-2",
+  "section": "2.5 Lecture",
+  "ancre": "lec",
+  "source": "genere",
+  "origine": "hub",
+  "lecture": [
+   "我叫李安，我是住在巴黎的中国人。",
+   "我家有四口人：爸爸、妈妈、哥哥和我。",
+   "我是大学生，我在大学学法语。",
+   "今年暑假，我和哥哥回中国看爷爷奶奶。",
+   "我们去了十天。",
+   "北京的夏天很热，可是很热闹。",
+   "我们每天都出去玩儿，参观了几个有名的博物馆，也去了几个公园。",
+   "哥哥最喜欢中国菜，他每天都说：“中国菜太好吃了！”",
+   "九月，我们回法国了。",
+   "中秋节的时候，我们在巴黎和朋友们一起吃月饼，一边聊天一边看月亮。"
+  ],
+  "lectureTitre": "Le texte : Li An rentre de Chine"
+ },
+ {
+  "id": "zh-lec-1-03",
+  "ch": "2.5",
+  "th": "Lecture",
+  "expl": "我在大学学法语.",
+  "t": "mcq",
+  "opts": [
+   "l'anglais",
+   "le français",
+   "le chinois"
+  ],
+  "a": 1,
+  "zo": false,
+  "q": "Qu'étudie Li An à l'université ?",
+  "lec": 1,
+  "cours": "entrainement-a1-2",
+  "section": "2.5 Lecture",
+  "ancre": "lec",
+  "source": "genere",
+  "origine": "hub",
+  "lecture": [
+   "我叫李安，我是住在巴黎的中国人。",
+   "我家有四口人：爸爸、妈妈、哥哥和我。",
+   "我是大学生，我在大学学法语。",
+   "今年暑假，我和哥哥回中国看爷爷奶奶。",
+   "我们去了十天。",
+   "北京的夏天很热，可是很热闹。",
+   "我们每天都出去玩儿，参观了几个有名的博物馆，也去了几个公园。",
+   "哥哥最喜欢中国菜，他每天都说：“中国菜太好吃了！”",
+   "九月，我们回法国了。",
+   "中秋节的时候，我们在巴黎和朋友们一起吃月饼，一边聊天一边看月亮。"
+  ],
+  "lectureTitre": "Le texte : Li An rentre de Chine"
+ },
+ {
+  "id": "zh-lec-1-04",
+  "ch": "2.5",
+  "th": "Lecture",
+  "expl": "我们去了十天.",
+  "t": "mcq",
+  "opts": [
+   "cinq jours",
+   "un mois",
+   "dix jours"
+  ],
+  "a": 2,
+  "zo": false,
+  "q": "Combien de temps sont-ils restés en Chine ?",
+  "lec": 1,
+  "cours": "entrainement-a1-2",
+  "section": "2.5 Lecture",
+  "ancre": "lec",
+  "source": "genere",
+  "origine": "hub",
+  "lecture": [
+   "我叫李安，我是住在巴黎的中国人。",
+   "我家有四口人：爸爸、妈妈、哥哥和我。",
+   "我是大学生，我在大学学法语。",
+   "今年暑假，我和哥哥回中国看爷爷奶奶。",
+   "我们去了十天。",
+   "北京的夏天很热，可是很热闹。",
+   "我们每天都出去玩儿，参观了几个有名的博物馆，也去了几个公园。",
+   "哥哥最喜欢中国菜，他每天都说：“中国菜太好吃了！”",
+   "九月，我们回法国了。",
+   "中秋节的时候，我们在巴黎和朋友们一起吃月饼，一边聊天一边看月亮。"
+  ],
+  "lectureTitre": "Le texte : Li An rentre de Chine"
+ },
+ {
+  "id": "zh-lec-1-05",
+  "ch": "2.5",
+  "th": "Lecture",
+  "expl": "北京的夏天很热，可是很热闹.",
+  "t": "mcq",
+  "opts": [
+   "doux et calme",
+   "froid",
+   "chaud, mais animé"
+  ],
+  "a": 2,
+  "zo": false,
+  "q": "Comment est l'été à Pékin, d'après le texte ?",
+  "lec": 1,
+  "cours": "entrainement-a1-2",
+  "section": "2.5 Lecture",
+  "ancre": "lec",
+  "source": "genere",
+  "origine": "hub",
+  "lecture": [
+   "我叫李安，我是住在巴黎的中国人。",
+   "我家有四口人：爸爸、妈妈、哥哥和我。",
+   "我是大学生，我在大学学法语。",
+   "今年暑假，我和哥哥回中国看爷爷奶奶。",
+   "我们去了十天。",
+   "北京的夏天很热，可是很热闹。",
+   "我们每天都出去玩儿，参观了几个有名的博物馆，也去了几个公园。",
+   "哥哥最喜欢中国菜，他每天都说：“中国菜太好吃了！”",
+   "九月，我们回法国了。",
+   "中秋节的时候，我们在巴黎和朋友们一起吃月饼，一边聊天一边看月亮。"
+  ],
+  "lectureTitre": "Le texte : Li An rentre de Chine"
+ },
+ {
+  "id": "zh-lec-1-06",
+  "ch": "2.5",
+  "th": "Lecture",
+  "expl": "我们在巴黎和朋友们一起吃月饼 : à Paris.",
+  "t": "mcq",
+  "opts": [
+   "faux",
+   "vrai"
+  ],
+  "a": 0,
+  "zo": false,
+  "q": "Vrai ou faux : Li An a fêté la mi-automne en Chine.",
+  "lec": 1,
+  "cours": "entrainement-a1-2",
+  "section": "2.5 Lecture",
+  "ancre": "lec",
+  "source": "genere",
+  "origine": "hub",
+  "lecture": [
+   "我叫李安，我是住在巴黎的中国人。",
+   "我家有四口人：爸爸、妈妈、哥哥和我。",
+   "我是大学生，我在大学学法语。",
+   "今年暑假，我和哥哥回中国看爷爷奶奶。",
+   "我们去了十天。",
+   "北京的夏天很热，可是很热闹。",
+   "我们每天都出去玩儿，参观了几个有名的博物馆，也去了几个公园。",
+   "哥哥最喜欢中国菜，他每天都说：“中国菜太好吃了！”",
+   "九月，我们回法国了。",
+   "中秋节的时候，我们在巴黎和朋友们一起吃月饼，一边聊天一边看月亮。"
+  ],
+  "lectureTitre": "Le texte : Li An rentre de Chine"
+ },
+ {
+  "id": "zh-tra-1-01",
+  "ch": "2.6",
+  "th": "Traduction",
+  "expl": "叫 + nom ; 住在 + lieu.",
+  "t": "zh",
+  "q": "Traduis en chinois.",
+  "zh": "Je m'appelle Lin Ming, j'habite à Paris. (Lin Ming : 林明 ; Paris : 巴黎)",
+  "acc": [
+   "我叫林明，我住在巴黎。",
+   "我叫林明，住在巴黎。"
+  ],
+  "cours": "entrainement-a1-2",
+  "section": "2.6 Traduction",
+  "ancre": "tra",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-tra-1-02",
+  "ch": "2.6",
+  "th": "Traduction",
+  "expl": "我家有…口人 : la formule de la fiche.",
+  "t": "zh",
+  "q": "Traduis en chinois.",
+  "zh": "Nous sommes quatre dans ma famille.",
+  "acc": [
+   "我家有四口人。"
+  ],
+  "cours": "entrainement-a1-2",
+  "section": "2.6 Traduction",
+  "ancre": "tra",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-tra-1-03",
+  "ch": "2.6",
+  "th": "Traduction",
+  "expl": "两 devant 个 ; 和 entre les deux noms.",
+  "t": "zh",
+  "q": "Traduis en chinois.",
+  "zh": "J'ai un grand frère et deux petites sœurs.",
+  "acc": [
+   "我有一个哥哥和两个妹妹。"
+  ],
+  "cours": "entrainement-a1-2",
+  "section": "2.6 Traduction",
+  "ancre": "tra",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-tra-1-04",
+  "ch": "2.6",
+  "th": "Traduction",
+  "expl": "Moment avant le verbe ; 常常 et 和朋友 avant le verbe.",
+  "t": "zh",
+  "q": "Traduis en chinois.",
+  "zh": "Le samedi, je joue souvent au basket avec des amis.",
+  "acc": [
+   "星期六我常常和朋友打篮球。",
+   "我星期六常常和朋友打篮球。"
+  ],
+  "cours": "entrainement-a1-2",
+  "section": "2.6 Traduction",
+  "ancre": "tra",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-tra-1-05",
+  "ch": "2.6",
+  "th": "Traduction",
+  "expl": "不太喜欢 = ne pas trop aimer (fiche de Lu Shuang).",
+  "t": "zh",
+  "q": "Traduis en chinois.",
+  "zh": "Je n'aime pas trop regarder la télévision.",
+  "acc": [
+   "我不太喜欢看电视。"
+  ],
+  "cours": "entrainement-a1-2",
+  "section": "2.6 Traduction",
+  "ancre": "tra",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-tra-1-06",
+  "ch": "2.6",
+  "th": "Traduction",
+  "expl": "上个周末 en tête ; 了 pour l'action terminée.",
+  "t": "zh",
+  "q": "Traduis en chinois.",
+  "zh": "Le week-end dernier, nous sommes allés à la campagne.",
+  "acc": [
+   "上个周末我们去了乡下。",
+   "上个周末我们去乡下了。",
+   "我们上个周末去了乡下。",
+   "我们上个周末去乡下了。"
+  ],
+  "cours": "entrainement-a1-2",
+  "section": "2.6 Traduction",
+  "ancre": "tra",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-tra-1-07",
+  "ch": "2.6",
+  "th": "Traduction",
+  "expl": "很 + adjectif ; 人太多了 (Guilin).",
+  "t": "zh",
+  "q": "Traduis en chinois.",
+  "zh": "Le paysage était très beau, mais il y avait trop de monde.",
+  "acc": [
+   "风景很漂亮，可是人太多了。",
+   "风景很漂亮，不过人太多了。",
+   "风景很漂亮，但是人太多了。"
+  ],
+  "cours": "entrainement-a1-2",
+  "section": "2.6 Traduction",
+  "ancre": "tra",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-tra-1-08",
+  "ch": "2.6",
+  "th": "Traduction",
+  "expl": "参观了 ; 因为 (Guilin : 因为我爸爸很喜欢).",
+  "t": "zh",
+  "q": "Traduis en chinois.",
+  "zh": "Nous avons visité un musée, parce que ma mère aime beaucoup ça.",
+  "acc": [
+   "我们参观了一个博物馆，因为我妈妈很喜欢。",
+   "我们参观了一个博物馆，因为我妈妈很喜欢博物馆。"
+  ],
+  "cours": "entrainement-a1-2",
+  "section": "2.6 Traduction",
+  "ancre": "tra",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-tra-1-09",
+  "ch": "2.6",
+  "th": "Traduction",
+  "expl": "Le mois avant le jour ; 一日 se lit yī rì.",
+  "t": "zh",
+  "q": "Traduis en chinois.",
+  "zh": "La Fête nationale chinoise, c'est le 1er octobre.",
+  "acc": [
+   "中国的国庆节是十月一日。",
+   "中国的国庆节在十月一日。",
+   "中国的国庆节是十月一号。"
+  ],
+  "cours": "entrainement-a1-2",
+  "section": "2.6 Traduction",
+  "ancre": "tra",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-tra-1-10",
+  "ch": "2.6",
+  "th": "Traduction",
+  "expl": "… 的时候 ; 全家一起 + verbe.",
+  "t": "zh",
+  "q": "Traduis en chinois.",
+  "zh": "Pendant la mi-automne, toute la famille dîne ensemble.",
+  "acc": [
+   "中秋节的时候，全家一起吃晚饭。",
+   "中秋节，全家一起吃晚饭。"
+  ],
+  "cours": "entrainement-a1-2",
+  "section": "2.6 Traduction",
+  "ancre": "tra",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-tra-1-11",
+  "ch": "2.6",
+  "th": "Traduction",
+  "expl": "吃完…以后 = après avoir mangé.",
+  "t": "zh",
+  "q": "Traduis en chinois.",
+  "zh": "Après le dîner, nous sortons regarder la lune.",
+  "acc": [
+   "吃完晚饭以后，我们出去看月亮。",
+   "吃完晚饭以后，我们去外面看月亮。",
+   "吃完晚饭，我们出去看月亮。"
+  ],
+  "cours": "entrainement-a1-2",
+  "section": "2.6 Traduction",
+  "ancre": "tra",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-tra-1-12",
+  "ch": "2.6",
+  "th": "Traduction",
+  "expl": "很热闹 ; le complément « la » n'est pas traduit : 我很喜欢.",
+  "t": "zh",
+  "q": "Traduis en chinois.",
+  "zh": "C'est une fête très animée, je l'aime beaucoup.",
+  "acc": [
+   "这个节日很热闹，我很喜欢。",
+   "这是一个很热闹的节日，我很喜欢。"
+  ],
+  "cours": "entrainement-a1-2",
+  "section": "2.6 Traduction",
+  "ancre": "tra",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-que-1-01",
+  "ch": "2.7",
+  "th": "Questions",
+  "expl": "哪儿 prend la place du lieu.",
+  "t": "zh",
+  "q": "Voici la réponse d'un ami. Écris la question qui va avec.",
+  "zh": "我们去了桂林。",
+  "acc": [
+   "你们去了哪儿？",
+   "你们去了哪里？",
+   "你们去哪儿了？",
+   "你们去哪里了？"
+  ],
+  "cours": "entrainement-a1-2",
+  "section": "2.7 Poser les questions",
+  "ancre": "que",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-que-1-02",
+  "ch": "2.7",
+  "th": "Questions",
+  "expl": "几 + 天 ; pas de 吗.",
+  "t": "zh",
+  "q": "Voici la réponse d'un ami. Écris la question qui va avec.",
+  "zh": "我们去了五天。",
+  "acc": [
+   "你们去了几天？"
+  ],
+  "cours": "entrainement-a1-2",
+  "section": "2.7 Poser les questions",
+  "ancre": "que",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-que-1-03",
+  "ch": "2.7",
+  "th": "Questions",
+  "expl": "怎么样 = comment est… ?",
+  "t": "zh",
+  "q": "Voici la réponse d'un ami. Écris la question qui va avec.",
+  "zh": "天气很好，很暖和。",
+  "acc": [
+   "天气怎么样？",
+   "那儿的天气怎么样？",
+   "桂林的天气怎么样？"
+  ],
+  "cours": "entrainement-a1-2",
+  "section": "2.7 Poser les questions",
+  "ancre": "que",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-que-1-04",
+  "ch": "2.7",
+  "th": "Questions",
+  "expl": "什么 après le verbe.",
+  "t": "zh",
+  "q": "Voici la réponse d'un ami. Écris la question qui va avec.",
+  "zh": "我们参观了一个博物馆。",
+  "acc": [
+   "你们参观了什么？",
+   "你们做了什么？",
+   "你们玩儿了什么？",
+   "你们玩了什么？"
+  ],
+  "cours": "entrainement-a1-2",
+  "section": "2.7 Poser les questions",
+  "ancre": "que",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-que-1-05",
+  "ch": "2.7",
+  "th": "Questions",
+  "expl": "和 + 谁 + 一起 + verbe.",
+  "t": "zh",
+  "q": "Voici la réponse d'un ami. Écris la question qui va avec.",
+  "zh": "我和爸爸妈妈一起去。",
+  "acc": [
+   "你和谁一起去？",
+   "你跟谁一起去？"
+  ],
+  "cours": "entrainement-a1-2",
+  "section": "2.7 Poser les questions",
+  "ancre": "que",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-que-1-06",
+  "ch": "2.7",
+  "th": "Questions",
+  "expl": "怎么样, ou une question oui/non.",
+  "t": "zh",
+  "q": "Voici la réponse d'un ami. Écris la question qui va avec.",
+  "zh": "博物馆很有意思。",
+  "acc": [
+   "博物馆怎么样？",
+   "博物馆有意思吗？",
+   "博物馆有没有意思？"
+  ],
+  "cours": "entrainement-a1-2",
+  "section": "2.7 Poser les questions",
+  "ancre": "que",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-que-1-07",
+  "ch": "2.7",
+  "th": "Questions",
+  "expl": "什么 à la place de l'activité.",
+  "t": "zh",
+  "q": "Voici la réponse d'un ami. Écris la question qui va avec.",
+  "zh": "我周末常常踢足球。",
+  "acc": [
+   "你周末常常做什么？",
+   "你周末做什么？",
+   "周末你常常做什么？",
+   "周末你做什么？"
+  ],
+  "cours": "entrainement-a1-2",
+  "section": "2.7 Poser les questions",
+  "ancre": "que",
+  "source": "genere",
+  "origine": "hub"
+ },
+ {
+  "id": "zh-que-1-08",
+  "ch": "2.7",
+  "th": "Questions",
+  "expl": "在 + 哪儿.",
+  "t": "zh",
+  "q": "Voici la réponse d'un ami. Écris la question qui va avec.",
+  "zh": "我老家在广州。",
+  "acc": [
+   "你老家在哪儿？",
+   "你老家在哪里？"
+  ],
+  "cours": "entrainement-a1-2",
+  "section": "2.7 Poser les questions",
+  "ancre": "que",
+  "source": "genere",
+  "origine": "hub"
+ }
+]

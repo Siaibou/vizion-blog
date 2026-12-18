@@ -1,0 +1,34 @@
+---
+import { getCollection, render } from 'astro:content';
+import PageCours from '../../../components/PageCours.astro';
+import Site from '../../../layouts/Site.astro';
+import { cours, theme } from '../../../data/catalogue';
+
+export async function getStaticPaths() {
+  const html = cours
+    .filter((c) => c.rubrique.startsWith('hors-cursus/'))
+    .map((c) => ({ params: { theme: c.rubrique.split('/')[1], slug: c.slug }, props: { c, article: undefined } }));
+  const articles = (await getCollection('articles')).map((a) => ({ params: { theme: a.data.theme, slug: a.id }, props: { c: undefined, article: a } }));
+  return [...html, ...articles];
+}
+const { c, article } = Astro.props;
+const t = article ? theme(article.data.theme) : undefined;
+const { Content } = article ? await render(article) : { Content: undefined };
+const date = article?.data.date?.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+{c ? <PageCours c={c} /> : (
+  <Site titre={article!.data.title} description={article!.data.description} actif="hors-cursus" themeActif={t?.slug}>
+    <article class="article">
+      <p class="surtitre"><a href="/hors-cursus/">Hors cursus</a> · <a href={`/hors-cursus/${t?.slug}/`}>{t?.nom}</a>{date ? ` · ${date}` : ''}</p>
+      <h1 class="titre-page">{article!.data.title}</h1>
+      {article!.data.description && <p class="intro">{article!.data.description}</p>}
+      <div class="prose">{Content && <Content />}</div>
+    </article>
+  </Site>
+)}
+
+<style>
+  .article { max-width: 780px; }
+  .article .titre-page { font-size: clamp(30px, 4vw, 44px); }
+  .article .prose { margin-top: 32px; }
+</style>

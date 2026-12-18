@@ -1,0 +1,8 @@
+# Ce qui bloque, et le prérequis qui manque.
+- id: archi-xor
+  date: 2026-12-09
+  matiere: Architecture des ordinateurs
+  blocage: "XOR avec deux entrées identiques : A ⊕ A"
+  prerequis: "Loi du complément (A·A̅ = 0) et définition du XOR (1 quand les entrées sont différentes)"
+  resolu: false
+  remarques: "Lois générales OK le 09/12 (quiz : 7/10). À l'examen, rédiger chaque étape en nommant la règle."

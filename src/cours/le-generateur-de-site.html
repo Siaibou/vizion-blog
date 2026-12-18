@@ -1,0 +1,489 @@
+<div id="haut"></div>
+<header class="hero">
+<p class="kicker">Pratique des machines, le site personnel</p>
+<h1>Le générateur de site, ligne par ligne<small>Ce que font <code>buildpage.sh</code>, <code>buildsite.sh</code> et le <code>Makefile</code>, avec des traces d'exécution réelles et les limites que j'ai trouvées en les testant.</small></h1>
+<p class="lede">Ton dossier <code>page_web</code> fabrique un site complet à partir de deux sortes de fichiers : des fragments de page que tu écris à la main, et un gabarit commun (en-tête, menu, pied de page). Trois outils font l'assemblage : un script qui construit une page, un script qui construit tout le site, et un <code>Makefile</code> qui ne reconstruit que ce qui a changé. Cette page les explique dans cet ordre, du plus petit au plus malin.</p>
+<ul class="meta">
+<li>Durée : environ 1 h 30</li>
+<li>Prérequis : redirections, pipes, variables, <code>sed</code></li>
+<li>Version du 17 décembre 2026</li>
+</ul>
+</header>
+
+<main>
+
+<!-- ============ 0 ============ -->
+<section id="p0">
+<h2><span class="num">0</span>Mode d'emploi</h2>
+<div class="box">
+<p class="lbl">Comment travailler avec cette page</p>
+<ol>
+<li><b>Réponds au prétest de la section 1</b> sur une feuille, avant de lire la suite.</li>
+<li><b>Garde un terminal ouvert dans <code>page_web</code></b> et lance les commandes au fur et à mesure. En particulier <code>bash -x</code>, qui affiche chaque commande juste avant de l'exécuter : c'est la meilleure loupe pour lire un script.</li>
+<li><b>Réponds aux encadrés «&#160;Vérifie-toi&#160;»</b> avant de cliquer.</li>
+<li><b>Les questions de la section 10 sont pour le lendemain</b>, sans relire.</li>
+</ol>
+</div>
+<div class="box nts">
+<p class="lbl">Une précision avant de commencer</p>
+<p>Tu as écrit ce code pendant le TP : je ne te donne donc pas de version corrigée. Quand je signale une limite (section 8), je te dis ce qui ne va pas, preuve à l'appui, et je te laisse un indice pour la corriger toi-même.</p>
+</div>
+<h3>Les sections</h3>
+<ul class="blk">
+<li><a href="#p1"><b>1</b>Prétest</a></li>
+<li><a href="#p2"><b>2</b>Le principe et le dossier</a></li>
+<li><a href="#p3"><b>3</b>buildpage.sh</a></li>
+<li><a href="#p4"><b>4</b>buildsite.sh</a></li>
+<li><a href="#p5"><b>5</b>Le Makefile</a></li>
+<li><a href="#p6"><b>6</b>Les dollars de bash et de make</a></li>
+<li><a href="#p7"><b>7</b>launch.json</a></li>
+<li><a href="#p8"><b>8</b>Les limites, testées</a></li>
+<li><a href="#p9"><b>9</b>Retour sur le prétest</a></li>
+<li><a href="#p10"><b>10</b>Questions à me renvoyer</a></li>
+</ul>
+</section>
+
+<!-- ============ 1 ============ -->
+<section id="p1">
+<h2><span class="num">1</span>Prétest</h2>
+<p>Sur une feuille, sans ouvrir les fichiers. Devine si tu ne sais pas : les réponses sont à la section 9.</p>
+<ol>
+<li>Tu lances <code>./scripts/buildpage.sh pages/cv.html</code>. Quel fichier est créé, et qu'est-ce qui s'affiche dans le terminal ?</li>
+<li>Dans le gabarit, le titre de l'onglet s'écrit <code>{{TITLE}} - Siaibou Camara</code>. D'où vient le texte qui remplace <code>{{TITLE}}</code> ?</li>
+<li>Tu modifies seulement <code>pages/cv.html</code>, puis tu tapes <code>make</code>. Combien de pages sont reconstruites ?</li>
+<li>Et si tu modifies <code>layout/after.html</code> ?</li>
+<li>Dans un script bash, <code>$?</code> vaut le code de retour de la dernière commande. Dans un <code>Makefile</code>, que vaut <code>$?</code> ?</li>
+</ol>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="p2">
+<h2><span class="num">2</span>Le principe et le dossier</h2>
+<h3>2.1 Le dossier</h3>
+<pre><code>page_web/
+├── Makefile              la recette de construction incrémentale (section 5)
+├── scripts/
+│   ├── buildpage.sh      construit UNE page (section 3)
+│   └── buildsite.sh      reconstruit TOUT le site (section 4)
+├── layout/
+│   ├── before.html       début commun : &lt;head&gt;, en-tête, menu, ouverture de &lt;main&gt;
+│   └── after.html        fin commune : fermeture de &lt;main&gt;, pied de page
+├── pages/                tes fragments, écrits à la main
+│   ├── index.html
+│   ├── cv.html
+│   ├── projets.html
+│   └── liens.html
+├── assets/
+│   └── styles.css        les ressources copiées telles quelles
+├── .vscode/launch.json   un raccourci VS Code pour ouvrir le site (section 7)
+└── public/               le site fabriqué : n'existe qu'après une construction</code></pre>
+
+<h3>2.2 Le principe</h3>
+<p>Une page publiée, c'est trois morceaux collés bout à bout, dans l'ordre :</p>
+<pre><code>layout/before.html     (avec le titre et le lien actif ajustés)
+pages/cv.html          (sans sa première ligne)
+layout/after.html      (avec la date ajustée)
+        │
+        ▼
+public/cv.html</code></pre>
+<p>Chaque fragment de <code>pages/</code> suit une convention : <b>sa première ligne est le titre de la page</b>, en texte brut, et le reste est du HTML. Par exemple, <code>pages/cv.html</code> commence par la ligne <code>CV</code>, puis <code>&lt;h2&gt;Formation&lt;/h2&gt;</code>. Le script se sert de cette première ligne pour le titre de l'onglet, et ne la recopie pas dans la page.</p>
+<p>L'intérêt : le menu n'existe qu'à un seul endroit. Pour ajouter un lien au menu, tu modifies <code>before.html</code> une fois, et toutes les pages suivent à la prochaine construction. C'est le principe de tous les générateurs de sites statiques (<i>static site generators</i>), comme Hugo ou Jekyll, en version de poche.</p>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="p3">
+<h2><span class="num">3</span>buildpage.sh : construire une page</h2>
+<h3>3.1 Le fichier complet</h3>
+<pre><code>#!/bin/bash
+
+function buildpage {
+    FILE="${1#pages/}"            # nom de la page en construction, sans le dossier pages/
+    TITLE=$(head -n 1 "${1}")     # le titre est sur la première ligne du fichier
+    DATE=$(date "+%d/%m/%Y")      # date du jour, par exemple 02/12/2026
+
+    # début commun : on ajoute class="current" au lien de la page et on met le titre
+    cat layout/before.html \
+        | sed "s~href=\"${FILE}\"~&amp; class=\"current\"~" \
+        | sed "s~{{TITLE}}~${TITLE}~"
+
+    # contenu de la page, sans sa première ligne (le titre)
+    tail -n +2 "${1}"
+
+    # fin commune : on met la date de mise à jour
+    cat layout/after.html | sed "s~{{DATE}}~${DATE}~"
+}
+
+if [[ "${1}" = "" ]]; then # premier argument obligatoire : le nom de la page
+    echo "Usage: ${0} PAGE" &gt;&amp;2
+    exit 1
+elif test ! -f "${1}"; then # et doit correspondre à une page existante
+    echo "${0}: error: ${1}: no such file" &gt;&amp;2
+    exit 1
+else # si tout va bien on construit la page dans public/
+    FILE="${1#pages/}"
+    buildpage "${1}" &gt; "public/${FILE}"
+fi</code></pre>
+<p>Le script a deux parties : une <b>fonction</b> <code>buildpage</code>, qui sait fabriquer une page et l'écrire sur la sortie standard, et une <b>partie principale</b> (le <code>if</code> du bas), qui vérifie l'argument puis appelle la fonction en redirigeant sa sortie vers <code>public/</code>. Bash lit le fichier de haut en bas, mais la fonction ne s'exécute qu'au moment où la partie principale l'appelle.</p>
+
+<h3>3.2 La partie principale, d'abord</h3>
+<p>On la lit en premier, parce que c'est elle qui s'exécute en premier.</p>
+<div class="tw"><table class="ln">
+<thead><tr><th>ligne</th><th>ce qu'elle fait</th></tr></thead>
+<tbody>
+<tr><td><code>if [[ "${1}" = "" ]]; then</code></td><td><code>${1}</code> est le premier argument du script. <code>[[ ... ]]</code> est un test de bash ; <code>if</code> exécute le bloc quand le test réussit (code de retour 0). Ici : «&#160;si aucun argument n'a été donné&#160;».</td></tr>
+<tr><td><code>    echo "Usage: ${0} PAGE" &gt;&amp;2</code></td><td><code>${0}</code> est le nom du script tel que tu l'as tapé. <code>&gt;&amp;2</code> envoie le message sur la sortie d'erreur (flux 2), pas sur la sortie standard : un message d'erreur ne doit jamais finir dans une page.</td></tr>
+<tr><td><code>    exit 1</code></td><td>Arrête le script avec le code 1, qui signifie «&#160;échec&#160;».</td></tr>
+<tr><td><code>elif test ! -f "${1}"; then</code></td><td>Sinon, si <code>${1}</code> n'est pas (<code>!</code>) un fichier ordinaire existant (<code>-f</code>). <code>test</code> est l'ancienne forme de <code>[[ ]]</code> : les deux marchent.</td></tr>
+<tr><td><code>    echo "${0}: error: ..." &gt;&amp;2</code></td><td>Message d'erreur au format des commandes Unix : <code>programme: error: objet: problème</code>.</td></tr>
+<tr><td><code>    FILE="${1#pages/}"</code></td><td>Retire le préfixe <code>pages/</code> : <code>pages/cv.html</code> devient <code>cv.html</code>. C'est une expansion de paramètre (<i>parameter expansion</i>) : <code>#</code> coupe au début, <code>%</code> couperait à la fin.</td></tr>
+<tr><td><code>    buildpage "${1}" &gt; "public/${FILE}"</code></td><td>Appelle la fonction avec le chemin complet, et redirige <b>toute</b> sa sortie vers <code>public/cv.html</code>. Le shell calcule la destination et ouvre le fichier <b>avant</b> d'exécuter la fonction : c'est pour ça que <code>FILE</code> doit être calculé ici aussi.</td></tr>
+<tr><td><code>fi</code></td><td>Fin du <code>if</code> (c'est <code>if</code> à l'envers).</td></tr>
+</tbody>
+</table></div>
+
+<h3>3.3 La fonction, ligne par ligne</h3>
+<div class="tw"><table class="ln">
+<thead><tr><th>ligne</th><th>ce qu'elle fait</th></tr></thead>
+<tbody>
+<tr><td><code>function buildpage {</code></td><td>Définit la fonction. À l'intérieur, <code>${1}</code> désigne le premier argument <b>de la fonction</b>, pas celui du script. Ici ils sont égaux, parce que l'appel est <code>buildpage "${1}"</code>.</td></tr>
+<tr><td><code>    FILE="${1#pages/}"</code></td><td>Le nom de la page sans le dossier, pour le motif du menu. Sans le mot-clé <code>local</code>, cette variable est globale : elle écrase celle de la partie principale, avec la même valeur.</td></tr>
+<tr><td><code>    TITLE=$(head -n 1 "${1}")</code></td><td><code>$( ... )</code> est une substitution de commande (<i>command substitution</i>) : bash exécute <code>head -n 1</code> et range ce qu'elle affiche dans <code>TITLE</code>. Pour <code>cv.html</code>, <code>TITLE</code> vaut <code>CV</code>.</td></tr>
+<tr><td><code>    DATE=$(date "+%d/%m/%Y")</code></td><td>Même mécanisme avec <code>date</code>. Le format : <code>%d</code> le jour, <code>%m</code> le mois, <code>%Y</code> l'année sur quatre chiffres. Le 17 décembre 2026 donne <code>17/12/2026</code>.</td></tr>
+<tr><td><code>    cat layout/before.html \</code></td><td>Affiche le début commun. Le <code>\</code> en fin de ligne dit à bash «&#160;la commande continue sur la ligne suivante&#160;» : les trois lignes forment une seule commande.</td></tr>
+<tr><td><code>        | sed "s~href=\"${FILE}\"~&amp; class=\"current\"~" \</code></td><td>Premier filtre. <code>s~motif~remplacement~</code> remplace le motif ; le <code>~</code> sert de séparateur à la place du <code>/</code> habituel. Le motif est <code>href="cv.html"</code> (les <code>\"</code> sont des guillemets échappés, pour ne pas fermer la chaîne). Dans le remplacement, <code>&amp;</code> vaut «&#160;tout ce que le motif a trouvé&#160;» : on obtient <code>href="cv.html" class="current"</code>.</td></tr>
+<tr><td><code>        | sed "s~{{TITLE}}~${TITLE}~"</code></td><td>Deuxième filtre : remplace le marqueur <code>{{TITLE}}</code> par le titre. Les deux <code>sed</code> travaillent l'un après l'autre sur le même flux, comme deux postes d'une chaîne de montage.</td></tr>
+<tr><td><code>    tail -n +2 "${1}"</code></td><td>Affiche le fragment à partir de la ligne 2 : la ligne du titre n'apparaît pas dans la page.</td></tr>
+<tr><td><code>    cat layout/after.html | sed "s~{{DATE}}~${DATE}~"</code></td><td>La fin commune, avec la date à la place du marqueur.</td></tr>
+<tr><td><code>}</code></td><td>Fin de la fonction. Ses trois commandes écrivent l'une après l'autre sur la sortie standard : la redirection de l'appel les envoie toutes dans le même fichier.</td></tr>
+</tbody>
+</table></div>
+
+<h3>3.4 La trace d'exécution</h3>
+<p>Lance <code>bash -x scripts/buildpage.sh pages/liens.html</code>. Chaque ligne qui commence par <code>+</code> est une commande telle que bash va l'exécuter, <b>variables déjà remplacées</b>. <code>++</code> signale une commande lancée à l'intérieur d'une substitution <code>$( )</code>. Voici ce que j'ai obtenu :</p>
+<pre><code>+ [[ pages/liens.html = '' ]]
++ test '!' -f pages/liens.html
++ FILE=liens.html
++ buildpage pages/liens.html
++ FILE=liens.html
+++ head -n 1 pages/liens.html
++ TITLE=Liens
+++ date +%d/%m/%Y
++ DATE=17/12/2026
++ cat layout/before.html
++ sed 's~href="liens.html"~&amp; class="current"~'
++ sed 's~{{TITLE}}~Liens~'
++ tail -n +2 pages/liens.html
++ cat layout/after.html
++ sed 's~{{DATE}}~17/12/2026~'</code></pre>
+<p>Remarque l'ordre : les deux tests, puis <code>FILE</code>, puis l'appel. Remarque aussi qu'aucune page ne s'affiche : tout part dans <code>public/liens.html</code>. Et regarde les commandes <code>sed</code> : la variable a disparu, remplacée par sa valeur. C'est ça qu'exécute vraiment <code>sed</code>.</p>
+
+<div class="drill">
+<p class="lbl">Vérifie-toi (section 3)</p>
+<div class="mq" data-a="1">
+<p class="mq-q">Pourquoi le message d'usage se termine-t-il par <code>&gt;&amp;2</code> ?</p>
+<div class="mq-c"><button type="button" data-fb="Il s'affiche à l'écran dans les deux cas. La différence apparaît quand on redirige.">Pour qu'il s'affiche à l'écran</button><button type="button">Pour qu'il parte sur la sortie d'erreur, et jamais dans un fichier où l'on redirige la sortie standard</button><button type="button" data-fb="&gt;&amp;2 ne quitte pas : c'est exit 1, à la ligne suivante, qui arrête le script.">Pour arrêter le script avec le code 2</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Si quelqu'un écrit <code>./scripts/buildpage.sh &gt; page.html</code> sans argument, le message reste à l'écran et <code>page.html</code> ne reçoit pas de faux HTML.</div>
+</div>
+<div class="mq" data-a="0">
+<p class="mq-q">Dans <code>sed "s~href=\"${FILE}\"~&amp; class=\"current\"~"</code>, que vaut <code>&amp;</code> pour la page <code>cv.html</code> ?</p>
+<div class="mq-c"><button type="button">href="cv.html"</button><button type="button" data-fb="&amp; ne désigne pas une variable du shell : c'est sed qui l'interprète, dans le remplacement.">cv.html</button><button type="button" data-fb="Ici, &amp; n'est pas une redirection ni un « et » : dans le remplacement de sed, il a un sens à lui.">rien, c'est une erreur</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Tout le texte trouvé par le motif, guillemets compris. Le remplacement remet donc le motif tel quel, puis ajoute <code> class="current"</code>.</div>
+</div>
+<div class="mq" data-a="2">
+<p class="mq-q">Pourquoi <code>FILE</code> est-il calculé deux fois, dans la fonction et dans la partie principale ?</p>
+<div class="mq-c"><button type="button" data-fb="Il a la même valeur aux deux endroits.">Parce que les deux valeurs sont différentes</button><button type="button" data-fb="Bash n'a pas besoin de « réserver » une variable.">Pour déclarer la variable avant de s'en servir</button><button type="button">Parce que la redirection est préparée avant que la fonction ne s'exécute</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Le shell remplace <code>${FILE}</code> dans <code>&gt; "public/${FILE}"</code> et ouvre le fichier avant de lancer <code>buildpage</code>. Si seule la fonction calculait <code>FILE</code>, la destination serait <code>public/</code>, un dossier : erreur.</div>
+</div>
+</div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="p4">
+<h2><span class="num">4</span>buildsite.sh : tout reconstruire</h2>
+<pre><code>#!/bin/bash
+
+echo "Rebuilding site."
+rm -rf public/                  # tout supprimer !
+mkdir public                    # recréer le dossier
+cp -r assets/* public/          # copier les ressources
+for page in pages/*.html; do    # pour chaque page ...
+    echo -n "&gt; building ${page#pages/}... "
+    scripts/buildpage.sh "$page"    # ... la construire avec notre script
+    echo "done."
+done
+echo "Finished!"</code></pre>
+<div class="tw"><table class="ln">
+<thead><tr><th>ligne</th><th>ce qu'elle fait</th></tr></thead>
+<tbody>
+<tr><td><code>echo "Rebuilding site."</code></td><td>Message de départ.</td></tr>
+<tr><td><code>rm -rf public/</code></td><td>Supprime tout l'ancien site. <code>-r</code> descend dans le dossier, <code>-f</code> ne pose aucune question et ne se plaint pas si le dossier n'existe pas. On repart de zéro : une page supprimée de <code>pages/</code> disparaît aussi du site.</td></tr>
+<tr><td><code>mkdir public</code></td><td>Recrée le dossier vide.</td></tr>
+<tr><td><code>cp -r assets/* public/</code></td><td>Copie les ressources. Le shell remplace <code>assets/*</code> par la liste des fichiers (ici, <code>assets/styles.css</code>) avant de lancer <code>cp</code>. <code>-r</code> permet de copier aussi d'éventuels sous-dossiers, comme <code>assets/images/</code>.</td></tr>
+<tr><td><code>for page in pages/*.html; do</code></td><td>Le shell développe d'abord <code>pages/*.html</code> en une liste, triée par ordre alphabétique ; la boucle donne ensuite à <code>page</code> chaque valeur à tour de rôle. <code>page</code> contient un <b>nom</b> de fichier, pas son contenu.</td></tr>
+<tr><td><code>    echo -n "&gt; building ${page#pages/}... "</code></td><td><code>-n</code> supprime le retour à la ligne final : le curseur reste au bout de la ligne. Le <code>&gt;</code> est ici entre guillemets, donc c'est un simple caractère affiché, pas une redirection.</td></tr>
+<tr><td><code>    scripts/buildpage.sh "$page"</code></td><td>Lance le premier script sur cette page. Il n'affiche rien, puisque tout part dans <code>public/</code>.</td></tr>
+<tr><td><code>    echo "done."</code></td><td>Termine la ligne commencée par le <code>echo -n</code>.</td></tr>
+<tr><td><code>done</code></td><td>Fin de la boucle.</td></tr>
+</tbody>
+</table></div>
+<p>Ce que ça affiche :</p>
+<pre><code>Rebuilding site.
+&gt; building cv.html... done.
+&gt; building index.html... done.
+&gt; building liens.html... done.
+&gt; building projets.html... done.
+Finished!</code></pre>
+<p>Le <code>echo -n</code> suivi de <code>echo "done."</code> donne une ligne par page. Si <code>buildpage.sh</code> affichait une erreur, elle s'intercalerait au milieu de la ligne, entre «&#160;building&#160;» et «&#160;done.&#160;» : un indice visuel précieux.</p>
+
+<div class="drill">
+<p class="lbl">Vérifie-toi (section 4)</p>
+<div class="mq" data-a="1">
+<p class="mq-q">Pendant le premier tour de boucle, que vaut <code>$page</code> ?</p>
+<div class="mq-c"><button type="button" data-fb="La variable contient un nom de fichier. C'est cat ou tail qui liraient le contenu.">Le contenu de pages/cv.html</button><button type="button">La chaîne pages/cv.html</button><button type="button" data-fb="Le préfixe n'est retiré que dans l'affichage, avec ${page#pages/}. La variable elle-même garde le chemin complet.">La chaîne cv.html</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Le premier nom de la liste triée : <code>pages/cv.html</code>. Le contenu n'entre jamais dans la variable.</div>
+</div>
+<div class="mq" data-a="0">
+<p class="mq-q">Tu supprimes <code>pages/liens.html</code>, puis tu lances <code>buildsite.sh</code>. Que devient <code>public/liens.html</code> ?</p>
+<div class="mq-c"><button type="button">Il disparaît</button><button type="button" data-fb="Le script commence par rm -rf public/ : l'ancien fichier est supprimé avant toute construction.">Il reste, avec l'ancien contenu</button><button type="button" data-fb="Le script ne construit que les pages qui existent dans pages/.">Il est reconstruit vide</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Tout <code>public/</code> est supprimé au départ, et on ne reconstruit que les pages qui existent. Le lien vers <code>liens.html</code> du menu, lui, reste dans <code>before.html</code> : il mènera à une page introuvable.</div>
+</div>
+</div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="p5">
+<h2><span class="num">5</span>Le Makefile : ne reconstruire que ce qui a changé</h2>
+<h3>5.1 L'idée</h3>
+<p><code>buildsite.sh</code> reconstruit tout, à chaque fois. Avec quatre pages, c'est instantané ; avec quatre cents, non. <code>make</code> fait mieux : pour chaque fichier à fabriquer (une <b>cible</b>, <i>target</i>), il connaît les fichiers dont elle dépend (ses <b>dépendances</b>, <i>prerequisites</i>) et la commande qui la fabrique (sa <b>recette</b>, <i>recipe</i>). Il compare les dates de modification : <b>si une dépendance est plus récente que la cible, la cible est refaite</b>. Sinon, rien. C'est le même outil qui compilera tes programmes en C au second semestre.</p>
+<p>La forme d'une règle :</p>
+<pre><code>cible: dépendance1 dépendance2
+	commande qui fabrique la cible</code></pre>
+<div class="box warn">
+<p class="lbl">Le piège numéro un de make</p>
+<p>La ligne de commande doit commencer par une <b>tabulation</b>, pas par des espaces. Avec des espaces, make répond <code>missing separator</code>. Ton éditeur peut transformer les tabulations en espaces (c'est le cas de nano avec <code>tabstospaces</code>) : dans un <code>Makefile</code>, vérifie avec <code>cat -A Makefile</code>, où une tabulation s'affiche <code>^I</code>.</p>
+</div>
+
+<h3>5.2 Le fichier complet</h3>
+<pre><code># Fichiers sources : les pages (wildcard liste les fichiers avec l'étoile) et les ressources
+PAGES=$(wildcard pages/*.html)
+ASSETS=$(wildcard assets/*)
+
+# Cible par défaut : le dossier public/ d'abord, puis toutes les pages construites dans public/
+# (subst remplace pages/ par public/ dans chaque élément de la liste)
+all: public $(subst pages/,public/,$(PAGES))
+
+# Le dossier public/ dépend des ressources : on le crée s'il n'existe pas (sans erreur sinon),
+# on y copie les ressources plus récentes que lui ($?), puis on met à jour sa date
+public: $(ASSETS)
+	mkdir -p public
+	cp -r $? public/
+	touch public
+
+# Règle générique : public/X.html dépend de pages/X.html et des deux fichiers du layout,
+# et se construit avec notre script appelé sur la première dépendance ($&lt;)
+public/%.html: pages/%.html layout/before.html layout/after.html
+	./scripts/buildpage.sh $&lt;
+
+# Nettoyage : suppression complète du site généré
+clean:
+	rm -rf public/
+
+# Serveur web local pour tester le site sur http://127.0.0.1:8000 (Ctrl+C pour l'arrêter)
+test: all
+	python3 -m http.server --directory public --bind 127.0.0.1 8000
+
+.PHONY: all clean test</code></pre>
+
+<h3>5.3 Ligne par ligne</h3>
+<div class="tw"><table class="ln">
+<thead><tr><th>ligne</th><th>ce qu'elle fait</th></tr></thead>
+<tbody>
+<tr><td><code>PAGES=$(wildcard pages/*.html)</code></td><td>Une variable de make. <code>$(wildcard ...)</code> est une fonction de make qui liste les fichiers correspondant au motif : <code>pages/cv.html pages/index.html ...</code>. Ce n'est <b>pas</b> une substitution de commande comme en bash (section 6).</td></tr>
+<tr><td><code>ASSETS=$(wildcard assets/*)</code></td><td>La liste des ressources : <code>assets/styles.css</code>.</td></tr>
+<tr><td><code>all: public $(subst pages/,public/,$(PAGES))</code></td><td>La cible par défaut, puisque c'est la première du fichier : <code>make</code> seul revient à <code>make all</code>. <code>$(subst a,b,texte)</code> remplace <code>a</code> par <code>b</code> : la liste devient <code>public/cv.html public/index.html ...</code>. «&#160;Tout construire&#160;», c'est donc «&#160;le dossier <code>public</code>, puis chacune de ces pages&#160;».</td></tr>
+<tr><td><code>public: $(ASSETS)</code></td><td>La cible <code>public</code> (le dossier) dépend des ressources.</td></tr>
+<tr><td><code>	mkdir -p public</code></td><td>Crée le dossier ; <code>-p</code> évite l'erreur s'il existe déjà.</td></tr>
+<tr><td><code>	cp -r $? public/</code></td><td><code>$?</code> est une <b>variable automatique</b> de make : la liste des dépendances <b>plus récentes que la cible</b>. On ne copie que les ressources modifiées depuis la dernière fois.</td></tr>
+<tr><td><code>	touch public</code></td><td>Met la date du dossier à maintenant. Sans ça, sa date ne bougerait pas en remplaçant un fichier existant, et make croirait à chaque fois que les ressources sont plus récentes.</td></tr>
+<tr><td><code>public/%.html: pages/%.html layout/before.html layout/after.html</code></td><td>Une <b>règle générique</b> (<i>pattern rule</i>). Le <code>%</code> remplace n'importe quel nom : pour fabriquer <code>public/cv.html</code>, make prend <code>%</code> = <code>cv</code>, et la page dépend de <code>pages/cv.html</code> et des deux gabarits. Une seule règle suffit pour toutes les pages.</td></tr>
+<tr><td><code>	./scripts/buildpage.sh $&lt;</code></td><td><code>$&lt;</code> est une autre variable automatique : la <b>première</b> dépendance, ici <code>pages/cv.html</code>. On appelle donc <code>./scripts/buildpage.sh pages/cv.html</code>, exactement comme à la main.</td></tr>
+<tr><td><code>clean:</code><br><code>	rm -rf public/</code></td><td>Cible de nettoyage : <code>make clean</code> supprime le site généré.</td></tr>
+<tr><td><code>test: all</code><br><code>	python3 -m http.server ...</code></td><td><code>make test</code> construit d'abord tout (dépendance <code>all</code>), puis lance un petit serveur web local, qui sert <code>public/</code> à l'adresse <code>http://127.0.0.1:8000</code>. <code>127.0.0.1</code> veut dire «&#160;cette machine seulement&#160;» : personne d'autre sur le réseau n'y accède. <code>Ctrl+C</code> l'arrête.</td></tr>
+<tr><td><code>.PHONY: all clean test</code></td><td>Déclare que ces trois cibles ne sont pas des fichiers. Sans ça, s'il existait un fichier nommé <code>clean</code>, <code>make clean</code> le trouverait «&#160;à jour&#160;» et ne ferait rien.</td></tr>
+</tbody>
+</table></div>
+
+<h3>5.4 Ce que make décide, testé</h3>
+<p>J'ai lancé <code>make</code> sur une copie de ton dossier, en modifiant un fichier à la fois avec <code>touch</code> (qui ne change que la date) :</p>
+<div class="tw"><table>
+<thead><tr><th>ce que j'ai modifié</th><th>ce que make a refait</th><th>pourquoi</th></tr></thead>
+<tbody>
+<tr><td>rien (premier <code>make</code>)</td><td>le dossier et les 4 pages</td><td>aucune cible n'existait</td></tr>
+<tr><td>rien (deuxième <code>make</code>)</td><td><code>Nothing to be done for 'all'</code></td><td>toutes les cibles sont plus récentes que leurs dépendances</td></tr>
+<tr><td><code>pages/cv.html</code></td><td><code>public/cv.html</code> seulement</td><td>seule cette cible a une dépendance plus récente</td></tr>
+<tr><td><code>layout/after.html</code></td><td>les 4 pages</td><td>chaque page dépend du gabarit</td></tr>
+<tr><td><code>assets/styles.css</code></td><td>la copie de la feuille de style, pas les pages</td><td>seule la cible <code>public</code> en dépend</td></tr>
+<tr><td><code>scripts/buildpage.sh</code></td><td><b>rien</b></td><td>le script n'est dans les dépendances d'aucune règle (voir section 8)</td></tr>
+</tbody>
+</table></div>
+
+<div class="drill">
+<p class="lbl">Vérifie-toi (section 5)</p>
+<div class="mq" data-a="2">
+<p class="mq-q">Pour fabriquer <code>public/projets.html</code>, que vaut <code>$&lt;</code> ?</p>
+<div class="mq-c"><button type="button" data-fb="Ça, c'est la cible. Elle se note $@ dans make.">public/projets.html</button><button type="button" data-fb="Ce sont toutes les dépendances : c'est $^. $&lt; n'en garde que la première.">pages/projets.html layout/before.html layout/after.html</button><button type="button">pages/projets.html</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">La première dépendance de la règle générique, avec <code>%</code> remplacé par <code>projets</code>.</div>
+</div>
+<div class="mq" data-a="1">
+<p class="mq-q">Tu tapes <code>make</code> deux fois de suite sans rien modifier. Que se passe-t-il la deuxième fois ?</p>
+<div class="mq-c"><button type="button" data-fb="Ça, c'est ce que fait buildsite.sh, pas make.">Tout est reconstruit</button><button type="button">Rien : toutes les cibles sont à jour</button><button type="button" data-fb="Seule une ressource modifiée provoque la copie.">Seule la feuille de style est recopiée</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok"><code>make: Nothing to be done for 'all'.</code> C'est tout l'intérêt de make par rapport au script.</div>
+</div>
+</div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="p6">
+<h2><span class="num">6</span>Les dollars de bash et ceux de make</h2>
+<p>Les mêmes signes veulent dire des choses différentes selon qui les lit. Dans un <code>Makefile</code>, c'est make qui lit d'abord les lignes ; il ne passe à bash que les lignes de recette, après avoir remplacé ses propres variables.</p>
+<div class="tw"><table>
+<thead><tr><th>écriture</th><th>dans un script bash</th><th>dans un Makefile</th></tr></thead>
+<tbody>
+<tr><td><code>$?</code></td><td>le code de retour de la dernière commande</td><td>les dépendances plus récentes que la cible</td></tr>
+<tr><td><code>$(...)</code></td><td>exécute une commande et prend ce qu'elle affiche : <code>$(date)</code></td><td>lit une variable ou appelle une fonction de make : <code>$(PAGES)</code>, <code>$(wildcard ...)</code></td></tr>
+<tr><td><code>$&lt;</code></td><td>rien de spécial</td><td>la première dépendance</td></tr>
+<tr><td><code>%</code></td><td>dans <code>${x%.*}</code> : coupe un suffixe</td><td>dans une règle : n'importe quel nom</td></tr>
+<tr><td><code>*</code></td><td>joker de noms de fichiers, développé par le shell</td><td>joker, mais seulement dans <code>$(wildcard ...)</code> pour une variable</td></tr>
+<tr><td>une variable du shell dans une recette</td><td><code>$page</code></td><td>il faut doubler le dollar, <code>$$page</code>, sinon make croit que c'est sa variable</td></tr>
+</tbody>
+</table></div>
+
+<h3>Le script ou make ?</h3>
+<div class="tw"><table>
+<thead><tr><th></th><th><code>buildsite.sh</code></th><th><code>make</code></th></tr></thead>
+<tbody>
+<tr><td>ce qu'il reconstruit</td><td>tout, à chaque fois</td><td>seulement ce qui a changé</td></tr>
+<tr><td>page supprimée de <code>pages/</code></td><td>disparaît du site</td><td>reste dans <code>public/</code> jusqu'au <code>make clean</code></td></tr>
+<tr><td>script modifié</td><td>pris en compte</td><td>pas pris en compte (section 8)</td></tr>
+<tr><td>bonus</td><td>affiche sa progression</td><td><code>make test</code> lance un serveur</td></tr>
+</tbody>
+</table></div>
+<p>Les deux utilisent le même <code>buildpage.sh</code> : c'est la bonne idée de l'ensemble. La logique «&#160;comment faire une page&#160;» existe à un seul endroit, et deux outils différents décident <b>quand</b> l'utiliser.</p>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="p7">
+<h2><span class="num">7</span>.vscode/launch.json</h2>
+<pre><code>{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "chrome",
+            "request": "launch",
+            "name": "Ouvrir le site généré (lancer make avant)",
+            "file": "${workspaceFolder}/public/index.html"
+        }
+    ]
+}</code></pre>
+<p>Ce fichier n'est pas utilisé par les scripts : c'est une configuration de lancement de VS Code. Dans l'onglet «&#160;Exécuter et déboguer&#160;», l'entrée «&#160;Ouvrir le site généré (lancer make avant)&#160;» ouvre <code>public/index.html</code> dans Chrome, en mode débogage. <code>${workspaceFolder}</code> est remplacé par VS Code (pas par bash) par le dossier ouvert. Les lignes qui commencent par <code>//</code> sont des commentaires, que VS Code tolère dans ce fichier même si le JSON standard ne les accepte pas. Le point devant <code>.vscode</code> en fait un dossier caché : <code>ls -a</code> pour le voir.</p>
+<p>Le nom de l'entrée te prévient de la limite : le fichier ouvert est celui de <code>public/</code>, donc il faut avoir lancé <code>make</code> avant. Pour tester dans de vraies conditions, <code>make test</code> est meilleur : certaines choses (chemins absolus, requêtes) se comportent différemment en ouvrant un fichier directement et en passant par un serveur.</p>
+</section>
+
+<!-- ============ 8 ============ -->
+<section id="p8">
+<h2><span class="num">8</span>Les limites, testées</h2>
+<p>Rien de tout ça ne gêne pour ton site actuel. Mais c'est exactement le genre de détail qu'un enseignant aime demander, et que tu rencontreras dans des projets plus gros.</p>
+
+<div class="ex">
+<h3>8.1 Modifier le script ne reconstruit rien</h3>
+<p>Testé : après <code>touch scripts/buildpage.sh</code>, <code>make</code> répond <code>Nothing to be done</code>. Si tu changes le format de la date dans le script, les pages déjà construites gardent l'ancien format jusqu'à ce qu'une autre dépendance change.</p>
+<div class="hints">
+<p>La règle générique liste ce dont une page dépend. Le script fait-il partie de cette liste ?</p>
+<p>Attention à <code>$&lt;</code> : si tu ajoutes une dépendance, garde le fragment de page en premier.</p>
+</div>
+</div>
+
+<div class="ex">
+<h3>8.2 Un titre avec <code>&amp;</code> ou <code>~</code> casse la page</h3>
+<p>J'ai créé une page dont la première ligne était <code>Recherche &amp; projets</code>. Résultat :</p>
+<pre><code>&lt;title&gt;Recherche {{TITLE}} projets - Siaibou Camara&lt;/title&gt;</code></pre>
+<p>Le <code>&amp;</code> du titre a été interprété par <code>sed</code> comme «&#160;le texte trouvé&#160;», c'est-à-dire <code>{{TITLE}}</code>. Avec un titre contenant <code>~</code>, c'est pire : <code>sed</code> s'arrête sur <code>unknown option to `s'</code>, le titre et le menu sont perdus, et le script répond quand même 0, «&#160;tout va bien&#160;».</p>
+<p>C'est une <b>injection</b> : une donnée (le titre) est insérée telle quelle dans un code (la commande <code>sed</code>) et change son sens. Le même mécanisme, avec du SQL ou des commandes shell, donne des failles de sécurité célèbres. Ici, c'est toi qui écris les titres, donc le risque est nul, mais garde le réflexe.</p>
+<div class="hints">
+<p>Pour l'instant, la solution la plus simple est une règle d'écriture : pas de <code>&amp;</code>, de <code>~</code> ni de <code>\</code> dans les titres. Note-la en commentaire dans le script.</p>
+<p>Pour une vraie protection, il faudrait faire précéder ces caractères d'un <code>\</code> dans <code>TITLE</code> avant de le passer à <code>sed</code>. Une expansion de paramètre de la forme <code>${var//motif/remplacement}</code> le permet.</p>
+</div>
+</div>
+
+<div class="ex">
+<h3>8.3 Tout dépend du dossier où tu lances</h3>
+<p>Les chemins <code>layout/</code>, <code>pages/</code> et <code>public/</code> sont relatifs au dossier courant. Testé depuis <code>scripts/</code> :</p>
+<pre><code>$ cd scripts &amp;&amp; ./buildpage.sh ../pages/cv.html
+./buildpage.sh: line 28: public/../pages/cv.html: No such file or directory</code></pre>
+<p>Le préfixe <code>pages/</code> n'a pas été retiré (le chemin commence par <code>../</code>), et <code>public/</code> n'existe pas dans <code>scripts/</code>. Il faut toujours lancer depuis la racine de <code>page_web</code>, ce que fait naturellement <code>make</code>.</p>
+<p>Pour <code>buildsite.sh</code>, c'est plus sérieux, à cause du <code>rm -rf public/</code> du début : lancé depuis un autre dossier qui contiendrait son propre <code>public/</code>, il le supprimerait sans rien demander.</p>
+<div class="hints">
+<p>Un script peut se placer lui-même dans le bon dossier avant de travailler. <code>$0</code> contient son chemin, et <code>dirname</code> en extrait le dossier.</p>
+</div>
+</div>
+
+<div class="ex">
+<h3>8.4 Une page supprimée reste en ligne avec make</h3>
+<p>Le <code>Makefile</code> ne fabrique que ce qui manque ou a changé ; il ne supprime jamais rien de lui-même. Une page retirée de <code>pages/</code> reste dans <code>public/</code> jusqu'au prochain <code>make clean</code>. C'est le comportement normal de make, pas un bug de ton fichier : il suffit de le savoir.</p>
+</div>
+
+<div class="box nts">
+<p class="lbl">Une remarque de fond, sans gravité</p>
+<p>Avec <code>make -j</code> (plusieurs recettes en parallèle), rien n'oblige make à créer le dossier <code>public</code> avant de lancer la première page, puisque les pages n'en dépendent pas. Je n'ai pas réussi à provoquer le problème sur ta copie, mais l'ordre n'est pas garanti. Tu n'utilises pas <code>-j</code>, donc ça ne te concerne pas aujourd'hui.</p>
+</div>
+</section>
+
+<!-- ============ 9 ============ -->
+<section id="p9">
+<h2><span class="num">9</span>Retour sur le prétest</h2>
+<details class="sol"><summary>Voir les réponses</summary><div>
+<ol>
+<li><code>public/cv.html</code> est créé, et rien ne s'affiche : toute la sortie de la fonction est redirigée (section 3.2).</li>
+<li>De la première ligne de <code>pages/cv.html</code>, lue par <code>head -n 1</code>, puis insérée par <code>sed</code> (section 3.3).</li>
+<li>Une seule : <code>public/cv.html</code> (section 5.4).</li>
+<li>Les quatre : chaque page dépend des deux gabarits (section 5.4).</li>
+<li>La liste des dépendances plus récentes que la cible. Même signe, autre langage (section 6).</li>
+</ol>
+</div></details>
+</section>
+
+<!-- ============ 10 ============ -->
+<section id="p10">
+<h2><span class="num">10</span>Questions à me renvoyer</h2>
+<p><b>Demain, sans relire cette page.</b> Écris tes réponses, puis envoie-les-moi.</p>
+<div class="ex">
+<h3>Question 1 : la page blanche</h3>
+<p>Explique, sans regarder le code, ce qui se passe entre le moment où tu tapes <code>./scripts/buildpage.sh pages/index.html</code> et celui où <code>public/index.html</code> existe. Cite chaque commande et ce qu'elle produit, dans l'ordre.</p>
+</div>
+<div class="ex">
+<h3>Question 2 : prédire make</h3>
+<p>Tu modifies <code>pages/liens.html</code> et <code>assets/styles.css</code>, puis tu tapes <code>make</code>. Écris les commandes que make va afficher, dans l'ordre.</p>
+</div>
+<div class="ex">
+<h3>Question 3 : ajouter une page</h3>
+<p>Tu veux une nouvelle page «&#160;Chinois&#160;». Liste tous les fichiers à créer ou modifier, ce que tu y écris, et la commande pour reconstruire. Faut-il toucher au <code>Makefile</code> ? Pourquoi ?</p>
+</div>
+<div class="ex">
+<h3>Question 4 : les dollars</h3>
+<p>Explique la différence entre <code>$(date "+%d/%m/%Y")</code> dans <code>buildpage.sh</code> et <code>$(wildcard pages/*.html)</code> dans le <code>Makefile</code>.</p>
+</div>
+</section>
+
+</main>
+
+<footer>Le générateur de site, ligne par ligne, version du 17 décembre 2026. Testé avec bash 5.2 et GNU make. Paris 8, 2026-2027.</footer>

@@ -1,0 +1,1451 @@
+<header class="band">
+<div class="band-in">
+<h1>Devoir blanc d'architecture</h1>
+<p class="lede">Sujets A et B (2 h) : de la représentation de l'information aux circuits combinatoires. Sujets C et D (1 h 30) : tout le programme, au format de la série de révision de ta prof, bascules et mémoire comprises. Compose un sujet sur papier sans tes notes, chronomètre lancé, puis corrige-toi et note tes points.</p>
+<div class="bar2">
+<div class="tabs" role="tablist" aria-label="Sujets et corrigés">
+<button type="button" role="tab" id="t-sujet-a" aria-controls="p-sujet-a" aria-selected="true" data-p="sujet-a">Sujet A</button>
+<button type="button" role="tab" id="t-corrige-a" aria-controls="p-corrige-a" aria-selected="false" data-p="corrige-a" class="c">Corrigé A</button>
+<button type="button" role="tab" id="t-sujet-b" aria-controls="p-sujet-b" aria-selected="false" data-p="sujet-b">Sujet B</button>
+<button type="button" role="tab" id="t-corrige-b" aria-controls="p-corrige-b" aria-selected="false" data-p="corrige-b" class="c">Corrigé B</button>
+<button type="button" role="tab" id="t-sujet-c" aria-controls="p-sujet-c" aria-selected="false" data-p="sujet-c">Sujet C</button>
+<button type="button" role="tab" id="t-corrige-c" aria-controls="p-corrige-c" aria-selected="false" data-p="corrige-c" class="c">Corrigé C</button>
+<button type="button" role="tab" id="t-sujet-d" aria-controls="p-sujet-d" aria-selected="false" data-p="sujet-d">Sujet D</button>
+<button type="button" role="tab" id="t-corrige-d" aria-controls="p-corrige-d" aria-selected="false" data-p="corrige-d" class="c">Corrigé D</button>
+</div>
+<div class="chrono" role="group" aria-label="Chronomètre">
+<output id="ch-t">2:00:00</output>
+<button type="button" id="ch-go">Démarrer</button>
+<button type="button" id="ch-rz">Remettre à 2 h</button>
+</div>
+</div>
+</div>
+</header>
+<main>
+<section class="panel" id="p-sujet-a" role="tabpanel" aria-labelledby="t-sujet-a">
+<div class="sheet">
+<div class="cart">
+<h2>Sujet A : de la représentation de l'information aux circuits combinatoires</h2>
+<dl>
+<div><dt>Durée</dt><dd>2 heures</dd></div>
+<div><dt>Barème</dt><dd>sur 20 points</dd></div>
+<div><dt>Autorisé</dt><dd>stylo, crayon, règle</dd></div>
+<div><dt>Interdit</dt><dd>documents, calculatrice, téléphone</dd></div>
+</dl>
+</div>
+<ul class="consignes">
+<li>Justifie chaque résultat : pose les divisions et les additions avec leurs retenues, et nomme la loi utilisée à chaque étape d'un calcul booléen.</li>
+<li>Sauf indication contraire, un entier signé est codé en complément à deux.</li>
+<li>Notations : a·b pour ET, a + b pour OU, a ⊕ b pour OU exclusif, une barre pour NON.</li>
+<li>Tableaux de Karnaugh : ab en colonne et cd en ligne (c seul pour trois variables), dans l'ordre 00, 01, 11, 10.</li>
+<li>Le sujet est volontairement un peu long : commence par ce que tu sais faire.</li>
+</ul>
+
+<h2 class="part">Partie I : représentation et calcul (10 points)</h2>
+
+<div class="ex">
+<div class="ex-h"><h3>Exercice 1 : numération</h3><span class="pts">/ 2,5</span></div>
+<ol class="q">
+<li><span class="pt">(0,5 pt)</span> Combien de valeurs différentes peut-on coder avec un octet ? Avec un mot de 16 bits ? Quel est le plus grand entier non signé que l'on peut écrire sur 12 bits ?</li>
+<li><span class="pt">(0,5 pt)</span> Combien de bits faut-il au minimum pour numéroter les 150 étudiants d'une promotion ? Pour écrire tous les entiers de 0 à 1 000 ?</li>
+<li><span class="pt">(0,5 pt)</span> Convertir (2026)₁₀ en base 2, puis en base 8 et en base 16 sans repasser par la base 10.</li>
+<li><span class="pt">(0,5 pt)</span> Convertir (B3F)₁₆ en base 2, puis en base 8, puis en base 10.</li>
+<li><span class="pt">(0,5 pt)</span> Le nombre (2103)<sub>x</sub> est écrit dans une base x inconnue. Quelle est la plus petite valeur possible de x ? Pour cette valeur, que vaut ce nombre en base 10 ?</li>
+</ol>
+</div>
+
+<div class="ex">
+<div class="ex-h"><h3>Exercice 2 : entiers signés</h3><span class="pts">/ 2,5</span></div>
+<ol class="q">
+<li><span class="pt">(0,75 pt)</span> Coder −90 sur 8 bits : a) en signe et valeur absolue ; b) en complément à un ; c) en complément à deux.</li>
+<li><span class="pt">(1 pt)</span> On lit l'octet <span class="bits">1110 1100</span>. Quelle valeur représente-t-il : a) en non signé ; b) en signe et valeur absolue ; c) en complément à un ; d) en complément à deux ?</li>
+<li><span class="pt">(0,5 pt)</span> Quel est l'intervalle des entiers représentables sur 8 bits en complément à deux ? Peut-on y coder +130 ? Et −128 ? Si oui, donner son codage.</li>
+<li><span class="pt">(0,25 pt)</span> L'octet <span class="bits">1011 0011</span> code un entier en complément à deux. Écrire le même entier sur 16 bits.</li>
+</ol>
+</div>
+
+<div class="ex">
+<div class="ex-h"><h3>Exercice 3 : calcul binaire, retenue et débordement</h3><span class="pts">/ 3</span></div>
+<ol class="q">
+<li><span class="pt">(2 pts)</span> Effectuer les additions suivantes sur 8 bits. Pour chacune, donner le résultat sur 8 bits, la retenue sortante C et le débordement V, puis dire si le résultat est juste quand on le lit en non signé, et quand on le lit en complément à deux.
+<div class="ops"><span>a) 0101 1010 + 0011 1100</span><span>b) 1110 1100 + 1111 0110</span><span>c) 1001 0000 + 1010 0000</span><span>d) 0010 1101 + 1100 1110</span></div></li>
+<li><span class="pt">(0,5 pt)</span> Calculer 45 − 83 en complément à deux sur 8 bits, en ajoutant l'opposé. Vérifier en reconvertissant le résultat en décimal.</li>
+<li><span class="pt">(0,5 pt)</span> En complément à un sur 8 bits, calculer (−25) + 40. Rappel : en complément à un, une retenue qui sort à gauche est rajoutée au résultat (retenue circulaire).</li>
+</ol>
+</div>
+
+<div class="ex">
+<div class="ex-h"><h3>Exercice 4 : autres bases, caractères et virgule</h3><span class="pts">/ 2</span></div>
+<ol class="q">
+<li><span class="pt">(0,75 pt)</span> Poser les opérations directement dans la base indiquée :
+<div class="ops"><span>a) (A7F)₁₆ + (2B6)₁₆</span><span>b) (2C4)₁₆ − (1E9)₁₆</span><span>c) (4675)₈ + (3527)₈</span></div></li>
+<li><span class="pt">(0,5 pt)</span> On donne quelques codes ASCII : 'A' = (41)₁₆, 'a' = (61)₁₆, '0' = (30)₁₆, l'espace = (20)₁₆ ; les lettres et les chiffres se suivent dans l'ordre. a) Décoder le message écrit en hexadécimal <span class="bits">4C 31 20 6F 6B</span>. b) Donner le code hexadécimal de 'g' et celui du caractère '7'.</li>
+<li><span class="pt">(0,75 pt)</span> a) Convertir (110,101)₂ en décimal. b) Convertir 9,75 en binaire. c) Expliquer en une phrase pourquoi 0,1 n'a pas d'écriture binaire finie.</li>
+</ol>
+</div>
+
+<h2 class="part">Partie II : logique combinatoire (10 points)</h2>
+
+<div class="ex">
+<div class="ex-h"><h3>Exercice 5 : portes logiques et logigrammes</h3><span class="pts">/ 2,5</span></div>
+<ol class="q">
+<li><span class="pt">(1,25 pt)</span> On considère le logigramme suivant.
+<div class="fig circ" data-expr="S = nand(a, b) ^ (b + c)" data-static></div>
+a) Écrire l'expression de S. b) Établir sa table de vérité, avec une colonne par porte. c) Écrire S sous forme de somme de mintermes Σm(…). d) Simplifier S.
+<div class="tt" data-vars="abc" data-blank="3"></div></li>
+<li><span class="pt">(0,75 pt)</span> Dessiner le logigramme de F = (a + <span class="ov">b</span>)·<span class="ov">b·c</span>, avec des portes à deux entrées au plus et des portes NON.</li>
+<li><span class="pt">(0,5 pt)</span> Montrer à l'aide d'une table de vérité que a ⊕ b = (a + b)·(<span class="ov">a</span> + <span class="ov">b</span>).</li>
+</ol>
+</div>
+
+<div class="ex">
+<div class="ex-h"><h3>Exercice 6 : algèbre de Boole</h3><span class="pts">/ 2,5</span></div>
+<ol class="q">
+<li><span class="pt">(1,5 pt)</span> Simplifier par le calcul, en nommant à chaque étape la loi utilisée :
+<div class="ops mr" style="font-family:var(--serif)"><span>F1 = a·b·c + a·b·<span class="ov">c</span> + a·<span class="ov">b</span>·c</span><span>F2 = (a + b)·(a + <span class="ov">b</span>)</span><span>F3 = <span class="ov"><span class="ov">a</span>·<span class="ov">b</span></span>·(a + c)</span></div></li>
+<li><span class="pt">(0,5 pt)</span> Écrire sans barre au-dessus d'un groupe de lettres :
+<div class="ops" style="font-family:var(--serif)"><span>G1 = <span class="ov">a + b·<span class="ov">c</span></span></span><span>G2 = <span class="ov">(<span class="ov">a</span> + b)·<span class="ov">c</span></span></span></div></li>
+<li><span class="pt">(0,5 pt)</span> Montrer par le calcul que a·b + a·<span class="ov">b</span> + <span class="ov">a</span>·b = a + b.</li>
+</ol>
+</div>
+
+<div class="ex">
+<div class="ex-h"><h3>Exercice 7 : tableaux de Karnaugh</h3><span class="pts">/ 2</span></div>
+<p>Simplifier chaque fonction avec un tableau de Karnaugh, en donnant la plus petite somme de produits.</p>
+<ol class="q">
+<li><span class="pt">(0,5 pt)</span> f(a, b, c) = Σm(1, 3, 4, 5, 7)</li>
+<li><span class="pt">(0,75 pt)</span> g(a, b, c, d) = Σm(0, 2, 5, 7, 8, 10, 13, 15)</li>
+<li><span class="pt">(0,75 pt)</span> h(a, b, c, d) = Σm(0, 1, 4, 5, 6, 7, 14, 15)</li>
+</ol>
+<div class="pair">
+<div><div class="fig km" data-vars="abc" data-blank></div><p class="cap">f</p></div>
+<div><div class="fig km" data-vars="abcd" data-blank></div><p class="cap">g</p></div>
+<div><div class="fig km" data-vars="abcd" data-blank></div><p class="cap">h</p></div>
+</div>
+</div>
+
+<div class="ex">
+<div class="ex-h"><h3>Exercice 8 : problème, l'afficheur 7 segments</h3><span class="pts">/ 3</span></div>
+<p>Un afficheur 7 segments montre les chiffres de 0 à 9. Le chiffre arrive codé en binaire sur 4 bits w x y z (code BCD) : w est le bit de poids 8, z celui de poids 1. Les combinaisons 1010 à 1111 n'arrivent jamais. Les segments s'appellent a à g, et les chiffres s'affichent ainsi :</p>
+<div class="fig s7" data-digits></div>
+<ol class="q">
+<li><span class="pt">(1 pt)</span> Compléter la table de vérité des segments c et e. On écrira X (indifférent) sur les lignes 1010 à 1111.</li>
+<li><span class="pt">(0,75 pt)</span> Simplifier c avec un tableau de Karnaugh (wx en colonne, yz en ligne), en utilisant les cases indifférentes.</li>
+<li><span class="pt">(0,75 pt)</span> Simplifier e de la même façon.</li>
+<li><span class="pt">(0,5 pt)</span> Réaliser l'expression simplifiée de e uniquement avec des portes NAND à deux entrées (méthode NAND-NAND). Combien de portes faut-il ?</li>
+</ol>
+<div class="tw"><table class="tt" data-seg7="c,e" data-blank></table></div>
+<div class="pair">
+<div><div class="fig km" data-vars="wxyz" data-blank></div><p class="cap">segment c</p></div>
+<div><div class="fig km" data-vars="wxyz" data-blank></div><p class="cap">segment e</p></div>
+</div>
+</div>
+<p class="fake">Sujet d'entraînement rédigé d'après le plan des séances du 21 septembre au 12 octobre ; ce n'est pas un sujet officiel.</p>
+</div>
+</section>
+<section aria-labelledby="t-corrige-a" class="panel corr" hidden="" id="p-corrige-a" role="tabpanel">
+<div class="sheet">
+<div class="cart">
+<h2>Corrigé du sujet A</h2>
+<p style="margin:0">Corrige-toi au stylo rouge, question par question, et note tes points dans le tableau à la fin. Une réponse juste sans justification vaut en général la moitié des points.</p>
+</div>
+<h2 class="part">Partie I : représentation et calcul</h2>
+<div class="ex">
+<div class="ex-h"><h3>Exercice 1 : numération</h3><span class="pts">/ 2,5</span></div>
+<div class="a"><p class="aq">1. <span class="pt">0,5 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> Combien de valeurs différentes peut-on coder avec un octet ? Avec un mot de 16 bits ? Quel est le plus grand entier non signé que l'on peut écrire sur 12 bits ?</div>
+<p>Un octet fait 8 bits : 2⁸ = <b>256</b> valeurs, de 0 à 255. Un mot de 16 bits : 2¹⁶ = <b>65 536</b> valeurs. Le plus grand entier non signé sur 12 bits vaut 2¹² − 1 = <b>4 095</b>.</p>
+<div class="trap"><b>Piège.</b> 4 096 est le nombre de valeurs. Comme on commence à 0, la plus grande vaut une de moins.</div>
+<p class="bar">0,25 pour les deux nombres de valeurs, 0,25 pour 4 095.</p></div>
+<div class="a"><p class="aq">2. <span class="pt">0,5 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> Combien de bits faut-il au minimum pour numéroter les 150 étudiants d'une promotion ? Pour écrire tous les entiers de 0 à 1 000 ?</div>
+<p>Pour N valeurs, il faut le plus petit n tel que 2ⁿ ≥ N.</p>
+<ul>
+<li>150 étudiants, numérotés de 0 à 149 : 2⁷ = 128 ne suffit pas, 2⁸ = 256 suffit. Il faut <b>8 bits</b>.</li>
+<li>Les entiers de 0 à 1 000 font 1 001 valeurs : 2⁹ = 512 &lt; 1 001 ≤ 1 024 = 2¹⁰. Il faut <b>10 bits</b>.</li>
+</ul>
+<p class="bar">0,25 chacun, avec la comparaison aux puissances de 2.</p></div>
+<div class="a"><p class="aq">3. <span class="pt">0,5 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> Convertir (2026)₁₀ en base 2, puis en base 8 et en base 16 sans repasser par la base 10.</div>
+<p>On retire les puissances de 2, de la plus grande à la plus petite : 2026 = 1 024 + 512 + 256 + 128 + 64 + 32 + 8 + 2.</p>
+<div class="tw p2" data-n="2026"></div>
+<p>Donc (2026)₁₀ = <span class="res">(111 1110 1010)₂</span>. On coupe ensuite en paquets depuis la droite :</p>
+<div class="paq" data-bits="11111101010" data-size="3"></div>
+<div class="paq" data-bits="11111101010" data-size="4"></div>
+<p>(2026)₁₀ = <span class="res">(3752)₈</span> = <span class="res">(7EA)₁₆</span>. Vérification : 7 × 256 + 14 × 16 + 10 = 1 792 + 224 + 10 = 2 026.</p>
+<details class="more"><summary>La même conversion avec les divisions successives</summary><div class="tw dv" data-base="2" data-n="2026"></div><p>On lit les restes de bas en haut : 111 1110 1010.</p></details>
+<p class="bar">0,25 pour la base 2, 0,125 pour chacune des deux autres.</p></div>
+<div class="a"><p class="aq">4. <span class="pt">0,5 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> Convertir (B3F)₁₆ en base 2, puis en base 8, puis en base 10.</div>
+<p>Chaque chiffre hexadécimal devient un paquet de 4 bits : B → 1011, 3 → 0011, F → 1111.</p>
+<div class="paq" data-bits="101100111111" data-size="4"></div>
+<p>(B3F)₁₆ = <span class="res">(1011 0011 1111)₂</span>. On recoupe en paquets de 3 depuis la droite :</p>
+<div class="paq" data-bits="101100111111" data-size="3"></div>
+<p>(B3F)₁₆ = <span class="res">(5477)₈</span>. En base 10 : 11 × 256 + 3 × 16 + 15 = 2 816 + 48 + 15 = <span class="res">2 879</span>. Vérification avec l'octal : 5 × 512 + 4 × 64 + 7 × 8 + 7 = 2 560 + 256 + 56 + 7 = 2 879.</p>
+<p class="bar">0,125 pour la base 2, 0,125 pour la base 8, 0,25 pour la base 10.</p></div>
+<div class="a"><p class="aq">5. <span class="pt">0,5 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> Le nombre (2103)<sub>x</sub> est écrit dans une base x inconnue. Quelle est la plus petite valeur possible de x ? Pour cette valeur, que vaut ce nombre en base 10 ?</div>
+<p>En base x, les chiffres vont de 0 à x − 1. Le plus grand chiffre de 2103 est 3, donc x − 1 ≥ 3 : la plus petite base possible est <span class="res">x = 4</span>.</p>
+<p>(2103)₄ = 2 × 4³ + 1 × 4² + 0 × 4 + 3 = 128 + 16 + 0 + 3 = <span class="res">147</span>.</p>
+<p class="bar">0,25 + 0,25.</p></div>
+<p class="rev">En cas d'erreur, relis <a href="https://claude.ai/artifact/Jk1cLjvFtNNsWqrjH3NpJN">Le binaire, depuis le tout début</a>, sections 1 à 3.</p>
+</div>
+<div class="ex">
+<div class="ex-h"><h3>Exercice 2 : entiers signés</h3><span class="pts">/ 2,5</span></div>
+<div class="a"><p class="aq">1. <span class="pt">0,75 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> Coder −90 sur 8 bits : a) en signe et valeur absolue ; b) en complément à un ; c) en complément à deux.</div>
+<p>On code d'abord 90 sur 8 bits : 90 = 64 + 16 + 8 + 2 = <span class="bits">0101 1010</span>.</p>
+<ul>
+<li>a) Signe et valeur absolue : bit de signe 1, puis 90 sur 7 bits : <span class="res bits">1101 1010</span>.</li>
+<li>b) Complément à un : on inverse chaque bit de <span class="bits">0101 1010</span> : <span class="res bits">1010 0101</span>.</li>
+<li>c) Complément à deux : le complément à un, plus 1 : <span class="res bits">1010 0110</span>. Vérification : −128 + 32 + 4 + 2 = −90.</li>
+</ul>
+<div class="trap"><b>Piège.</b> Le + 1 du complément à deux n'est pas le bit de signe : le signe est déjà dans le bit de gauche, et le + 1 s'ajoute au bit de droite, avec les retenues éventuelles.</div>
+<p class="bar">0,25 par codage.</p></div>
+<div class="a"><p class="aq">2. <span class="pt">1 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> On lit l'octet <span class="bits">1110 1100</span>. Quelle valeur représente-t-il : a) en non signé ; b) en signe et valeur absolue ; c) en complément à un ; d) en complément à deux ?</div>
+<ul>
+<li>a) Non signé : 128 + 64 + 32 + 8 + 4 = <span class="res">236</span>.</li>
+<li>b) Signe et valeur absolue : le bit de gauche vaut 1, donc négatif ; <span class="bits">110 1100</span> = 64 + 32 + 8 + 4 = 108. Valeur <span class="res">−108</span>.</li>
+<li>c) Complément à un : négatif ; on inverse : <span class="bits">0001 0011</span> = 19. Valeur <span class="res">−19</span>.</li>
+<li>d) Complément à deux : le bit de gauche pèse −128 : −128 + 64 + 32 + 8 + 4 = <span class="res">−20</span>. Autre méthode : inverser et ajouter 1 donne <span class="bits">0001 0100</span> = 20.</li>
+</ul>
+<p>Contrôle rapide : en complément à deux, un octet négatif vaut sa lecture non signée moins 256 : 236 − 256 = −20.</p>
+<p class="bar">0,25 par lecture.</p></div>
+<div class="a"><p class="aq">3. <span class="pt">0,5 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> Quel est l'intervalle des entiers représentables sur 8 bits en complément à deux ? Peut-on y coder +130 ? Et −128 ? Si oui, donner son codage.</div>
+<p>Sur 8 bits en complément à deux, on va de −2⁷ à 2⁷ − 1 : <span class="res">[−128 ; +127]</span>. +130 dépasse 127 : <b>impossible</b>. −128 est représentable : <span class="res bits">1000 0000</span>.</p>
+<p class="bar">0,25 pour l'intervalle, 0,25 pour les deux réponses.</p></div>
+<div class="a"><p class="aq">4. <span class="pt">0,25 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> L'octet <span class="bits">1011 0011</span> code un entier en complément à deux. Écrire le même entier sur 16 bits.</div>
+<p>Extension de signe : on recopie le bit de signe (ici 1) à gauche : <span class="res bits">1111 1111 1011 0011</span>. Les deux écritures valent −77.</p>
+<div class="trap"><b>Piège.</b> Compléter avec des 0 donnerait <span class="bits">0000 0000 1011 0011</span> = 179 : un autre nombre.</div>
+</div>
+<p class="rev">En cas d'erreur, relis <a href="https://claude.ai/artifact/Jk1cLjvFtNNsWqrjH3NpJN">Le binaire</a>, section 6 (signe et valeur absolue, compléments, extension de signe).</p>
+</div>
+<div class="ex">
+<div class="ex-h"><h3>Exercice 3 : calcul binaire, retenue et débordement</h3><span class="pts">/ 3</span></div>
+<div class="a"><p class="aq">1. <span class="pt">2 pts</span></p><div class="enonce"><span class="enl">Énoncé</span> Effectuer les additions suivantes sur 8 bits. Pour chacune, donner le résultat sur 8 bits, la retenue sortante C et le débordement V, puis dire si le résultat est juste quand on le lit en non signé, et quand on le lit en complément à deux.
+<div class="ops"><span>a) 0101 1010 + 0011 1100</span><span>b) 1110 1100 + 1111 0110</span><span>c) 1001 0000 + 1010 0000</span><span>d) 0010 1101 + 1100 1110</span></div></div>
+<p>On pose chaque addition ; le bit qui sort à gauche est la retenue C (barré : il ne fait pas partie du résultat sur 8 bits).</p>
+<div class="pose" data-a="01011010" data-b="00111100" data-base="2" data-na="a) 90" data-nb="60" data-op="+" data-w="8"></div>
+<div class="pose" data-a="11101100" data-b="11110110" data-base="2" data-na="b) 236, ou −20" data-nb="246, ou −10" data-op="+" data-w="8"></div>
+<div class="pose" data-a="10010000" data-b="10100000" data-base="2" data-na="c) 144, ou −112" data-nb="160, ou −96" data-op="+" data-w="8"></div>
+<div class="pose" data-a="00101101" data-b="11001110" data-base="2" data-na="d) 45" data-nb="206, ou −50" data-op="+" data-w="8"></div>
+<div class="tw"><table>
+<tr><th></th><th>résultat</th><th>C</th><th>V</th><th>lu en non signé</th><th>lu en complément à deux</th></tr>
+<tr><td>a</td><td class="bits">1001 0110</td><td>0</td><td>1</td><td>90 + 60 = 150 : <b>juste</b></td><td>lu −106 : <b>faux</b> (150 dépasse 127)</td></tr>
+<tr><td>b</td><td class="bits">1110 0010</td><td>1</td><td>0</td><td>lu 226 : <b>faux</b> (236 + 246 = 482)</td><td>(−20) + (−10) = −30 : <b>juste</b></td></tr>
+<tr><td>c</td><td class="bits">0011 0000</td><td>1</td><td>1</td><td>lu 48 : <b>faux</b> (144 + 160 = 304)</td><td>lu +48 : <b>faux</b> (−208 est sous −128)</td></tr>
+<tr><td>d</td><td class="bits">1111 1011</td><td>0</td><td>0</td><td>45 + 206 = 251 : <b>juste</b></td><td>45 + (−50) = −5 : <b>juste</b></td></tr>
+</table></div>
+<p>Les deux règles à retenir : en addition, <b>C = 1</b> veut dire que le résultat non signé est faux ; <b>V = 1</b> veut dire que le résultat signé est faux. V se voit sur les signes : deux nombres de même signe donnent un résultat de l'autre signe (a : positif + positif = négatif ; c : négatif + négatif = positif). Avec deux signes opposés, comme en d, le débordement est impossible.</p>
+<p class="bar">0,5 par addition : 0,25 pour le résultat, 0,25 pour C, V et les deux lectures.</p></div>
+<div class="a"><p class="aq">2. <span class="pt">0,5 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> Calculer 45 − 83 en complément à deux sur 8 bits, en ajoutant l'opposé. Vérifier en reconvertissant le résultat en décimal.</div>
+<p>45 − 83 = 45 + (−83). On code 45 = <span class="bits">0010 1101</span> et 83 = <span class="bits">0101 0011</span>, puis l'opposé de 83 : inversé <span class="bits">1010 1100</span>, plus 1 : <span class="bits">1010 1101</span>.</p>
+<div class="pose" data-a="00101101" data-b="10101101" data-base="2" data-na="45" data-nb="−83" data-op="+" data-w="8"></div>
+<p>Le bit de gauche vaut 1 : le résultat est négatif. Inversé : <span class="bits">0010 0101</span>, plus 1 : <span class="bits">0010 0110</span> = 38. Le résultat est <span class="res">−38</span>, et 45 − 83 = −38. Signes opposés : pas de débordement.</p>
+<p class="bar">0,25 pour le codage de −83, 0,25 pour le résultat vérifié.</p></div>
+<div class="a"><p class="aq">3. <span class="pt">0,5 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> En complément à un sur 8 bits, calculer (−25) + 40. Rappel : en complément à un, une retenue qui sort à gauche est rajoutée au résultat (retenue circulaire).</div>
+<p>En complément à un : 25 = <span class="bits">0001 1001</span>, donc −25 = <span class="bits">1110 0110</span> ; 40 = <span class="bits">0010 1000</span>.</p>
+<div class="pose" data-a="11100110" data-b="00101000" data-base="2" data-carry="eac" data-na="−25 en complément à un" data-nb="40" data-nr="une retenue sort : on la garde" data-op="+" data-w="8"></div>
+<div class="pose" data-a="00001110" data-b="00000001" data-base="2" data-na="résultat sans la retenue" data-nb="+ la retenue circulaire" data-nr="15" data-op="+" data-w="8"></div>
+<p>Résultat : <span class="res bits">0000 1111</span> = <span class="res">15</span>, et −25 + 40 = 15.</p>
+<div class="trap"><b>Piège.</b> La retenue circulaire s'ajoute une seule fois.</div>
+<p class="bar">0,25 pour le codage, 0,25 pour la retenue circulaire et le résultat.</p></div>
+<p class="rev">En cas d'erreur, relis <a href="https://claude.ai/artifact/Jk1cLjvFtNNsWqrjH3NpJN">Le binaire</a>, section 7 (retenue ou débordement) et section 6.3 (retenue circulaire).</p>
+</div>
+<div class="ex">
+<div class="ex-h"><h3>Exercice 4 : autres bases, caractères et virgule</h3><span class="pts">/ 2</span></div>
+<div class="a"><p class="aq">1. <span class="pt">0,75 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> Poser les opérations directement dans la base indiquée :
+<div class="ops"><span>a) (A7F)₁₆ + (2B6)₁₆</span><span>b) (2C4)₁₆ − (1E9)₁₆</span><span>c) (4675)₈ + (3527)₈</span></div></div>
+<p>Dans chaque colonne, si la somme atteint la base, on écrit la somme moins la base et on retient 1. Quand le chiffre du haut est trop petit, on lui ajoute la base et on emprunte 1 à gauche.</p>
+<div class="pose" data-a="A7F" data-b="2B6" data-base="16" data-na="a)" data-nr="3 381" data-op="+"></div>
+<p>F + 6 = 21 : j'écris 21 − 16 = 5, je retiens 1 ; 7 + B + 1 = 19 : j'écris 3, je retiens 1 ; A + 2 + 1 = 13 = D. Résultat <span class="res">(D35)₁₆</span>. Vérification : 2 687 + 694 = 3 381.</p>
+<div class="pose" data-a="2C4" data-b="1E9" data-base="16" data-na="b)" data-nr="219" data-op="-"></div>
+<p>4 − 9 est impossible : 4 + 16 − 9 = 11 = B, et le C prête 1 ; il devient B (11), et 11 − E (14) est impossible : 11 + 16 − 14 = 13 = D, et le 2 prête 1 ; 1 − 1 = 0. Résultat (0DB)₁₆, c'est-à-dire <span class="res">(DB)₁₆</span>. Vérification : 708 − 489 = 219 = 13 × 16 + 11.</p>
+<div class="pose" data-a="4675" data-b="3527" data-base="8" data-na="c)" data-nr="4 372" data-op="+"></div>
+<p>5 + 7 = 12 : j'écris 12 − 8 = 4, je retiens 1 ; 7 + 2 + 1 = 10 : j'écris 2 ; 6 + 5 + 1 = 12 : j'écris 4 ; 4 + 3 + 1 = 8 : j'écris 0 ; la dernière retenue donne un chiffre de plus. Résultat <span class="res">(10424)₈</span>. Vérification : 2 493 + 1 879 = 4 372.</p>
+<p class="bar">0,25 par opération.</p></div>
+<div class="a"><p class="aq">2. <span class="pt">0,5 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> On donne quelques codes ASCII : 'A' = (41)₁₆, 'a' = (61)₁₆, '0' = (30)₁₆, l'espace = (20)₁₆ ; les lettres et les chiffres se suivent dans l'ordre. a) Décoder le message écrit en hexadécimal <span class="bits">4C 31 20 6F 6B</span>. b) Donner le code hexadécimal de 'g' et celui du caractère '7'.</div>
+<p>a) 4C = 41 + B, c'est-à-dire 'A' + 11 : <b>L</b>. 31 = 30 + 1 : <b>1</b>. 20 : l'espace. 6F = 61 + E, c'est-à-dire 'a' + 14 : <b>o</b>. 6B = 'a' + 10 : <b>k</b>. Le message est <span class="res">« L1 ok »</span>.</p>
+<p>b) 'g' = 'a' + 6 = <span class="res">(67)₁₆</span> ; '7' = '0' + 7 = <span class="res">(37)₁₆</span>. Le caractère '7' n'est pas le nombre 7.</p>
+<p class="bar">0,25 + 0,25.</p></div>
+<div class="a"><p class="aq">3. <span class="pt">0,75 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> a) Convertir (110,101)₂ en décimal. b) Convertir 9,75 en binaire. c) Expliquer en une phrase pourquoi 0,1 n'a pas d'écriture binaire finie.</div>
+<p>a) Après la virgule, les poids sont 2⁻¹ = 0,5, 2⁻² = 0,25, 2⁻³ = 0,125 : (110,101)₂ = 4 + 2 + 0,5 + 0,125 = <span class="res">6,625</span>.</p>
+<p>b) 9 = (1001)₂ et 0,75 = 0,5 + 0,25 = (0,11)₂, donc 9,75 = <span class="res">(1001,11)₂</span>. Autre méthode pour la partie après la virgule : on multiplie par 2 et on garde la partie entière : 0,75 × 2 = 1,5 → 1 ; 0,5 × 2 = 1 → 1.</p>
+<p>c) 0,1 = 1/10, et 10 = 2 × 5 : à cause du facteur 5, la division ne tombe jamais juste en base 2, comme 1/3 en base 10. On obtient (0,000110011…)₂, qui se répète sans fin : la machine doit arrondir, et en Python <code>0.1 + 0.2 == 0.3</code> vaut <code>False</code>.</p>
+<p class="bar">0,25 par question.</p></div>
+<p class="rev">En cas d'erreur, relis <a href="https://claude.ai/artifact/Jk1cLjvFtNNsWqrjH3NpJN">Le binaire</a>, sections 4 et 8, et <a href="https://claude.ai/artifact/QFKPQDNBKtPum4Xvdmv69R">Les encodages</a> pour ASCII.</p>
+</div>
+<h2 class="part">Partie II : logique combinatoire</h2>
+<div class="ex">
+<div class="ex-h"><h3>Exercice 5 : portes logiques et logigrammes</h3><span class="pts">/ 2,5</span></div>
+<div class="a"><p class="aq">1. <span class="pt">1,25 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> On considère le logigramme suivant.
+<div class="fig circ" data-expr="S = nand(a, b) ^ (b + c)" data-static=""></div>
+a) Écrire l'expression de S. b) Établir sa table de vérité, avec une colonne par porte. c) Écrire S sous forme de somme de mintermes Σm(…). d) Simplifier S.</div>
+<p>a) La porte du haut est une NAND de a et b, celle du bas un OU de b et c, et la porte de sortie un XOR : <span class="res">S = <span class="ov">a·b</span> ⊕ (b + c)</span>.</p>
+<p>b) La table, avec une colonne par porte :</p>
+<div class="tt" data-exprs="nand(a, b); b + c; *S = nand(a, b) ^ (b + c)" data-vars="abc"></div>
+<p>c) S vaut 1 sur les lignes 0, 4, 6 et 7 : <span class="res">S = Σm(0, 4, 6, 7)</span> = <span class="ov">a</span>·<span class="ov">b</span>·<span class="ov">c</span> + a·<span class="ov">b</span>·<span class="ov">c</span> + a·b·<span class="ov">c</span> + a·b·c.</p>
+<p>d) Les deux premiers mintermes ne diffèrent que par a, les deux derniers que par c. Dans le tableau, le groupe <span class="ov">b</span>·<span class="ov">c</span> traverse le bord (colonnes 00 et 10) :</p>
+<div class="fig km" data-name="S" data-on="0,4,6,7" data-terms="!b.!c; a.b" data-vars="abc"></div>
+<p>Clique sur les entrées du circuit pour vérifier ta table ligne par ligne :</p>
+<div class="fig circ" data-expr="S = nand(a, b) ^ (b + c)" data-init="110"></div>
+<p class="bar">0,25 pour l'expression, 0,5 pour la table, 0,25 pour Σm, 0,25 pour la simplification.</p></div>
+<div class="a"><p class="aq">2. <span class="pt">0,75 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> Dessiner le logigramme de F = (a + <span class="ov">b</span>)·<span class="ov">b·c</span>, avec des portes à deux entrées au plus et des portes NON.</div>
+<p>La dernière opération est le ET entre (a + <span class="ov">b</span>) et <span class="ov">b·c</span> : c'est la porte de sortie.</p>
+<div class="fig circ" data-expr="F = (a + !b) . nand(b, c)" data-init="101"></div>
+<p><span class="ov">b·c</span> se dessine avec une porte NAND, ou avec une porte ET suivie d'une porte NON : les deux sont justes. Attention, ce n'est pas <span class="ov">b</span>·<span class="ov">c</span>.</p>
+<p class="bar">0,25 pour a + <span class="ov">b</span>, 0,25 pour <span class="ov">b·c</span>, 0,25 pour la porte ET de sortie.</p></div>
+<div class="a"><p class="aq">3. <span class="pt">0,5 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> Montrer à l'aide d'une table de vérité que a ⊕ b = (a + b)·(<span class="ov">a</span> + <span class="ov">b</span>).</div>
+<div class="tt" data-exprs="*a ^ b; a + b; !a + !b; *(a + b).(!a + !b)" data-vars="ab"></div>
+<p>Les colonnes a ⊕ b et (a + b)·(<span class="ov">a</span> + <span class="ov">b</span>) sont identiques : l'égalité est démontrée. On peut le lire en mots : a + b veut dire « au moins un 1 », <span class="ov">a</span> + <span class="ov">b</span> « au moins un 0 » ; les deux à la fois, c'est « exactement un 1 », le XOR.</p>
+<p class="bar">0,25 pour la table, 0,25 pour la conclusion.</p></div>
+<p class="rev">En cas d'erreur, relis <a href="https://claude.ai/artifact/Qu6Qq1xDuxR2SzvBEoh2Bv">Les portes logiques, depuis le tout début</a>, sections 2 à 5.</p>
+</div>
+<div class="ex">
+<div class="ex-h"><h3>Exercice 6 : algèbre de Boole</h3><span class="pts">/ 2,5</span></div>
+<div class="a"><p class="aq">1. <span class="pt">1,5 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> Simplifier par le calcul, en nommant à chaque étape la loi utilisée :
+<div class="ops mr" style="font-family:var(--serif)"><span>F1 = a·b·c + a·b·<span class="ov">c</span> + a·<span class="ov">b</span>·c</span><span>F2 = (a + b)·(a + <span class="ov">b</span>)</span><span>F3 = <span class="ov"><span class="ov">a</span>·<span class="ov">b</span></span>·(a + c)</span></div></div>
+<div class="steps">
+<span class="op">F1</span><span>= a·b·c + a·b·<span class="ov">c</span> + a·<span class="ov">b</span>·c</span>
+<span class="op">=</span><span>a·b·(c + <span class="ov">c</span>) + a·<span class="ov">b</span>·c</span><span class="why">distributivité : on met a·b en facteur</span>
+<span class="op">=</span><span>a·b + a·<span class="ov">b</span>·c</span><span class="why">complément : c + <span class="ov">c</span> = 1, puis élément neutre : a·b·1 = a·b</span>
+<span class="op">=</span><span>a·(b + <span class="ov">b</span>·c)</span><span class="why">distributivité : on met a en facteur</span>
+<span class="op">=</span><span class="res">a·(b + c)</span><span class="why">absorption du complément : b + <span class="ov">b</span>·c = b + c</span>
+</div>
+<div class="steps">
+<span class="op">F2</span><span>= (a + b)·(a + <span class="ov">b</span>)</span>
+<span class="op">=</span><span>a + b·<span class="ov">b</span></span><span class="why">distributivité de + sur · : (a + x)·(a + y) = a + x·y</span>
+<span class="op">=</span><span>a + 0</span><span class="why">complément : b·<span class="ov">b</span> = 0</span>
+<span class="op">=</span><span class="res">a</span><span class="why">élément neutre</span>
+</div>
+<div class="steps">
+<span class="op">F3</span><span>= <span class="ov"><span class="ov">a</span>·<span class="ov">b</span></span>·(a + c)</span>
+<span class="op">=</span><span>(a + b)·(a + c)</span><span class="why">De Morgan, puis double négation</span>
+<span class="op">=</span><span class="res">a + b·c</span><span class="why">distributivité de + sur ·</span>
+</div>
+<p>Pour F2, on peut aussi développer : a·a + a·<span class="ov">b</span> + b·a + b·<span class="ov">b</span> = a + a·<span class="ov">b</span> + a·b + 0 = a, par absorption.</p>
+<p class="bar">0,5 par expression : 0,25 pour le résultat, 0,25 pour les lois citées.</p></div>
+<div class="a"><p class="aq">2. <span class="pt">0,5 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> Écrire sans barre au-dessus d'un groupe de lettres :
+<div class="ops" style="font-family:var(--serif)"><span>G1 = <span class="ov">a + b·<span class="ov">c</span></span></span><span>G2 = <span class="ov">(<span class="ov">a</span> + b)·<span class="ov">c</span></span></span></div></div>
+<div class="steps">
+<span class="op">G1</span><span>= <span class="ov">a + b·<span class="ov">c</span></span> = <span class="ov">a</span>·<span class="ov">b·<span class="ov">c</span></span></span><span class="why">De Morgan : la barre se coupe sur le +, qui devient ·</span>
+<span class="op">=</span><span class="res"><span class="ov">a</span>·(<span class="ov">b</span> + c)</span><span class="why">De Morgan sur le ·, puis double négation</span>
+<span class="op">G2</span><span>= <span class="ov">(<span class="ov">a</span> + b)·<span class="ov">c</span></span> = <span class="ov"><span class="ov">a</span> + b</span> + <span class="ov"><span class="ov">c</span></span></span><span class="why">De Morgan sur le ·</span>
+<span class="op">=</span><span class="res">a·<span class="ov">b</span> + c</span><span class="why">De Morgan sur le +, puis double négation</span>
+</div>
+<div class="trap"><b>Piège.</b> Dans G1, les parenthèses sont obligatoires : <span class="ov">a</span>·<span class="ov">b</span> + c est faux. Contre-exemple : a = 1, b = 0, c = 1 donne G1 = <span class="ov">1 + 0</span> = 0, alors que <span class="ov">a</span>·<span class="ov">b</span> + c = 1. C'est la même erreur que dans l'exercice 5 de ton TD de logique combinatoire, où <span class="ov">a·b + c</span> vaut (<span class="ov">a</span> + <span class="ov">b</span>)·<span class="ov">c</span>.</div>
+<p class="bar">0,25 par expression.</p></div>
+<div class="a"><p class="aq">3. <span class="pt">0,5 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> Montrer par le calcul que a·b + a·<span class="ov">b</span> + <span class="ov">a</span>·b = a + b.</div>
+<div class="steps">
+<span class="op"></span><span>a·b + a·<span class="ov">b</span> + <span class="ov">a</span>·b</span>
+<span class="op">=</span><span>a·(b + <span class="ov">b</span>) + <span class="ov">a</span>·b</span><span class="why">distributivité</span>
+<span class="op">=</span><span>a + <span class="ov">a</span>·b</span><span class="why">complément, puis élément neutre</span>
+<span class="op">=</span><span class="res">a + b</span><span class="why">absorption du complément</span>
+</div>
+<p class="bar">0,5, ou 0,25 si une loi manque.</p></div>
+<p class="rev">En cas d'erreur, relis <a href="https://claude.ai/artifact/K56b8N8ecmhLWD3r9dechs">Boole et Karnaugh, depuis le tout début</a>, sections 2 et 3.</p>
+</div>
+<div class="ex">
+<div class="ex-h"><h3>Exercice 7 : tableaux de Karnaugh</h3><span class="pts">/ 2</span></div><div class="enonce"><p>Simplifier chaque fonction avec un tableau de Karnaugh, en donnant la plus petite somme de produits.</p></div>
+<p class="hint" style="text-align:left">Ta page Boole et Karnaugh mettait les premières lettres en ligne. Ici, comme dans le TD de ta prof, ab est en colonne et cd en ligne : le tableau est tourné, mais les groupes et les résultats sont les mêmes.</p>
+<div class="a"><p class="aq">1. <span class="pt">0,5 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> f(a, b, c) = Σm(1, 3, 4, 5, 7)</div>
+<div class="fig km" data-idx="" data-name="f" data-on="1,3,4,5,7" data-terms="c; a.!b" data-vars="abc"></div>
+<p>La ligne c = 1 est pleine : un groupe de 4 cases, c. Il reste m4, qu'on associe à m5 : a·<span class="ov">b</span>. Donc <span class="res">f = c + a·<span class="ov">b</span></span>.</p>
+<p class="bar">0,25 pour le tableau, 0,25 pour le résultat.</p></div>
+<div class="a"><p class="aq">2. <span class="pt">0,75 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> g(a, b, c, d) = Σm(0, 2, 5, 7, 8, 10, 13, 15)</div>
+<div class="fig km" data-idx="" data-name="g" data-on="0,2,5,7,8,10,13,15" data-terms="!b.!d; b.d" data-vars="abcd"></div>
+<p>Les quatre coins forment un groupe (les bords opposés sont voisins) : <span class="ov">b</span>·<span class="ov">d</span>. Le carré du centre donne b·d. Donc <span class="res">g = <span class="ov">b</span>·<span class="ov">d</span> + b·d</span>. Remarque : g vaut 1 quand b = d, c'est <span class="ov">b ⊕ d</span>.</p>
+<p class="bar">0,25 pour le tableau, 0,5 pour les deux groupes.</p></div>
+<div class="a"><p class="aq">3. <span class="pt">0,75 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> h(a, b, c, d) = Σm(0, 1, 4, 5, 6, 7, 14, 15)</div>
+<div class="fig km" data-dashed="2" data-idx="" data-name="h" data-on="0,1,4,5,6,7,14,15" data-terms="!a.!c; b.c; !a.b" data-vars="abcd"></div>
+<p>On commence par les groupes obligatoires : m0 n'entre que dans le carré <span class="ov">a</span>·<span class="ov">c</span>, et m14 que dans le carré b·c. Ces deux groupes couvrent déjà les huit 1. Donc <span class="res">h = <span class="ov">a</span>·<span class="ov">c</span> + b·c</span>.</p>
+<div class="trap"><b>Piège.</b> La colonne ab = 01, en pointillés, saute aux yeux : c'est <span class="ov">a</span>·b. Mais ses quatre 1 sont déjà couverts (m4 et m5 par <span class="ov">a</span>·<span class="ov">c</span>, m6 et m7 par b·c) : ce groupe est inutile. Ajouté, il donnerait une réponse juste mais pas minimale.</div>
+<p class="bar">0,25 pour le tableau, 0,5 pour les groupes ; −0,25 si le groupe inutile est gardé.</p></div>
+<p class="rev">En cas d'erreur, relis <a href="https://claude.ai/artifact/K56b8N8ecmhLWD3r9dechs">Boole et Karnaugh</a>, section 5 (ordre de Gray, règles des regroupements, piège du gros groupe).</p>
+</div>
+<div class="ex">
+<div class="ex-h"><h3>Exercice 8 : l'afficheur 7 segments</h3><span class="pts">/ 3</span></div><div class="enonce"><p>Un afficheur 7 segments montre les chiffres de 0 à 9. Le chiffre arrive codé en binaire sur 4 bits w x y z (code BCD) : w est le bit de poids 8, z celui de poids 1. Les combinaisons 1010 à 1111 n'arrivent jamais. Les segments s'appellent a à g, et les chiffres s'affichent ainsi :</p></div>
+<div class="a"><p class="aq">1. <span class="pt">1 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> Compléter la table de vérité des segments c et e. On écrira X (indifférent) sur les lignes 1010 à 1111.</div>
+<p>Le segment c (en bas à droite) est allumé pour tous les chiffres sauf le 2. Le segment e (en bas à gauche) est allumé pour 0, 2, 6 et 8.</p>
+<div class="tw"><table class="tt" data-seg7="c,e"></table></div>
+<p class="bar">0,5 par colonne ; une erreur dans une colonne : 0,25.</p></div>
+<div class="a"><p class="aq">2. <span class="pt">0,75 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> Simplifier c avec un tableau de Karnaugh (wx en colonne, yz en ligne), en utilisant les cases indifférentes.</div>
+<div class="fig km" data-idx="" data-name="c" data-on="0,1,3,4,5,6,7,8,9" data-terms="x; !y; z" data-vars="wxyz" data-x="10,11,12,13,14,15"></div>
+<p>Le seul 0 est m2 (<span class="bits">0010</span>). Grâce aux X, on fait trois groupes de 8 cases qui l'évitent : les colonnes x = 1, les lignes y = 0, et les lignes z = 1. Donc <span class="res">c = x + <span class="ov">y</span> + z</span>.</p>
+<p>Contrôle : c ne s'éteint que pour x = 0, y = 1, z = 0, donc c = <span class="ov"><span class="ov">x</span>·y·<span class="ov">z</span></span>, qui donne bien x + <span class="ov">y</span> + z par De Morgan.</p>
+<p class="bar">0,25 pour le tableau, 0,5 pour les groupes de 8.</p></div>
+<div class="a"><p class="aq">3. <span class="pt">0,75 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> Simplifier e de la même façon.</div>
+<div class="fig km" data-idx="" data-name="e" data-on="0,2,6,8" data-terms="!x.!z; y.!z" data-vars="wxyz" data-x="10,11,12,13,14,15"></div>
+<p>Les quatre coins (avec le X de m10) donnent <span class="ov">x</span>·<span class="ov">z</span>. La ligne yz = 10 (avec les X de m14 et m10) donne y·<span class="ov">z</span>. Donc <span class="res">e = <span class="ov">x</span>·<span class="ov">z</span> + y·<span class="ov">z</span></span>, soit <span class="ov">z</span>·(<span class="ov">x</span> + y) en factorisant.</p>
+<p class="bar">0,25 pour le tableau, 0,5 pour les groupes.</p></div>
+<div class="a"><p class="aq">4. <span class="pt">0,5 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> Réaliser l'expression simplifiée de e uniquement avec des portes NAND à deux entrées (méthode NAND-NAND). Combien de portes faut-il ?</div>
+<p>Une somme de produits se réalise directement en NAND-NAND : on remplace chaque ET et le OU final par des NAND. En effet, par De Morgan, NAND(NAND(p, q), NAND(r, s)) = <span class="ov"><span class="ov">p·q</span>·<span class="ov">r·s</span></span> = p·q + r·s.</p>
+<p class="mr">e = NAND( NAND(<span class="ov">x</span>, <span class="ov">z</span>), NAND(y, <span class="ov">z</span>) ), avec <span class="ov">x</span> = NAND(x, x) et <span class="ov">z</span> = NAND(z, z).</p>
+<div class="fig circ" data-expr="e = nand(nand(nand(x, x), nand(z, z)), nand(y, nand(z, z)))" data-init="0000"></div>
+<p>Il faut <span class="res">5 portes NAND</span> : deux pour les NON, deux pour les produits, une pour la somme. La porte qui fabrique <span class="ov">z</span> sert deux fois : sa sortie se dédouble au point de jonction et alimente les deux NAND des produits.</p>
+<p class="bar">0,25 pour un circuit juste, 0,25 pour le nombre de portes justifié.</p></div>
+<p class="rev">En cas d'erreur, relis <a href="https://claude.ai/artifact/K56b8N8ecmhLWD3r9dechs">Boole et Karnaugh</a>, sections 5.7 (cases X), 6 et 7, et <a href="https://claude.ai/artifact/Qu6Qq1xDuxR2SzvBEoh2Bv">Les portes logiques</a>, section 6 (NAND).</p>
+</div>
+<div class="ex noprint">
+<div class="ex-h"><h3>Ta note</h3></div>
+<div class="score" data-s="A"></div>
+</div>
+</div>
+</section>
+<section class="panel" id="p-sujet-b" role="tabpanel" aria-labelledby="t-sujet-b" hidden>
+<div class="sheet">
+<div class="cart">
+<h2>Sujet B : de la représentation de l'information aux circuits combinatoires</h2>
+<dl>
+<div><dt>Durée</dt><dd>2 heures</dd></div>
+<div><dt>Barème</dt><dd>sur 20 points</dd></div>
+<div><dt>Autorisé</dt><dd>stylo, crayon, règle</dd></div>
+<div><dt>Interdit</dt><dd>documents, calculatrice, téléphone</dd></div>
+</dl>
+</div>
+<ul class="consignes">
+<li>Justifie chaque résultat : pose les divisions et les additions avec leurs retenues, et nomme la loi utilisée à chaque étape d'un calcul booléen.</li>
+<li>Sauf indication contraire, un entier signé est codé en complément à deux.</li>
+<li>Notations : a·b pour ET, a + b pour OU, a ⊕ b pour OU exclusif, une barre pour NON.</li>
+<li>Tableaux de Karnaugh : ab en colonne et cd en ligne (c seul pour trois variables), dans l'ordre 00, 01, 11, 10.</li>
+<li>Le sujet est volontairement un peu long : commence par ce que tu sais faire.</li>
+</ul>
+
+<h2 class="part">Partie I : représentation et calcul (10 points)</h2>
+
+<div class="ex">
+<div class="ex-h"><h3>Exercice 1 : numération</h3><span class="pts">/ 2,5</span></div>
+<ol class="q">
+<li><span class="pt">(0,5 pt)</span> Combien d'octets y a-t-il dans un mot de 32 bits ? Combien de valeurs différentes peut-on coder sur 10 bits ? Quel est le plus grand entier non signé que l'on peut écrire sur 16 bits ?</li>
+<li><span class="pt">(0,5 pt)</span> Combien de bits faut-il au minimum pour coder un jour de la semaine ? Pour écrire tous les entiers de 0 à 5 000 ?</li>
+<li><span class="pt">(0,5 pt)</span> Convertir (3000)₁₀ en base 2, puis en base 8 et en base 16 sans repasser par la base 10.</li>
+<li><span class="pt">(0,5 pt)</span> Convertir (1357)₈ en base 2, puis en base 16, puis en base 10.</li>
+<li><span class="pt">(0,5 pt)</span> a) Convertir (342)₅ en base 10. b) Écrire 97 en base 3.</li>
+</ol>
+</div>
+
+<div class="ex">
+<div class="ex-h"><h3>Exercice 2 : entiers signés</h3><span class="pts">/ 2,5</span></div>
+<ol class="q">
+<li><span class="pt">(0,75 pt)</span> Coder −45 sur 8 bits : a) en signe et valeur absolue ; b) en complément à un ; c) en complément à deux.</li>
+<li><span class="pt">(1 pt)</span> On lit l'octet <span class="bits">1001 0110</span>. Quelle valeur représente-t-il : a) en non signé ; b) en signe et valeur absolue ; c) en complément à un ; d) en complément à deux ?</li>
+<li><span class="pt">(0,5 pt)</span> On travaille sur 4 bits en complément à deux. a) Quel est l'intervalle des entiers représentables ? b) Pourquoi ne peut-on pas y coder 13 ? c) Que représente alors la suite <span class="bits">1101</span> ?</li>
+<li><span class="pt">(0,25 pt)</span> On applique « inverser tous les bits, puis ajouter 1 » à l'octet <span class="bits">1000 0000</span>. Que trouve-t-on ? Expliquer pourquoi.</li>
+</ol>
+</div>
+
+<div class="ex">
+<div class="ex-h"><h3>Exercice 3 : calcul binaire, retenue et débordement</h3><span class="pts">/ 3</span></div>
+<ol class="q">
+<li><span class="pt">(2 pts)</span> Effectuer les additions suivantes sur 8 bits. Pour chacune, donner le résultat sur 8 bits, la retenue sortante C et le débordement V, puis dire si le résultat est juste quand on le lit en non signé, et quand on le lit en complément à deux.
+<div class="ops"><span>a) 0111 0101 + 0001 1011</span><span>b) 1100 1000 + 0101 0000</span><span>c) 1000 0001 + 1111 1110</span><span>d) 1111 0000 + 0000 1100</span></div></li>
+<li><span class="pt">(0,5 pt)</span> Calculer 37 − 100 en complément à deux sur 8 bits, en ajoutant l'opposé. Vérifier en reconvertissant le résultat en décimal.</li>
+<li><span class="pt">(0,5 pt)</span> En complément à un sur 8 bits, calculer (−60) + (−5), avec la retenue circulaire.</li>
+</ol>
+</div>
+
+<div class="ex">
+<div class="ex-h"><h3>Exercice 4 : autres bases, caractères et virgule</h3><span class="pts">/ 2</span></div>
+<ol class="q">
+<li><span class="pt">(0,75 pt)</span> Poser les opérations directement dans la base indiquée :
+<div class="ops"><span>a) (5F3)₁₆ + (A9D)₁₆</span><span>b) (C05)₁₆ − (3A7)₁₆</span><span>c) (7654)₈ − (3765)₈</span></div></li>
+<li><span class="pt">(0,5 pt)</span> Avec 'A' = (41)₁₆, 'a' = (61)₁₆, '0' = (30)₁₆ et l'espace = (20)₁₆ : a) écrire en hexadécimal les octets du texte « Bit 8 » ; b) que vaut l'octet (37)₁₆ lu comme un entier non signé ? Lu comme un caractère ASCII ? c) Quel bit distingue 'A' de 'a' ?</li>
+<li><span class="pt">(0,75 pt)</span> a) Convertir (1011,011)₂ en décimal. b) Convertir 6,3125 en binaire. c) Sur combien de bits est codé un nombre à virgule flottante en simple précision (IEEE 754), et quelles sont ses trois parties ?</li>
+</ol>
+</div>
+
+<h2 class="part">Partie II : logique combinatoire (10 points)</h2>
+
+<div class="ex">
+<div class="ex-h"><h3>Exercice 5 : portes logiques et logigrammes</h3><span class="pts">/ 2,5</span></div>
+<ol class="q">
+<li><span class="pt">(1,25 pt)</span> On considère le logigramme suivant.
+<div class="fig circ" data-expr="S = nor(a, b) ^ c" data-static></div>
+a) Écrire l'expression de S. b) Établir sa table de vérité, avec une colonne par porte. c) Écrire S sous ses deux formes canoniques : somme de mintermes et produit de maxtermes.
+<div class="tt" data-vars="abc" data-blank="2"></div></li>
+<li><span class="pt">(0,75 pt)</span> Dessiner le logigramme de G = (<span class="ov">a</span> + c)·<span class="ov">a ⊕ b</span>.</li>
+<li><span class="pt">(0,5 pt)</span> Montrer à l'aide d'une table de vérité que <span class="ov">a ⊕ b</span> = a·b + <span class="ov">a</span>·<span class="ov">b</span>. Quel est le nom de cette porte, et que détecte-t-elle ?</li>
+</ol>
+</div>
+
+<div class="ex">
+<div class="ex-h"><h3>Exercice 6 : algèbre de Boole</h3><span class="pts">/ 2,5</span></div>
+<ol class="q">
+<li><span class="pt">(1,5 pt)</span> Simplifier par le calcul, en nommant à chaque étape la loi utilisée :
+<div class="ops" style="font-family:var(--serif)"><span>G1 = <span class="ov">a</span>·b·c + a·b·c + a·b·<span class="ov">c</span></span><span>G2 = a·(<span class="ov">a</span> + b) + b·(b + c)</span><span>G3 = <span class="ov">a + <span class="ov">b</span></span> + a·b</span></div></li>
+<li><span class="pt">(0,5 pt)</span> Écrire sans barre au-dessus d'un groupe de lettres :
+<div class="ops" style="font-family:var(--serif)"><span>H1 = <span class="ov"><span class="ov">a</span>·b + c</span></span><span>H2 = <span class="ov">(a + b)·(<span class="ov">c</span> + d)</span></span></div></li>
+<li><span class="pt">(0,5 pt)</span> Montrer par le calcul que a·b + <span class="ov">a</span>·c + b·c = a·b + <span class="ov">a</span>·c. Indication : écrire b·c = b·c·(a + <span class="ov">a</span>).</li>
+</ol>
+</div>
+
+<div class="ex">
+<div class="ex-h"><h3>Exercice 7 : tableaux de Karnaugh</h3><span class="pts">/ 2</span></div>
+<p>Simplifier chaque fonction avec un tableau de Karnaugh, en donnant la plus petite somme de produits.</p>
+<ol class="q">
+<li><span class="pt">(0,5 pt)</span> f(a, b, c) = Σm(2, 3, 5, 6, 7)</li>
+<li><span class="pt">(0,75 pt)</span> g(a, b, c, d) = Σm(0, 2, 5, 8, 10, 13)</li>
+<li><span class="pt">(0,75 pt)</span> h(a, b, c, d) = Σm(1, 5, 7, 9, 13), avec des cases indifférentes (X) en m3 et m11. Quelle serait la forme minimale sans ces cases indifférentes ?</li>
+</ol>
+<div class="pair">
+<div><div class="fig km" data-vars="abc" data-blank></div><p class="cap">f</p></div>
+<div><div class="fig km" data-vars="abcd" data-blank></div><p class="cap">g</p></div>
+<div><div class="fig km" data-vars="abcd" data-blank></div><p class="cap">h</p></div>
+</div>
+</div>
+
+<div class="ex">
+<div class="ex-h"><h3>Exercice 8 : problème, le comparateur de deux nombres</h3><span class="pts">/ 3</span></div>
+<p>On compare deux nombres de 2 bits, A = (a b)₂ et B = (c d)₂, où a et c sont les bits de poids fort. Le circuit a deux sorties : E vaut 1 si A = B, et G vaut 1 si A &gt; B.</p>
+<ol class="q">
+<li><span class="pt">(1 pt)</span> Compléter la table de vérité de E et de G.</li>
+<li><span class="pt">(0,75 pt)</span> Simplifier G avec un tableau de Karnaugh (ab en colonne, cd en ligne).</li>
+<li><span class="pt">(0,5 pt)</span> Montrer que E = <span class="ov">a ⊕ c</span>·<span class="ov">b ⊕ d</span>. Pourquoi le tableau de Karnaugh ne permet-il pas de simplifier E ?</li>
+<li><span class="pt">(0,25 pt)</span> Sans nouvelle table, exprimer la sortie L, qui vaut 1 si A &lt; B, à partir de E et G.</li>
+<li><span class="pt">(0,5 pt)</span> Dessiner le logigramme de E.</li>
+</ol>
+<div class="tw"><table class="tt" data-cmp data-blank></table></div>
+<div class="pair">
+<div><div class="fig km" data-vars="abcd" data-blank></div><p class="cap">G</p></div>
+<div><div class="fig km" data-vars="abcd" data-blank></div><p class="cap">E (brouillon)</p></div>
+</div>
+</div>
+<p class="fake">Sujet d'entraînement rédigé d'après le plan des séances du 21 septembre au 12 octobre ; ce n'est pas un sujet officiel.</p>
+</div>
+</section>
+<section aria-labelledby="t-corrige-b" class="panel corr" hidden="" id="p-corrige-b" role="tabpanel">
+<div class="sheet">
+<div class="cart">
+<h2>Corrigé du sujet B</h2>
+<p style="margin:0">Corrige-toi au stylo rouge, question par question, et note tes points dans le tableau à la fin. Compare avec ta note du sujet A : les exercices qui ont baissé sont ceux à revoir en priorité.</p>
+</div>
+<h2 class="part">Partie I : représentation et calcul</h2>
+<div class="ex">
+<div class="ex-h"><h3>Exercice 1 : numération</h3><span class="pts">/ 2,5</span></div>
+<div class="a"><p class="aq">1. <span class="pt">0,5 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> Combien d'octets y a-t-il dans un mot de 32 bits ? Combien de valeurs différentes peut-on coder sur 10 bits ? Quel est le plus grand entier non signé que l'on peut écrire sur 16 bits ?</div>
+<p>Un octet fait 8 bits : 32 / 8 = <b>4 octets</b>. Sur 10 bits : 2¹⁰ = <b>1 024</b> valeurs. Le plus grand entier non signé sur 16 bits : 2¹⁶ − 1 = <b>65 535</b>.</p>
+<p class="bar">0,25 pour les deux premières réponses, 0,25 pour 65 535.</p></div>
+<div class="a"><p class="aq">2. <span class="pt">0,5 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> Combien de bits faut-il au minimum pour coder un jour de la semaine ? Pour écrire tous les entiers de 0 à 5 000 ?</div>
+<ul>
+<li>7 jours : 2² = 4 ne suffit pas, 2³ = 8 suffit. Il faut <b>3 bits</b>.</li>
+<li>Les entiers de 0 à 5 000 font 5 001 valeurs : 2¹² = 4 096 &lt; 5 001 ≤ 8 192 = 2¹³. Il faut <b>13 bits</b>.</li>
+</ul>
+<p class="bar">0,25 chacun.</p></div>
+<div class="a"><p class="aq">3. <span class="pt">0,5 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> Convertir (3000)₁₀ en base 2, puis en base 8 et en base 16 sans repasser par la base 10.</div>
+<p>3000 = 2 048 + 512 + 256 + 128 + 32 + 16 + 8.</p>
+<div class="tw p2" data-n="3000"></div>
+<p>(3000)₁₀ = <span class="res">(1011 1011 1000)₂</span>. En paquets depuis la droite :</p>
+<div class="paq" data-bits="101110111000" data-size="3"></div>
+<div class="paq" data-bits="101110111000" data-size="4"></div>
+<p>(3000)₁₀ = <span class="res">(5670)₈</span> = <span class="res">(BB8)₁₆</span>. Vérification : 11 × 256 + 11 × 16 + 8 = 2 816 + 176 + 8 = 3 000.</p>
+<p class="bar">0,25 pour la base 2, 0,125 pour chacune des deux autres.</p></div>
+<div class="a"><p class="aq">4. <span class="pt">0,5 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> Convertir (1357)₈ en base 2, puis en base 16, puis en base 10.</div>
+<p>Chaque chiffre octal devient un paquet de 3 bits : 1 → 001, 3 → 011, 5 → 101, 7 → 111.</p>
+<div class="paq" data-bits="001011101111" data-size="3"></div>
+<p>(1357)₈ = <span class="res">(10 1110 1111)₂</span>. On recoupe en paquets de 4 depuis la droite :</p>
+<div class="paq" data-bits="1011101111" data-size="4"></div>
+<p>(1357)₈ = <span class="res">(2EF)₁₆</span>. En base 10 : 1 × 512 + 3 × 64 + 5 × 8 + 7 = 512 + 192 + 40 + 7 = <span class="res">751</span>. Vérification : 2 × 256 + 14 × 16 + 15 = 751.</p>
+<p class="bar">0,125 pour la base 2, 0,125 pour la base 16, 0,25 pour la base 10.</p></div>
+<div class="a"><p class="aq">5. <span class="pt">0,5 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> a) Convertir (342)₅ en base 10. b) Écrire 97 en base 3.</div>
+<p>a) (342)₅ = 3 × 5² + 4 × 5 + 2 = 75 + 20 + 2 = <span class="res">97</span>.</p>
+<p>b) Divisions successives par 3 :</p>
+<div class="tw dv" data-base="3" data-n="97"></div>
+<p>On lit les restes de bas en haut : 97 = <span class="res">(10121)₃</span>. Vérification : 81 + 0 + 9 + 6 + 1 = 97. Les deux questions parlent donc du même nombre : (342)₅ = (10121)₃.</p>
+<p class="bar">0,25 + 0,25.</p></div>
+<p class="rev">En cas d'erreur, relis <a href="https://claude.ai/artifact/Jk1cLjvFtNNsWqrjH3NpJN">Le binaire, depuis le tout début</a>, sections 1 à 3.</p>
+</div>
+<div class="ex">
+<div class="ex-h"><h3>Exercice 2 : entiers signés</h3><span class="pts">/ 2,5</span></div>
+<div class="a"><p class="aq">1. <span class="pt">0,75 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> Coder −45 sur 8 bits : a) en signe et valeur absolue ; b) en complément à un ; c) en complément à deux.</div>
+<p>45 = 32 + 8 + 4 + 1 = <span class="bits">0010 1101</span>.</p>
+<ul>
+<li>a) Signe et valeur absolue : <span class="res bits">1010 1101</span>.</li>
+<li>b) Complément à un : on inverse chaque bit : <span class="res bits">1101 0010</span>.</li>
+<li>c) Complément à deux : plus 1 : <span class="res bits">1101 0011</span>. Vérification : −128 + 64 + 16 + 2 + 1 = −45.</li>
+</ul>
+<div class="trap"><b>Piège.</b> Inverser n'est pas retourner : <span class="bits">0010 1101</span> lu dans un miroir donne <span class="bits">1011 0100</span>, qui n'est pas le complément à un. On change chaque bit sur place.</div>
+<p class="bar">0,25 par codage.</p></div>
+<div class="a"><p class="aq">2. <span class="pt">1 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> On lit l'octet <span class="bits">1001 0110</span>. Quelle valeur représente-t-il : a) en non signé ; b) en signe et valeur absolue ; c) en complément à un ; d) en complément à deux ?</div>
+<ul>
+<li>a) Non signé : 128 + 16 + 4 + 2 = <span class="res">150</span>.</li>
+<li>b) Signe et valeur absolue : négatif ; <span class="bits">001 0110</span> = 22. Valeur <span class="res">−22</span>.</li>
+<li>c) Complément à un : négatif ; inversé : <span class="bits">0110 1001</span> = 105. Valeur <span class="res">−105</span>.</li>
+<li>d) Complément à deux : −128 + 16 + 4 + 2 = <span class="res">−106</span>, et 150 − 256 = −106.</li>
+</ul>
+<p class="bar">0,25 par lecture.</p></div>
+<div class="a"><p class="aq">3. <span class="pt">0,5 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> On travaille sur 4 bits en complément à deux. a) Quel est l'intervalle des entiers représentables ? b) Pourquoi ne peut-on pas y coder 13 ? c) Que représente alors la suite <span class="bits">1101</span> ?</div>
+<p>a) Sur 4 bits en complément à deux, on va de −2³ à 2³ − 1 : <span class="res">[−8 ; +7]</span>.</p>
+<p>b) 13 dépasse 7 : il n'existe pas dans cet intervalle.</p>
+<p>c) <span class="bits">1101</span> vaut 13 en non signé, mais en complément à deux le bit de gauche pèse −8 : −8 + 4 + 1 = <span class="res">−3</span> (et 13 − 16 = −3).</p>
+<div class="trap"><b>Piège.</b> Dès qu'un calcul contient un nombre signé, toutes les suites de bits du calcul se lisent en signé, y compris celles qui « ressemblent » à des positifs comme 13.</div>
+<p class="bar">0,25 pour l'intervalle, 0,25 pour b et c.</p></div>
+<div class="a"><p class="aq">4. <span class="pt">0,25 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> On applique « inverser tous les bits, puis ajouter 1 » à l'octet <span class="bits">1000 0000</span>. Que trouve-t-on ? Expliquer pourquoi.</div>
+<p>Inversé : <span class="bits">0111 1111</span>, plus 1 : <span class="res bits">1000 0000</span>. On retrouve −128. Son opposé serait +128, qui n'existe pas sur 8 bits (le maximum est 127) : l'opération déborde et redonne −128.</p>
+</div>
+<p class="rev">En cas d'erreur, relis <a href="https://claude.ai/artifact/Jk1cLjvFtNNsWqrjH3NpJN">Le binaire</a>, section 6, en particulier le tableau des trois conventions sur 4 bits.</p>
+</div>
+<div class="ex">
+<div class="ex-h"><h3>Exercice 3 : calcul binaire, retenue et débordement</h3><span class="pts">/ 3</span></div>
+<div class="a"><p class="aq">1. <span class="pt">2 pts</span></p><div class="enonce"><span class="enl">Énoncé</span> Effectuer les additions suivantes sur 8 bits. Pour chacune, donner le résultat sur 8 bits, la retenue sortante C et le débordement V, puis dire si le résultat est juste quand on le lit en non signé, et quand on le lit en complément à deux.
+<div class="ops"><span>a) 0111 0101 + 0001 1011</span><span>b) 1100 1000 + 0101 0000</span><span>c) 1000 0001 + 1111 1110</span><span>d) 1111 0000 + 0000 1100</span></div></div>
+<div class="pose" data-a="01110101" data-b="00011011" data-base="2" data-na="a) 117" data-nb="27" data-op="+" data-w="8"></div>
+<div class="pose" data-a="11001000" data-b="01010000" data-base="2" data-na="b) 200, ou −56" data-nb="80" data-op="+" data-w="8"></div>
+<div class="pose" data-a="10000001" data-b="11111110" data-base="2" data-na="c) 129, ou −127" data-nb="254, ou −2" data-op="+" data-w="8"></div>
+<div class="pose" data-a="11110000" data-b="00001100" data-base="2" data-na="d) 240, ou −16" data-nb="12" data-op="+" data-w="8"></div>
+<div class="tw"><table>
+<tr><th></th><th>résultat</th><th>C</th><th>V</th><th>lu en non signé</th><th>lu en complément à deux</th></tr>
+<tr><td>a</td><td class="bits">1001 0000</td><td>0</td><td>1</td><td>117 + 27 = 144 : <b>juste</b></td><td>lu −112 : <b>faux</b> (144 dépasse 127)</td></tr>
+<tr><td>b</td><td class="bits">0001 1000</td><td>1</td><td>0</td><td>lu 24 : <b>faux</b> (200 + 80 = 280)</td><td>(−56) + 80 = 24 : <b>juste</b></td></tr>
+<tr><td>c</td><td class="bits">0111 1111</td><td>1</td><td>1</td><td>lu 127 : <b>faux</b> (129 + 254 = 383)</td><td>lu +127 : <b>faux</b> (−129 est sous −128)</td></tr>
+<tr><td>d</td><td class="bits">1111 1100</td><td>0</td><td>0</td><td>240 + 12 = 252 : <b>juste</b></td><td>(−16) + 12 = −4 : <b>juste</b></td></tr>
+</table></div>
+<p>En a, positif + positif donne un résultat qui commence par 1 : débordement. En c, négatif + négatif donne un positif : débordement. En b et d, les signes sont opposés : pas de débordement possible.</p>
+<p class="bar">0,5 par addition : 0,25 pour le résultat, 0,25 pour C, V et les deux lectures.</p></div>
+<div class="a"><p class="aq">2. <span class="pt">0,5 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> Calculer 37 − 100 en complément à deux sur 8 bits, en ajoutant l'opposé. Vérifier en reconvertissant le résultat en décimal.</div>
+<p>37 = <span class="bits">0010 0101</span> ; 100 = <span class="bits">0110 0100</span>, inversé <span class="bits">1001 1011</span>, plus 1 : −100 = <span class="bits">1001 1100</span>.</p>
+<div class="pose" data-a="00100101" data-b="10011100" data-base="2" data-na="37" data-nb="−100" data-op="+" data-w="8"></div>
+<p>Négatif : inversé <span class="bits">0011 1110</span>, plus 1 : <span class="bits">0011 1111</span> = 63. Résultat <span class="res">−63</span>, et 37 − 100 = −63.</p>
+<p class="bar">0,25 pour le codage de −100, 0,25 pour le résultat vérifié.</p></div>
+<div class="a"><p class="aq">3. <span class="pt">0,5 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> En complément à un sur 8 bits, calculer (−60) + (−5), avec la retenue circulaire.</div>
+<p>En complément à un : 60 = <span class="bits">0011 1100</span>, donc −60 = <span class="bits">1100 0011</span> ; 5 = <span class="bits">0000 0101</span>, donc −5 = <span class="bits">1111 1010</span>.</p>
+<div class="pose" data-a="11000011" data-b="11111010" data-base="2" data-carry="eac" data-na="−60" data-nb="−5" data-nr="une retenue sort : on la garde" data-op="+" data-w="8"></div>
+<div class="pose" data-a="10111101" data-b="00000001" data-base="2" data-na="résultat sans la retenue" data-nb="+ la retenue circulaire" data-op="+" data-w="8"></div>
+<p>Résultat <span class="res bits">1011 1110</span>. Il est négatif ; inversé : <span class="bits">0100 0001</span> = 65. Valeur <span class="res">−65</span>, et (−60) + (−5) = −65.</p>
+<p class="bar">0,25 pour les codages, 0,25 pour la retenue circulaire et la lecture.</p></div>
+<p class="rev">En cas d'erreur, relis <a href="https://claude.ai/artifact/Jk1cLjvFtNNsWqrjH3NpJN">Le binaire</a>, sections 6.3 et 7.</p>
+</div>
+<div class="ex">
+<div class="ex-h"><h3>Exercice 4 : autres bases, caractères et virgule</h3><span class="pts">/ 2</span></div>
+<div class="a"><p class="aq">1. <span class="pt">0,75 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> Poser les opérations directement dans la base indiquée :
+<div class="ops"><span>a) (5F3)₁₆ + (A9D)₁₆</span><span>b) (C05)₁₆ − (3A7)₁₆</span><span>c) (7654)₈ − (3765)₈</span></div></div>
+<div class="pose" data-a="5F3" data-b="A9D" data-base="16" data-na="a)" data-nr="4 240" data-op="+"></div>
+<p>3 + D = 16 : j'écris 0, je retiens 1 ; F + 9 + 1 = 25 : j'écris 25 − 16 = 9 ; 5 + A + 1 = 16 : j'écris 0 ; la dernière retenue donne un chiffre de plus. Résultat <span class="res">(1090)₁₆</span>. Vérification : 1 523 + 2 717 = 4 240.</p>
+<div class="pose" data-a="C05" data-b="3A7" data-base="16" data-na="b)" data-nr="2 142" data-op="-"></div>
+<p>5 − 7 est impossible : 5 + 16 − 7 = 14 = E. Le 0 doit prêter 1 alors qu'il vaut 0 : il emprunte à son tour au C, et 0 + 16 − 1 − A = 5. Le C a prêté : C − 1 − 3 = 8. Résultat <span class="res">(85E)₁₆</span>. Vérification : 3 077 − 935 = 2 142.</p>
+<div class="pose" data-a="7654" data-b="3765" data-base="8" data-na="c)" data-nr="1 975" data-op="-"></div>
+<p>4 − 5 : 4 + 8 − 5 = 7, emprunt ; 5 − 1 = 4, et 4 − 6 : 4 + 8 − 6 = 6, emprunt ; 6 − 1 = 5, et 5 − 7 : 5 + 8 − 7 = 6, emprunt ; 7 − 1 − 3 = 3. Résultat <span class="res">(3667)₈</span>. Vérification : 4 012 − 2 037 = 1 975.</p>
+<p class="bar">0,25 par opération.</p></div>
+<div class="a"><p class="aq">2. <span class="pt">0,5 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> Avec 'A' = (41)₁₆, 'a' = (61)₁₆, '0' = (30)₁₆ et l'espace = (20)₁₆ : a) écrire en hexadécimal les octets du texte « Bit 8 » ; b) que vaut l'octet (37)₁₆ lu comme un entier non signé ? Lu comme un caractère ASCII ? c) Quel bit distingue 'A' de 'a' ?</div>
+<p>a) 'B' = 41 + 1 = 42 ; 'i' = 'a' + 8 = 69 ; 't' = 'a' + 19 = 61 + 13 = 74 (19 s'écrit 13 en hexadécimal) ; l'espace = 20 ; '8' = 30 + 8 = 38. Les octets sont <span class="res bits">42 69 74 20 38</span>.</p>
+<p>b) (37)₁₆ = 3 × 16 + 7 = <b>55</b> en non signé, et le caractère <b>'7'</b> en ASCII : la même suite de bits, deux conventions.</p>
+<p>c) 'A' = <span class="bits">0100 0001</span> et 'a' = <span class="bits">0110 0001</span> : ils ne diffèrent que par le bit de poids 32, c'est-à-dire (20)₁₆. Changer la casse, c'est inverser ce bit.</p>
+<p class="bar">0,25 pour a, 0,25 pour b et c.</p></div>
+<div class="a"><p class="aq">3. <span class="pt">0,75 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> a) Convertir (1011,011)₂ en décimal. b) Convertir 6,3125 en binaire. c) Sur combien de bits est codé un nombre à virgule flottante en simple précision (IEEE 754), et quelles sont ses trois parties ?</div>
+<p>a) (1011,011)₂ = 8 + 2 + 1 + 0,25 + 0,125 = <span class="res">11,375</span>.</p>
+<p>b) 6 = (110)₂ ; 0,3125 = 0,25 + 0,0625 = 2⁻² + 2⁻⁴ = (0,0101)₂. Donc 6,3125 = <span class="res">(110,0101)₂</span>. Par multiplications : 0,3125 × 2 = 0,625 → 0 ; 0,625 × 2 = 1,25 → 1 ; 0,25 × 2 = 0,5 → 0 ; 0,5 × 2 = 1 → 1.</p>
+<p>c) <span class="res">32 bits</span> : 1 bit de signe, 8 bits d'exposant et 23 bits de mantisse.</p>
+<p class="bar">0,25 par question.</p></div>
+<p class="rev">En cas d'erreur, relis <a href="https://claude.ai/artifact/Jk1cLjvFtNNsWqrjH3NpJN">Le binaire</a>, sections 4 et 8.</p>
+</div>
+<h2 class="part">Partie II : logique combinatoire</h2>
+<div class="ex">
+<div class="ex-h"><h3>Exercice 5 : portes logiques et logigrammes</h3><span class="pts">/ 2,5</span></div>
+<div class="a"><p class="aq">1. <span class="pt">1,25 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> On considère le logigramme suivant.
+<div class="fig circ" data-expr="S = nor(a, b) ^ c" data-static=""></div>
+a) Écrire l'expression de S. b) Établir sa table de vérité, avec une colonne par porte. c) Écrire S sous ses deux formes canoniques : somme de mintermes et produit de maxtermes.</div>
+<p>a) Une porte NOR reçoit a et b, puis un XOR combine sa sortie avec c : <span class="res">S = <span class="ov">a + b</span> ⊕ c</span>.</p>
+<p>b)</p>
+<div class="tt" data-exprs="nor(a, b); *S = nor(a, b) ^ c" data-vars="abc"></div>
+<p>c) S vaut 1 sur les lignes 0, 3, 5 et 7 : <span class="res">S = Σm(0, 3, 5, 7)</span> = <span class="ov">a</span>·<span class="ov">b</span>·<span class="ov">c</span> + <span class="ov">a</span>·b·c + a·<span class="ov">b</span>·c + a·b·c.</p>
+<p>S vaut 0 sur les lignes 1, 2, 4 et 6. Pour un maxterme, une lettre qui vaut 0 sur la ligne s'écrit telle quelle, une lettre qui vaut 1 s'écrit barrée : <span class="res">S = ΠM(1, 2, 4, 6)</span> = (a + b + <span class="ov">c</span>)·(a + <span class="ov">b</span> + c)·(<span class="ov">a</span> + b + c)·(<span class="ov">a</span> + <span class="ov">b</span> + c).</p>
+<div class="fig circ" data-expr="S = nor(a, b) ^ c" data-init="011"></div>
+<p class="bar">0,25 pour l'expression, 0,5 pour la table, 0,25 pour chaque forme canonique.</p></div>
+<div class="a"><p class="aq">2. <span class="pt">0,75 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> Dessiner le logigramme de G = (<span class="ov">a</span> + c)·<span class="ov">a ⊕ b</span>.</div>
+<div class="fig circ" data-expr="G = (!a + c) . xnor(a, b)" data-init="110"></div>
+<p><span class="ov">a ⊕ b</span> se dessine avec une porte XOR suivie d'une porte NON, ou directement avec une porte XNOR (une XOR avec un rond en sortie).</p>
+<p class="bar">0,25 pour <span class="ov">a</span> + c, 0,25 pour <span class="ov">a ⊕ b</span>, 0,25 pour la porte ET de sortie.</p></div>
+<div class="a"><p class="aq">3. <span class="pt">0,5 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> Montrer à l'aide d'une table de vérité que <span class="ov">a ⊕ b</span> = a·b + <span class="ov">a</span>·<span class="ov">b</span>. Quel est le nom de cette porte, et que détecte-t-elle ?</div>
+<div class="tt" data-exprs="a ^ b; *xnor(a, b); a.b; !a.!b; *a.b + !a.!b" data-vars="ab"></div>
+<p>Les deux colonnes de sortie sont identiques. C'est la porte <b>XNOR</b> (NON-OU exclusif) : elle vaut 1 quand a = b. C'est un <b>détecteur d'égalité</b>, ou comparateur d'un bit : il resservira dans l'exercice 8.</p>
+<p class="bar">0,25 pour la table, 0,25 pour le nom et le rôle.</p></div>
+<p class="rev">En cas d'erreur, relis <a href="https://claude.ai/artifact/Qu6Qq1xDuxR2SzvBEoh2Bv">Les portes logiques</a>, sections 2 à 5, et <a href="https://claude.ai/artifact/K56b8N8ecmhLWD3r9dechs">Boole et Karnaugh</a>, section 4 (formes canoniques).</p>
+</div>
+<div class="ex">
+<div class="ex-h"><h3>Exercice 6 : algèbre de Boole</h3><span class="pts">/ 2,5</span></div>
+<div class="a"><p class="aq">1. <span class="pt">1,5 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> Simplifier par le calcul, en nommant à chaque étape la loi utilisée :
+<div class="ops" style="font-family:var(--serif)"><span>G1 = <span class="ov">a</span>·b·c + a·b·c + a·b·<span class="ov">c</span></span><span>G2 = a·(<span class="ov">a</span> + b) + b·(b + c)</span><span>G3 = <span class="ov">a + <span class="ov">b</span></span> + a·b</span></div></div>
+<div class="steps">
+<span class="op">G1</span><span>= <span class="ov">a</span>·b·c + a·b·c + a·b·<span class="ov">c</span></span>
+<span class="op">=</span><span>b·c·(<span class="ov">a</span> + a) + a·b·<span class="ov">c</span></span><span class="why">distributivité : on met b·c en facteur</span>
+<span class="op">=</span><span>b·c + a·b·<span class="ov">c</span></span><span class="why">complément, puis élément neutre</span>
+<span class="op">=</span><span>b·(c + a·<span class="ov">c</span>)</span><span class="why">distributivité : on met b en facteur</span>
+<span class="op">=</span><span class="res">b·(a + c)</span><span class="why">absorption du complément : c + <span class="ov">c</span>·a = c + a</span>
+</div>
+<div class="steps">
+<span class="op">G2</span><span>= a·(<span class="ov">a</span> + b) + b·(b + c)</span>
+<span class="op">=</span><span>a·<span class="ov">a</span> + a·b + b·(b + c)</span><span class="why">distributivité</span>
+<span class="op">=</span><span>a·b + b</span><span class="why">complément (a·<span class="ov">a</span> = 0), élément neutre, absorption : b·(b + c) = b</span>
+<span class="op">=</span><span class="res">b</span><span class="why">absorption : b + a·b = b</span>
+</div>
+<div class="steps">
+<span class="op">G3</span><span>= <span class="ov">a + <span class="ov">b</span></span> + a·b</span>
+<span class="op">=</span><span><span class="ov">a</span>·b + a·b</span><span class="why">De Morgan, puis double négation</span>
+<span class="op">=</span><span>b·(<span class="ov">a</span> + a)</span><span class="why">distributivité</span>
+<span class="op">=</span><span class="res">b</span><span class="why">complément, puis élément neutre</span>
+</div>
+<p class="bar">0,5 par expression : 0,25 pour le résultat, 0,25 pour les lois citées.</p></div>
+<div class="a"><p class="aq">2. <span class="pt">0,5 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> Écrire sans barre au-dessus d'un groupe de lettres :
+<div class="ops" style="font-family:var(--serif)"><span>H1 = <span class="ov"><span class="ov">a</span>·b + c</span></span><span>H2 = <span class="ov">(a + b)·(<span class="ov">c</span> + d)</span></span></div></div>
+<div class="steps">
+<span class="op">H1</span><span>= <span class="ov"><span class="ov">a</span>·b + c</span> = <span class="ov"><span class="ov">a</span>·b</span>·<span class="ov">c</span></span><span class="why">De Morgan sur le +</span>
+<span class="op">=</span><span class="res">(a + <span class="ov">b</span>)·<span class="ov">c</span></span><span class="why">De Morgan sur le ·, puis double négation</span>
+<span class="op">H2</span><span>= <span class="ov">(a + b)·(<span class="ov">c</span> + d)</span> = <span class="ov">a + b</span> + <span class="ov"><span class="ov">c</span> + d</span></span><span class="why">De Morgan sur le ·</span>
+<span class="op">=</span><span class="res"><span class="ov">a</span>·<span class="ov">b</span> + c·<span class="ov">d</span></span><span class="why">De Morgan sur chaque +, puis double négation</span>
+</div>
+<div class="trap"><b>Piège.</b> Les parenthèses de H1 sont obligatoires : a + <span class="ov">b</span>·<span class="ov">c</span> est une autre fonction (pour a = 1 et c = 1, H1 = 0 mais a + <span class="ov">b</span>·<span class="ov">c</span> = 1).</div>
+<p class="bar">0,25 par expression.</p></div>
+<div class="a"><p class="aq">3. <span class="pt">0,5 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> Montrer par le calcul que a·b + <span class="ov">a</span>·c + b·c = a·b + <span class="ov">a</span>·c. Indication : écrire b·c = b·c·(a + <span class="ov">a</span>).</div>
+<div class="steps">
+<span class="op"></span><span>a·b + <span class="ov">a</span>·c + b·c</span>
+<span class="op">=</span><span>a·b + <span class="ov">a</span>·c + b·c·(a + <span class="ov">a</span>)</span><span class="why">complément : a + <span class="ov">a</span> = 1, et élément neutre</span>
+<span class="op">=</span><span>a·b + <span class="ov">a</span>·c + a·b·c + <span class="ov">a</span>·b·c</span><span class="why">distributivité</span>
+<span class="op">=</span><span>a·b·(1 + c) + <span class="ov">a</span>·c·(1 + b)</span><span class="why">distributivité : on regroupe a·b et a·b·c, puis <span class="ov">a</span>·c et <span class="ov">a</span>·b·c</span>
+<span class="op">=</span><span class="res">a·b + <span class="ov">a</span>·c</span><span class="why">élément absorbant (1 + c = 1), puis élément neutre</span>
+</div>
+<p>C'est le théorème du consensus : dans un tableau de Karnaugh, le groupe b·c serait inutile.</p>
+<p class="bar">0,5, ou 0,25 si une loi manque.</p></div>
+<p class="rev">En cas d'erreur, relis <a href="https://claude.ai/artifact/K56b8N8ecmhLWD3r9dechs">Boole et Karnaugh</a>, sections 2 et 3, et la fin de la section 5.8 pour le consensus.</p>
+</div>
+<div class="ex">
+<div class="ex-h"><h3>Exercice 7 : tableaux de Karnaugh</h3><span class="pts">/ 2</span></div><div class="enonce"><p>Simplifier chaque fonction avec un tableau de Karnaugh, en donnant la plus petite somme de produits.</p></div>
+<div class="a"><p class="aq">1. <span class="pt">0,5 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> f(a, b, c) = Σm(2, 3, 5, 6, 7)</div>
+<div class="fig km" data-idx="" data-name="f" data-on="2,3,5,6,7" data-terms="b; a.c" data-vars="abc"></div>
+<p>Les colonnes ab = 01 et 11 forment un groupe de 4 : b. Il reste m5, qu'on associe à m7 : a·c. Donc <span class="res">f = b + a·c</span>.</p>
+<p class="bar">0,25 pour le tableau, 0,25 pour le résultat.</p></div>
+<div class="a"><p class="aq">2. <span class="pt">0,75 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> g(a, b, c, d) = Σm(0, 2, 5, 8, 10, 13)</div>
+<div class="fig km" data-idx="" data-name="g" data-on="0,2,5,8,10,13" data-terms="!b.!d; b.!c.d" data-vars="abcd"></div>
+<p>Les quatre coins donnent <span class="ov">b</span>·<span class="ov">d</span>. m5 et m13 sont voisins dans la ligne cd = 01 : b·<span class="ov">c</span>·d. Donc <span class="res">g = <span class="ov">b</span>·<span class="ov">d</span> + b·<span class="ov">c</span>·d</span>.</p>
+<p class="bar">0,25 pour le tableau, 0,5 pour les deux groupes.</p></div>
+<div class="a"><p class="aq">3. <span class="pt">0,75 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> h(a, b, c, d) = Σm(1, 5, 7, 9, 13), avec des cases indifférentes (X) en m3 et m11. Quelle serait la forme minimale sans ces cases indifférentes ?</div>
+<div class="fig km" data-idx="" data-name="h" data-on="1,5,7,9,13" data-terms="!c.d; !a.d" data-vars="abcd" data-x="3,11"></div>
+<p>La ligne cd = 01 est pleine : <span class="ov">c</span>·d. Il reste m7 : avec le X de m3, il forme le carré m1, m3, m5, m7, c'est-à-dire <span class="ov">a</span>·d. Donc <span class="res">h = <span class="ov">c</span>·d + <span class="ov">a</span>·d</span>, soit d·(<span class="ov">a</span> + <span class="ov">c</span>).</p>
+<p>Sans les cases indifférentes, m7 ne pourrait s'associer qu'à m5 : <span class="res">h = <span class="ov">c</span>·d + <span class="ov">a</span>·b·d</span>. Le X a fait passer ce groupe de 2 à 4 cases, et lui a retiré une lettre.</p>
+<p class="bar">0,25 pour le tableau, 0,25 pour h, 0,25 pour la forme sans les X.</p></div>
+<p class="rev">En cas d'erreur, relis <a href="https://claude.ai/artifact/K56b8N8ecmhLWD3r9dechs">Boole et Karnaugh</a>, sections 5 et 5.7 (cases indifférentes).</p>
+</div>
+<div class="ex">
+<div class="ex-h"><h3>Exercice 8 : le comparateur de deux nombres</h3><span class="pts">/ 3</span></div><div class="enonce"><p>On compare deux nombres de 2 bits, A = (a b)₂ et B = (c d)₂, où a et c sont les bits de poids fort. Le circuit a deux sorties : E vaut 1 si A = B, et G vaut 1 si A &gt; B.</p></div>
+<div class="a"><p class="aq">1. <span class="pt">1 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> Compléter la table de vérité de E et de G.</div>
+<div class="tw"><table class="tt" data-cmp=""></table></div>
+<p class="bar">0,5 par colonne ; une erreur dans une colonne : 0,25.</p></div>
+<div class="a"><p class="aq">2. <span class="pt">0,75 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> Simplifier G avec un tableau de Karnaugh (ab en colonne, cd en ligne).</div>
+<div class="fig km" data-idx="" data-name="G" data-on="4,8,9,12,13,14" data-terms="a.!c; b.!c.!d; a.b.!d" data-vars="abcd"></div>
+<p><span class="res">G = a·<span class="ov">c</span> + b·<span class="ov">c</span>·<span class="ov">d</span> + a·b·<span class="ov">d</span></span>. Le groupe a·b·<span class="ov">d</span> traverse le bord du haut et du bas (lignes cd = 00 et 10). Chaque groupe se lit avec les nombres :</p>
+<ul>
+<li>a·<span class="ov">c</span> : le bit fort de A vaut 1 et celui de B vaut 0, donc A &gt; B quels que soient les bits faibles ;</li>
+<li>b·<span class="ov">c</span>·<span class="ov">d</span> : B = 00 et le bit faible de A vaut 1, donc A ≥ 1 &gt; 0 ;</li>
+<li>a·b·<span class="ov">d</span> : A = 11 = 3 et le bit faible de B vaut 0, donc B ≤ 2 &lt; 3.</li>
+</ul>
+<p class="bar">0,25 pour le tableau, 0,5 pour les trois groupes.</p></div>
+<div class="a"><p class="aq">3. <span class="pt">0,5 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> Montrer que E = <span class="ov">a ⊕ c</span>·<span class="ov">b ⊕ d</span>. Pourquoi le tableau de Karnaugh ne permet-il pas de simplifier E ?</div>
+<p>A = B veut dire a = c et b = d. Or « a = c » vaut 1 exactement quand <span class="ov">a ⊕ c</span> = 1 (le détecteur d'égalité de l'exercice 5). Donc <span class="res">E = <span class="ov">a ⊕ c</span>·<span class="ov">b ⊕ d</span></span>.</p>
+<div class="fig km" data-idx="" data-name="E" data-on="0,5,10,15" data-vars="abcd"></div>
+<p>Les quatre 1 (m0, m5, m10, m15) sont sur la diagonale, et aucun n'a de voisin à 1 : deux cases voisines diffèrent d'un seul bit, donc de deux nombres A et B différents. Karnaugh ne peut faire aucun groupe et laisse 4 mintermes de 4 lettres, alors que la forme avec des XNOR n'utilise que 3 portes.</p>
+<p class="bar">0,25 pour l'expression justifiée, 0,25 pour l'explication.</p></div>
+<div class="a"><p class="aq">4. <span class="pt">0,25 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> Sans nouvelle table, exprimer la sortie L, qui vaut 1 si A &lt; B, à partir de E et G.</div>
+<p>A &lt; B quand A n'est ni égal ni plus grand : <span class="res">L = <span class="ov">E + G</span> = <span class="ov">E</span>·<span class="ov">G</span></span>.</p></div>
+<div class="a"><p class="aq">5. <span class="pt">0,5 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> Dessiner le logigramme de E.</div>
+<div class="fig circ" data-expr="E = xnor(a, c) . xnor(b, d)" data-init="0101"></div>
+<p>Deux portes XNOR (ou XOR suivie de NON) et une porte ET. Clique sur les entrées : E s'allume seulement quand ab = cd.</p>
+<p class="bar">0,5 pour un circuit juste.</p></div>
+<p class="rev">En cas d'erreur, relis <a href="https://claude.ai/artifact/K56b8N8ecmhLWD3r9dechs">Boole et Karnaugh</a>, section 6 (plusieurs sorties, motif en damier du XOR).</p>
+</div>
+<div class="ex noprint">
+<div class="ex-h"><h3>Ta note</h3></div>
+<div class="score" data-s="B"></div>
+</div>
+</div>
+</section>
+<section class="panel" id="p-sujet-c" role="tabpanel" aria-labelledby="t-sujet-c" hidden>
+<div class="sheet">
+<div class="cart">
+<h2>Sujet C : de l'arithmétique à la mémoire</h2>
+<dl>
+<div><dt>Durée</dt><dd>1 h 30</dd></div>
+<div><dt>Barème</dt><dd>sur 20 points</dd></div>
+<div><dt>Autorisé</dt><dd>stylo, crayon, règle</dd></div>
+<div><dt>Interdit</dt><dd>documents, calculatrice, téléphone</dd></div>
+</dl>
+</div>
+<ul class="consignes">
+<li>Même format que la série de révision de ta prof : arithmétique, circuits logiques, bascules, mémoire.</li>
+<li>Pose toutes les opérations avec leurs retenues, et nomme la loi utilisée à chaque étape d'un calcul booléen.</li>
+<li>Tableaux de Karnaugh : ab en colonne, c (ou cd) en ligne, dans l'ordre 00, 01, 11, 10.</li>
+<li>Pour les bascules, Q̄ désigne la sortie complémentaire de Q.</li>
+</ul>
+
+<h2 class="part">A. Arithmétique des ordinateurs (6 points)</h2>
+
+<div class="ex">
+<div class="ex-h"><h3>Exercice 1 : un octet, plusieurs lectures</h3><span class="pts">/ 1,5</span></div>
+<ol class="q">
+<li><span class="pt">(0,75 pt)</span> Que vaut <span class="bits">1011 0110</span> en décimal (non signé) ? En octal ? En hexadécimal ?</li>
+<li><span class="pt">(0,75 pt)</span> Le même octet code maintenant un entier signé. Que vaut-il en signe et valeur absolue ? En complément à deux ?</li>
+</ol>
+</div>
+
+<div class="ex">
+<div class="ex-h"><h3>Exercice 2 : additions signées sur 8 bits</h3><span class="pts">/ 3</span></div>
+<ol class="q">
+<li><span class="pt">(2,5 pts)</span> Les octets sont en complément à deux. Pour chaque addition, donner le résultat sur 8 bits, la retenue qui entre dans le bit de signe, la retenue sortante C, le débordement V = (retenue entrante du bit de signe) ⊕ C, puis la valeur décimale du résultat et dire s'il est juste.
+<div class="ops"><span>a) 0010 1101 + 1110 0110</span><span>b) 1001 1100 + 1011 0000</span><span>c) 0101 1010 + 0011 0010</span><span>d) 1111 0110 + 1111 1101</span></div></li>
+<li><span class="pt">(0,5 pt)</span> On relit les deux octets de a) en signe et valeur absolue. Quelles valeurs représentent-ils ? Calculer leur somme et l'écrire en signe et valeur absolue sur 8 bits.</li>
+</ol>
+</div>
+
+<div class="ex">
+<div class="ex-h"><h3>Exercice 3 : opérations dans d'autres bases</h3><span class="pts">/ 1,5</span></div>
+<ol class="q">
+<li><span class="pt">(1,5 pt)</span> Poser les opérations directement dans la base indiquée :
+<div class="ops"><span>a) (3576)₈ + (4235)₈</span><span>b) (7C9E)₁₆ + (2B87)₁₆</span><span>c) (5A03C)₁₆ − (2BF4D)₁₆</span></div></li>
+</ol>
+</div>
+
+<h2 class="part">B. Circuits logiques (6 points)</h2>
+
+<div class="ex">
+<div class="ex-h"><h3>Exercice 4 : Karnaugh</h3><span class="pts">/ 2</span></div>
+<ol class="q">
+<li><span class="pt">(0,75 pt)</span> Simplifier avec un tableau de Karnaugh : f1 = <span class="ov">a</span>·<span class="ov">b</span>·<span class="ov">c</span> + a·<span class="ov">b</span>·<span class="ov">c</span> + <span class="ov">a</span>·b·<span class="ov">c</span> + a·b·c + b·<span class="ov">c</span></li>
+<li><span class="pt">(1,25 pt)</span> Simplifier avec un tableau de Karnaugh : f2 = a·<span class="ov">b</span>·(<span class="ov">c</span>·<span class="ov">d</span> + <span class="ov">c</span>·d + c·<span class="ov">d</span> + c·d) + <span class="ov">c</span>·<span class="ov">d</span>·(<span class="ov">a</span>·<span class="ov">b</span> + <span class="ov">a</span>·b + a·b)</li>
+</ol>
+<div class="pair">
+<div><div class="fig km" data-vars="abc" data-blank></div><p class="cap">f1</p></div>
+<div><div class="fig km" data-vars="abcd" data-blank></div><p class="cap">f2</p></div>
+</div>
+</div>
+
+<div class="ex">
+<div class="ex-h"><h3>Exercice 5 : circuits</h3><span class="pts">/ 1</span></div>
+<ol class="q">
+<li><span class="pt">(1 pt)</span> Dessiner les circuits de f1 et de f2 (formes simplifiées), avec des portes à deux entrées.</li>
+</ol>
+</div>
+
+<div class="ex">
+<div class="ex-h"><h3>Exercice 6 : une porte universelle</h3><span class="pts">/ 1</span></div>
+<ol class="q">
+<li><span class="pt">(1 pt)</span> En se servant uniquement de portes NOR à deux entrées, créer la porte NAND. Justifier par le calcul, puis dessiner le circuit. Combien de portes faut-il ?</li>
+</ol>
+</div>
+
+<div class="ex">
+<div class="ex-h"><h3>Exercice 7 : l'additionneur complet</h3><span class="pts">/ 2</span></div>
+<p>Un additionneur complet additionne trois bits : a, b et la retenue entrante c. Il produit la somme S et la retenue sortante R.</p>
+<ol class="q">
+<li><span class="pt">(0,75 pt)</span> Dresser sa table de vérité.</li>
+<li><span class="pt">(0,75 pt)</span> Montrer que S = a ⊕ b ⊕ c, puis simplifier R avec un tableau de Karnaugh. Quelle fonction de la série de révision retrouve-t-on ?</li>
+<li><span class="pt">(0,5 pt)</span> Combien d'additionneurs complets faut-il pour additionner deux nombres de 4 bits ? Poser 1011 + 0110 en indiquant la retenue qui sort de chaque étage.</li>
+</ol>
+</div>
+
+<h2 class="part">C. Bascules et registres (5 points)</h2>
+
+<div class="ex">
+<div class="ex-h"><h3>Exercice 8 : le verrou RS</h3><span class="pts">/ 1,5</span></div>
+<ol class="q">
+<li><span class="pt">(1 pt)</span> Pour un verrou RS en portes NOR, l'état précédent étant Q = 1 et Q̄ = 0, donner Q et Q̄ quand : a) S = 0, R = 1 ; b) S = 0, R = 0 ; c) S = 1, R = 1.</li>
+<li><span class="pt">(0,5 pt)</span> Dessiner ce verrou RS.</li>
+</ol>
+</div>
+
+<div class="ex">
+<div class="ex-h"><h3>Exercice 9 : verrou D ou bascule D</h3><span class="pts">/ 2</span></div>
+<ol class="q">
+<li><span class="pt">(1,5 pt)</span> On envoie les signaux H et D ci-dessous à un verrou D (commandé par le niveau de H) et à une bascule D (front montant de H). Au départ, Q = 0 pour les deux. Tracer leurs sorties.</li>
+<li><span class="pt">(0,5 pt)</span> L'horloge a une période de 10 ns. Quelle est sa fréquence ? Combien de fois au plus la sortie de la bascule peut-elle changer pendant 1 µs ?</li>
+</ol>
+<div class="tw"><div class="chr" data-sig="H=001100110011001100110011;D=011110000001111001100000" data-rows="Q verrou=latch(D,H);Q bascule=ff(D,H)" data-blank></div></div>
+</div>
+
+<div class="ex">
+<div class="ex-h"><h3>Exercice 10 : le registre à décalage</h3><span class="pts">/ 1,5</span></div>
+<ol class="q">
+<li><span class="pt">(1 pt)</span> Un registre à décalage de 4 bits contient 0000 (Q0 Q1 Q2 Q3). À chaque front montant, Q0 prend la valeur de l'entrée E et chaque bit avance d'une case. E vaut successivement 0, 1, 1, 0, 1. Donner Q0 Q1 Q2 Q3 après chaque front.</li>
+<li><span class="pt">(0,5 pt)</span> Le mot 0101 (écrit du poids fort au poids faible) est décalé d'un rang vers les poids forts, puis, à partir de 0101 à nouveau, d'un rang vers les poids faibles. Que valent les deux résultats en décimal ? Que remarque-t-on ?</li>
+</ol>
+</div>
+
+<h2 class="part">D. Mémoire (3 points)</h2>
+
+<div class="ex">
+<div class="ex-h"><h3>Exercice 11 : capacité et extension</h3><span class="pts">/ 1,5</span></div>
+<div class="fig chip" data-a="10" data-d="8"></div>
+<ol class="q">
+<li><span class="pt">(0,5 pt)</span> Donner la capacité de ce boîtier en bits, puis en octets.</li>
+<li><span class="pt">(1 pt)</span> Avec plusieurs boîtiers identiques, on veut une mémoire de 4 Kio, toujours en mots de 8 bits. Combien de boîtiers faut-il ? S'agit-il d'une extension en largeur ou en profondeur ? Combien de lignes d'adresse a la nouvelle mémoire, et comment choisit-on le boîtier actif ?</li>
+</ol>
+</div>
+
+<div class="ex">
+<div class="ex-h"><h3>Exercice 12 : la mémoire de 4 mots de 3 bits</h3><span class="pts">/ 1,5</span></div>
+<p>On reprend la mémoire de 4 mots de 3 bits du cours (figure 3-28) : adresse A1 A0, données à écrire I2 I1 I0, sélection CS, lecture RD, autorisation de sortie OE. L'écriture se fait quand CS·<span class="ov">RD</span> = 1, la sortie est activée quand CS·RD·OE = 1.</p>
+<ol class="q">
+<li><span class="pt">(0,5 pt)</span> Combien de bascules D contient-elle ? Combien en faudrait-il pour 1 024 mots de 16 bits, et combien de bits d'adresse ?</li>
+<li><span class="pt">(0,5 pt)</span> On veut écrire 011 dans le mot 1. Donner A1 A0, I2 I1 I0, CS et RD.</li>
+<li><span class="pt">(0,5 pt)</span> On veut lire le mot 3 sur les sorties. Donner A1 A0, CS, RD et OE.</li>
+</ol>
+</div>
+
+<div class="ex">
+<div class="ex-h"><h3>Bonus, hors barème : performances</h3><span class="pts">+ 1</span></div>
+<ol class="q">
+<li>Un programme exécute 3 × 10⁹ instructions. Le processeur P1 tourne à 2 GHz et met en moyenne 2 cycles par instruction ; le processeur P2 tourne à 3 GHz et met en moyenne 4 cycles par instruction. Calculer le temps d'exécution sur chacun. Le plus rapide est-il celui qui a la plus haute fréquence ?</li>
+</ol>
+</div>
+<p class="fake">Sujet d'entraînement inspiré de la série de révision de ta prof ; ce n'est pas un sujet officiel.</p>
+</div>
+</section>
+<section aria-labelledby="t-corrige-c" class="panel corr" hidden="" id="p-corrige-c" role="tabpanel">
+<div class="sheet">
+<div class="cart">
+<h2>Corrigé du sujet C</h2>
+<p style="margin:0">Corrige-toi au stylo rouge, question par question, et note tes points dans le tableau à la fin. Une réponse juste sans justification vaut en général la moitié des points.</p>
+</div>
+<h2 class="part">A. Arithmétique des ordinateurs</h2>
+<div class="ex">
+<div class="ex-h"><h3>Exercice 1 : un octet, plusieurs lectures</h3><span class="pts">/ 1,5</span></div>
+<div class="a"><p class="aq">1. <span class="pt">0,75 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> Que vaut <span class="bits">1011 0110</span> en décimal (non signé) ? En octal ? En hexadécimal ?</div>
+<p>Non signé : 128 + 32 + 16 + 4 + 2 = <span class="res">182</span>.</p>
+<div class="paq" data-bits="10110110" data-size="3"></div>
+<div class="paq" data-bits="10110110" data-size="4"></div>
+<p>En octal (paquets de 3 depuis la droite) : <span class="res">(266)₈</span>. En hexadécimal (paquets de 4) : <span class="res">(B6)₁₆</span>. Contrôle : 2 × 64 + 6 × 8 + 6 = 182 et 11 × 16 + 6 = 182.</p>
+<p class="bar">0,25 par base.</p></div>
+<div class="a"><p class="aq">2. <span class="pt">0,75 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> Le même octet code maintenant un entier signé. Que vaut-il en signe et valeur absolue ? En complément à deux ?</div>
+<ul>
+<li>Signe et valeur absolue : le bit de gauche vaut 1, donc négatif ; les 7 autres bits <span class="bits">011 0110</span> valent 32 + 16 + 4 + 2 = 54. Valeur <span class="res">−54</span>.</li>
+<li>Complément à deux : le bit de gauche pèse −128 : −128 + 32 + 16 + 4 + 2 = <span class="res">−74</span>. Autre méthode : inverser et ajouter 1 donne <span class="bits">0100 1010</span> = 74.</li>
+</ul>
+<div class="trap"><b>Piège.</b> Les mêmes 8 bits valent 182, −54 ou −74 : la suite de bits ne dit pas sa convention, c'est l'énoncé qui la donne.</div>
+<p class="bar">0,25 pour −54, 0,5 pour −74 justifié.</p></div>
+<p class="rev">En cas d'erreur, relis <a href="https://claude.ai/artifact/Jk1cLjvFtNNsWqrjH3NpJN">Le binaire, depuis le tout début</a>, sections 4 et 6.</p>
+</div>
+<div class="ex">
+<div class="ex-h"><h3>Exercice 2 : additions signées sur 8 bits</h3><span class="pts">/ 3</span></div>
+<div class="a"><p class="aq">1. <span class="pt">2,5 pts</span></p><div class="enonce"><span class="enl">Énoncé</span> Les octets sont en complément à deux. Pour chaque addition, donner le résultat sur 8 bits, la retenue qui entre dans le bit de signe, la retenue sortante C, le débordement V = (retenue entrante du bit de signe) ⊕ C, puis la valeur décimale du résultat et dire s'il est juste.
+<div class="ops"><span>a) 0010 1101 + 1110 0110</span><span>b) 1001 1100 + 1011 0000</span><span>c) 0101 1010 + 0011 0010</span><span>d) 1111 0110 + 1111 1101</span></div></div>
+<p>On pose chaque addition. La retenue qui entre dans le bit de signe est celle que l'on écrit au-dessus du bit de gauche ; C est celle qui sort à gauche (barrée : elle ne fait pas partie du résultat).</p>
+<div class="pose" data-a="00101101" data-b="11100110" data-base="2" data-na="a) +45" data-nb="−26" data-op="+" data-w="8"></div>
+<div class="pose" data-a="10011100" data-b="10110000" data-base="2" data-na="b) −100" data-nb="−80" data-op="+" data-w="8"></div>
+<div class="pose" data-a="01011010" data-b="00110010" data-base="2" data-na="c) +90" data-nb="+50" data-op="+" data-w="8"></div>
+<div class="pose" data-a="11110110" data-b="11111101" data-base="2" data-na="d) −10" data-nb="−3" data-op="+" data-w="8"></div>
+<div class="tw"><table class="tt"><tr><th></th><th>résultat</th><th>entre dans le signe</th><th>C</th><th>V</th><th>lu en C2</th><th>somme exacte</th><th>juste ?</th></tr>
+<tr><td>a)</td><td class="bits">0001 0011</td><td>1</td><td>1</td><td>0</td><td>+19</td><td>45 − 26 = 19</td><td>oui</td></tr>
+<tr><td>b)</td><td class="bits">0100 1100</td><td>0</td><td>1</td><td><b>1</b></td><td>+76</td><td>−100 − 80 = −180</td><td>non</td></tr>
+<tr><td>c)</td><td class="bits">1000 1100</td><td>1</td><td>0</td><td><b>1</b></td><td>−116</td><td>90 + 50 = 140</td><td>non</td></tr>
+<tr><td>d)</td><td class="bits">1111 0011</td><td>1</td><td>1</td><td>0</td><td>−13</td><td>−10 − 3 = −13</td><td>oui</td></tr>
+</table></div>
+<p>Contrôle par les signes : en b), deux négatifs donnent un positif ; en c), deux positifs donnent un négatif. Ce sont les deux seuls cas de débordement, et −180 comme 140 sortent bien de l'intervalle [−128 ; +127].</p>
+<div class="trap"><b>Piège.</b> En a) et d), C = 1 mais le résultat est juste : en complément à deux, la retenue sortante seule ne prouve rien. Il y a débordement seulement quand la retenue qui entre dans le bit de signe diffère de celle qui en sort.</div>
+<p class="bar">0,625 par addition : 0,25 pour le résultat posé, 0,25 pour C et V, 0,125 pour la conclusion.</p></div>
+<div class="a"><p class="aq">2. <span class="pt">0,5 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> On relit les deux octets de a) en signe et valeur absolue. Quelles valeurs représentent-ils ? Calculer leur somme et l'écrire en signe et valeur absolue sur 8 bits.</div>
+<p>En signe et valeur absolue : <span class="bits">0010 1101</span> = +45 et <span class="bits">1110 0110</span> = −(64 + 32 + 4 + 2) = −102. La somme vaut 45 − 102 = <span class="res">−57</span>.</p>
+<p>Pour la calculer comme dans la correction de ta prof, on écrit −102 en complément à deux (<span class="bits">1001 1010</span>) et on additionne : <span class="bits">0010 1101</span> + <span class="bits">1001 1010</span> = <span class="bits">1100 0111</span>, qui vaut −57 en complément à deux. On le réécrit en signe et valeur absolue : 57 = <span class="bits">011 1001</span>, donc <span class="res bits">1011 1001</span>.</p>
+<p class="bar">0,25 pour les deux valeurs, 0,25 pour le codage de −57.</p></div>
+<p class="rev">En cas d'erreur, relis <a href="https://claude.ai/artifact/Jk1cLjvFtNNsWqrjH3NpJN">Le binaire, depuis le tout début</a>, sections 6 et 7.</p>
+</div>
+<div class="ex">
+<div class="ex-h"><h3>Exercice 3 : opérations dans d'autres bases</h3><span class="pts">/ 1,5</span></div>
+<div class="a"><p class="aq">1. <span class="pt">1,5 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> Poser les opérations directement dans la base indiquée :
+<div class="ops"><span>a) (3576)₈ + (4235)₈</span><span>b) (7C9E)₁₆ + (2B87)₁₆</span><span>c) (5A03C)₁₆ − (2BF4D)₁₆</span></div></div>
+<p>a) En base 8, on retient 1 dès que la colonne atteint 8 : 6 + 5 = 11 = 8 + 3 ; 7 + 3 + 1 = 11 = 8 + 3 ; 5 + 2 + 1 = 8 = 8 + 0 ; 3 + 4 + 1 = 8 = 8 + 0.</p>
+<div class="pose" data-a="3576" data-b="4235" data-base="8" data-op="+"></div>
+<p>(3576)₈ + (4235)₈ = <span class="res">(10033)₈</span>. Contrôle : 1 918 + 2 205 = 4 123 = 4 096 + 3 × 8 + 3.</p>
+<p>b) En base 16 : E + 7 = 21 = 16 + 5 ; 9 + 8 + 1 = 18 = 16 + 2 ; C + B + 1 = 24 = 16 + 8 ; 7 + 2 + 1 = 10 = A.</p>
+<div class="pose" data-a="7C9E" data-b="2B87" data-base="16" data-op="+"></div>
+<p>(7C9E)₁₆ + (2B87)₁₆ = <span class="res">(A825)₁₆</span>. Contrôle : 31 902 + 11 143 = 43 045.</p>
+<p>c) C − D est impossible : C + 16 − D = 28 − 13 = 15 = F, et le 3 prête 1 ; il devient 2, et 2 − 4 est impossible : 2 + 16 − 4 = 14 = E, et le 0 prête 1. Le 0 doit emprunter à son tour au A : 0 + 16 − 1 − F = 0. Le A devient 9 : 9 − B est impossible : 9 + 16 − 11 = 14 = E, et le 5 prête 1 : 4 − 2 = 2.</p>
+<div class="pose" data-a="5A03C" data-b="2BF4D" data-base="16" data-op="-"></div>
+<p>(5A03C)₁₆ − (2BF4D)₁₆ = <span class="res">(2E0EF)₁₆</span>. Contrôle : 368 700 − 180 045 = 188 655.</p>
+<p class="bar">0,5 par opération.</p></div>
+<p class="rev">En cas d'erreur, relis <a href="https://claude.ai/artifact/Jk1cLjvFtNNsWqrjH3NpJN">Le binaire, depuis le tout début</a>, section 4.</p>
+</div>
+<h2 class="part">B. Circuits logiques</h2>
+<div class="ex">
+<div class="ex-h"><h3>Exercice 4 : Karnaugh</h3><span class="pts">/ 2</span></div>
+<div class="a"><p class="aq">1. <span class="pt">0,75 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> Simplifier avec un tableau de Karnaugh : f1 = <span class="ov">a</span>·<span class="ov">b</span>·<span class="ov">c</span> + a·<span class="ov">b</span>·<span class="ov">c</span> + <span class="ov">a</span>·b·<span class="ov">c</span> + a·b·c + b·<span class="ov">c</span></div>
+<p>On place chaque terme. Les quatre premiers sont des mintermes : abc = 000, 100, 010, 111. Le terme b·<span class="ov">c</span> n'a pas de a : il couvre 010 et 110. Les 1 sont donc en m0, m2, m4, m6, m7.</p>
+<div class="fig km" data-idx="" data-name="f1" data-on="0,2,4,6,7" data-terms="!c; a.b" data-vars="abc"></div>
+<p>Toute la ligne c = 0 forme un groupe de 4, et m7 se groupe avec m6. Donc f1 = <span class="res"><span class="ov">c</span> + a·b</span>.</p>
+<p class="bar">0,25 pour le tableau, 0,5 pour l'expression.</p></div>
+<div class="a"><p class="aq">2. <span class="pt">1,25 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> Simplifier avec un tableau de Karnaugh : f2 = a·<span class="ov">b</span>·(<span class="ov">c</span>·<span class="ov">d</span> + <span class="ov">c</span>·d + c·<span class="ov">d</span> + c·d) + <span class="ov">c</span>·<span class="ov">d</span>·(<span class="ov">a</span>·<span class="ov">b</span> + <span class="ov">a</span>·b + a·b)</div>
+<p>Le premier terme vaut a·<span class="ov">b</span>·1 = a·<span class="ov">b</span> : la somme des quatre combinaisons de c et d vaut 1. Il remplit la colonne ab = 10. Le second remplit la ligne cd = 00 sur les colonnes 00, 01 et 11.</p>
+<div class="fig km" data-idx="" data-name="f2" data-on="0,4,8,9,10,11,12" data-terms="a.!b; !c.!d" data-vars="abcd"></div>
+<p>La ligne cd = 00 est complète si l'on réutilise la case m8, déjà dans la colonne : f2 = <span class="res">a·<span class="ov">b</span> + <span class="ov">c</span>·<span class="ov">d</span></span>.</p>
+<div class="trap"><b>Piège.</b> Ne t'arrête pas au groupe de 3 cases de la ligne cd = 00 : un groupe a 1, 2, 4 ou 8 cases. En reprenant m8, on obtient un groupe de 4, plus simple.</div>
+<p class="bar">0,5 pour le tableau, 0,75 pour l'expression.</p></div>
+<p class="rev">En cas d'erreur, relis <a href="https://claude.ai/artifact/K56b8N8ecmhLWD3r9dechs">Boole et Karnaugh, depuis le tout début</a>, section 5 (attention, le tableau y est tourné : a b en ligne).</p>
+</div>
+<div class="ex">
+<div class="ex-h"><h3>Exercice 5 : circuits</h3><span class="pts">/ 1</span></div>
+<div class="a"><p class="aq">1. <span class="pt">1 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> Dessiner les circuits de f1 et de f2 (formes simplifiées), avec des portes à deux entrées.</div>
+<p>f1 = <span class="ov">c</span> + a·b : un NON, un ET, un OU. f2 = a·<span class="ov">b</span> + <span class="ov">c</span>·<span class="ov">d</span> : trois NON, deux ET, un OU. Clique sur les entrées pour tester.</p>
+<div class="fig circ" data-expr="f1 = !c + a.b" data-init="110"></div>
+<div class="fig circ" data-expr="f2 = a.!b + !c.!d" data-init="1000"></div>
+<p class="bar">0,5 par circuit.</p></div>
+</div>
+<div class="ex">
+<div class="ex-h"><h3>Exercice 6 : une porte universelle</h3><span class="pts">/ 1</span></div>
+<div class="a"><p class="aq">1. <span class="pt">1 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> En se servant uniquement de portes NOR à deux entrées, créer la porte NAND. Justifier par le calcul, puis dessiner le circuit. Combien de portes faut-il ?</div>
+<div class="steps">
+<span class="op">a NAND b = <span class="ov">a·b</span></span><span class="why"></span>
+<span class="op">= <span class="ov">a</span> + <span class="ov">b</span></span><span class="why">De Morgan</span>
+<span class="op">= <span class="ov"><span class="ov"><span class="ov">a</span> + <span class="ov">b</span></span></span></span><span class="why">double négation</span>
+<span class="op">= NON(<span class="ov">a</span> NOR <span class="ov">b</span>)</span><span class="why">définition de NOR</span>
+</div>
+<p>Et un NON se fait avec une NOR dont les deux entrées sont reliées : a NOR a = <span class="ov">a + a</span> = <span class="ov">a</span> (idempotence). Il faut donc <span class="res">4 portes NOR</span> : deux pour <span class="ov">a</span> et <span class="ov">b</span>, une pour <span class="ov">a</span> NOR <span class="ov">b</span>, une montée en inverseur à la fin.</p>
+<div class="fig circ" data-expr="S = nor(nor(nor(a, a), nor(b, b)), nor(nor(a, a), nor(b, b)))" data-init="11"></div>
+<p>C'est exactement le miroir de l'exercice 6 de la série de ta prof (NOR avec des NAND).</p>
+<p class="bar">0,5 pour le calcul, 0,5 pour le circuit.</p></div>
+<p class="rev">En cas d'erreur, relis <a href="https://claude.ai/artifact/Qu6Qq1xDuxR2SzvBEoh2Bv">Les portes logiques, depuis le tout début</a>, section sur les portes universelles.</p>
+</div>
+<div class="ex">
+<div class="ex-h"><h3>Exercice 7 : l'additionneur complet</h3><span class="pts">/ 2</span></div><div class="enonce"><p>Un additionneur complet additionne trois bits : a, b et la retenue entrante c. Il produit la somme S et la retenue sortante R.</p></div>
+<div class="a"><p class="aq">1. <span class="pt">0,75 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> Dresser sa table de vérité.</div>
+<p>S vaut 1 quand le nombre de 1 en entrée est impair ; R vaut 1 quand il y a au moins deux 1.</p>
+<div class="tt" data-exprs="*S = a ^ b ^ c; *R = a.b + a.c + b.c" data-vars="abc"></div>
+<p class="bar">0,375 par colonne.</p></div>
+<div class="a"><p class="aq">2. <span class="pt">0,75 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> Montrer que S = a ⊕ b ⊕ c, puis simplifier R avec un tableau de Karnaugh. Quelle fonction de la série de révision retrouve-t-on ?</div>
+<p>a ⊕ b ⊕ c vaut 1 exactement quand un nombre impair d'entrées vaut 1 : c'est la colonne S. Pour R, les 1 sont en m3, m5, m6, m7.</p>
+<div class="fig km" data-idx="" data-name="R" data-on="3,5,6,7" data-terms="a.b; b.c; a.c" data-vars="abc"></div>
+<p>R = <span class="res">a·b + b·c + a·c</span> : c'est la fonction majorité, la même que f1 dans la correction de la série de révision.</p>
+<p class="bar">0,25 pour S, 0,5 pour R.</p></div>
+<div class="a"><p class="aq">3. <span class="pt">0,5 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> Combien d'additionneurs complets faut-il pour additionner deux nombres de 4 bits ? Poser 1011 + 0110 en indiquant la retenue qui sort de chaque étage.</div>
+<p>Il faut <span class="res">4 additionneurs complets</span>, un par bit, la retenue de chaque étage entrant dans le suivant (le premier peut être un demi-additionneur, puisque sa retenue entrante vaut 0).</p>
+<div class="pose" data-a="1011" data-b="0110" data-base="2" data-na="11" data-nb="6" data-nr="17" data-op="+"></div>
+<p>Retenues sortantes, du bit 0 au bit 3 : 0, 1, 1, 1. Le résultat 1 0001 = 17 = 11 + 6 demande un cinquième bit : c'est la retenue finale.</p>
+<p class="bar">0,25 + 0,25.</p></div>
+<p class="rev">En cas d'erreur, relis <a href="https://claude.ai/artifact/CzZw1q9fSnY2p977JmjhxD">Les composants combinatoires, depuis le tout début</a>, partie sur l'additionneur.</p>
+</div>
+<h2 class="part">C. Bascules et registres</h2>
+<div class="ex">
+<div class="ex-h"><h3>Exercice 8 : le verrou RS</h3><span class="pts">/ 1,5</span></div>
+<div class="a"><p class="aq">1. <span class="pt">1 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> Pour un verrou RS en portes NOR, l'état précédent étant Q = 1 et Q̄ = 0, donner Q et Q̄ quand : a) S = 0, R = 1 ; b) S = 0, R = 0 ; c) S = 1, R = 1.</div>
+<ul>
+<li>a) S = 0, R = 1 : remise à 0, <span class="res">Q = 0, Q̄ = 1</span>.</li>
+<li>b) S = R = 0 : mémorisation, Q garde son état précédent : <span class="res">Q = 1, Q̄ = 0</span>.</li>
+<li>c) S = R = 1 : combinaison interdite. Avec des NOR, les deux sorties valent 0 : <span class="res">Q = Q̄ = 0</span>, elles ne sont plus complémentaires, et l'état devient imprévisible si S et R repassent à 0 en même temps.</li>
+</ul>
+<div class="trap"><b>Piège.</b> En b), ne réponds pas « Q = 0 » : 00 n'est pas une commande de remise à 0, c'est « ne rien changer ».</div>
+<p class="bar">0,25, 0,25 et 0,5 (la valeur et le mot « interdit »).</p></div>
+<div class="a"><p class="aq">2. <span class="pt">0,5 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> Dessiner ce verrou RS.</div>
+<p>Deux NOR dont chaque sortie revient sur une entrée de l'autre. R arrive sur la porte qui donne Q, S sur celle qui donne Q̄.</p>
+<div class="fig latch" data-kind="rs"></div>
+<p class="bar">0,5 si les deux rebouclages sont présents et R, S bien placés.</p></div>
+<p class="rev">En cas d'erreur, relis <a href="https://claude.ai/artifact/6JqPFqH3sn9iztL3AjBvZ7">La logique séquentielle, depuis le tout début</a>, partie sur le verrou RS.</p>
+</div>
+<div class="ex">
+<div class="ex-h"><h3>Exercice 9 : verrou D ou bascule D</h3><span class="pts">/ 2</span></div>
+<div class="a"><p class="aq">1. <span class="pt">1,5 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> On envoie les signaux H et D ci-dessous à un verrou D (commandé par le niveau de H) et à une bascule D (front montant de H). Au départ, Q = 0 pour les deux. Tracer leurs sorties.</div>
+<p>Le verrou recopie D pendant tout le temps où H = 1 et se fige quand H = 0. La bascule ne regarde D qu'aux fronts montants (pointillés) et garde cette valeur jusqu'au front suivant.</p>
+<div class="tw"><div class="chr" data-rows="Q verrou=latch(D,H);Q bascule=ff(D,H)" data-sig="H=001100110011001100110011;D=011110000001111001100000"></div></div>
+<p>Regarde les 3e, 4e et 5e périodes : D change pendant que H = 1. Le verrou suit ces changements, la bascule non. Aux fronts, la bascule prend successivement 1, 0, 0, 1, 1, 0.</p>
+<p class="bar">0,75 par sortie ; −0,25 par période fausse.</p></div>
+<div class="a"><p class="aq">2. <span class="pt">0,5 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> L'horloge a une période de 10 ns. Quelle est sa fréquence ? Combien de fois au plus la sortie de la bascule peut-elle changer pendant 1 µs ?</div>
+<p>f = 1 / T = 1 / (10 × 10⁻⁹ s) = 10⁸ Hz = <span class="res">100 MHz</span>. En 1 µs = 1 000 ns, il y a 1 000 / 10 = 100 périodes, donc 100 fronts montants : la bascule change <span class="res">au plus 100 fois</span>.</p>
+<p class="bar">0,25 + 0,25.</p></div>
+<p class="rev">En cas d'erreur, relis <a href="https://claude.ai/artifact/6JqPFqH3sn9iztL3AjBvZ7">La logique séquentielle, depuis le tout début</a>, parties sur l'horloge et la bascule D.</p>
+</div>
+<div class="ex">
+<div class="ex-h"><h3>Exercice 10 : le registre à décalage</h3><span class="pts">/ 1,5</span></div>
+<div class="a"><p class="aq">1. <span class="pt">1 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> Un registre à décalage de 4 bits contient 0000 (Q0 Q1 Q2 Q3). À chaque front montant, Q0 prend la valeur de l'entrée E et chaque bit avance d'une case. E vaut successivement 0, 1, 1, 0, 1. Donner Q0 Q1 Q2 Q3 après chaque front.</div>
+<p>À chaque front, Q3 prend l'ancien Q2, Q2 l'ancien Q1, Q1 l'ancien Q0, et Q0 prend E.</p>
+<div class="tw"><table class="tt"><tr><th>front</th><th>E</th><th>Q0</th><th>Q1</th><th>Q2</th><th>Q3</th></tr>
+<tr><td>départ</td><td></td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>2</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>3</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td></tr>
+<tr><td>4</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td></tr>
+<tr><td>5</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td></tr>
+</table></div>
+<p class="bar">0,2 par ligne.</p></div>
+<div class="a"><p class="aq">2. <span class="pt">0,5 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> Le mot 0101 (écrit du poids fort au poids faible) est décalé d'un rang vers les poids forts, puis, à partir de 0101 à nouveau, d'un rang vers les poids faibles. Que valent les deux résultats en décimal ? Que remarque-t-on ?</div>
+<p>0101 = 5. Vers les poids forts : <span class="res">1010 = 10</span>, c'est 5 × 2. Vers les poids faibles : <span class="res">0010 = 2</span>, c'est la division entière 5 ÷ 2 (le 1 de droite est perdu).</p>
+<p class="bar">0,25 + 0,25.</p></div>
+<p class="rev">En cas d'erreur, refais l'exercice 3 du TD de logique séquentielle.</p>
+</div>
+<h2 class="part">D. Mémoire</h2>
+<div class="ex">
+<div class="ex-h"><h3>Exercice 11 : capacité et extension</h3><span class="pts">/ 1,5</span></div>
+<div class="a"><p class="aq">1. <span class="pt">0,5 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> Donner la capacité de ce boîtier en bits, puis en octets.</div>
+<p>10 lignes d'adresse A0 à A9 : 2¹⁰ = 1 024 mots. 8 lignes de données : mots de 8 bits. Capacité : 1 024 × 8 = <span class="res">8 192 bits = 1 024 octets = 1 Kio</span>.</p>
+<p class="bar">0,25 + 0,25.</p></div>
+<div class="a"><p class="aq">2. <span class="pt">1 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> Avec plusieurs boîtiers identiques, on veut une mémoire de 4 Kio, toujours en mots de 8 bits. Combien de boîtiers faut-il ? S'agit-il d'une extension en largeur ou en profondeur ? Combien de lignes d'adresse a la nouvelle mémoire, et comment choisit-on le boîtier actif ?</div>
+<p>4 Kio = 4 × 1 Kio : il faut <span class="res">4 boîtiers</span>. La largeur des mots ne change pas (8 bits), c'est le nombre de mots qui est multiplié : c'est une <span class="res">extension en profondeur</span>.</p>
+<p>4 096 mots = 2¹² : la mémoire a <span class="res">12 lignes d'adresse</span>. A0 à A9 vont à tous les boîtiers ; A11 A10 entrent dans un décodeur 2 vers 4 dont chaque sortie active le CS d'un boîtier. Les lignes D0 à D7 et W/<span class="ov">R</span> sont communes.</p>
+<div class="trap"><b>Piège.</b> Ne confonds pas avec l'extension en largeur de la correction de ta prof : là, on met des boîtiers côte à côte pour élargir les mots (4 bits vers 8 bits). Ici, les mots font déjà 8 bits.</div>
+<p class="bar">0,25 pour le nombre de boîtiers, 0,25 pour « profondeur », 0,5 pour les 12 lignes et le décodeur.</p></div>
+</div>
+<div class="ex">
+<div class="ex-h"><h3>Exercice 12 : la mémoire de 4 mots de 3 bits</h3><span class="pts">/ 1,5</span></div><div class="enonce"><p>On reprend la mémoire de 4 mots de 3 bits du cours (figure 3-28) : adresse A1 A0, données à écrire I2 I1 I0, sélection CS, lecture RD, autorisation de sortie OE. L'écriture se fait quand CS·<span class="ov">RD</span> = 1, la sortie est activée quand CS·RD·OE = 1.</p></div>
+<div class="a"><p class="aq">1. <span class="pt">0,5 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> Combien de bascules D contient-elle ? Combien en faudrait-il pour 1 024 mots de 16 bits, et combien de bits d'adresse ?</div>
+<p>Une bascule par bit mémorisé : 4 × 3 = <span class="res">12 bascules</span>. Pour 1 024 mots de 16 bits : 1 024 × 16 = <span class="res">16 384 bascules</span>, et 2¹⁰ = 1 024 donc <span class="res">10 bits d'adresse</span>.</p>
+<p class="bar">0,25 + 0,25.</p></div>
+<div class="a"><p class="aq">2. <span class="pt">0,5 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> On veut écrire 011 dans le mot 1. Donner A1 A0, I2 I1 I0, CS et RD.</div>
+<p>Mot 1 = (01)₂ : <span class="res">A1 A0 = 01</span>, <span class="res">I2 I1 I0 = 011</span>, <span class="res">CS = 1</span> (boîtier sélectionné) et <span class="res">RD = 0</span>, pour que CS·<span class="ov">RD</span> = 1 ouvre les portes d'écriture.</p>
+<p class="bar">0,25 pour l'adresse et la donnée, 0,25 pour CS et RD.</p></div>
+<div class="a"><p class="aq">3. <span class="pt">0,5 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> On veut lire le mot 3 sur les sorties. Donner A1 A0, CS, RD et OE.</div>
+<p><span class="res">A1 A0 = 11</span>, <span class="res">CS = 1</span>, <span class="res">RD = 1</span> et <span class="res">OE = 1</span> : CS·RD·OE = 1 active les sorties. Le décodeur sélectionne le mot 3, et les multiplexeurs (ET puis OU) amènent ses trois bits sur O2 O1 O0.</p>
+<p class="bar">0,25 + 0,25.</p></div>
+<p class="rev">En cas d'erreur, relis la partie 04 du cours de ta prof (mémoire adressable) et refais l'exercice 4 du TD.</p>
+</div>
+<div class="ex">
+<div class="ex-h"><h3>Bonus : performances</h3><span class="pts">+ 1</span></div>
+<div class="a"><p class="aq">1.</p><div class="enonce"><span class="enl">Énoncé</span> Un programme exécute 3 × 10⁹ instructions. Le processeur P1 tourne à 2 GHz et met en moyenne 2 cycles par instruction ; le processeur P2 tourne à 3 GHz et met en moyenne 4 cycles par instruction. Calculer le temps d'exécution sur chacun. Le plus rapide est-il celui qui a la plus haute fréquence ?</div>
+<p>Temps = nombre d'instructions × cycles par instruction ÷ fréquence.</p>
+<ul>
+<li>P1 : 3 × 10⁹ × 2 ÷ (2 × 10⁹) = <span class="res">3 s</span>.</li>
+<li>P2 : 3 × 10⁹ × 4 ÷ (3 × 10⁹) = <span class="res">4 s</span>.</li>
+</ul>
+<p>P1 est plus rapide alors que sa fréquence est plus basse : il fait plus de travail par cycle. La fréquence seule ne suffit pas à comparer deux processeurs.</p>
+<p class="bar">Hors barème. Vérifie la formule dans ton cours du 7 décembre.</p></div>
+</div>
+<div class="ex noprint">
+<div class="ex-h"><h3>Ta note</h3></div>
+<div class="score" data-ex='[["Un octet, plusieurs lectures",1.5,"bin","Le binaire, sections 4 et 6"],["Additions signées",3,"bin","Le binaire, sections 6 et 7"],["Autres bases",1.5,"bin","Le binaire, section 4"],["Karnaugh",2,"kar","Boole et Karnaugh, section 5"],["Circuits",1,"por","Les portes logiques"],["Porte universelle",1,"por","Les portes logiques"],["Additionneur complet",2,"cmb","Les composants combinatoires"],["Verrou RS",1.5,"seq","La logique séquentielle"],["Verrou D ou bascule D",2,"seq","La logique séquentielle"],["Registre à décalage",1.5,"seq","La logique séquentielle"],["Capacité et extension",1.5,"seq","La logique séquentielle, la mémoire"],["Mémoire 4 × 3",1.5,"seq","La logique séquentielle, la mémoire"]]' data-s="C"></div>
+</div>
+</div>
+</section>
+<section class="panel" id="p-sujet-d" role="tabpanel" aria-labelledby="t-sujet-d" hidden>
+<div class="sheet">
+<div class="cart">
+<h2>Sujet D : de l'arithmétique à la mémoire</h2>
+<dl>
+<div><dt>Durée</dt><dd>1 h 30</dd></div>
+<div><dt>Barème</dt><dd>sur 20 points</dd></div>
+<div><dt>Autorisé</dt><dd>stylo, crayon, règle</dd></div>
+<div><dt>Interdit</dt><dd>documents, calculatrice, téléphone</dd></div>
+</dl>
+</div>
+<ul class="consignes">
+<li>Même format que la série de révision de ta prof : arithmétique, circuits logiques, bascules, mémoire.</li>
+<li>Pose toutes les opérations avec leurs retenues, et nomme la loi utilisée à chaque étape d'un calcul booléen.</li>
+<li>Tableaux de Karnaugh : ab en colonne, c (ou cd) en ligne, dans l'ordre 00, 01, 11, 10.</li>
+<li>Pour les bascules, Q̄ désigne la sortie complémentaire de Q.</li>
+</ul>
+
+<h2 class="part">A. Arithmétique des ordinateurs (6 points)</h2>
+
+<div class="ex">
+<div class="ex-h"><h3>Exercice 1 : un octet, plusieurs lectures</h3><span class="pts">/ 1,5</span></div>
+<ol class="q">
+<li><span class="pt">(0,75 pt)</span> Que vaut <span class="bits">1100 1011</span> en décimal (non signé) ? En octal ? En hexadécimal ?</li>
+<li><span class="pt">(0,75 pt)</span> Le même octet code maintenant un entier signé. Que vaut-il en signe et valeur absolue ? En complément à deux ?</li>
+</ol>
+</div>
+
+<div class="ex">
+<div class="ex-h"><h3>Exercice 2 : additions signées sur 8 bits</h3><span class="pts">/ 3</span></div>
+<ol class="q">
+<li><span class="pt">(2,5 pts)</span> Les octets sont en complément à deux. Pour chaque addition, donner le résultat sur 8 bits, la retenue qui entre dans le bit de signe, la retenue sortante C, le débordement V = (retenue entrante du bit de signe) ⊕ C, puis la valeur décimale du résultat et dire s'il est juste.
+<div class="ops"><span>a) 0111 0000 + 0001 1111</span><span>b) 1100 0100 + 0011 1100</span><span>c) 1000 0000 + 1000 0000</span><span>d) 0001 0101 + 1101 0111</span></div></li>
+<li><span class="pt">(0,5 pt)</span> On relit les deux octets de b) en signe et valeur absolue. Quelles valeurs représentent-ils ? Calculer leur somme et l'écrire en signe et valeur absolue sur 8 bits.</li>
+</ol>
+</div>
+
+<div class="ex">
+<div class="ex-h"><h3>Exercice 3 : opérations dans d'autres bases</h3><span class="pts">/ 1,5</span></div>
+<ol class="q">
+<li><span class="pt">(1,5 pt)</span> Poser les opérations directement dans la base indiquée :
+<div class="ops"><span>a) (6047)₈ + (2736)₈</span><span>b) (9FE4)₁₆ + (61AC)₁₆</span><span>c) (3B70A)₁₆ − (1C8F9)₁₆</span></div></li>
+</ol>
+</div>
+
+<h2 class="part">B. Circuits logiques (6 points)</h2>
+
+<div class="ex">
+<div class="ex-h"><h3>Exercice 4 : Karnaugh</h3><span class="pts">/ 2</span></div>
+<ol class="q">
+<li><span class="pt">(0,75 pt)</span> Simplifier avec un tableau de Karnaugh : f1 = <span class="ov">a</span>·<span class="ov">b</span>·<span class="ov">c</span> + <span class="ov">a</span>·<span class="ov">b</span>·c + <span class="ov">a</span>·b·c + a·b·c + b·c</li>
+<li><span class="pt">(1,25 pt)</span> Simplifier avec un tableau de Karnaugh : f2 = c·d·(<span class="ov">a</span>·<span class="ov">b</span> + <span class="ov">a</span>·b + a·b + a·<span class="ov">b</span>) + <span class="ov">a</span>·<span class="ov">b</span>·(<span class="ov">c</span>·<span class="ov">d</span> + <span class="ov">c</span>·d + c·<span class="ov">d</span>)</li>
+</ol>
+<div class="pair">
+<div><div class="fig km" data-vars="abc" data-blank></div><p class="cap">f1</p></div>
+<div><div class="fig km" data-vars="abcd" data-blank></div><p class="cap">f2</p></div>
+</div>
+</div>
+
+<div class="ex">
+<div class="ex-h"><h3>Exercice 5 : circuits</h3><span class="pts">/ 1</span></div>
+<ol class="q">
+<li><span class="pt">(1 pt)</span> Dessiner les circuits de f1 et de f2 (formes simplifiées), avec des portes à deux entrées.</li>
+</ol>
+</div>
+
+<div class="ex">
+<div class="ex-h"><h3>Exercice 6 : le XOR en NAND</h3><span class="pts">/ 1</span></div>
+<ol class="q">
+<li><span class="pt">(1 pt)</span> On pose n = <span class="ov">a·b</span>. Montrer par le calcul que <span class="ov"><span class="ov">a·n</span>·<span class="ov">b·n</span></span> = a ⊕ b. En déduire un circuit du XOR qui n'utilise que des portes NAND, et compter les portes.</li>
+</ol>
+</div>
+
+<div class="ex">
+<div class="ex-h"><h3>Exercice 7 : multiplexeur et décodeur</h3><span class="pts">/ 2</span></div>
+<ol class="q">
+<li><span class="pt">(0,75 pt)</span> Un multiplexeur 4 vers 1 a les entrées de données e0, e1, e2, e3, les entrées de sélection s1 s0 et la sortie S. Écrire l'expression de S.</li>
+<li><span class="pt">(0,75 pt)</span> On relie s1 = a et s0 = b. Quelles valeurs fixes faut-il mettre sur e0 e1 e2 e3 pour que S = a ⊕ b ? Et pour que S = a·b ?</li>
+<li><span class="pt">(0,5 pt)</span> Écrire les quatre sorties y0 à y3 d'un décodeur 2 vers 4 d'entrées a b. À quoi sert-il dans une mémoire ?</li>
+</ol>
+</div>
+
+<h2 class="part">C. Bascules et registres (5 points)</h2>
+
+<div class="ex">
+<div class="ex-h"><h3>Exercice 8 : verrous RS et D</h3><span class="pts">/ 1,5</span></div>
+<ol class="q">
+<li><span class="pt">(0,75 pt)</span> Pour un verrou RS en portes NAND (entrées <span class="ov">S</span> et <span class="ov">R</span>, actives à 0), l'état précédent étant Q = 0 et Q̄ = 1, donner Q et Q̄ quand : a) <span class="ov">S</span> = 0, <span class="ov">R</span> = 1 ; b) <span class="ov">S</span> = <span class="ov">R</span> = 1 ; c) <span class="ov">S</span> = <span class="ov">R</span> = 0.</li>
+<li><span class="pt">(0,5 pt)</span> Pour un verrou D commandé par le niveau de H, l'état précédent étant Q = 1, donner Q quand : d) D = 0, H = 1 ; e) D = 1, H = 0.</li>
+<li><span class="pt">(0,25 pt)</span> Dessiner ce verrou D à partir d'un verrou RS en portes NOR.</li>
+</ol>
+</div>
+
+<div class="ex">
+<div class="ex-h"><h3>Exercice 9 : Clear asynchrone et bascule JK</h3><span class="pts">/ 2</span></div>
+<ol class="q">
+<li><span class="pt">(1,5 pt)</span> Une bascule D (front montant) possède une entrée Clear asynchrone : tant que Clr = 1, Q = 0. Une bascule JK reçoit la même horloge avec J = K = 1. Au départ, Q = 0 pour les deux. Tracer leurs sorties.</li>
+<li><span class="pt">(0,5 pt)</span> L'horloge H vaut 8 MHz. Quelle est sa période ? Quelle est la fréquence de la sortie de la bascule JK ?</li>
+</ol>
+<div class="tw"><div class="chr" data-sig="H=001100110011001100110011;D=000111111111111000011111;Clr=000000011000000000000000" data-rows="Q bascule D=ffclr(D,H,Clr);Q JK=tog(H)" data-blank></div></div>
+</div>
+
+<div class="ex">
+<div class="ex-h"><h3>Exercice 10 : le registre avec commande de chargement</h3><span class="pts">/ 1,5</span></div>
+<p>Un registre de 4 bits est fait de 4 bascules D sur la même horloge. L'entrée de chaque bascule vaut <span class="ov">Ch</span>·Q + Ch·D, où Ch est la commande Charger. Au départ, Q3 Q2 Q1 Q0 = 0000.</p>
+<ol class="q">
+<li><span class="pt">(1 pt)</span> Donner le contenu du registre après chacun des quatre fronts montants suivants : (Ch = 1, D = 0110), (Ch = 0, D = 1111), (Ch = 1, D = 1001), (Ch = 0, D = 0000).</li>
+<li><span class="pt">(0,5 pt)</span> Quel composant combinatoire du cours reconnaît-on dans <span class="ov">Ch</span>·Q + Ch·D ? Combien de bascules faut-il pour un registre de 64 bits ?</li>
+</ol>
+</div>
+
+<h2 class="part">D. Mémoire (3 points)</h2>
+
+<div class="ex">
+<div class="ex-h"><h3>Exercice 11 : capacité et extension</h3><span class="pts">/ 1,5</span></div>
+<div class="fig chip" data-a="12" data-d="4"></div>
+<ol class="q">
+<li><span class="pt">(0,5 pt)</span> Donner la capacité de ce boîtier en bits, puis en octets.</li>
+<li><span class="pt">(1 pt)</span> Expliquer quelle serait la meilleure extension possible avec deux boîtiers, et la capacité obtenue. Comment obtenir ensuite 8 Kio, et avec combien de lignes d'adresse ?</li>
+</ol>
+</div>
+
+<div class="ex">
+<div class="ex-h"><h3>Exercice 12 : une mémoire de 8 mots de 4 bits</h3><span class="pts">/ 1,5</span></div>
+<p>On construit, sur le modèle de la mémoire 4 × 3 du cours (figure 3-28), une mémoire de 8 mots de 4 bits, avec les mêmes signaux CS, RD et OE.</p>
+<ol class="q">
+<li><span class="pt">(0,5 pt)</span> Combien de bascules D ? Combien de bits d'adresse ? Quel décodeur faut-il ?</li>
+<li><span class="pt">(0,5 pt)</span> On veut écrire 1001 dans le mot 5. Donner l'adresse, les données I3 I2 I1 I0, CS et RD.</li>
+<li><span class="pt">(0,5 pt)</span> Quelle est la capacité d'une mémoire à 16 bits d'adresse et mots de 32 bits, en octets puis en Kio ?</li>
+</ol>
+</div>
+
+<div class="ex">
+<div class="ex-h"><h3>Bonus, hors barème : performances</h3><span class="pts">+ 1</span></div>
+<ol class="q">
+<li>Un programme exécute 2 × 10⁹ instructions. P1 tourne à 2,5 GHz avec 1,5 cycle par instruction en moyenne ; P2 tourne à 4 GHz avec 3 cycles par instruction. Calculer les deux temps d'exécution. Quel nombre moyen de cycles par instruction P2 devrait-il atteindre pour égaler P1 ?</li>
+</ol>
+</div>
+<p class="fake">Sujet d'entraînement inspiré de la série de révision de ta prof ; ce n'est pas un sujet officiel.</p>
+</div>
+</section>
+<section aria-labelledby="t-corrige-d" class="panel corr" hidden="" id="p-corrige-d" role="tabpanel">
+<div class="sheet">
+<div class="cart">
+<h2>Corrigé du sujet D</h2>
+<p style="margin:0">Corrige-toi au stylo rouge, question par question, et note tes points dans le tableau à la fin. Une réponse juste sans justification vaut en général la moitié des points.</p>
+</div>
+<h2 class="part">A. Arithmétique des ordinateurs</h2>
+<div class="ex">
+<div class="ex-h"><h3>Exercice 1 : un octet, plusieurs lectures</h3><span class="pts">/ 1,5</span></div>
+<div class="a"><p class="aq">1. <span class="pt">0,75 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> Que vaut <span class="bits">1100 1011</span> en décimal (non signé) ? En octal ? En hexadécimal ?</div>
+<p>Non signé : 128 + 64 + 8 + 2 + 1 = <span class="res">203</span>.</p>
+<div class="paq" data-bits="11001011" data-size="3"></div>
+<div class="paq" data-bits="11001011" data-size="4"></div>
+<p>En octal : <span class="res">(313)₈</span>. En hexadécimal : <span class="res">(CB)₁₆</span>. Contrôle : 3 × 64 + 8 + 3 = 203 et 12 × 16 + 11 = 203.</p>
+<p class="bar">0,25 par base.</p></div>
+<div class="a"><p class="aq">2. <span class="pt">0,75 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> Le même octet code maintenant un entier signé. Que vaut-il en signe et valeur absolue ? En complément à deux ?</div>
+<ul>
+<li>Signe et valeur absolue : négatif ; <span class="bits">100 1011</span> = 64 + 8 + 2 + 1 = 75. Valeur <span class="res">−75</span>.</li>
+<li>Complément à deux : −128 + 64 + 8 + 2 + 1 = <span class="res">−53</span>. Autre méthode : inverser et ajouter 1 donne <span class="bits">0011 0101</span> = 53.</li>
+</ul>
+<p class="bar">0,25 pour −75, 0,5 pour −53 justifié.</p></div>
+<p class="rev">En cas d'erreur, relis <a href="https://claude.ai/artifact/Jk1cLjvFtNNsWqrjH3NpJN">Le binaire, depuis le tout début</a>, sections 4 et 6.</p>
+</div>
+<div class="ex">
+<div class="ex-h"><h3>Exercice 2 : additions signées sur 8 bits</h3><span class="pts">/ 3</span></div>
+<div class="a"><p class="aq">1. <span class="pt">2,5 pts</span></p><div class="enonce"><span class="enl">Énoncé</span> Les octets sont en complément à deux. Pour chaque addition, donner le résultat sur 8 bits, la retenue qui entre dans le bit de signe, la retenue sortante C, le débordement V = (retenue entrante du bit de signe) ⊕ C, puis la valeur décimale du résultat et dire s'il est juste.
+<div class="ops"><span>a) 0111 0000 + 0001 1111</span><span>b) 1100 0100 + 0011 1100</span><span>c) 1000 0000 + 1000 0000</span><span>d) 0001 0101 + 1101 0111</span></div></div>
+<div class="pose" data-a="01110000" data-b="00011111" data-base="2" data-na="a) +112" data-nb="+31" data-op="+" data-w="8"></div>
+<div class="pose" data-a="11000100" data-b="00111100" data-base="2" data-na="b) −60" data-nb="+60" data-op="+" data-w="8"></div>
+<div class="pose" data-a="10000000" data-b="10000000" data-base="2" data-na="c) −128" data-nb="−128" data-op="+" data-w="8"></div>
+<div class="pose" data-a="00010101" data-b="11010111" data-base="2" data-na="d) +21" data-nb="−41" data-op="+" data-w="8"></div>
+<div class="tw"><table class="tt"><tr><th></th><th>résultat</th><th>entre dans le signe</th><th>C</th><th>V</th><th>lu en C2</th><th>somme exacte</th><th>juste ?</th></tr>
+<tr><td>a)</td><td class="bits">1000 1111</td><td>1</td><td>0</td><td><b>1</b></td><td>−113</td><td>112 + 31 = 143</td><td>non</td></tr>
+<tr><td>b)</td><td class="bits">0000 0000</td><td>1</td><td>1</td><td>0</td><td>0</td><td>−60 + 60 = 0</td><td>oui</td></tr>
+<tr><td>c)</td><td class="bits">0000 0000</td><td>0</td><td>1</td><td><b>1</b></td><td>0</td><td>−128 − 128 = −256</td><td>non</td></tr>
+<tr><td>d)</td><td class="bits">1110 1100</td><td>0</td><td>0</td><td>0</td><td>−20</td><td>21 − 41 = −20</td><td>oui</td></tr>
+</table></div>
+<p>Contrôle par les signes : en a), deux positifs donnent un négatif ; en c), deux négatifs donnent un positif (0). En b) et d), les signes des opérandes sont différents : le débordement est impossible.</p>
+<div class="trap"><b>Piège.</b> c) montre que −128 n'a pas d'opposé sur 8 bits : 1000 0000 inversé plus 1 redonne 1000 0000. Et b) a une retenue sortante sans débordement.</div>
+<p class="bar">0,625 par addition : 0,25 pour le résultat posé, 0,25 pour C et V, 0,125 pour la conclusion.</p></div>
+<div class="a"><p class="aq">2. <span class="pt">0,5 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> On relit les deux octets de b) en signe et valeur absolue. Quelles valeurs représentent-ils ? Calculer leur somme et l'écrire en signe et valeur absolue sur 8 bits.</div>
+<p>En signe et valeur absolue : <span class="bits">1100 0100</span> = −(64 + 4) = −68 et <span class="bits">0011 1100</span> = +60. La somme vaut <span class="res">−8</span>.</p>
+<p>Avec la méthode de la correction de ta prof : −68 en complément à deux s'écrit <span class="bits">1011 1100</span>, et <span class="bits">1011 1100</span> + <span class="bits">0011 1100</span> = <span class="bits">1111 1000</span>, qui vaut −8 en complément à deux. En signe et valeur absolue : <span class="res bits">1000 1000</span>.</p>
+<p class="bar">0,25 pour les deux valeurs, 0,25 pour le codage de −8.</p></div>
+<p class="rev">En cas d'erreur, relis <a href="https://claude.ai/artifact/Jk1cLjvFtNNsWqrjH3NpJN">Le binaire, depuis le tout début</a>, sections 6 et 7.</p>
+</div>
+<div class="ex">
+<div class="ex-h"><h3>Exercice 3 : opérations dans d'autres bases</h3><span class="pts">/ 1,5</span></div>
+<div class="a"><p class="aq">1. <span class="pt">1,5 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> Poser les opérations directement dans la base indiquée :
+<div class="ops"><span>a) (6047)₈ + (2736)₈</span><span>b) (9FE4)₁₆ + (61AC)₁₆</span><span>c) (3B70A)₁₆ − (1C8F9)₁₆</span></div></div>
+<p>a) 7 + 6 = 13 = 8 + 5 ; 4 + 3 + 1 = 8 = 8 + 0 ; 0 + 7 + 1 = 8 = 8 + 0 ; 6 + 2 + 1 = 9 = 8 + 1.</p>
+<div class="pose" data-a="6047" data-b="2736" data-base="8" data-op="+"></div>
+<p>(6047)₈ + (2736)₈ = <span class="res">(11005)₈</span>. Contrôle : 3 111 + 1 502 = 4 613 = 4 096 + 512 + 5.</p>
+<p>b) 4 + C = 16 = 16 + 0 ; E + A + 1 = 25 = 16 + 9 ; F + 1 + 1 = 17 = 16 + 1 ; 9 + 6 + 1 = 16 = 16 + 0.</p>
+<div class="pose" data-a="9FE4" data-b="61AC" data-base="16" data-op="+"></div>
+<p>(9FE4)₁₆ + (61AC)₁₆ = <span class="res">(10190)₁₆</span>. Contrôle : 40 932 + 25 004 = 65 936.</p>
+<p>c) A − 9 = 1. 0 − F est impossible : 16 − 15 = 1, et le 7 prête 1. 6 − 8 est impossible : 22 − 8 = 14 = E, et le B prête 1. A − C est impossible : 26 − 12 = 14 = E, et le 3 prête 1. 2 − 1 = 1.</p>
+<div class="pose" data-a="3B70A" data-b="1C8F9" data-base="16" data-op="-"></div>
+<p>(3B70A)₁₆ − (1C8F9)₁₆ = <span class="res">(1EE11)₁₆</span>. Contrôle : 243 466 − 116 985 = 126 481.</p>
+<p class="bar">0,5 par opération.</p></div>
+<p class="rev">En cas d'erreur, relis <a href="https://claude.ai/artifact/Jk1cLjvFtNNsWqrjH3NpJN">Le binaire, depuis le tout début</a>, section 4.</p>
+</div>
+<h2 class="part">B. Circuits logiques</h2>
+<div class="ex">
+<div class="ex-h"><h3>Exercice 4 : Karnaugh</h3><span class="pts">/ 2</span></div>
+<div class="a"><p class="aq">1. <span class="pt">0,75 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> Simplifier avec un tableau de Karnaugh : f1 = <span class="ov">a</span>·<span class="ov">b</span>·<span class="ov">c</span> + <span class="ov">a</span>·<span class="ov">b</span>·c + <span class="ov">a</span>·b·c + a·b·c + b·c</div>
+<p>Les mintermes donnent abc = 000, 001, 011, 111, et b·c couvre 011 et 111. Les 1 sont en m0, m1, m3, m7.</p>
+<div class="fig km" data-idx="" data-name="f1" data-on="0,1,3,7" data-terms="!a.!b; b.c" data-vars="abc"></div>
+<p>f1 = <span class="res"><span class="ov">a</span>·<span class="ov">b</span> + b·c</span>.</p>
+<div class="trap"><b>Piège.</b> Le groupe <span class="ov">a</span>·c (m1, m3) existe, mais il est inutile : m1 est déjà dans <span class="ov">a</span>·<span class="ov">b</span> et m3 dans b·c.</div>
+<p class="bar">0,25 pour le tableau, 0,5 pour l'expression.</p></div>
+<div class="a"><p class="aq">2. <span class="pt">1,25 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> Simplifier avec un tableau de Karnaugh : f2 = c·d·(<span class="ov">a</span>·<span class="ov">b</span> + <span class="ov">a</span>·b + a·b + a·<span class="ov">b</span>) + <span class="ov">a</span>·<span class="ov">b</span>·(<span class="ov">c</span>·<span class="ov">d</span> + <span class="ov">c</span>·d + c·<span class="ov">d</span>)</div>
+<p>Le premier terme vaut c·d : toute la ligne cd = 11. Le second remplit la colonne ab = 00 sauf cd = 11, case déjà remplie par le premier.</p>
+<div class="fig km" data-idx="" data-name="f2" data-on="0,1,2,3,7,11,15" data-terms="!a.!b; c.d" data-vars="abcd"></div>
+<p>f2 = <span class="res"><span class="ov">a</span>·<span class="ov">b</span> + c·d</span>.</p>
+<p class="bar">0,5 pour le tableau, 0,75 pour l'expression.</p></div>
+<p class="rev">En cas d'erreur, relis <a href="https://claude.ai/artifact/K56b8N8ecmhLWD3r9dechs">Boole et Karnaugh, depuis le tout début</a>, section 5.</p>
+</div>
+<div class="ex">
+<div class="ex-h"><h3>Exercice 5 : circuits</h3><span class="pts">/ 1</span></div>
+<div class="a"><p class="aq">1. <span class="pt">1 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> Dessiner les circuits de f1 et de f2 (formes simplifiées), avec des portes à deux entrées.</div>
+<div class="fig circ" data-expr="f1 = !a.!b + b.c" data-init="011"></div>
+<div class="fig circ" data-expr="f2 = !a.!b + c.d" data-init="0011"></div>
+<p>On peut économiser des portes : <span class="ov">a</span>·<span class="ov">b</span> = <span class="ov">a + b</span>, une seule porte NOR au lieu de deux NON et un ET (De Morgan).</p>
+<p class="bar">0,5 par circuit.</p></div>
+</div>
+<div class="ex">
+<div class="ex-h"><h3>Exercice 6 : le XOR en NAND</h3><span class="pts">/ 1</span></div>
+<div class="a"><p class="aq">1. <span class="pt">1 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> On pose n = <span class="ov">a·b</span>. Montrer par le calcul que <span class="ov"><span class="ov">a·n</span>·<span class="ov">b·n</span></span> = a ⊕ b. En déduire un circuit du XOR qui n'utilise que des portes NAND, et compter les portes.</div>
+<div class="steps">
+<span class="op"><span class="ov">a·n</span> = <span class="ov">a·<span class="ov">a·b</span></span> = <span class="ov">a</span> + a·b</span><span class="why">De Morgan, double négation</span>
+<span class="op">= <span class="ov">a</span> + b</span><span class="why">car <span class="ov">a</span> + a·b = <span class="ov">a</span> + b</span>
+<span class="op"><span class="ov">b·n</span> = <span class="ov">b</span> + a</span><span class="why">de même</span>
+<span class="op"><span class="ov">(<span class="ov">a</span> + b)·(a + <span class="ov">b</span>)</span> = <span class="ov"><span class="ov">a</span>·<span class="ov">b</span> + a·b</span></span><span class="why">distributivité, a·<span class="ov">a</span> = b·<span class="ov">b</span> = 0</span>
+<span class="op">= a ⊕ b</span><span class="why">le XOR vaut 1 sauf quand a = b</span>
+</div>
+<p>Il faut <span class="res">4 portes NAND</span> : une pour n, deux pour <span class="ov">a·n</span> et <span class="ov">b·n</span>, une pour la sortie. La porte n alimente deux portes.</p>
+<div class="fig circ" data-expr="S = nand(nand(a, nand(a, b)), nand(b, nand(a, b)))" data-init="10"></div>
+<p class="bar">0,5 pour le calcul, 0,5 pour le circuit.</p></div>
+<p class="rev">En cas d'erreur, relis <a href="https://claude.ai/artifact/Qu6Qq1xDuxR2SzvBEoh2Bv">Les portes logiques, depuis le tout début</a>.</p>
+</div>
+<div class="ex">
+<div class="ex-h"><h3>Exercice 7 : multiplexeur et décodeur</h3><span class="pts">/ 2</span></div>
+<div class="a"><p class="aq">1. <span class="pt">0,75 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> Un multiplexeur 4 vers 1 a les entrées de données e0, e1, e2, e3, les entrées de sélection s1 s0 et la sortie S. Écrire l'expression de S.</div>
+<p>Chaque produit « ouvre » une entrée pour une valeur de s1 s0 :</p>
+<p class="res">S = <span class="ov">s1</span>·<span class="ov">s0</span>·e0 + <span class="ov">s1</span>·s0·e1 + s1·<span class="ov">s0</span>·e2 + s1·s0·e3</p>
+<p class="bar">0,75 ; −0,25 par produit faux.</p></div>
+<div class="a"><p class="aq">2. <span class="pt">0,75 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> On relie s1 = a et s0 = b. Quelles valeurs fixes faut-il mettre sur e0 e1 e2 e3 pour que S = a ⊕ b ? Et pour que S = a·b ?</div>
+<p>Avec s1 = a et s0 = b, l'entrée e<sub>i</sub> est recopiée quand ab vaut i en binaire. Il suffit donc de recopier la colonne de sortie de la table de vérité :</p>
+<div class="tt" data-exprs="*a ^ b; *a.b" data-vars="ab"></div>
+<p>Pour a ⊕ b : <span class="res">e0 e1 e2 e3 = 0 1 1 0</span>. Pour a·b : <span class="res">e0 e1 e2 e3 = 0 0 0 1</span>.</p>
+<p class="bar">0,375 + 0,375.</p></div>
+<div class="a"><p class="aq">3. <span class="pt">0,5 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> Écrire les quatre sorties y0 à y3 d'un décodeur 2 vers 4 d'entrées a b. À quoi sert-il dans une mémoire ?</div>
+<p>y0 = <span class="ov">a</span>·<span class="ov">b</span>, y1 = <span class="ov">a</span>·b, y2 = a·<span class="ov">b</span>, y3 = a·b : une seule sortie vaut 1, celle dont le numéro est écrit en binaire sur ab.</p>
+<p>Dans une mémoire, il reçoit l'adresse et active la ligne du seul mot choisi (les « sélection mot 0, 1, 2 » de la figure 3-28) ; il sert aussi à choisir le CS du boîtier actif.</p>
+<p class="bar">0,25 + 0,25.</p></div>
+<p class="rev">En cas d'erreur, relis <a href="https://claude.ai/artifact/CzZw1q9fSnY2p977JmjhxD">Les composants combinatoires, depuis le tout début</a>.</p>
+</div>
+<h2 class="part">C. Bascules et registres</h2>
+<div class="ex">
+<div class="ex-h"><h3>Exercice 8 : verrous RS et D</h3><span class="pts">/ 1,5</span></div>
+<div class="a"><p class="aq">1. <span class="pt">0,75 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> Pour un verrou RS en portes NAND (entrées <span class="ov">S</span> et <span class="ov">R</span>, actives à 0), l'état précédent étant Q = 0 et Q̄ = 1, donner Q et Q̄ quand : a) <span class="ov">S</span> = 0, <span class="ov">R</span> = 1 ; b) <span class="ov">S</span> = <span class="ov">R</span> = 1 ; c) <span class="ov">S</span> = <span class="ov">R</span> = 0.</div>
+<ul>
+<li>a) <span class="ov">S</span> = 0 : mise à 1 (commande active à 0), <span class="res">Q = 1, Q̄ = 0</span>.</li>
+<li>b) <span class="ov">S</span> = <span class="ov">R</span> = 1 : repos, mémorisation : <span class="res">Q = 0, Q̄ = 1</span>.</li>
+<li>c) <span class="ov">S</span> = <span class="ov">R</span> = 0 : interdit ; avec des NAND, <span class="res">Q = Q̄ = 1</span>.</li>
+</ul>
+<div class="trap"><b>Piège.</b> Pour le verrou NAND, tout est inversé par rapport au verrou NOR : le repos est 11, l'interdit est 00, et l'interdit donne deux 1 (et non deux 0).</div>
+<p class="bar">0,25 par cas.</p></div>
+<div class="a"><p class="aq">2. <span class="pt">0,5 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> Pour un verrou D commandé par le niveau de H, l'état précédent étant Q = 1, donner Q quand : d) D = 0, H = 1 ; e) D = 1, H = 0.</div>
+<p>d) H = 1 : le verrou est transparent, Q recopie D : <span class="res">Q = 0</span>. e) H = 0 : le verrou est fermé, D n'a aucun effet : <span class="res">Q = 1</span>.</p>
+<p class="bar">0,25 + 0,25.</p></div>
+<div class="a"><p class="aq">3. <span class="pt">0,25 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> Dessiner ce verrou D à partir d'un verrou RS en portes NOR.</div>
+<p>Comme dans le TP : S = D·H et R = <span class="ov">D</span>·H. Quand H = 0, S = R = 0 (mémorisation) ; quand H = 1, une seule des deux vaut 1, et le cas interdit ne peut plus se produire.</p>
+<div class="fig latch" data-kind="d"></div>
+<p class="bar">0,25.</p></div>
+<p class="rev">En cas d'erreur, relis <a href="https://claude.ai/artifact/6JqPFqH3sn9iztL3AjBvZ7">La logique séquentielle, depuis le tout début</a>, parties sur les verrous RS et D.</p>
+</div>
+<div class="ex">
+<div class="ex-h"><h3>Exercice 9 : Clear asynchrone et bascule JK</h3><span class="pts">/ 2</span></div>
+<div class="a"><p class="aq">1. <span class="pt">1,5 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> Une bascule D (front montant) possède une entrée Clear asynchrone : tant que Clr = 1, Q = 0. Une bascule JK reçoit la même horloge avec J = K = 1. Au départ, Q = 0 pour les deux. Tracer leurs sorties.</div>
+<div class="tw"><div class="chr" data-rows="Q bascule D=ffclr(D,H,Clr);Q JK=tog(H)" data-sig="H=001100110011001100110011;D=000111111111111000011111;Clr=000000011000000000000000"></div></div>
+<p>Bascule D : aux fronts, elle prend 0, 1, 1, 1, 0, 1. Mais l'impulsion de Clr la remet à 0 tout de suite, sans attendre de front ; elle ne reprend la valeur 1 qu'au front suivant. Bascule JK : avec J = K = 1, Q s'inverse à chaque front.</p>
+<div class="trap"><b>Piège.</b> Clr est asynchrone : Q tombe à 0 au début de l'impulsion, pas au front suivant.</div>
+<p class="bar">0,75 par sortie.</p></div>
+<div class="a"><p class="aq">2. <span class="pt">0,5 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> L'horloge H vaut 8 MHz. Quelle est sa période ? Quelle est la fréquence de la sortie de la bascule JK ?</div>
+<p>T = 1 / f = 1 / (8 × 10⁶) s = <span class="res">125 ns</span>. Q change une fois par période de H, donc il lui faut deux périodes de H pour faire une période complète : <span class="res">4 MHz</span>.</p>
+<p class="bar">0,25 + 0,25.</p></div>
+</div>
+<div class="ex">
+<div class="ex-h"><h3>Exercice 10 : le registre avec commande de chargement</h3><span class="pts">/ 1,5</span></div><div class="enonce"><p>Un registre de 4 bits est fait de 4 bascules D sur la même horloge. L'entrée de chaque bascule vaut <span class="ov">Ch</span>·Q + Ch·D, où Ch est la commande Charger. Au départ, Q3 Q2 Q1 Q0 = 0000.</p></div>
+<div class="a"><p class="aq">1. <span class="pt">1 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> Donner le contenu du registre après chacun des quatre fronts montants suivants : (Ch = 1, D = 0110), (Ch = 0, D = 1111), (Ch = 1, D = 1001), (Ch = 0, D = 0000).</div>
+<p>Si Ch = 1, l'entrée de chaque bascule vaut D : le mot est chargé au front. Si Ch = 0, elle vaut Q : chaque bascule recharge sa propre valeur, rien ne change.</p>
+<div class="tw"><table class="tt"><tr><th>front</th><th>Ch</th><th>D</th><th>Q3 Q2 Q1 Q0 après</th></tr>
+<tr><td>départ</td><td></td><td></td><td class="bits">0000</td></tr>
+<tr><td>1</td><td>1</td><td class="bits">0110</td><td class="bits"><b>0110</b></td></tr>
+<tr><td>2</td><td>0</td><td class="bits">1111</td><td class="bits">0110</td></tr>
+<tr><td>3</td><td>1</td><td class="bits">1001</td><td class="bits"><b>1001</b></td></tr>
+<tr><td>4</td><td>0</td><td class="bits">0000</td><td class="bits">1001</td></tr>
+</table></div>
+<p class="bar">0,25 par front.</p></div>
+<div class="a"><p class="aq">2. <span class="pt">0,5 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> Quel composant combinatoire du cours reconnaît-on dans <span class="ov">Ch</span>·Q + Ch·D ? Combien de bascules faut-il pour un registre de 64 bits ?</div>
+<p><span class="ov">Ch</span>·Q + Ch·D est un <span class="res">multiplexeur 2 vers 1</span> : Ch choisit entre Q et D. Un registre de 64 bits demande <span class="res">64 bascules</span>, une par bit.</p>
+<p class="bar">0,25 + 0,25.</p></div>
+</div>
+<h2 class="part">D. Mémoire</h2>
+<div class="ex">
+<div class="ex-h"><h3>Exercice 11 : capacité et extension</h3><span class="pts">/ 1,5</span></div>
+<div class="a"><p class="aq">1. <span class="pt">0,5 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> Donner la capacité de ce boîtier en bits, puis en octets.</div>
+<p>12 lignes d'adresse : 2¹² = 4 096 mots. 4 lignes de données : mots de 4 bits. Capacité : 4 096 × 4 = <span class="res">16 384 bits = 2 048 octets = 2 Kio</span>.</p>
+<p class="bar">0,25 + 0,25.</p></div>
+<div class="a"><p class="aq">2. <span class="pt">1 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> Expliquer quelle serait la meilleure extension possible avec deux boîtiers, et la capacité obtenue. Comment obtenir ensuite 8 Kio, et avec combien de lignes d'adresse ?</div>
+<p>Comme dans la correction de ta prof : <span class="res">extension en largeur</span>. Les deux boîtiers reçoivent les mêmes A0 à A11, CS et W/<span class="ov">R</span> ; le premier fournit D0 à D3, le second D4 à D7. On obtient 4 096 mots de 8 bits = <span class="res">4 Kio</span>, et chaque adresse désigne un octet entier.</p>
+<p>Pour 8 Kio, on double ensuite en profondeur : 4 boîtiers en deux paires, 8 192 = 2¹³ mots, donc <span class="res">13 lignes d'adresse</span>. A12 choisit la paire active (directement sur le CS d'une paire, et à travers un NON sur l'autre, ou avec un décodeur 1 vers 2).</p>
+<p class="bar">0,5 pour la largeur et 4 Kio, 0,5 pour la profondeur et 13 lignes.</p></div>
+</div>
+<div class="ex">
+<div class="ex-h"><h3>Exercice 12 : une mémoire de 8 mots de 4 bits</h3><span class="pts">/ 1,5</span></div><div class="enonce"><p>On construit, sur le modèle de la mémoire 4 × 3 du cours (figure 3-28), une mémoire de 8 mots de 4 bits, avec les mêmes signaux CS, RD et OE.</p></div>
+<div class="a"><p class="aq">1. <span class="pt">0,5 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> Combien de bascules D ? Combien de bits d'adresse ? Quel décodeur faut-il ?</div>
+<p>8 × 4 = <span class="res">32 bascules</span>. 8 = 2³ : <span class="res">3 bits d'adresse</span>, A2 A1 A0, et un <span class="res">décodeur 3 vers 8</span> pour sélectionner le mot.</p>
+<p class="bar">0,25 pour les bascules, 0,25 pour l'adresse et le décodeur.</p></div>
+<div class="a"><p class="aq">2. <span class="pt">0,5 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> On veut écrire 1001 dans le mot 5. Donner l'adresse, les données I3 I2 I1 I0, CS et RD.</div>
+<p>5 = (101)₂ : <span class="res">A2 A1 A0 = 101</span>, <span class="res">I3 I2 I1 I0 = 1001</span>, <span class="res">CS = 1</span>, <span class="res">RD = 0</span> (écriture quand CS·<span class="ov">RD</span> = 1).</p>
+<p class="bar">0,25 + 0,25.</p></div>
+<div class="a"><p class="aq">3. <span class="pt">0,5 pt</span></p><div class="enonce"><span class="enl">Énoncé</span> Quelle est la capacité d'une mémoire à 16 bits d'adresse et mots de 32 bits, en octets puis en Kio ?</div>
+<p>2¹⁶ = 65 536 mots de 32 bits = 4 octets : 65 536 × 4 = <span class="res">262 144 octets = 256 Kio</span> (262 144 ÷ 1 024).</p>
+<p class="bar">0,25 + 0,25.</p></div>
+<p class="rev">En cas d'erreur, relis la partie 04 du cours de ta prof et refais l'exercice 4 du TD.</p>
+</div>
+<div class="ex">
+<div class="ex-h"><h3>Bonus : performances</h3><span class="pts">+ 1</span></div>
+<div class="a"><p class="aq">1.</p><div class="enonce"><span class="enl">Énoncé</span> Un programme exécute 2 × 10⁹ instructions. P1 tourne à 2,5 GHz avec 1,5 cycle par instruction en moyenne ; P2 tourne à 4 GHz avec 3 cycles par instruction. Calculer les deux temps d'exécution. Quel nombre moyen de cycles par instruction P2 devrait-il atteindre pour égaler P1 ?</div>
+<ul>
+<li>P1 : 2 × 10⁹ × 1,5 ÷ (2,5 × 10⁹) = <span class="res">1,2 s</span>.</li>
+<li>P2 : 2 × 10⁹ × 3 ÷ (4 × 10⁹) = <span class="res">1,5 s</span>.</li>
+</ul>
+<p>Pour égaler P1, il faut 2 × 10⁹ × CPI ÷ (4 × 10⁹) = 1,2, donc CPI = 1,2 × 4 ÷ 2 = <span class="res">2,4 cycles par instruction</span>.</p>
+<p class="bar">Hors barème. Vérifie la formule dans ton cours du 7 décembre.</p></div>
+</div>
+<div class="ex noprint">
+<div class="ex-h"><h3>Ta note</h3></div>
+<div class="score" data-ex='[["Un octet, plusieurs lectures",1.5,"bin","Le binaire, sections 4 et 6"],["Additions signées",3,"bin","Le binaire, sections 6 et 7"],["Autres bases",1.5,"bin","Le binaire, section 4"],["Karnaugh",2,"kar","Boole et Karnaugh, section 5"],["Circuits",1,"por","Les portes logiques"],["Le XOR en NAND",1,"por","Les portes logiques"],["Multiplexeur et décodeur",2,"cmb","Les composants combinatoires"],["Verrous RS et D",1.5,"seq","La logique séquentielle"],["Clear et bascule JK",2,"seq","La logique séquentielle"],["Registre avec chargement",1.5,"seq","La logique séquentielle"],["Capacité et extension",1.5,"seq","La logique séquentielle, la mémoire"],["Mémoire 8 × 4",1.5,"seq","La logique séquentielle, la mémoire"]]' data-s="D"></div>
+</div>
+</div>
+</section>
+</main>
+<button type="button" class="mini" id="ch-mini" hidden aria-label="Temps restant, remonter au chronomètre"></button>
+<footer>Devoir d'entraînement rédigé d'après le plan des séances d'Architecture des ordinateurs du semestre, de sa série de révision, tes notes de cours et les feuilles de TD de ta prof. Pour imprimer un sujet seul, ouvre la version HTML enregistrée dans ton projet avec ton navigateur, affiche l'onglet du sujet, puis Ctrl+P : seul l'onglet affiché s'imprime. En cas de doute sur une convention, c'est le cours de ta prof qui fait foi.</footer>

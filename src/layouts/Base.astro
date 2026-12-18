@@ -1,0 +1,27 @@
+---
+import '../styles/global.css';
+
+interface Props { titre: string; description?: string }
+const { titre, description = 'Cours, exercices et suivi de ma licence d’informatique.' } = Astro.props;
+const titreComplet = titre === 'Vizion' ? 'Vizion' : `${titre} · Vizion`;
+---
+<!doctype html>
+<html lang="fr" data-mode="sombre">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{titreComplet}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#0D0D0C" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline>
+      // Le mode papier est choisi dans la barre latérale et gardé sur cet appareil.
+      try { if (localStorage.getItem('vizion-mode') === 'papier') document.documentElement.dataset.mode = 'papier'; } catch (e) {}
+    </script>
+    <slot name="tete" />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

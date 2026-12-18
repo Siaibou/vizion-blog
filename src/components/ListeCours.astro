@@ -1,0 +1,46 @@
+---
+// La liste des cours d'une matière ou d'un thème, dans l'ordre.
+import { urlCours, type Cours } from '../data/catalogue';
+import { nombreDeCartes } from '../lib/exercices';
+import Icone from './Icone.astro';
+
+interface Props { liste: (Cours & { renvoi?: string })[]; }
+const { liste } = Astro.props;
+---
+<ol class="liste-cours">
+  {liste.map((c, i) => {
+    const cle = c.rubrique.split('/')[1];
+    const n = nombreDeCartes(cle, c.slug);
+    return (
+      <li>
+        <a href={urlCours(c)}>
+          <span class="rang-cours">{String(i + 1).padStart(2, '0')}</span>
+          <span class="texte">
+            <span class="surtitre">{c.repere}{c.renvoi ? ` · ${c.renvoi}` : ''}</span>
+            <span class="titre">{c.titre}</span>
+            {c.resume && <span class="resume">{c.resume}</span>}
+          </span>
+          <span class="droite">
+            {c.note && <span class="puce corriger">travail noté</span>}
+            {n > 0 && <span class="puce">{n} carte{n > 1 ? 's' : ''}</span>}
+            <Icone nom="fleche" />
+          </span>
+        </a>
+      </li>
+    );
+  })}
+</ol>
+
+<style>
+  .liste-cours { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ligne); }
+  .liste-cours a { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 16px 6px; border-bottom: 1px solid var(--ligne); text-decoration: none; }
+  .liste-cours a:hover { background: var(--surface); }
+  .rang-cours { font-family: var(--code); font-size: 13px; color: var(--sourdine); }
+  .texte { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .texte .surtitre { margin: 0; font-size: 12.5px; }
+  .titre { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
+  .resume { font-size: 14px; color: var(--sourdine); }
+  .droite { display: flex; align-items: center; gap: 8px; color: var(--sourdine); }
+  .droite :global(svg) { width: 18px; height: 18px; }
+  @media (max-width: 600px) { .droite .puce { display: none; } }
+</style>

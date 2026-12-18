@@ -1,0 +1,12 @@
+---
+import PageCours from '../../../components/PageCours.astro';
+import { cours } from '../../../data/catalogue';
+
+export function getStaticPaths() {
+  return cours
+    .filter((c) => c.rubrique.startsWith('l1/'))
+    .map((c) => ({ params: { matiere: c.rubrique.slice(3), cours: c.slug }, props: { c } }));
+}
+const { c } = Astro.props;
+---
+<PageCours c={c} />

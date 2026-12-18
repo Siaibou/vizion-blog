@@ -1,0 +1,264 @@
+[
+ {
+  "id": "vt-fractions-et-racines-001",
+  "t": "mcq",
+  "html": true,
+  "q": "Combien vaut 2/3 + 1/6 ?",
+  "opts": [
+   "3/6",
+   "3/9",
+   "5/6"
+  ],
+  "fb": [
+   "Tu as mis au même dénominateur, mais oublié de multiplier le numérateur : 2/3 = 4/6, pas 2/6.",
+   "Tu as additionné les numérateurs et les dénominateurs. Il faut un dénominateur commun : 2/3 = 4/6.",
+   ""
+  ],
+  "a": 2,
+  "expl": "2/3 = 4/6, donc 4/6 + 1/6 = 5/6.",
+  "th": "Section 1",
+  "ancre": "p1",
+  "cours": "fractions-et-racines",
+  "section": "Fractions et racines, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-fractions-et-racines-002",
+  "t": "mcq",
+  "html": true,
+  "q": "Combien vaut (1/2) ÷ (3/4) ?",
+  "opts": [
+   "6/4",
+   "3/8",
+   "2/3"
+  ],
+  "fb": [
+   "Tu as retourné la première fraction. On garde 1/2 et on retourne la seconde : 1/2 × 4/3.",
+   "3/8 est le produit 1/2 × 3/4. Diviser, c'est multiplier par l'inverse, 4/3.",
+   ""
+  ],
+  "a": 2,
+  "expl": "1/2 × 4/3 = 4/6 = 2/3.",
+  "th": "Section 1",
+  "ancre": "p1",
+  "cours": "fractions-et-racines",
+  "section": "Fractions et racines, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-fractions-et-racines-003",
+  "t": "mcq",
+  "html": true,
+  "q": "Combien vaut 1 − 1/4 ?",
+  "opts": [
+   "3/4",
+   "−3/4",
+   "0/3"
+  ],
+  "fb": [
+   "",
+   "Écris 1 = 4/4, puis soustrais les numérateurs.",
+   "On n'enlève pas 1 au numérateur et au dénominateur. Écris 1 = 4/4."
+  ],
+  "a": 0,
+  "expl": "1 = 4/4, et 4/4 − 1/4 = 3/4.",
+  "th": "Section 1",
+  "ancre": "p1",
+  "cours": "fractions-et-racines",
+  "section": "Fractions et racines, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-fractions-et-racines-004",
+  "t": "mcq",
+  "html": true,
+  "q": "Combien vaut (−2/3)² ?",
+  "opts": [
+   "4/3",
+   "4/9",
+   "−4/9"
+  ],
+  "fb": [
+   "Le carré porte sur le numérateur et sur le dénominateur : 2² = 4 et 3² = 9.",
+   "",
+   "Le carré porte aussi sur le signe moins, puisqu'il est dans la parenthèse : (−2/3) × (−2/3)."
+  ],
+  "a": 1,
+  "expl": "(−2/3) × (−2/3) = 4/9 : moins par moins donne plus.",
+  "th": "Section 1",
+  "ancre": "p1",
+  "cours": "fractions-et-racines",
+  "section": "Fractions et racines, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-fractions-et-racines-005",
+  "t": "mcq",
+  "html": true,
+  "q": "Combien vaut √50 sous forme simplifiée ?",
+  "opts": [
+   "25√2",
+   "2√10",
+   "5√2"
+  ],
+  "fb": [
+   "25 × 2 = 50, et √25 = 5 : c'est 5 qui sort de la racine, pas 25.",
+   "10 n'est pas un carré parfait. Cherche le plus grand carré qui divise 50.",
+   ""
+  ],
+  "a": 2,
+  "expl": "50 = 25 × 2, donc √50 = √25 × √2 = 5√2.",
+  "th": "Section 2",
+  "ancre": "p2",
+  "cours": "fractions-et-racines",
+  "section": "Fractions et racines, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-fractions-et-racines-006",
+  "t": "mcq",
+  "html": true,
+  "q": "Combien vaut 3√2 + √8 ?",
+  "opts": [
+   "5√2",
+   "3√10",
+   "On ne peut pas simplifier"
+  ],
+  "fb": [
+   "",
+   "On n'additionne pas ce qu'il y a sous les racines. Simplifie d'abord √8.",
+   "Simplifie √8 : il contient le carré 4."
+  ],
+  "a": 0,
+  "expl": "√8 = √4 × √2 = 2√2, puis 3√2 + 2√2 = 5√2.",
+  "th": "Section 2",
+  "ancre": "p2",
+  "cours": "fractions-et-racines",
+  "section": "Fractions et racines, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-fractions-et-racines-007",
+  "t": "mcq",
+  "html": true,
+  "q": "Combien vaut (√3/2)² ?",
+  "opts": [
+   "3/4",
+   "√3/4",
+   "3/2"
+  ],
+  "fb": [
+   "",
+   "(√3)² = 3 : le carré défait la racine.",
+   "Le carré porte sur le dénominateur aussi : 2² = 4."
+  ],
+  "a": 0,
+  "expl": "(√3)² / 2² = 3/4.",
+  "th": "Section 2",
+  "ancre": "p2",
+  "cours": "fractions-et-racines",
+  "section": "Fractions et racines, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-fractions-et-racines-008",
+  "t": "mcq",
+  "html": true,
+  "q": "Laquelle de ces écritures est égale à 2/√2 ?",
+  "opts": [
+   "1",
+   "√2",
+   "1/2"
+  ],
+  "fb": [
+   "On ne peut pas simplifier 2 avec √2 directement : ce sont deux nombres différents. Multiplie en haut et en bas par √2.",
+   "",
+   "Multiplie en haut et en bas par √2 : 2√2/2."
+  ],
+  "a": 1,
+  "expl": "2/√2 = 2√2/2 = √2.",
+  "th": "Section 2",
+  "ancre": "p2",
+  "cours": "fractions-et-racines",
+  "section": "Fractions et racines, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-fractions-et-racines-009",
+  "t": "mcq",
+  "html": true,
+  "q": "Combien vaut √3 + √3/2 ?",
+  "opts": [
+   "3√3/2",
+   "2√3/3",
+   "2√3"
+  ],
+  "fb": [
+   "",
+   "On n'additionne pas les dénominateurs, et √3 = 2√3/2.",
+   "√3 + √3 = 2√3, mais ici le second terme n'est que la moitié de √3."
+  ],
+  "a": 0,
+  "expl": "Une racine plus une demi-racine : (1 + 1/2)√3 = (3/2)√3 = 3√3/2.",
+  "th": "Section 3",
+  "ancre": "p3",
+  "cours": "fractions-et-racines",
+  "section": "Fractions et racines, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-fractions-et-racines-010",
+  "t": "mcq",
+  "html": true,
+  "q": "Combien vaut sin²(π/4) ?",
+  "opts": [
+   "√2/4",
+   "1/2",
+   "sin(π²/16)"
+  ],
+  "fb": [
+   "(√2)² = 2, et 2² = 4 : il reste 2/4.",
+   "",
+   "sin²x veut dire (sin x)², pas sin(x²)."
+  ],
+  "a": 1,
+  "expl": "(√2/2)² = 2/4 = 1/2.",
+  "th": "Section 3",
+  "ancre": "p3",
+  "cours": "fractions-et-racines",
+  "section": "Fractions et racines, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-fractions-et-racines-011",
+  "t": "mcq",
+  "html": true,
+  "q": "(4 + √3)/2 est-il égal à 2 + √3 ?",
+  "opts": [
+   "Non",
+   "Oui"
+  ],
+  "fb": [
+   "",
+   "Le 2 du bas divise tout le numérateur, donc les deux termes : 4/2 + √3/2."
+  ],
+  "a": 0,
+  "expl": "Non : (4 + √3)/2 = 4/2 + √3/2 = 2 + √3/2.",
+  "th": "Section 3",
+  "ancre": "p3",
+  "cours": "fractions-et-racines",
+  "section": "Fractions et racines, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ }
+]

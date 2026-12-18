@@ -1,0 +1,33 @@
+<div class="wrap">
+  <header class="top">
+    <div>
+      <p class="eyebrow">Fonctions élémentaires · trigonométrie</p>
+      <h1>Cercle trigo par cœur</h1>
+      <p class="lede">Place les angles, retrouve cos, sin et tan, résous les équations de base. Les angles qui te résistent reviennent plus souvent.</p>
+    </div>
+    <p class="save" id="save" data-s="memoire" aria-live="polite">Sauvegarde : en cours de chargement</p>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Modes du jeu">
+    <button type="button" class="tab" role="tab" id="tab-c" data-act="tab" data-tab="c" aria-controls="main" aria-selected="true">Comprendre</button>
+    <button type="button" class="tab" role="tab" id="tab-p" data-act="tab" data-tab="p" aria-controls="main" aria-selected="false">Placer</button>
+    <button type="button" class="tab" role="tab" id="tab-v" data-act="tab" data-tab="v" aria-controls="main" aria-selected="false">Valeurs</button>
+    <button type="button" class="tab" role="tab" id="tab-e" data-act="tab" data-tab="e" aria-controls="main" aria-selected="false">Équations</button>
+    <button type="button" class="tab" role="tab" id="tab-g" data-act="tab" data-tab="g" aria-controls="main" aria-selected="false">Progrès</button>
+  </nav>
+
+  <div class="opts" id="opts"></div>
+
+  <main class="layout" id="main">
+    <section class="stage" id="stage" aria-label="Cercle trigonométrique">
+      <div class="qhead" id="qhead" aria-live="polite"></div>
+      <div class="tool" id="tool"></div>
+      <svg id="cv" viewBox="-150 -150 300 300" role="group" aria-label="Cercle trigonométrique de rayon 1"></svg>
+      <div class="cap" id="cap"></div>
+      <div class="pad" id="pad"></div>
+    </section>
+    <section class="side" id="side" aria-live="polite"></section>
+  </main>
+
+  <footer>Angles en radians, comptés à partir du point (1 ; 0) dans le sens inverse des aiguilles d'une montre. Les graduations du cercle sont tous les 5°, plus longues tous les 15° (π/12). Conçu pour la feuille 1 de trigonométrie de Fonctions élémentaires.</footer>
+</div>

@@ -1,0 +1,49 @@
+# Anciennes adresses du blog vers le nouveau site (301 : déplacement définitif).
+# Les cours de public/cours/ sont devenus des pages de la vue scindée.
+
+/cours/pf1-chapitre-1-cours.html /l1/programmation-fonctionnelle/chapitre-1-cours/ 301
+/cours/pf1-chapitre-1-exercices.html /l1/programmation-fonctionnelle/chapitre-1-exercices/ 301
+/cours/pf1-chapitre-2-cours.html /l1/programmation-fonctionnelle/chapitre-2-cours/ 301
+/cours/le-binaire.html /l1/architecture-des-ordinateurs/le-binaire/ 301
+/cours/les-encodages-depuis-le-tout-debut.html /l1/architecture-des-ordinateurs/les-encodages/ 301
+/cours/les-portes-logiques.html /l1/architecture-des-ordinateurs/les-portes-logiques/ 301
+/cours/boole-et-karnaugh-depuis-le-tout-debut.html /l1/architecture-des-ordinateurs/boole-et-karnaugh/ 301
+/cours/les-composants-combinatoires-depuis-le-tout-debut.html /l1/architecture-des-ordinateurs/les-composants-combinatoires/ 301
+/cours/la-logique-sequentielle-depuis-le-tout-debut.html /l1/architecture-des-ordinateurs/la-logique-sequentielle/ 301
+/cours/pdm-jour-1-flux-et-redirections.html /l1/pratique-des-machines/jour-1-flux-et-redirections/ 301
+/cours/pdm-jour-2-hierarchie-et-archives.html /l1/pratique-des-machines/jour-2-hierarchie-et-archives/ 301
+/cours/geometrie-et-trigonometrie.html /l1/fonctions-elementaires/geometrie-et-trigonometrie/ 301
+/cours/cercle_trigo_par_coeur.html /l1/fonctions-elementaires/cercle-trigo-par-coeur/ 301
+/cours/outils-de-trigonometrie.html /l1/fonctions-elementaires/outils-de-trigonometrie/ 301
+/cours/la-logique.html /l1/suites-numeriques/la-logique/ 301
+/cours/feuille-1-2-de-logique-pas-a-pas.html /l1/suites-numeriques/feuille-1-de-logique/ 301
+/cours/feuille-1-de-logique-pas-a-pas-1-1.html /l1/suites-numeriques/feuille-1-de-logique-version-2/ 301
+/cours/majorants-et-bornes.html /l1/suites-numeriques/majorants-et-bornes/ 301
+/cours/le-calcul.html /l1/remises-a-niveau/le-calcul/ 301
+/cours/fractions-et-racines-depuis-le-tout-debut.html /l1/remises-a-niveau/fractions-et-racines/ 301
+/cours/top-5.html /l1/chinois/lire-le-top-5/ 301
+/cours/finance-00-parcours.html /hors-cursus/finance/finance-parcours/ 301
+/cours/finance-f01-pourcentages-et-interets.html /hors-cursus/finance/pourcentages-et-interets/ 301
+/cours/siaibou-en-onze-traditions-1.html /hors-cursus/spiritualite/siaibou-en-onze-traditions/ 301
+
+# Anciennes rubriques
+/licence /l1/ 301
+/licence/ /l1/ 301
+/mathematiques /l1/ 301
+/mathematiques/ /l1/ 301
+/informatique /l1/ 301
+/informatique/ /l1/ 301
+/informatique/git-essentiels /hors-cursus/outils/git-essentiels/ 301
+/informatique/git-essentiels/ /hors-cursus/outils/git-essentiels/ 301
+/informatique/python-erreurs-password-checker /hors-cursus/projets/python-erreurs-password-checker/ 301
+/informatique/python-erreurs-password-checker/ /hors-cursus/projets/python-erreurs-password-checker/ 301
+/autodidacte /hors-cursus/ 301
+/autodidacte/ /hors-cursus/ 301
+/ia /hors-cursus/intelligence-artificielle/ 301
+/ia/ /hors-cursus/intelligence-artificielle/ 301
+/personnel /hors-cursus/ 301
+/personnel/ /hors-cursus/ 301
+
+# Articles de cybersécurité (bandit-0 à 9, vizion-1-reseaux) : même nom, nouvelle rubrique
+/cybersecurite /hors-cursus/cybersecurite/ 301
+/cybersecurite/* /hors-cursus/cybersecurite/:splat 301

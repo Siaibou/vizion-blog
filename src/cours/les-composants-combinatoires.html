@@ -1,0 +1,650 @@
+<div id="haut"></div>
+<header class="hero">
+<p class="kicker">Architecture des ordinateurs, séance du 19 octobre</p>
+<h1>Les composants combinatoires, depuis le tout début<small>Multiplexeurs, décodeurs, additionneurs sur plusieurs bits, soustraction et unité arithmétique et logique : les briques avec lesquelles un processeur choisit et calcule.</small></h1>
+<p class="lede">Avec les portes et les tableaux de Karnaugh, tu sais transformer n'importe quelle table de vérité en circuit. Cette page monte d'un étage : on assemble des portes en composants réutilisables, comme on assemble des instructions en fonctions. À la fin, tu auras construit, morceau par morceau, la partie du processeur qui fait les calculs. C'est la matière de ton TP sur l'additionneur, et elle compte pour l'évaluation finale du 14 décembre.</p>
+</header>
+
+<main>
+
+<!-- ============ 0 ============ -->
+<section id="p0">
+<h2><span class="num">0</span>Mode d'emploi</h2>
+<div class="box">
+<p class="lbl">Comment travailler</p>
+<ul>
+<li><b>Clique sur les carrés d'entrée</b> des circuits pour basculer leur valeur. Comme dans Logisim, un fil <span class="swatch" style="background:var(--w1)"></span> vert vif vaut 1, un fil <span class="swatch" style="background:var(--w0)"></span> vert sombre vaut 0, et un trait noir épais transporte plusieurs bits.</li>
+<li><b>Fais chaque table et chaque calcul sur ta feuille</b> avant de regarder la réponse de la page.</li>
+<li><b>Réponds aux questions « Vérifie-toi » avant de cliquer.</b></li>
+<li><b>Rythme conseillé :</b> sections 1 à 3 (choisir une donnée), puis 4 à 6 (calculer), la section 7 (l'UAL), la section 8 avant de retourner dans Logisim, et les exercices de la section 9.</li>
+</ul>
+</div>
+<div class="box nts">
+<p class="lbl">Ce que tu sais déjà</p>
+<p>L'addition binaire, le complément à deux, la retenue et le débordement sont dans ta page <a target="_blank" rel="noopener" href="https://claude.ai/artifact/Jk1cLjvFtNNsWqrjH3NpJN">Le binaire, depuis le tout début</a>. Le demi-additionneur et le premier multiplexeur (la fonction a·b + <span class="ov">a</span>·c) sont dans <a target="_blank" rel="noopener" href="https://claude.ai/artifact/Qu6Qq1xDuxR2SzvBEoh2Bv">Les portes logiques, depuis le tout début</a>. Les mintermes et l'additionneur complet sont dans <a target="_blank" rel="noopener" href="https://claude.ai/artifact/K56b8N8ecmhLWD3r9dechs">Boole et Karnaugh, depuis le tout début</a>. Cette page s'appuie sur les trois.</p>
+</div>
+<h3>Les mots, et où ils sont expliqués</h3>
+<ul class="blk">
+<li><a href="#p1"><b>•</b>Combinatoire, boîte noire</a></li>
+<li><a href="#p1-bus"><b>•</b>Bus et répartiteur</a></li>
+<li><a href="#p2"><b>•</b>Multiplexeur (MUX)</a></li>
+<li><a href="#p2-lut"><b>•</b>Table de correspondance (LUT)</a></li>
+<li><a href="#p3"><b>•</b>Décodeur et validation</a></li>
+<li><a href="#p3-enc"><b>•</b>Encodeur de priorité</a></li>
+<li><a href="#p4"><b>•</b>Additionneur complet</a></li>
+<li><a href="#p5"><b>•</b>Propagation des retenues</a></li>
+<li><a href="#p5-cv"><b>•</b>Indicateurs C et V</a></li>
+<li><a href="#p6"><b>•</b>Additionneur-soustracteur</a></li>
+<li><a href="#p7"><b>•</b>UAL et indicateurs Z, N</a></li>
+<li><a href="#p8"><b>•</b>Logisim : la pratique</a></li>
+<li><a href="#p9"><b>•</b>Exercices</a></li>
+</ul>
+</section>
+
+<!-- ============ 1 ============ -->
+<section id="p1">
+<h2><span class="num">1</span>Des portes aux composants</h2>
+<h3>1.1 Un circuit combinatoire</h3>
+<p>Un circuit est <b>combinatoire</b> (<i>combinational</i>) quand ses sorties ne dépendent que de la valeur <b>actuelle</b> de ses entrées. Il n'a aucune mémoire : avec les mêmes entrées, il donne toujours les mêmes sorties, quoi qu'il se soit passé avant. Tous les circuits que tu as construits jusqu'ici sont combinatoires.</p>
+<p>En Racket, c'est une <b>fonction pure</b> : <code>(majorite 1 0 1)</code> renvoie toujours la même valeur, quel que soit le nombre de fois où tu l'appelles. Une télécommande avec un seul bouton « marche-arrêt » n'est pas combinatoire : le même appui allume ou éteint selon l'état précédent. Pour ça, il faut de la mémoire : c'est le sujet de la séance suivante, la logique séquentielle.</p>
+
+<h3>1.2 Penser en boîtes noires</h3>
+<p>Une fois qu'un circuit est construit et testé, on n'a plus besoin de regarder ses portes : on l'utilise par ses entrées et ses sorties, comme une <b>boîte noire</b> (<i>black box</i>). C'est exactement ce que tu fais en programmation : pour appeler <code>len(liste)</code>, tu as besoin de savoir ce qu'elle prend et ce qu'elle renvoie, pas comment elle est écrite.</p>
+<p>Dans Logisim, une boîte noire s'appelle un <b>sous-circuit</b>. Tu l'as fait dans ton TP : tu as dessiné le demi-additionneur une fois, puis tu l'as posé deux fois (DA1 et DA2) dans l'additionneur complet. Les broches A, B, S, R du sous-circuit sont ses paramètres ; les fils P, R1, R2 sont les valeurs que tu lui passes et qu'il te rend, comme lors de deux appels de la même fonction.</p>
+
+<h3 id="p1-bus">1.3 Les bus : des fils de plusieurs bits</h3>
+<p>Pour transporter un nombre de 4 bits, il faut 4 fils. On les regroupe en un <b>bus</b> (<i>bus</i>), dessiné comme un trait épais barré d'une petite oblique, avec le nombre de fils écrit à côté.</p>
+<figure>
+<div class="fig"><svg viewBox="0 0 420 92" width="420" height="92" role="img" aria-label="Un bus de 4 fils : à gauche, quatre fils séparés A3 A2 A1 A0 ; à droite, le même bus dessiné comme un trait épais avec une oblique et le chiffre 4">
+<text class="pn" x="8" y="20">A₃</text><text class="pn" x="8" y="38">A₂</text><text class="pn" x="8" y="56">A₁</text><text class="pn" x="8" y="74">A₀</text>
+<path class="w w1" d="M36,15 H150"/><path class="w w0" d="M36,33 H150"/><path class="w w1" d="M36,51 H150"/><path class="w w1" d="M36,69 H150"/>
+<text class="bs" x="160" y="48">=</text>
+<path class="bus" d="M190,42 H400"/><path d="M285,56 L305,28" style="stroke:var(--ink);stroke-width:2"/>
+<text class="bt" x="309" y="26">4</text><text class="pn" x="190" y="30">A</text><text class="bv" x="345" y="66">1011</text>
+</svg></div>
+<figcaption>Quatre fils A₃ A₂ A₁ A₀, ou un seul bus A de 4 bits qui transporte <span class="bits">1011</span>.</figcaption>
+</figure>
+<p>On écrit un nombre de 4 bits A = A₃A₂A₁A₀. Le bit A₀ est le <b>bit de poids faible</b> (poids 1), A₃ le <b>bit de poids fort</b> (poids 8), comme dans ta page sur le binaire. Dans Logisim, un fil prend la largeur de ce qu'il relie (attribut <i>Data Bits</i>), et un fil de plusieurs bits est dessiné en noir. Le <b>répartiteur</b> (<i>splitter</i>, bibliothèque <i>Wiring</i>) sépare un bus en fils, ou regroupe des fils en bus.</p>
+
+<div class="drill">
+<p class="lbl">Vérifie-toi (section 1)</p>
+<div class="mq" data-a="1">
+<p class="mq-q">Un circuit donne parfois 0, parfois 1, pour exactement les mêmes entrées. Est-il combinatoire ?</p>
+<div class="mq-c"><button type="button" data-fb="Un circuit combinatoire donne toujours la même sortie pour les mêmes entrées.">oui</button><button type="button">non</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Si la sortie change sans que les entrées changent, le circuit dépend d'autre chose : d'un état mémorisé. Il est séquentiel.</div>
+</div>
+<div class="mq" data-a="2">
+<p class="mq-q">Combien de valeurs différentes un bus de 8 fils peut-il transporter ?</p>
+<div class="mq-c"><button type="button" data-fb="8 fils, c'est 8 bits : chaque fil double le nombre de possibilités.">8</button><button type="button" data-fb="16, c'est 2⁴ : le nombre de valeurs de 4 bits.">16</button><button type="button">256</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">2⁸ = 256 valeurs, de 0 à 255 en non signé : un octet.</div>
+</div>
+</div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="p2">
+<h2><span class="num">2</span>Le multiplexeur : choisir une entrée</h2>
+<h3>2.1 L'aiguillage</h3>
+<p>Ta télévision a plusieurs prises (HDMI 1, HDMI 2…) et un seul écran. Le bouton « source » choisit quelle prise est affichée. Un <b>multiplexeur</b> (<i>multiplexer</i>, abrégé <b>MUX</b>) fait la même chose avec des bits : il a plusieurs <b>entrées de données</b>, une ou plusieurs <b>entrées de sélection</b> (<i>select</i>), et une seule sortie. La sélection dit quelle entrée de données est recopiée sur la sortie. On parle aussi de sélecteur ou d'aiguillage, comme un aiguillage de chemin de fer.</p>
+<p>Le plus petit, le <b>MUX 2 vers 1</b>, a deux entrées de données D₀ et D₁, une entrée de sélection s et une sortie Y :</p>
+<div class="tw"><table class="c tight tt"><tr><th>s</th><th class="outc">Y</th></tr><tr><td>0</td><td class="outc">D₀</td></tr><tr><td>1</td><td class="outc">D₁</td></tr></table></div>
+<p>En Python, c'est <code>y = d1 if s else d0</code> ; en C, <code>y = s ? d1 : d0;</code>. Cette table « compacte » met des noms d'entrées dans la colonne Y ; la vraie table de vérité a 8 lignes, une par combinaison de s, D₀ et D₁. Elle est sous le circuit.</p>
+
+<h4>L'équation, et la porte ET comme robinet</h4>
+<p class="eq">Y = <span class="ov">s</span>·D₀ + s·D₁</p>
+<p>Pour la comprendre, regarde ce que fait une porte ET dont une entrée sert de commande : x·1 = x (la valeur passe) et x·0 = 0 (la valeur est bloquée). Une porte ET est un <b>robinet</b> : la commande l'ouvre ou le ferme. Le terme <span class="ov">s</span>·D₀ laisse passer D₀ quand s = 0, le terme s·D₁ laisse passer D₁ quand s = 1. Un seul robinet est ouvert à la fois, et le OU réunit les deux tuyaux.</p>
+<div class="circ" data-expr="Y = !s.D0 + s.D1" data-vars="s,D0,D1" data-init="010" data-nosub></div>
+<p class="note">C'est exactement le circuit S = a·b + <span class="ov">a</span>·c de la page sur les portes (section 4.3), avec a = s : tu avais déjà construit un multiplexeur sans le savoir.</p>
+
+<h3>2.2 Plus d'entrées : le MUX 4 vers 1</h3>
+<p>Pour choisir parmi 4 entrées D₀ à D₃, il faut un numéro de 0 à 3, donc <b>2 bits de sélection</b> s₁s₀. La sortie vaut D<sub>k</sub>, où k = 2·s₁ + s₀ est le nombre écrit en binaire par s₁s₀. En Python : <code>Y = D[2*s1 + s0]</code>. Un multiplexeur, c'est l'<b>indexation d'un tableau</b> (<i>array indexing</i>) faite par des portes.</p>
+<p class="eq">Y = <span class="ov">s₁</span>·<span class="ov">s₀</span>·D₀ + <span class="ov">s₁</span>·s₀·D₁ + s₁·<span class="ov">s₀</span>·D₂ + s₁·s₀·D₃</p>
+<p>Chaque terme contient un <b>minterme</b> des bits de sélection (ta page sur Karnaugh) : un « détecteur de numéro » qui ouvre le robinet d'une seule entrée.</p>
+<div class="box key">
+<p class="lbl">La règle de taille</p>
+<p>Un multiplexeur à 2<sup>n</sup> entrées de données a besoin de <b>n bits de sélection</b> : 2 entrées → 1 bit, 4 → 2, 8 → 3, 16 → 4. C'est le « n bits donnent 2<sup>n</sup> valeurs » de ta page sur le binaire.</p>
+</div>
+<p>Clique sur les entrées de données et sur les bits de sélection. La vue « intérieur » montre qu'un MUX 4 vers 1 se construit avec trois MUX 2 vers 1 : s₀ fait un premier tri dans chaque paire, puis s₁ choisit entre les deux gagnants, comme les demi-finales puis la finale d'un tournoi.</p>
+<div class="lab" id="mux4"></div>
+
+<h3>2.3 Choisir entre deux nombres</h3>
+<p>Pour choisir entre deux nombres de 4 bits A et B, on met <b>quatre MUX 2 vers 1 côte à côte</b>, un par bit, qui partagent la même sélection s : le bit i de la sortie vaut A<sub>i</sub> ou B<sub>i</sub>, selon s. Dans Logisim, le composant <i>Plexers › Multiplexer</i> fait tout ça d'un coup, avec deux attributs : <i>Select Bits</i> (le nombre de bits de sélection) et <i>Data Bits</i> (la largeur de chaque entrée de données). Ce montage revient trois fois dans la suite : dans l'UAL (section 7), dans le registre avec commande de chargement et dans le compteur (séance suivante).</p>
+
+<h3>2.4 Le démultiplexeur</h3>
+<p>Le <b>démultiplexeur</b> (<i>demultiplexer</i>, DEMUX) fait l'inverse : une seule entrée de données X, et la sélection choisit <b>vers quelle sortie</b> elle part ; les autres sorties valent 0. Pense au centre de tri du courrier : une lettre arrive, le code postal décide dans quel bac elle tombe. Pour 1 vers 2 : Y₀ = <span class="ov">s</span>·X et Y₁ = s·X. Il sert, par exemple, à écrire une valeur dans un registre choisi parmi plusieurs (séance sur la mémoire, le 9 novembre).</p>
+
+<h3 id="p2-lut">2.5 Le multiplexeur, fabrique à fonctions</h3>
+<p>Branche les variables a, b, c sur les 3 bits de sélection d'un MUX 8 vers 1, et mets sur ses 8 entrées de données des <b>constantes</b> : la colonne de sortie de la table de vérité. Pour chaque ligne, le MUX va chercher la bonne case : il réalise la fonction. Pour la majorité (S = 1 si au moins deux entrées valent 1), on met 0, 0, 0, 1, 0, 1, 1, 1 sur D₀ à D₇.</p>
+<p>On appelle ça une <b>table de correspondance</b> (<i>lookup table</i>, LUT) : le circuit ne calcule pas, il <b>lit la réponse</b> dans une table. C'est la brique de base des <b>FPGA</b>, les puces reprogrammables : elles contiennent des milliers de petites LUT (4 entrées sur les puces Lattice iCE40, 6 sur les puces récentes d'AMD Xilinx), et « programmer » un FPGA, c'est en grande partie écrire les constantes de toutes ces tables.</p>
+<div class="box img">
+<p class="lbl">L'astuce du MUX plus petit</p>
+<p>Avec un MUX 4 vers 1, on peut quand même réaliser n'importe quelle fonction de 3 variables : on met a et b sur la sélection, et sur chaque entrée de données l'une des quatre valeurs <b>0, 1, c ou <span class="ov">c</span></b>. Pourquoi ça marche : une fois a et b fixés, il reste une fonction de c seul, et il n'en existe que quatre (toujours 0, toujours 1, recopier c, inverser c). Pour la majorité : D₀ = 0 (a = b = 0 : jamais deux voix), D₁ = c, D₂ = c, D₃ = 1. Tu le feras à l'exercice 6.</p>
+</div>
+<div class="box cry">
+<p class="lbl">En cryptographie : choisir sans if</p>
+<p>Dans un programme de chiffrement, un <code>if</code> qui dépend d'une valeur secrète (un bit de la clé) peut prendre un temps différent selon la branche suivie. En mesurant les temps d'exécution, un attaquant peut alors retrouver le secret : c'est une <b>attaque temporelle</b> (<i>timing attack</i>). Les bibliothèques cryptographiques remplacent donc certains <code>if</code> par… un multiplexeur écrit avec des opérations sur les bits :</p>
+<pre class="code"><code>#include &lt;stdint.h&gt;
+/* renvoie b si s vaut 1, a si s vaut 0, sans branchement */
+uint32_t ct_select(uint32_t s, uint32_t a, uint32_t b) {
+    uint32_t masque = -s;        /* s = 1 : 0xFFFFFFFF ; s = 0 : 0x00000000 */
+    return (masque &amp; b) | (~masque &amp; a);
+}</code></pre>
+<p>C'est l'équation Y = s·D₁ + <span class="ov">s</span>·D₀ appliquée aux 32 bits à la fois : <code>masque</code> est le bit s recopié 32 fois, <code>~masque</code> est <span class="ov">s</span> recopié 32 fois, <code>&amp;</code> est le robinet et <code>|</code> le OU. Le calcul fait les mêmes opérations quelle que soit la valeur de s : il est en <b>temps constant</b>. Et <code>-s</code> vaut <span class="bits">1111…1</span> quand s = 1 : c'est −1 en complément à deux. OpenSSL, par exemple, contient des fonctions de ce genre ; les vraies bibliothèques ajoutent des précautions pour que le compilateur ne remplace pas ce calcul par un <code>if</code>.</p>
+<p>À l'inverse, un tableau indexé par une valeur secrète (comme les tables qui accélèrent l'AES en logiciel) peut fuir par le cache du processeur : en 2005, Daniel J. Bernstein a retrouvé une clé AES à partir des temps de réponse d'un serveur. Dans un circuit, une table de correspondance est un arbre de multiplexeurs qui met toujours le même temps.</p>
+</div>
+
+<div class="drill">
+<p class="lbl">Vérifie-toi (section 2)</p>
+<div class="mq" data-a="1">
+<p class="mq-q">Combien de bits de sélection faut-il pour un MUX 16 vers 1 ?</p>
+<div class="mq-c"><button type="button" data-fb="Avec 2 bits, on ne numérote que 4 entrées.">2</button><button type="button">4</button><button type="button" data-fb="16 est le nombre d'entrées de données, pas de bits de sélection.">16</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">2⁴ = 16 : il faut 4 bits pour écrire un numéro de 0 à 15.</div>
+</div>
+<div class="mq" data-a="2">
+<p class="mq-q">Un MUX 4 vers 1 reçoit s₁s₀ = 10. Quelle entrée passe sur la sortie ?</p>
+<div class="mq-c"><button type="button" data-fb="10 n'est pas lu comme « dix » ni comme le chiffre 1 : c'est un nombre binaire.">D₁</button><button type="button" data-fb="Pour D₀, il faudrait s₁s₀ = 00.">D₀</button><button type="button">D₂</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">(10)₂ = 2 : c'est D₂.</div>
+</div>
+<div class="mq" data-a="0">
+<p class="mq-q">Dans Y = <span class="ov">s</span>·D₀ + s·D₁, avec s = 1, D₀ = 1 et D₁ = 0, que vaut Y ?</p>
+<div class="mq-c"><button type="button">0</button><button type="button" data-fb="s = 1 ferme le robinet de D₀ : seul D₁ passe.">1</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok"><span class="ov">1</span>·1 + 1·0 = 0 + 0 = 0 : on recopie D₁.</div>
+</div>
+</div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="p3">
+<h2><span class="num">3</span>Le décodeur : un fil par valeur</h2>
+<h3>3.1 Le principe</h3>
+<p>Dans un ascenseur, le panneau a un voyant par étage : l'ascenseur connaît son étage sous la forme d'un nombre, et un seul voyant s'allume. Un <b>décodeur</b> (<i>decoder</i>) fait cette traduction : il reçoit un nombre sur <b>n bits</b> et a <b>2<sup>n</sup> sorties</b> Y₀, Y₁, … ; seule la sortie dont le numéro est égal au nombre d'entrée vaut 1. On parle de code « un parmi n » (<i>one-hot</i>) : un seul fil à 1.</p>
+<p>Pour un décodeur 2 vers 4, d'entrées A₁A₀ :</p>
+<div class="tw"><table class="c tight tt">
+<tr><th>A₁</th><th>A₀</th><th class="outc">Y₀</th><th class="outc">Y₁</th><th class="outc">Y₂</th><th class="outc">Y₃</th></tr>
+<tr><td>0</td><td>0</td><td class="outc one">1</td><td class="outc zero">0</td><td class="outc zero">0</td><td class="outc zero">0</td></tr>
+<tr><td>0</td><td>1</td><td class="outc zero">0</td><td class="outc one">1</td><td class="outc zero">0</td><td class="outc zero">0</td></tr>
+<tr><td>1</td><td>0</td><td class="outc zero">0</td><td class="outc zero">0</td><td class="outc one">1</td><td class="outc zero">0</td></tr>
+<tr><td>1</td><td>1</td><td class="outc zero">0</td><td class="outc zero">0</td><td class="outc zero">0</td><td class="outc one">1</td></tr>
+</table></div>
+<p>Chaque sortie vaut 1 sur une seule ligne : <b>chaque sortie est un minterme</b>. Y₀ = <span class="ov">A₁</span>·<span class="ov">A₀</span>, Y₁ = <span class="ov">A₁</span>·A₀, Y₂ = A₁·<span class="ov">A₀</span>, Y₃ = A₁·A₀. Un décodeur, c'est la liste de tous les mintermes de ses entrées, calculés en même temps.</p>
+<div class="circ" data-expr="Y0 = !A1.!A0 ; Y1 = !A1.A0 ; Y2 = A1.!A0 ; Y3 = A1.A0" data-vars="A1,A0" data-init="10" data-notable></div>
+
+<h3>3.2 L'entrée de validation</h3>
+<p>Beaucoup de décodeurs ont une entrée de <b>validation</b> (<i>enable</i>), notée E : si E = 0, toutes les sorties valent 0, quoi qu'il arrive sur A ; si E = 1, le décodeur fonctionne normalement. Chaque sortie devient Y<sub>k</sub> = E·m<sub>k</sub> : on ajoute E dans chaque porte ET. La validation sert à combiner des décodeurs : deux décodeurs 2 vers 4 et un inverseur font un décodeur 3 vers 8, le bit A₂ choisissant lequel des deux est validé (exercice 5).</p>
+<div class="lab" id="deco"></div>
+
+<h3>3.3 À quoi sert un décodeur</h3>
+<ul>
+<li><b>Choisir une case mémoire.</b> Une mémoire de 2<sup>n</sup> mots reçoit une adresse de n bits ; un décodeur allume le fil du seul mot concerné. C'est le « décodage d'adresses » de la séance du 9 novembre.</li>
+<li><b>Lire une instruction.</b> Dans un processeur, une partie de l'instruction (le code de l'opération) est décodée pour activer la bonne unité. C'est l'unité de commande, séance du 16 novembre.</li>
+<li><b>Fabriquer n'importe quelle fonction.</b> Puisque les sorties sont les mintermes, il suffit de relier à une porte OU les sorties des lignes où la fonction vaut 1 : c'est la somme de produits canonique, câblée. Avec A, B et Cin sur les entrées, l'additionneur complet s'obtient avec un décodeur 3 vers 8 et deux portes OU (exercice 7).</li>
+</ul>
+<div class="box warn">
+<p class="lbl">Deux sens du mot « décodeur »</p>
+<p>Le « décodeur 7 segments » de ta page sur Karnaugh n'allume pas une seule sortie : il traduit un chiffre en BCD vers le code des 7 segments. C'est, au sens strict, un <b>transcodeur</b> (<i>code converter</i>). Dans la pratique, on dit « décodeur » pour les deux ; quand ta prof parle de décodeur n vers 2<sup>n</sup>, c'est celui de cette section.</p>
+</div>
+
+<h3>3.4 Le multiplexeur, vu de l'intérieur</h3>
+<p>Regarde à nouveau l'équation du MUX 4 vers 1 : chaque terme est un minterme de s₁s₀ multiplié par une entrée de données. Un MUX 4 vers 1, c'est donc <b>un décodeur 2 vers 4</b> (qui fabrique les mintermes de la sélection), <b>quatre portes ET</b> (les robinets, un par entrée de données) et <b>une porte OU</b>. Les deux composants de cette page sont cousins.</p>
+
+<h3 id="p3-enc">3.5 L'encodeur et l'encodeur de priorité</h3>
+<p>L'<b>encodeur</b> (<i>encoder</i>) fait l'inverse du décodeur : 2<sup>n</sup> entrées dont une seule vaut 1, et il donne son numéro sur n bits. Si plusieurs entrées valent 1 en même temps, un encodeur simple donne n'importe quoi. L'<b>encodeur de priorité</b> (<i>priority encoder</i>) règle ce cas : il donne le numéro de l'entrée active la plus prioritaire (ici, celle de plus grand numéro), et une sortie V dit si au moins une entrée est active.</p>
+<div class="tw"><table class="c tight tt">
+<tr><th>I₃</th><th>I₂</th><th>I₁</th><th>I₀</th><th class="outc">A₁</th><th class="outc">A₀</th><th class="outc">V</th></tr>
+<tr><td>0</td><td>0</td><td>0</td><td>0</td><td class="outc">0</td><td class="outc">0</td><td class="outc">0</td></tr>
+<tr><td>0</td><td>0</td><td>0</td><td>1</td><td class="outc">0</td><td class="outc">0</td><td class="outc">1</td></tr>
+<tr><td>0</td><td>0</td><td>1</td><td>X</td><td class="outc">0</td><td class="outc">1</td><td class="outc">1</td></tr>
+<tr><td>0</td><td>1</td><td>X</td><td>X</td><td class="outc">1</td><td class="outc">0</td><td class="outc">1</td></tr>
+<tr><td>1</td><td>X</td><td>X</td><td>X</td><td class="outc">1</td><td class="outc">1</td><td class="outc">1</td></tr>
+</table></div>
+<p>Ici, X veut dire « peu importe la valeur de cette entrée » : chaque ligne de ce tableau en résume plusieurs de la vraie table. C'est le principe des <b>interruptions</b> (séance du 7 décembre) : quand plusieurs périphériques demandent l'attention du processeur en même temps, on sert d'abord le plus prioritaire.</p>
+
+<div class="drill">
+<p class="lbl">Vérifie-toi (section 3)</p>
+<div class="mq" data-a="1">
+<p class="mq-q">Un décodeur 3 vers 8 reçoit A₂A₁A₀ = 101. Quelles sorties valent 1 ?</p>
+<div class="mq-c"><button type="button" data-fb="Un décodeur n'allume qu'une seule sortie.">Y₀ et Y₂</button><button type="button">Y₅ seulement</button><button type="button" data-fb="101 se lit en binaire : 4 + 0 + 1.">Y₁ seulement</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">(101)₂ = 5 : seule Y₅ vaut 1.</div>
+</div>
+<div class="mq" data-a="0">
+<p class="mq-q">Combien de sorties a un décodeur à 4 entrées ?</p>
+<div class="mq-c"><button type="button">16</button><button type="button" data-fb="Il y a une sortie par valeur possible de l'entrée.">4</button><button type="button" data-fb="Une par valeur : 4 bits donnent 2⁴ valeurs.">8</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">2⁴ = 16 sorties, Y₀ à Y₁₅.</div>
+</div>
+<div class="mq" data-a="2">
+<p class="mq-q">Un décodeur 2 vers 4 a son entrée de validation E à 0 et reçoit A₁A₀ = 11. Que vaut Y₃ ?</p>
+<div class="mq-c"><button type="button" data-fb="Avec E = 0, le décodeur est éteint.">1</button><button type="button" data-fb="Les sorties ont toujours une valeur : ici, elles sont forcées.">on ne peut pas savoir</button><button type="button">0</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Y₃ = E·A₁·A₀ = 0·1·1 = 0. Toutes les sorties sont à 0.</div>
+</div>
+</div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="p4">
+<h2><span class="num">4</span>Additionner deux bits, puis trois</h2>
+<h3>4.1 Le demi-additionneur</h3>
+<p>Tu l'as construit en TP. Il additionne deux bits A et B, et le résultat tient sur deux bits : la retenue R (poids 2) et la somme S (poids 1).</p>
+<div class="circ" data-expr="S = A ^ B ; R = A.B" data-vars="A,B" data-init="11" data-nosub></div>
+<p>S = A ⊕ B et R = A·B. On l'appelle « demi » parce qu'il ne sait pas ajouter la retenue qui arrive de la colonne de droite.</p>
+
+<h3>4.2 L'additionneur complet</h3>
+<p>Pose une addition de deux nombres de 4 bits. Dans chaque colonne, sauf celle de droite, il faut additionner <b>trois</b> bits : A<sub>i</sub>, B<sub>i</sub> et la retenue qui vient de la colonne précédente.</p>
+<div class="steps">
+<span class="op">retenues</span><span class="bits">0 1 1 0 ·</span>
+<span class="op"></span><span class="bits">· 0 1 1 0</span>
+<span class="op">+</span><span class="bits">· 0 1 1 1</span>
+<span class="op">=</span><span class="bits">· 1 1 0 1</span>
+<span class="why">6 + 7 = 13. Dans la deuxième colonne en partant de la droite : 1 + 1 + 0 = 10, on écrit 0 et on retient 1. Dans la troisième : 1 + 1 + 1 = 11, on écrit 1 et on retient 1.</span>
+</div>
+<p>L'<b>additionneur complet</b> (<i>full adder</i>) fait le travail d'une colonne : il a trois entrées A, B, Cin (la <b>retenue entrante</b>, <i>carry in</i>) et deux sorties S et Cout (la <b>retenue sortante</b>, <i>carry out</i>). La somme de trois bits va de 0 à 3, donc elle tient sur deux bits :</p>
+<p class="eq">A + B + Cin = 2·Cout + S</p>
+<div class="tw"><table class="c tight tt">
+<tr><th>A</th><th>B</th><th>Cin</th><th class="sub">A + B + Cin</th><th class="outc">Cout</th><th class="outc">S</th></tr>
+<tr><td>0</td><td>0</td><td>0</td><td class="zero">0</td><td class="outc zero">0</td><td class="outc zero">0</td></tr>
+<tr><td>0</td><td>0</td><td>1</td><td class="zero">1</td><td class="outc zero">0</td><td class="outc one">1</td></tr>
+<tr><td>0</td><td>1</td><td>0</td><td class="zero">1</td><td class="outc zero">0</td><td class="outc one">1</td></tr>
+<tr><td>0</td><td>1</td><td>1</td><td class="zero">2</td><td class="outc one">1</td><td class="outc zero">0</td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td class="zero">1</td><td class="outc zero">0</td><td class="outc one">1</td></tr>
+<tr><td>1</td><td>0</td><td>1</td><td class="zero">2</td><td class="outc one">1</td><td class="outc zero">0</td></tr>
+<tr><td>1</td><td>1</td><td>0</td><td class="zero">2</td><td class="outc one">1</td><td class="outc zero">0</td></tr>
+<tr><td>1</td><td>1</td><td>1</td><td class="zero">3</td><td class="outc one">1</td><td class="outc one">1</td></tr>
+</table></div>
+<ul>
+<li><b>S = A ⊕ B ⊕ Cin</b> : S vaut 1 quand le nombre de 1 est impair. C'est la parité de la page sur les portes (section 3.2).</li>
+<li><b>Cout = A·B + A·Cin + B·Cin</b> : Cout vaut 1 quand au moins deux des trois bits valent 1. C'est la fonction majorité de la page sur Karnaugh.</li>
+</ul>
+
+<h3>4.3 Avec deux demi-additionneurs : ton TP</h3>
+<p>Ton TP construisait l'additionneur complet en deux temps : d'abord A + B, puis on ajoute Cin.</p>
+<div class="steps">
+<span class="op">1</span><span>P = A ⊕ B, &nbsp; R1 = A·B</span>
+<span class="why">premier demi-additionneur : la somme partielle P et une première retenue</span>
+<span class="op">2</span><span>S = P ⊕ Cin, &nbsp; R2 = P·Cin</span>
+<span class="why">second demi-additionneur : on ajoute la retenue entrante à P</span>
+<span class="op">3</span><span>Cout = R1 + R2</span>
+<span class="why">la colonne déborde si l'un des deux demi-additionneurs a produit une retenue (ta prof l'écrit R1 ∨ R2 : ∨ est un autre symbole du OU)</span>
+</div>
+<div class="circ" data-expr="S = A ^ B ^ Cin ; Cout = A.B + Cin.(A ^ B)" data-vars="A,B,Cin" data-init="110" data-nosub></div>
+<p>On vérifie que c'est la même fonction que la majorité : Cout = A·B + Cin·(A ⊕ B). Si A et B valent 1, R1 = 1. Sinon, la colonne ne déborde que si exactement un des deux vaut 1 (P = 1) et que la retenue arrive (Cin = 1) : c'est R2.</p>
+<div class="box img">
+<p class="lbl">R1 et R2 ne valent jamais 1 en même temps</p>
+<p>Tu l'as remarqué dans ta table de TP. Si R1 = 1, alors A = B = 1, donc P = A ⊕ B = 0, donc R2 = P·Cin = 0. Les deux retenues s'excluent : la porte OU pourrait même être remplacée par un XOR. Le dessin automatique ci-dessus recopie la porte A ⊕ B pour chaque sortie ; dans ton circuit, une seule porte alimente les deux.</p>
+</div>
+
+<div class="drill">
+<p class="lbl">Vérifie-toi (section 4)</p>
+<div class="mq" data-a="2">
+<p class="mq-q">Un additionneur complet reçoit A = 1, B = 1, Cin = 1. Que valent Cout et S ?</p>
+<div class="mq-c"><button type="button" data-fb="1 + 1 + 1 = 3, qui ne s'écrit pas 10 en binaire.">Cout = 1, S = 0</button><button type="button" data-fb="La somme vaut 3 : elle ne tient pas sur un seul bit.">Cout = 0, S = 1</button><button type="button">Cout = 1, S = 1</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">1 + 1 + 1 = 3 = (11)₂ : Cout = 1 et S = 1. On vérifie : 2·1 + 1 = 3.</div>
+</div>
+<div class="mq" data-a="0">
+<p class="mq-q">Pourquoi ne peut-on pas additionner deux nombres de 4 bits avec quatre demi-additionneurs ?</p>
+<div class="mq-c"><button type="button">Parce qu'ils ne savent pas ajouter la retenue de la colonne précédente.</button><button type="button" data-fb="Un demi-additionneur produit bien une retenue (R) : le problème est qu'il ne peut pas en recevoir une.">Parce qu'ils ne produisent pas de retenue.</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Seule la colonne de droite n'a pas de retenue entrante : toutes les autres ont trois bits à additionner.</div>
+</div>
+</div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="p5">
+<h2><span class="num">5</span>Additionner deux nombres : la propagation des retenues</h2>
+<h3>5.1 Chaîner les additionneurs complets</h3>
+<p>Pour additionner deux nombres de n bits, on met <b>n additionneurs complets côte à côte</b>, un par colonne, et on relie la retenue sortante de chaque étage à la retenue entrante de l'étage de gauche : c<sub>i+1</sub> = Cout de l'étage i. La retenue entrante de l'étage 0 vaut 0. La retenue sortante du dernier étage s'appelle <b>C</b> (<i>carry</i>).</p>
+<p>Ce montage s'appelle l'<b>additionneur à propagation de retenue</b> (<i>ripple-carry adder</i>) : la retenue se propage de droite à gauche, d'étage en étage, comme une vague dans un stade. Dans le laboratoire ci-dessous, les boîtes AC sont les additionneurs complets, rangés comme dans une addition posée : le bit de poids faible à droite.</p>
+<div class="lab" id="add4"></div>
+
+<h3>5.2 Le temps de propagation</h3>
+<p>Chaque porte met un petit temps à réagir, le <b>temps de propagation</b> (<i>propagation delay</i>). Un étage ne peut donner sa retenue que lorsque la retenue de l'étage de droite est arrivée. Dans le pire cas, par exemple <span class="bits">0111 + 0001</span>, la retenue doit traverser tous les étages, l'un après l'autre : le temps total est n fois le temps d'un étage. Coche « ralenti » dans le laboratoire et essaie ce préréglage : pendant que la retenue voyage, les bits de somme passent par des valeurs fausses, qu'on appelle des <b>transitoires</b> (<i>glitches</i>).</p>
+<p>Pour 4 bits, ce n'est rien. Pour 64 bits, la vague est 16 fois plus longue, et c'est un problème : la séance suivante montrera que la fréquence de l'horloge d'un processeur est limitée par le plus long trajet combinatoire. Les processeurs utilisent donc des additionneurs plus astucieux.</p>
+<details class="check"><summary>Pour aller plus loin : l'additionneur à anticipation de retenue</summary>
+<p>Pour chaque colonne, on calcule deux signaux qui ne dépendent pas des retenues : g<sub>i</sub> = A<sub>i</sub>·B<sub>i</sub> (la colonne <b>génère</b> une retenue toute seule) et p<sub>i</sub> = A<sub>i</sub> ⊕ B<sub>i</sub> (la colonne <b>propage</b> la retenue qu'elle reçoit). Alors c<sub>i+1</sub> = g<sub>i</sub> + p<sub>i</sub>·c<sub>i</sub>, et en remplaçant c<sub>i</sub> par sa propre formule :</p>
+<p class="eq">c₂ = g₁ + p₁·g₀ + p₁·p₀·c₀</p>
+<p>Chaque retenue se calcule directement à partir des entrées, avec deux couches de portes, sans attendre les étages précédents. C'est l'<b>additionneur à anticipation de retenue</b> (<i>carry-lookahead adder</i>) : plus de portes, mais beaucoup moins de temps. Tu as déjà ces signaux dans ton TP : g<sub>i</sub>, c'est R1, et p<sub>i</sub>, c'est P. La formule Cout = R1 + P·Cin est exactement c<sub>i+1</sub> = g<sub>i</sub> + p<sub>i</sub>·c<sub>i</sub>.</p>
+</details>
+
+<h3 id="p5-cv">5.3 Retenue et débordement : les indicateurs C et V</h3>
+<p>Ta page sur le binaire distinguait deux problèmes. Le circuit les détecte avec deux bits qu'on appelle des <b>indicateurs</b> (<i>flags</i>) :</p>
+<ul>
+<li><b>C</b> (retenue, <i>carry</i>) est la retenue sortante du dernier étage. En <b>non signé</b>, C = 1 veut dire que le vrai résultat ne tient pas sur n bits.</li>
+<li><b>V</b> (débordement, <i>overflow</i>) concerne les nombres <b>signés</b> en complément à deux : V = 1 quand le vrai résultat sort de l'intervalle −8 à 7 (pour 4 bits). Il se calcule avec un XOR des deux dernières retenues : <b>V = c₄ ⊕ c₃</b>, la retenue qui sort du bit de signe et celle qui y entre.</li>
+</ul>
+<div class="tw"><table class="c tight">
+<tr><th>calcul</th><th>résultat</th><th>C</th><th>V</th><th>en non signé</th><th>en signé</th></tr>
+<tr><td class="bits">0111 + 0001</td><td class="bits">1000</td><td>0</td><td>1</td><td>7 + 1 = 8, juste</td><td>7 + 1 donne −8 : faux</td></tr>
+<tr><td class="bits">1111 + 0001</td><td class="bits">0000</td><td>1</td><td>0</td><td>15 + 1 donne 0 : faux</td><td>−1 + 1 = 0, juste</td></tr>
+<tr><td class="bits">1000 + 1000</td><td class="bits">0000</td><td>1</td><td>1</td><td>8 + 8 donne 0 : faux</td><td>−8 + (−8) donne 0 : faux</td></tr>
+<tr><td class="bits">0110 + 0111</td><td class="bits">1101</td><td>0</td><td>1</td><td>6 + 7 = 13, juste</td><td>6 + 7 donne −3 : faux</td></tr>
+</table></div>
+<p>Le circuit ne sait pas si tes nombres sont signés : il fait la même addition dans les deux cas et calcule les deux indicateurs. C'est au programme de regarder le bon.</p>
+<details class="check"><summary>Pourquoi V = c₄ ⊕ c₃ ?</summary>
+<p>Regarde la dernière colonne, celle des bits de signe : elle additionne A₃, B₃ et la retenue c₃.</p>
+<ul>
+<li><b>Deux positifs</b> (A₃ = B₃ = 0) : la colonne fait 0 + 0 + c₃, donc c₄ = 0 et le bit de signe du résultat vaut c₃. Si c₃ = 1, le résultat paraît négatif : débordement. Et justement c₄ ⊕ c₃ = 0 ⊕ 1 = 1.</li>
+<li><b>Deux négatifs</b> (A₃ = B₃ = 1) : la colonne fait 1 + 1 + c₃, donc c₄ = 1 et le bit de signe vaut c₃. Si c₃ = 0, le résultat paraît positif : débordement, et c₄ ⊕ c₃ = 1 ⊕ 0 = 1.</li>
+<li><b>Signes différents</b> : la colonne fait 1 + 0 + c₃, donc c₄ = c₃ et V = 0. C'est normal : un positif plus un négatif ne peut pas sortir de l'intervalle.</li>
+</ul>
+<p>Dans les trois cas, c₄ ⊕ c₃ vaut 1 exactement quand il y a débordement. C'est une démonstration par disjonction de cas, comme dans ton cours de logique.</p>
+</details>
+
+<div class="drill">
+<p class="lbl">Vérifie-toi (section 5)</p>
+<div class="mq" data-a="1">
+<p class="mq-q">Combien d'additionneurs complets faut-il pour additionner deux nombres de 8 bits ?</p>
+<div class="mq-c"><button type="button" data-fb="Il en faut un par colonne.">4</button><button type="button">8</button><button type="button" data-fb="Il n'y a qu'un étage par colonne, pas un par bit d'entrée.">16</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Un par colonne : 8. La colonne 0 pourrait se contenter d'un demi-additionneur, mais garder un additionneur complet permet d'utiliser sa retenue entrante (section 6).</div>
+</div>
+<div class="mq" data-a="0">
+<p class="mq-q">Une addition de 4 bits donne C = 1 et V = 0. Les nombres sont signés. Le résultat est-il juste ?</p>
+<div class="mq-c"><button type="button">oui</button><button type="button" data-fb="C concerne les nombres non signés. En signé, c'est V qu'on regarde.">non, puisque C = 1</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">En signé, seul V compte : V = 0, donc le résultat sur 4 bits est juste. Exemple : −1 + 1 = 0.</div>
+</div>
+</div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="p6">
+<h2><span class="num">6</span>Soustraire avec le même circuit</h2>
+<h3>6.1 L'idée</h3>
+<p>Ta page sur le binaire l'a montré : en complément à deux, −B s'obtient en inversant tous les bits de B, puis en ajoutant 1. Donc :</p>
+<p class="eq">A − B = A + (−B) = A + <span class="ov">B</span> + 1</p>
+<p>Inverser les bits de B, c'est une porte NON par bit. Ajouter 1, c'est mettre la retenue entrante de l'étage 0 à 1 au lieu de 0. Pas besoin d'un « soustracteur » : l'additionneur suffit, à condition de pouvoir inverser B à la demande.</p>
+
+<h3>6.2 Le XOR, un inverseur commandé</h3>
+<p>Regarde la table du XOR avec une entrée de commande M : B ⊕ 0 = B, et B ⊕ 1 = <span class="ov">B</span>. Quand M = 0, le XOR recopie B ; quand M = 1, il l'inverse.</p>
+<div class="circ" data-expr="Y = B ^ M" data-vars="M,B" data-init="10"></div>
+
+<h3>6.3 L'additionneur-soustracteur</h3>
+<p>On met un XOR sur chaque bit de B, tous commandés par le même bit M, et on relie aussi M à la retenue entrante c₀ :</p>
+<ul>
+<li><b>M = 0</b> : les XOR recopient B et c₀ = 0. Le circuit calcule A + B.</li>
+<li><b>M = 1</b> : les XOR inversent B et c₀ = 1. Le circuit calcule A + <span class="ov">B</span> + 1 = A − B.</li>
+</ul>
+<p>Un seul bit de commande change l'opération : c'est la « commande de soustraction » que ton TP propose d'ajouter.</p>
+<div class="lab" id="addsub"></div>
+
+<h3>6.4 Les indicateurs après une soustraction</h3>
+<ul>
+<li><b>V</b> garde le même sens et la même formule, V = c₄ ⊕ c₃ : le résultat signé est faux quand V = 1.</li>
+<li><b>C</b> change de sens. Le circuit calcule A + (15 − B) + 1 = A − B + 16. Ce nombre atteint 16, et produit donc une retenue, exactement quand A − B ≥ 0. En non signé, <b>C = 1 veut dire A ≥ B</b> (pas d'emprunt), et <b>C = 0 veut dire A &lt; B</b> : il y a eu un emprunt, et le résultat non signé est faux.</li>
+</ul>
+<div class="box warn">
+<p class="lbl">Une convention qui dépend du processeur</p>
+<p>Les processeurs ARM (ceux de ta future carte STM32) gardent C tel que le circuit le calcule : après une soustraction, C = 1 veut dire « pas d'emprunt ». Les processeurs x86 de ton ordinateur portable stockent l'inverse : leur indicateur vaut 1 quand il y a eu un emprunt. Le circuit est le même ; seul le bit rangé change.</p>
+</div>
+
+<h3>6.5 Comparer, c'est soustraire</h3>
+<p>Pour tester <code>if (a &lt; b)</code>, un processeur calcule a − b sans garder le résultat, puis il regarde les indicateurs. Le résultat vaut 0 exactement quand a = b ; pour le reste, il faut savoir si les nombres sont signés :</p>
+<div class="tw"><table>
+<tr><th>condition</th><th>ce qu'on regarde après a − b (convention ARM)</th></tr>
+<tr><td><code>a == b</code></td><td>le résultat vaut 0 (indicateur Z = 1, section 7)</td></tr>
+<tr><td><code>a &lt; b</code>, non signés</td><td>il y a eu un emprunt : C = 0</td></tr>
+<tr><td><code>a &lt; b</code>, signés</td><td>le bit de signe du résultat est différent de V</td></tr>
+</table></div>
+<p>Tu retrouveras ce mécanisme dans la séance du 30 novembre, avec la traduction des conditions et des boucles en instructions.</p>
+
+<div class="drill">
+<p class="lbl">Vérifie-toi (section 6)</p>
+<div class="mq" data-a="1">
+<p class="mq-q">Dans l'additionneur-soustracteur, M = 1. Que vaut la retenue entrante c₀ ?</p>
+<div class="mq-c"><button type="button" data-fb="Sans ce 1, on calculerait A + B̄, c'est-à-dire A − B − 1.">0</button><button type="button">1</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">c₀ = M = 1 : c'est le « + 1 » du complément à deux.</div>
+</div>
+<div class="mq" data-a="0">
+<p class="mq-q">Le circuit calcule 0011 − 0101 en non signé et donne C = 0. Qu'est-ce que ça veut dire ?</p>
+<div class="mq-c"><button type="button">Il y a eu un emprunt : 3 &lt; 5, le résultat non signé est faux.</button><button type="button" data-fb="Après une soustraction, c'est C = 1 qui veut dire « pas d'emprunt ».">Tout va bien : pas de retenue, pas de problème.</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">C = 0 après une soustraction veut dire A &lt; B. Le résultat <span class="bits">1110</span> vaut −2 en signé, ce qui est juste (V = 0), mais 14 en non signé, ce qui est faux.</div>
+</div>
+</div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="p7">
+<h2><span class="num">7</span>L'unité arithmétique et logique</h2>
+<h3>7.1 Tout calculer, puis choisir</h3>
+<p>L'<b>unité arithmétique et logique</b> (UAL, <i>arithmetic logic unit</i>, ALU) est la partie du processeur qui fait les calculs. Son principe tient en une phrase : <b>tous les calculs sont faits en même temps, et un multiplexeur choisit celui qui sort</b>. Un nombre de quelques bits, le <b>code d'opération</b> (<i>opcode</i>), est envoyé sur la sélection du multiplexeur.</p>
+<p>Pense à un buffet où tous les plats sont prêts en même temps, et où le numéro du ticket décide de l'assiette qu'on te tend. Préparer tous les plats semble du gaspillage ; dans un circuit, ça ne fait pas perdre de temps, puisque toutes les portes travaillent en parallèle. Ça coûte seulement des transistors et de l'énergie.</p>
+
+<h3>7.2 Une petite UAL de 4 bits</h3>
+<p>Voici une UAL de 4 bits avec un code d'opération de 3 bits, donc 8 opérations. Les quatre premières (codes 000 à 011) forment la petite UAL que la séance propose de construire en prolongement (section 8.3) : addition et soustraction ne diffèrent que par un bit du code, qui commande le M de l'additionneur-soustracteur.</p>
+<div class="tw"><table class="c tight">
+<tr><th>code</th><th>opération</th><th>code</th><th>opération</th></tr>
+<tr><td class="bits">000</td><td>A + B</td><td class="bits">100</td><td>A ⊕ B (XOR bit à bit)</td></tr>
+<tr><td class="bits">001</td><td>A − B</td><td class="bits">101</td><td>NON A (bit à bit)</td></tr>
+<tr><td class="bits">010</td><td>A ET B (bit à bit)</td><td class="bits">110</td><td>A + 1</td></tr>
+<tr><td class="bits">011</td><td>A OU B (bit à bit)</td><td class="bits">111</td><td>A − 1</td></tr>
+</table></div>
+<p>« Bit à bit » veut dire que l'opération est faite colonne par colonne, sans retenue : <span class="bits">0110</span> ET <span class="bits">0101</span> = <span class="bits">0100</span>. C'est le <code>&amp;</code>, <code>|</code>, <code>^</code> et <code>~</code> de Python et du C.</p>
+<div class="lab" id="alu"></div>
+
+<h3>7.3 Les quatre indicateurs</h3>
+<p>En plus du résultat R, l'UAL fournit des indicateurs, que le processeur range dans un registre d'état (sur ARM, ce sont les bits N, Z, C, V) :</p>
+<div class="tw"><table>
+<tr><th>indicateur</th><th>vaut 1 quand…</th><th>se calcule avec</th></tr>
+<tr><td><b>Z</b> (zéro)</td><td>le résultat vaut 0</td><td>un NOR de tous les bits de R</td></tr>
+<tr><td><b>N</b> (négatif)</td><td>le résultat est négatif en complément à deux</td><td>le bit de poids fort R₃</td></tr>
+<tr><td><b>C</b> (retenue)</td><td>une opération arithmétique produit une retenue sortante</td><td>c₄</td></tr>
+<tr><td><b>V</b> (débordement)</td><td>le résultat signé est faux</td><td>c₄ ⊕ c₃</td></tr>
+</table></div>
+<p>Pour les opérations logiques, C et V n'ont pas de sens ; notre UAL les met à 0. Les vrais processeurs ont chacun leur règle pour ce cas.</p>
+
+<h3>7.4 L'UAL dans le processeur</h3>
+<p>Le 16 novembre, tu verras le <b>chemin de données</b> (<i>datapath</i>) : des registres envoient deux nombres à l'UAL, l'UAL calcule, et le résultat retourne dans un registre. L'<b>unité de commande</b> lit l'instruction et envoie le bon code d'opération sur la sélection du multiplexeur. Le décodeur, le multiplexeur et l'additionneur de cette page sont exactement les pièces de ce schéma.</p>
+<div class="box cry">
+<p class="lbl">En cryptographie : XOR et addition</p>
+<p>Le <b>XOR</b> est l'opération reine du chiffrement symétrique. Avec un masque jetable (<i>one-time pad</i>), on chiffre un message M avec une clé K de même longueur : C = M ⊕ K ; on déchiffre avec C ⊕ K = M ⊕ K ⊕ K = M, puisque K ⊕ K = 0. L'AES fait un XOR avec une clé de tour à chaque tour (l'étape <i>AddRoundKey</i>).</p>
+<p>Le chiffrement <b>ChaCha20</b>, utilisé dans TLS 1.3 et dans le VPN WireGuard, n'utilise que trois opérations : des additions sur 32 bits, des rotations de bits et des XOR. On l'appelle un chiffrement ARX (<i>Add, Rotate, XOR</i>). Ses additions sont faites modulo 2³² : c'est un additionneur de 32 bits dont on ignore la retenue C. Ces trois opérations sont rapides sur un microcontrôleur, et leur temps d'exécution ne dépend pas des données.</p>
+</div>
+
+<div class="drill">
+<p class="lbl">Vérifie-toi (section 7)</p>
+<div class="mq" data-a="1">
+<p class="mq-q">Dans une UAL, qui décide quelle opération sort ?</p>
+<div class="mq-c"><button type="button" data-fb="Toutes les opérations sont calculées, quel que soit le code.">Seule l'opération demandée est calculée.</button><button type="button">Un multiplexeur, commandé par le code d'opération.</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Toutes les unités calculent en parallèle ; le code d'opération est la sélection du multiplexeur de sortie.</div>
+</div>
+<div class="mq" data-a="2">
+<p class="mq-q">Le résultat de l'UAL est <span class="bits">1000</span>. Que valent Z et N ?</p>
+<div class="mq-c"><button type="button" data-fb="Z vaut 1 seulement si tous les bits sont à 0.">Z = 1, N = 1</button><button type="button" data-fb="N recopie le bit de poids fort.">Z = 0, N = 0</button><button type="button">Z = 0, N = 1</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Le résultat n'est pas nul (Z = 0) et son bit de poids fort vaut 1 (N = 1) : en signé, c'est −8.</div>
+</div>
+</div>
+</section>
+
+<!-- ============ 8 ============ -->
+<section id="p8">
+<h2><span class="num">8</span>Mise en pratique dans Logisim</h2>
+<p>La pratique de la séance : construire un additionneur sur plusieurs bits, réutiliser des sous-circuits, ajouter la commande de soustraction, puis former une petite UAL. Les captures de ton TP montrent Logisim-evolution 5.0 ; les noms ci-dessous sont ceux de cette version, en anglais.</p>
+<h3>8.1 L'additionneur 4 bits</h3>
+<ol>
+<li><b>Garde ton additionneur complet</b> comme sous-circuit (celui de ton TP, avec A, B, Cin en entrée et S, Cout en sortie). L'ordre et le côté de ses broches décident de la forme de la boîte : place les entrées à gauche et les sorties à droite.</li>
+<li><b>Ajoute un circuit</b> <i>additionneur_4bits</i> (<i>Project › Add Circuit</i>). Place deux entrées A et B avec <i>Data Bits</i> = 4, et une sortie S de 4 bits.</li>
+<li><b>Sépare les bus</b> avec deux répartiteurs (<i>Wiring › Splitter</i>, <i>Fan Out</i> = 4, <i>Bit Width In</i> = 4). Vérifie dans les attributs <i>Bit 0</i>, <i>Bit 1</i>… quelle branche transporte quel bit : le bit 0 est le bit de poids faible.</li>
+<li><b>Pose quatre additionneurs complets</b> et relie A<sub>i</sub>, B<sub>i</sub> à l'étage i. Donne-leur des labels AC0 à AC3, comme DA1 et DA2 dans ton TP.</li>
+<li><b>Chaîne les retenues</b> : Cout de AC<sub>i</sub> vers Cin de AC<sub>i+1</sub>. Le Cin de AC0 reçoit une constante 0 (<i>Wiring › Constant</i>) ; le Cout de AC3 va sur une sortie C.</li>
+<li><b>Regroupe les quatre bits de somme</b> avec un troisième répartiteur, tourné dans l'autre sens, vers la sortie S.</li>
+<li><b>Teste</b> au moins ces cas, et remplis la table sur ta feuille avant de regarder Logisim :</li>
+</ol>
+<div class="tw"><table class="c tight">
+<tr><th>A</th><th>B</th><th>S attendu</th><th>C attendu</th><th>ce que ça teste</th></tr>
+<tr><td class="bits">0000</td><td class="bits">0000</td><td class="bits">0000</td><td>0</td><td>le cas le plus simple</td></tr>
+<tr><td class="bits">0101</td><td class="bits">0010</td><td class="bits">0111</td><td>0</td><td>aucune retenue</td></tr>
+<tr><td class="bits">0111</td><td class="bits">0001</td><td class="bits">1000</td><td>0</td><td>la retenue traverse trois étages</td></tr>
+<tr><td class="bits">1111</td><td class="bits">0001</td><td class="bits">0000</td><td>1</td><td>la retenue sort : 15 + 1 = 16</td></tr>
+<tr><td class="bits">1010</td><td class="bits">0101</td><td class="bits">1111</td><td>0</td><td>chaque colonne fait 1 + 0</td></tr>
+<tr><td class="bits">1111</td><td class="bits">1111</td><td class="bits">1110</td><td>1</td><td>toutes les colonnes ont une retenue</td></tr>
+</table></div>
+<p class="note">Une bonne table de tests ne recopie pas les sorties de Logisim : on écrit d'abord ce qu'on attend, puis on compare. Un écart, c'est un fil mal relié, ou une erreur dans ta table.</p>
+
+<h3>8.2 La commande de soustraction</h3>
+<ol>
+<li>Ajoute une entrée M de 1 bit.</li>
+<li>Mets un XOR sur chaque fil B<sub>i</sub> avant l'étage i, avec M sur l'autre entrée.</li>
+<li>Remplace la constante 0 du Cin de AC0 par M.</li>
+</ol>
+<p>Raccourci : les portes de Logisim ont elles aussi un attribut <i>Data Bits</i>. Un seul XOR de 4 bits fait 4 XOR à la fois, colonne par colonne. Pour lui donner M sur 4 bits, utilise un <i>Wiring › Bit Extender</i> (de 1 vers 4 bits, extension <i>Sign</i>) : il transforme M = 1 en <span class="bits">1111</span> et M = 0 en <span class="bits">0000</span>. C'est exactement le <code>masque = -s</code> de la section 2.5.</p>
+<p>Teste <span class="bits">0101 − 0011</span> (S = <span class="bits">0010</span>, C = 1) et <span class="bits">0011 − 0101</span> (S = <span class="bits">1110</span>, C = 0).</p>
+
+<h3>8.3 Une petite UAL</h3>
+<ol>
+<li>Ajoute une porte ET et une porte OU de 4 bits (<i>Data Bits</i> = 4) qui reçoivent A et B.</li>
+<li>Pose un multiplexeur (<i>Plexers › Multiplexer</i>, <i>Select Bits</i> = 2, <i>Data Bits</i> = 4).</li>
+<li>Relie le résultat de l'additionneur-soustracteur aux entrées 0 et 1 du multiplexeur, la porte ET à l'entrée 2 et la porte OU à l'entrée 3.</li>
+<li>Prends un code d'opération op₁op₀ de 2 bits : il va sur la sélection du multiplexeur, et <b>op₀ va aussi sur M</b>. Code 00 : A + B ; 01 : A − B ; 10 : ET ; 11 : OU.</li>
+<li>Pour l'indicateur Z, sépare le résultat en 4 fils et branche-les sur une porte NOR à 4 entrées.</li>
+</ol>
+<div class="box warn">
+<p class="lbl">Les pièges</p>
+<ul>
+<li><b>Un fil orange</b> : les deux bouts n'ont pas la même largeur (un bus de 4 bits branché sur une broche de 1 bit). Vérifie <i>Data Bits</i>.</li>
+<li><b>Un bit à l'envers</b> : si 0001 + 0001 donne 1000, ton répartiteur range les bits dans l'autre ordre.</li>
+<li><b>Les composants tout faits</b> : <i>Arithmetic › Adder</i> est un additionneur complet de n bits. Ton TP demande de le construire toi-même, mais tu peux t'en servir pour vérifier ton circuit.</li>
+</ul>
+</div>
+</section>
+
+<!-- ============ 9 ============ -->
+<section id="p9">
+<h2><span class="num">9</span>Exercices</h2>
+<p>Ces exercices ne viennent pas de ta feuille : la page te dit si ta réponse est juste. Pour les expressions, toute réponse qui a la bonne table de vérité est acceptée. Écris tes calculs sur ta feuille avant de vérifier.</p>
+<p class="note">Notation : <code>!s</code> ou <code>s'</code> pour NON, <code>a.b</code> pour ET, <code>a + b</code> pour OU, <code>a ^ b</code> pour XOR. Les noms à indice s'écrivent sans espace : <code>D0</code>, <code>A1</code>, <code>Cin</code>.</p>
+
+<h3>9.1 Multiplexeurs et décodeurs</h3>
+<div class="ex">
+<p><b>1.</b> Écris l'équation du MUX 2 vers 1 (entrées D0, D1, sélection s), sans regarder la section 2.</p>
+<div class="xck" data-id="e1" data-target="!s.D0 + s.D1" data-vars="s,D0,D1" data-name="Y" data-show></div>
+</div>
+<div class="ex">
+<p><b>2.</b> Un MUX 4 vers 1 reçoit D₀ = 1, D₁ = 0, D₂ = 0, D₃ = 1.</p>
+<div class="qa" data-fields="Y pour s₁s₀ = 10 ::0;Y pour s₁s₀ = 11 ::1;Y pour s₁s₀ = 01 ::0" data-hint="Lis s₁s₀ comme un numéro en binaire, puis va chercher l'entrée de ce numéro."></div>
+<div class="mq" data-a="2">
+<p class="mq-q">Quelle porte à deux entrées ce montage réalise-t-il, avec s₁ et s₀ comme entrées ?</p>
+<div class="mq-c"><button type="button" data-fb="XOR vaudrait 1 pour 01 et 10.">XOR</button><button type="button" data-fb="ET vaudrait 0 pour 00.">ET</button><button type="button">XNOR (détecteur d'égalité)</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Y vaut 1 pour 00 et 11, quand s₁ = s₀ : c'est un XNOR. Les constantes sur D₀ à D₃ sont sa table de vérité.</div>
+</div>
+</div>
+<div class="ex">
+<p><b>3.</b> Écris l'équation de la sortie Y₆ d'un décodeur 3 vers 8 d'entrées A2, A1, A0.</p>
+<div class="xck" data-id="e3" data-target="A2.A1.!A0" data-vars="A2,A1,A0" data-name="Y6" data-show></div>
+<div class="hints"><p>6 s'écrit 110 en binaire. Y₆ est le minterme de cette ligne.</p></div>
+</div>
+<div class="ex">
+<p><b>4.</b> Même question pour la sortie Y₂ d'un décodeur 2 vers 4 qui a une entrée de validation E.</p>
+<div class="xck" data-id="e4" data-target="E.A1.!A0" data-vars="E,A1,A0" data-name="Y2" data-show></div>
+</div>
+<div class="ex">
+<p><b>5.</b> On fabrique un décodeur 3 vers 8 avec deux décodeurs 2 vers 4 (le premier donne Y₀ à Y₃, le second Y₄ à Y₇), qui reçoivent tous les deux A₁A₀.</p>
+<div class="mq" data-a="1">
+<p class="mq-q">Que faut-il brancher sur leurs entrées de validation ?</p>
+<div class="mq-c"><button type="button" data-fb="Les deux décodeurs seraient actifs en même temps : deux sorties à 1.">E = 1 pour les deux</button><button type="button">E = <span class="ov">A₂</span> pour le premier, E = A₂ pour le second</button><button type="button" data-fb="A₀ est déjà utilisé à l'intérieur des deux décodeurs.">E = A₀ pour le premier, E = <span class="ov">A₀</span> pour le second</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Les nombres 0 à 3 ont A₂ = 0, les nombres 4 à 7 ont A₂ = 1 : A₂ choisit le décodeur, A₁A₀ choisit la sortie dans ce décodeur.</div>
+</div>
+</div>
+<div class="ex">
+<p><b>6.</b> Le multiplexeur fabrique à fonctions. a et b sont sur la sélection d'un MUX 4 vers 1 (k = 2a + b). Choisis ce qu'il faut mettre sur chaque entrée de données pour réaliser la fonction demandée.</p>
+<div class="lab" id="muxf"></div>
+</div>
+<div class="ex">
+<p><b>7.</b> Le décodeur fabrique à fonctions. Les entrées A, B, Cin d'un additionneur complet arrivent sur un décodeur 3 vers 8 (numéro = 4A + 2B + Cin). Clique sur les sorties à relier à la porte OU pour obtenir la sortie demandée.</p>
+<div class="lab" id="decor"></div>
+</div>
+
+<h3>9.2 Additionneurs</h3>
+<div class="ex">
+<p><b>8.</b> Écris Cout, la retenue sortante de l'additionneur complet, en fonction de A, B et Cin.</p>
+<div class="xck" data-id="e8" data-target="A.B + A.Cin + B.Cin" data-vars="A,B,Cin" data-name="Cout" data-show></div>
+</div>
+<div class="ex">
+<p><b>9.</b> Pose l'addition 4 bits <span class="bits">1011 + 0110</span>.</p>
+<div class="qa" data-fields="S (4 bits) =::0001;C =::1;V =::0" data-hint="Pose l'addition colonne par colonne, en écrivant les retenues au-dessus. V = c₄ ⊕ c₃."></div>
+<details class="sol"><summary>Voir la correction</summary><div>
+<p>Colonne 0 : 1 + 0 = 1, c₁ = 0. Colonne 1 : 1 + 1 + 0 = 10, on écrit 0, c₂ = 1. Colonne 2 : 0 + 1 + 1 = 10, on écrit 0, c₃ = 1. Colonne 3 : 1 + 0 + 1 = 10, on écrit 0, c₄ = 1.</p>
+<p>S = <span class="bits">0001</span>, C = 1, V = c₄ ⊕ c₃ = 1 ⊕ 1 = 0. En non signé, 11 + 6 = 17 ne tient pas sur 4 bits (C = 1). En signé, −5 + 6 = 1 est juste (V = 0).</p>
+</div></details>
+</div>
+<div class="ex">
+<p><b>10.</b> Pose l'addition 4 bits <span class="bits">0110 + 0011</span>, puis lis le résultat en complément à deux.</p>
+<div class="qa" data-fields="S (4 bits) =::1001;C =::0;V =::1;S lu en signé =::-7" data-hint="Lis S en complément à deux : le bit de poids fort vaut −8."></div>
+<details class="sol"><summary>Voir la correction</summary><div>
+<p>S = <span class="bits">1001</span>, C = 0, c₃ = 1, c₄ = 0, donc V = 1. En non signé, 6 + 3 = 9 est juste. En signé, <span class="bits">1001</span> = −8 + 1 = −7 : deux positifs donnent un négatif, c'est le débordement que V signale.</p>
+</div></details>
+</div>
+<div class="ex">
+<p><b>11.</b> On calcule <span class="bits">0100 − 0110</span> avec l'additionneur-soustracteur (M = 1).</p>
+<div class="qa" data-fields="B inversé (4 bits) =::1001;S (4 bits) =::1110;C =::0;V =::0" data-hint="Le circuit calcule A + B̄ + 1 : inverse chaque bit de B, puis additionne avec une retenue entrante de 1."></div>
+<details class="sol"><summary>Voir la correction</summary><div>
+<p><span class="ov">B</span> = <span class="bits">1001</span>. <span class="bits">0100 + 1001 + 1</span> = <span class="bits">1110</span>, sans retenue sortante : C = 0. En non signé, 4 &lt; 6, il y a eu un emprunt. En signé, <span class="bits">1110</span> = −2 = 4 − 6 : le résultat est juste, V = 0.</p>
+</div></details>
+</div>
+<div class="ex">
+<p><b>12.</b> Dans un additionneur à propagation de retenue de 32 bits, chaque étage donne sa retenue 1 ns après avoir reçu la retenue de droite.</p>
+<div class="qa" data-num data-tol="0.01" data-fields="pire temps pour la retenue finale (en ns) =::32;fréquence maximale (en MHz) =::31.25" data-hint="Dans le pire cas, la retenue traverse les 32 étages l'un après l'autre. Une fréquence est l'inverse d'une durée : 1 / (1 ns) = 1 GHz = 1000 MHz."></div>
+<details class="sol"><summary>Voir la correction</summary><div>
+<p>Pire cas : 32 × 1 ns = 32 ns. Si un calcul doit tenir dans un cycle d'horloge, la période doit faire au moins 32 ns, donc la fréquence vaut au plus 1 / 32 ns = 0,03125 GHz = 31,25 MHz. C'est très lent : c'est pour ça que les processeurs utilisent des additionneurs à anticipation de retenue.</p>
+</div></details>
+</div>
+
+<h3>9.3 L'UAL</h3>
+<div class="ex">
+<p><b>13.</b> L'UAL de la section 7 reçoit A = <span class="bits">0010</span>, B = <span class="bits">0011</span> et le code <span class="bits">001</span>.</p>
+<div class="qa" data-fields="R =::1111;Z =::0;N =::1;C =::0;V =::0" data-hint="Le code 001 est A − B. Calcule A + B̄ + 1, puis lis les indicateurs."></div>
+<details class="sol"><summary>Voir la correction</summary><div>
+<p>A − B = <span class="bits">0010 + 1100 + 1</span> = <span class="bits">1111</span>, sans retenue sortante. R = <span class="bits">1111</span>, Z = 0, N = 1, C = 0 (emprunt : 2 &lt; 3), V = 0 (2 − 3 = −1, qui tient en signé).</p>
+</div></details>
+</div>
+<div class="ex">
+<p><b>14.</b> Écris la condition « les nombres de 2 bits A = A1A0 et B = B1B0 sont égaux » : c'est le début d'un comparateur.</p>
+<div class="xck" data-id="e14" data-target="!(A1 ^ B1).!(A0 ^ B0)" data-vars="A1,A0,B1,B0" data-name="E" data-show></div>
+<div class="hints"><p>Deux nombres sont égaux quand chaque bit est égal à son voisin du même poids.</p><p>Quelle porte détecte que deux bits sont égaux ? Il en faut une par colonne, puis un ET.</p></div>
+</div>
+<div class="ex">
+<p><b>15.</b> Dans la fonction <code>ct_select</code> de la section 2.5, avec s = 0 :</p>
+<div class="mq" data-a="0">
+<p class="mq-q">Que valent <code>masque</code> et le résultat ?</p>
+<div class="mq-c"><button type="button">masque = 0x00000000, et la fonction renvoie a</button><button type="button" data-fb="-0 vaut 0 : aucun bit n'est à 1.">masque = 0xFFFFFFFF, et la fonction renvoie b</button><button type="button" data-fb="Calcule (0 &amp; b) | (~0 &amp; a).">masque = 0x00000000, et la fonction renvoie 0</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">(0 &amp; b) = 0 et (~0 &amp; a) = (0xFFFFFFFF &amp; a) = a. Le robinet de a est ouvert, celui de b est fermé.</div>
+</div>
+</div>
+</section>
+
+<!-- ============ 10 ============ -->
+<section id="p10">
+<h2><span class="num">10</span>Bilan</h2>
+<div class="box key">
+<p class="lbl">Pour l'évaluation, tu dois pouvoir, sans tes notes…</p>
+<ul>
+<li>dire ce qu'est un circuit combinatoire, et ce qu'est un bus ;</li>
+<li>écrire la table et l'équation d'un MUX 2 vers 1, et dire combien de bits de sélection a un MUX 2<sup>n</sup> vers 1 ;</li>
+<li>réaliser une fonction avec un multiplexeur (table de correspondance) ;</li>
+<li>écrire la table et les équations d'un décodeur, avec ou sans validation, et dire à quoi il sert ;</li>
+<li>écrire la table de l'additionneur complet, ses équations S = A ⊕ B ⊕ Cin et Cout = A·B + A·Cin + B·Cin, et le construire avec deux demi-additionneurs ;</li>
+<li>chaîner n additionneurs complets, et expliquer la propagation des retenues et son coût en temps ;</li>
+<li>calculer C et V après une addition ou une soustraction, et dire ce qu'ils signifient ;</li>
+<li>transformer un additionneur en additionneur-soustracteur avec des XOR et la retenue entrante ;</li>
+<li>expliquer le principe d'une UAL : toutes les opérations en parallèle, un multiplexeur, un code d'opération, des indicateurs Z, N, C, V.</li>
+</ul>
+</div>
+<p>La suite : la séance du 2 novembre ajoute la mémoire. Un registre, c'est des bascules et des multiplexeurs ; un compteur, c'est un registre et l'additionneur de cette page. C'est la page <a id="lien-seq" target="_blank" rel="noopener" href="https://claude.ai/artifact/6JqPFqH3sn9iztL3AjBvZ7">La logique séquentielle, depuis le tout début</a>.</p>
+</section>
+</main>
+
+<footer>Cours préparé à partir du plan de séances d'Architecture des ordinateurs de ta prof, de ton TP sur l'additionneur et de la documentation de Logisim-evolution, Paris 8, 2026-2027.</footer>

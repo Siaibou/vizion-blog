@@ -1,0 +1,500 @@
+<div id="haut"></div>
+<header class="hero">
+<p class="kicker">Architecture des ordinateurs, séance du 2 novembre</p>
+<h1>La logique séquentielle, depuis le tout début<small>Mémoriser un état : la rétroaction, les verrous et les bascules, l'horloge, les registres et les compteurs, et la lecture des chronogrammes.</small></h1>
+<p class="lede">Tous les circuits vus jusqu'ici oublient tout dès que leurs entrées changent. Un ordinateur, lui, doit se souvenir : du résultat du calcul précédent, de l'instruction en cours, du nombre de tours d'une boucle. Cette page montre comment on fabrique de la mémoire avec des portes, comment une horloge cadence tout le circuit, puis comment on assemble un registre et un compteur, la pratique de la séance. Elle te sert aussi pour l'évaluation finale du 14 décembre.</p>
+</header>
+
+<main>
+
+<!-- ============ 0 ============ -->
+<section id="p0">
+<h2><span class="num">0</span>Mode d'emploi</h2>
+<div class="box">
+<p class="lbl">Comment travailler</p>
+<ul>
+<li><b>Les circuits de cette page ont une mémoire</b> : leur sortie dépend de ce que tu as fait avant. Change une entrée, puis une autre, et regarde le <b>chronogramme</b> se dessiner sous le circuit : il garde la trace de tout ce qui s'est passé.</li>
+<li><b>Avant chaque clic, prédis</b> ce que va faire la sortie. C'est exactement ce qu'on te demande dans un exercice de chronogramme.</li>
+<li><b>Réponds aux questions « Vérifie-toi » avant de cliquer.</b></li>
+<li><b>Rythme conseillé :</b> sections 1 à 4 (mémoriser), 5 et 6 (l'horloge et la bascule), 7 et 8 (registre et compteur, la pratique de la séance), puis la section 9 sur les chronogrammes, avec ses exercices interactifs.</li>
+</ul>
+</div>
+<div class="box nts">
+<p class="lbl">Ce que tu sais déjà</p>
+<p>Les portes NOR et NAND sont dans <a target="_blank" rel="noopener" href="https://claude.ai/artifact/Qu6Qq1xDuxR2SzvBEoh2Bv">Les portes logiques, depuis le tout début</a>. Le multiplexeur et l'additionneur, qui reviennent dans le registre et le compteur, sont dans <a id="lien-comb" target="_blank" rel="noopener" href="https://claude.ai/artifact/CzZw1q9fSnY2p977JmjhxD">Les composants combinatoires, depuis le tout début</a>. Le comptage en binaire est dans <a target="_blank" rel="noopener" href="https://claude.ai/artifact/Jk1cLjvFtNNsWqrjH3NpJN">Le binaire, depuis le tout début</a>.</p>
+</div>
+<h3>Les mots, et où ils sont expliqués</h3>
+<ul class="blk">
+<li><a href="#p1"><b>•</b>Combinatoire ou séquentiel</a></li>
+<li><a href="#p2"><b>•</b>Rétroaction, bistable</a></li>
+<li><a href="#p3"><b>•</b>Verrou RS</a></li>
+<li><a href="#p4"><b>•</b>Verrou D</a></li>
+<li><a href="#p5"><b>•</b>Horloge, front, période</a></li>
+<li><a href="#p6"><b>•</b>Bascule D</a></li>
+<li><a href="#p6-autres"><b>•</b>Bascules T et JK</a></li>
+<li><a href="#p7"><b>•</b>Registre et chargement</a></li>
+<li><a href="#p7-dec"><b>•</b>Registre à décalage</a></li>
+<li><a href="#p8"><b>•</b>Compteur</a></li>
+<li><a href="#p9"><b>•</b>Chronogrammes</a></li>
+<li><a href="#p10"><b>•</b>Machine séquentielle</a></li>
+<li><a href="#p11"><b>•</b>Logisim : la pratique</a></li>
+<li><a href="#p12"><b>•</b>Exercices</a></li>
+</ul>
+</section>
+
+<!-- ============ 1 ============ -->
+<section id="p1">
+<h2><span class="num">1</span>Combinatoire ou séquentiel ?</h2>
+<h3>1.1 Le circuit qui se souvient</h3>
+<p>Une lampe de chevet avec un seul bouton : tu appuies, elle s'allume ; tu appuies encore, elle s'éteint. <b>Le même geste donne deux résultats différents</b>, selon ce qui s'est passé avant. Aucun circuit combinatoire ne peut faire ça, puisque sa sortie ne dépend que de ses entrées actuelles. Il faut que le circuit se souvienne de l'état de la lampe.</p>
+<p>Un circuit est <b>séquentiel</b> (<i>sequential</i>) quand ses sorties dépendent de ses entrées <b>et de son état</b> (<i>state</i>), c'est-à-dire de ce qu'il a mémorisé du passé. Un digicode est séquentiel (il retient les chiffres déjà tapés), un compteur de visiteurs aussi, et un processeur tout entier.</p>
+<div class="box key">
+<p class="lbl">Combien d'états ?</p>
+<p>Un circuit qui mémorise <b>n bits</b> peut être dans <b>2<sup>n</sup> états</b> différents. La lampe : 1 bit, 2 états (allumée, éteinte). Un compteur de 0 à 15 : 4 bits, 16 états.</p>
+</div>
+
+<h3>1.2 En programmation</h3>
+<p>En Racket, un circuit combinatoire est une fonction pure. Un circuit séquentiel ressemble à une fonction qui reçoit l'état actuel et rend l'état suivant ; c'est l'horloge qui l'appelle, à chaque battement.</p>
+<pre class="code"><code>; un circuit combinatoire : une fonction pure
+(define (majorite a b c)
+  (or (and a b) (and a c) (and b c)))
+
+; un circuit séquentiel synchrone : état suivant = f(état actuel)
+(define (etape etat) (modulo (+ etat 1) 16))   ; un compteur de 4 bits
+
+; cinq battements d'horloge à partir de l'état 0
+(foldl (lambda (battement etat) (etape etat)) 0 '(1 2 3 4 5))   ; =&gt; 5</code></pre>
+<p>En Python, l'état serait une variable qui survit entre deux appels :</p>
+<pre class="code"><code>etat = 0                       # ce que le circuit mémorise
+def front_horloge():           # appelée à chaque battement de l'horloge
+    global etat
+    etat = (etat + 1) % 16     # l'état suivant dépend de l'état actuel</code></pre>
+<p>Toute la séance répond à trois questions : <b>comment</b> mémoriser un bit avec des portes (sections 2 à 4), <b>quand</b> mémoriser (sections 5 et 6, l'horloge), et <b>quoi en faire</b> (sections 7 et 8, registres et compteurs).</p>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="p2">
+<h2><span class="num">2</span>La rétroaction : boucler une sortie sur une entrée</h2>
+<h3>2.1 Deux inverseurs en boucle</h3>
+<p>Jusqu'ici, les fils allaient toujours de gauche à droite, des entrées vers les sorties. Faisons l'inverse : relions la sortie d'un circuit à sa propre entrée. C'est la <b>rétroaction</b> (<i>feedback</i>).</p>
+<p>Prends deux portes NON, et relie la sortie de chacune à l'entrée de l'autre. Si Q vaut 1, la porte du bas sort 0, et la porte du haut, qui reçoit ce 0, sort 1 : on retombe sur Q = 1. Tout est cohérent, et rien ne bouge plus. Avec Q = 0, même raisonnement : c'est aussi stable.</p>
+<div class="lab" id="bist"></div>
+<p>Ce montage a <b>deux états stables</b> : on dit qu'il est <b>bistable</b>. C'est un bit de mémoire : il garde sa valeur tant qu'il est alimenté. Pense à une planche à bascule, posée d'un côté ou de l'autre : elle ne bouge pas toute seule. C'est de là que vient le mot <b>bascule</b>.</p>
+<p>Le problème : ce montage n'a <b>aucune entrée</b>. On ne peut pas lui dire quoi mémoriser.</p>
+
+<h3>2.2 Une boucle impaire oscille</h3>
+<p>Avec une seule porte NON bouclée sur elle-même, ou trois en anneau, il n'y a <b>aucun état stable</b> : chaque valeur entraîne son contraire. Le signal fait le tour de l'anneau en s'inversant, sans jamais s'arrêter : c'est un <b>oscillateur en anneau</b> (<i>ring oscillator</i>). Sa fréquence dépend du temps de propagation des portes.</p>
+<figure>
+<div class="fig" id="ring"></div>
+<figcaption>Trois inverseurs en anneau. Chaque porte met une unité de temps à réagir ; chaque signal reste 3 unités à 1, puis 3 unités à 0.</figcaption>
+</figure>
+<div class="box cry">
+<p class="lbl">En sécurité matérielle : de l'aléa dans l'horloge</p>
+<p>Le temps de propagation d'une porte varie très légèrement d'un tour à l'autre, à cause du bruit thermique : c'est la <b>gigue</b> (<i>jitter</i>). Beaucoup de générateurs de nombres vraiment aléatoires intégrés aux puces (TRNG, <i>true random number generator</i>) comparent des oscillateurs en anneau pour récolter cette gigue. Les clés de chiffrement de ta future carte STM32 peuvent venir d'un générateur de ce genre.</p>
+</div>
+
+<h3>2.3 Avec des portes NOR</h3>
+<p>Pour donner des entrées à la boucle bistable, on remplace les deux inverseurs par deux portes NOR. Souviens-toi de la règle du NOR : <b>un 1 sur une entrée force la sortie à 0</b>, et avec un 0 sur une entrée, le NOR se comporte comme un NON sur l'autre entrée. Tant que les nouvelles entrées valent 0, on retrouve donc la boucle de deux inverseurs : le circuit mémorise. Un 1 sur l'une d'elles force la boucle dans un état. C'est le verrou RS.</p>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="p3">
+<h2><span class="num">3</span>Le verrou RS</h2>
+<h3>3.1 Le circuit</h3>
+<p>Le <b>verrou RS</b> (<i>SR latch</i>) est fait de deux portes NOR croisées. Il a deux entrées, <b>S</b> (<i>set</i>, mise à 1) et <b>R</b> (<i>reset</i>, mise à 0), et deux sorties Q et <span class="ov">Q</span>, qui valent normalement l'inverse l'une de l'autre. Pense aux deux boutons d'une machine-outil : le vert « marche » et le rouge « arrêt ». Tu appuies sur « marche », puis tu le relâches : la machine continue de tourner. Le circuit s'en souvient.</p>
+<h3>3.2 Les quatre cas</h3>
+<div class="tw"><table class="c tight">
+<tr><th>S</th><th>R</th><th>Q après</th><th>nom</th><th>ce qui se passe</th></tr>
+<tr><td>0</td><td>0</td><td>Q (inchangé)</td><td>mémorisation</td><td style="text-align:left;white-space:normal">les deux NOR se comportent comme des NON en boucle</td></tr>
+<tr><td>1</td><td>0</td><td>1</td><td>mise à 1</td><td style="text-align:left;white-space:normal">S = 1 force <span class="ov">Q</span> à 0, et la porte du haut reçoit R = 0 et <span class="ov">Q</span> = 0 : Q = 1</td></tr>
+<tr><td>0</td><td>1</td><td>0</td><td>mise à 0</td><td style="text-align:left;white-space:normal">R = 1 force Q à 0, puis <span class="ov">Q</span> passe à 1</td></tr>
+<tr><td>1</td><td>1</td><td>interdit</td><td>interdit</td><td style="text-align:left;white-space:normal">les deux sorties valent 0 : <span class="ov">Q</span> n'est plus l'inverse de Q</td></tr>
+</table></div>
+<p>Pour les trois premiers cas, on résume le verrou par une équation, où Q<sup>+</sup> est la valeur de Q <b>après</b> le changement : <span class="mr">Q<sup>+</sup> = S + <span class="ov">R</span>·Q</span> (avec S·R = 0). Vérifie-la sur les trois lignes.</p>
+<div class="box warn">
+<p class="lbl">Pourquoi S = R = 1 est interdit</p>
+<p>Pendant que S = R = 1, les deux sorties valent 0, ce qui casse la promesse « <span class="ov">Q</span> est l'inverse de Q ». Pire : si on relâche S et R exactement en même temps, les deux portes voient 0 et 0, passent toutes les deux à 1, puis voient 1 et repassent à 0… Dans un circuit réel, l'une des deux portes est toujours un peu plus rapide, et le verrou finit par tomber d'un côté, <b>au hasard</b>. Le simulateur ci-dessous te le montre avec le bouton « relâcher S et R en même temps ».</p>
+</div>
+<h3>3.3 Le simulateur</h3>
+<p>Clique sur S et sur R. Essaie d'abord : S à 1 puis à 0 (Q reste à 1), puis R à 1 puis à 0 (Q reste à 0). Le chronogramme sous le circuit garde la trace de chaque étape.</p>
+<div class="lab" id="srl"></div>
+<h3>3.4 La version NAND</h3>
+<p>On peut aussi croiser deux portes NAND. Les entrées sont alors <b>actives à 0</b> : on les note <span class="ov">S</span> et <span class="ov">R</span>. Au repos, elles valent 1 ; un 0 sur <span class="ov">S</span> met Q à 1, un 0 sur <span class="ov">R</span> met Q à 0, et <span class="ov">S</span> = <span class="ov">R</span> = 0 est interdit. Même idée, avec des signaux inversés : un petit rond sur une entrée, dans un symbole, veut dire « active à 0 ».</p>
+
+<div class="drill">
+<p class="lbl">Vérifie-toi (section 3)</p>
+<div class="mq" data-a="2">
+<p class="mq-q">Un verrou RS a Q = 1. On met S = 0 et R = 0. Que vaut Q ?</p>
+<div class="mq-c"><button type="button" data-fb="S = R = 0, c'est la mémorisation : rien ne remet Q à 0.">0</button><button type="button" data-fb="L'état précédent est connu : Q = 1.">on ne peut pas savoir</button><button type="button">1</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">S = R = 0 : le verrou garde sa valeur, Q = 1.</div>
+</div>
+<div class="mq" data-a="0">
+<p class="mq-q">Dans un verrou RS à portes NOR, que valent Q et <span class="ov">Q</span> pendant que S = R = 1 ?</p>
+<div class="mq-c"><button type="button">Q = 0 et <span class="ov">Q</span> = 0</button><button type="button" data-fb="Un 1 sur une entrée d'un NOR force sa sortie à 0, et chaque NOR reçoit un 1.">Q = 1 et <span class="ov">Q</span> = 1</button><button type="button" data-fb="Chaque porte reçoit un 1 : les deux sorties sont forcées.">Q garde sa valeur</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Les deux NOR reçoivent un 1 : les deux sorties valent 0. C'est une des raisons de l'interdiction.</div>
+</div>
+</div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="p4">
+<h2><span class="num">4</span>Le verrou D</h2>
+<h3>4.1 Corriger les défauts du verrou RS</h3>
+<p>Le verrou RS a deux défauts : il faut deux fils pour dire quel bit mémoriser, et une combinaison est interdite. Le <b>verrou D</b> (<i>D latch</i>) les corrige. Il a une entrée de donnée <b>D</b> et une entrée de commande <b>E</b> (<i>enable</i>, validation ; on la note aussi C ou G). À l'intérieur, on fabrique S et R à partir de D et E :</p>
+<p class="eq">S = D·E &nbsp;&nbsp; et &nbsp;&nbsp; R = <span class="ov">D</span>·E</p>
+<ul>
+<li><b>E = 0</b> : S = R = 0, le verrou RS mémorise. Q ne bouge pas, quoi que fasse D.</li>
+<li><b>E = 1</b> : S = D et R = <span class="ov">D</span>. Si D = 1, on met Q à 1 ; si D = 0, on met Q à 0. Donc Q = D.</li>
+<li>S et R ne valent jamais 1 en même temps, puisque D et <span class="ov">D</span> sont opposés : le cas interdit a disparu.</li>
+</ul>
+<h3>4.2 Transparent ou verrouillé</h3>
+<p>Quand E = 1, Q recopie D en permanence : le verrou est <b>transparent</b>, comme une fenêtre ouverte. Quand E = 0, Q reste figé sur la dernière valeur de D : le verrou est <b>verrouillé</b>. Pense à l'écran d'un appareil photo : tant que tu vises, l'image suit la scène ; quand tu appuies, elle se fige.</p>
+<p class="eq">Q<sup>+</sup> = E·D + <span class="ov">E</span>·Q</p>
+<p>Tu reconnais l'équation d'un <b>multiplexeur 2 vers 1</b> : E choisit entre la nouvelle valeur D et l'ancienne valeur Q. Ce multiplexeur va revenir dans le registre.</p>
+<div class="lab" id="dlat"></div>
+<h3>4.3 Le défaut de la transparence</h3>
+<p>Pendant que E = 1, chaque changement de D traverse le verrou. C'est gênant quand la sortie revient vers l'entrée après un calcul. Imagine un compteur : Q passe dans un additionneur qui calcule Q + 1, et le résultat revient sur D. Si le verrou est transparent, Q + 1 arrive sur Q, qui donne Q + 2, puis Q + 3… Le compteur <b>s'emballe</b> à la vitesse des portes, tant que E vaut 1. On ne sait pas combien de fois il a compté.</p>
+<p>Il faut mémoriser <b>à un instant précis</b>, et non pendant une durée. Il nous faut une horloge, et des bascules qui réagissent à ses fronts.</p>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="p5">
+<h2><span class="num">5</span>L'horloge</h2>
+<h3>5.1 Un signal qui bat la mesure</h3>
+<p>L'<b>horloge</b> (<i>clock</i>, notée CLK) est un signal qui alterne régulièrement entre 0 et 1. Elle vient en général d'un cristal de quartz qui vibre à une fréquence très stable.</p>
+<figure>
+<div class="fig" id="clkfig"></div>
+<figcaption>Un signal d'horloge. Les pointillés marquent les fronts montants.</figcaption>
+</figure>
+<ul>
+<li>Le <b>front montant</b> (<i>rising edge</i>) est l'instant où le signal passe de 0 à 1 ; le <b>front descendant</b> (<i>falling edge</i>), celui où il passe de 1 à 0.</li>
+<li>La <b>période</b> T est la durée d'un cycle complet, d'un front montant au suivant. La <b>fréquence</b> f est le nombre de cycles par seconde : <b>f = 1 / T</b>, en hertz (Hz).</li>
+<li>Exemples : à 1 GHz, T = 1 ns. À 3 GHz, T ≈ 0,33 ns : pendant ce temps, la lumière parcourt 10 cm. Un microcontrôleur STM32F4 tourne, selon le modèle, entre 84 et 180 MHz : à 168 MHz, T ≈ 6 ns.</li>
+</ul>
+<h3>5.2 Le rôle de l'horloge</h3>
+<p>Dans un circuit <b>synchrone</b> (<i>synchronous</i>), toutes les bascules reçoivent la même horloge et mémorisent au même instant, à chaque front montant. Entre deux fronts, les circuits combinatoires calculent ; au front suivant, les bascules enregistrent les résultats. L'horloge est le chef d'orchestre : elle ne joue aucune note, mais tout le monde suit sa battue.</p>
+<div class="box key">
+<p class="lbl">La règle de la période</p>
+<p>Entre deux fronts, le calcul doit avoir le temps de finir. La période doit donc être plus longue que le plus long trajet combinatoire entre deux bascules, qu'on appelle le <b>chemin critique</b> (<i>critical path</i>). C'est là que la propagation des retenues de la page sur les composants combinatoires coûte cher : un additionneur lent oblige à ralentir l'horloge de tout le processeur.</p>
+</div>
+<div class="box cry">
+<p class="lbl">En sécurité matérielle : les attaques par faute d'horloge</p>
+<p>Que se passe-t-il si un front d'horloge arrive trop tôt ? La logique combinatoire n'a pas fini son calcul, et les bascules mémorisent une valeur fausse. Un attaquant qui contrôle l'horloge d'un microcontrôleur peut provoquer exprès ce problème à un instant choisi, avec un front parasite (<i>clock glitch</i>) : une instruction est mal exécutée, ou sautée. Sauter une comparaison de mot de passe, ou fausser un tour de l'AES pour retrouver la clé à partir du résultat faux, sont des attaques classiques. Des outils comme le ChipWhisperer savent injecter ces fautes, sur l'horloge ou sur l'alimentation selon le modèle ; tu les pratiqueras sur ton propre matériel.</p>
+</div>
+<div class="drill">
+<p class="lbl">Vérifie-toi (section 5)</p>
+<div class="mq" data-a="1">
+<p class="mq-q">Une horloge a une fréquence de 2 GHz. Quelle est sa période ?</p>
+<div class="mq-c"><button type="button" data-fb="T = 1 / f : plus la fréquence est grande, plus la période est courte.">2 ns</button><button type="button">0,5 ns</button><button type="button" data-fb="1 / (2 × 10⁹) s = 0,5 × 10⁻⁹ s.">0,2 ns</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">T = 1 / (2 × 10⁹ Hz) = 0,5 × 10⁻⁹ s = 0,5 ns.</div>
+</div>
+<div class="mq" data-a="0">
+<p class="mq-q">Le plus long trajet combinatoire d'un circuit dure 4 ns. Quelle fréquence d'horloge maximale peut-il supporter ?</p>
+<div class="mq-c"><button type="button">250 MHz</button><button type="button" data-fb="4 GHz correspondrait à une période de 0,25 ns : le calcul n'aurait pas le temps de finir.">4 GHz</button><button type="button" data-fb="Calcule 1 / (4 × 10⁻⁹ s).">40 MHz</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">T ≥ 4 ns, donc f ≤ 1 / (4 ns) = 0,25 GHz = 250 MHz.</div>
+</div>
+</div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="p6">
+<h2><span class="num">6</span>La bascule D</h2>
+<h3>6.1 Mémoriser à un instant</h3>
+<p>La <b>bascule D</b> (<i>D flip-flop</i>) a une entrée D, une entrée d'horloge et une sortie Q. Elle ne regarde D qu'à un seul instant : <b>au front montant de l'horloge</b>, Q prend la valeur que D avait juste avant le front. Entre deux fronts, Q ne bouge pas, même si D change dans tous les sens. Pense à une photo prise à chaque battement de l'horloge : entre deux photos, ce qui se passe dans la scène ne compte pas.</p>
+<p class="eq">Q<sup>+</sup> = D &nbsp;&nbsp; (au front montant)</p>
+<p>Dans le symbole, l'entrée d'horloge porte un petit <b>triangle</b>. C'est la marque d'une entrée sensible au front. Un triangle précédé d'un petit rond indique une bascule qui réagit au front descendant.</p>
+<h3>6.2 La construction maître-esclave</h3>
+<p>On fabrique une bascule D avec deux verrous D en série :</p>
+<ul>
+<li>le <b>maître</b> (<i>master</i>) reçoit D, et il est transparent quand CLK = 0 (sa commande est <span class="ov">CLK</span>) ;</li>
+<li>l'<b>esclave</b> (<i>slave</i>) reçoit la sortie M du maître, et il est transparent quand CLK = 1.</li>
+</ul>
+<p>Les deux verrous ne sont jamais transparents en même temps. Pendant que CLK = 0, le maître suit D et l'esclave garde Q. Au front montant, le maître se ferme sur la dernière valeur de D, et l'esclave s'ouvre et la recopie sur Q. Pendant que CLK = 1, le maître est fermé : les changements de D ne passent plus. C'est une <b>écluse</b> : ses deux portes ne s'ouvrent jamais en même temps, donc un bateau avance d'un seul bassin à chaque manœuvre.</p>
+<p>Clique sur D et sur CLK. Passe à la vue « intérieur » pour voir le maître et l'esclave.</p>
+<div class="lab" id="dff"></div>
+
+<h3>6.3 Verrou ou bascule ?</h3>
+<p>C'est la différence la plus importante de la séance, et un grand classique des exercices. Les deux circuits reçoivent le même D, et le verrou reçoit CLK sur sa commande E. Avant de cliquer sur « montrer », dessine sur ta feuille les deux sorties.</p>
+<div class="lab" id="cmp"></div>
+<div class="tw"><table>
+<tr><th></th><th>verrou D (<i>latch</i>)</th><th>bascule D (<i>flip-flop</i>)</th></tr>
+<tr><td>sensible</td><td>au <b>niveau</b> de E (tant que E = 1)</td><td>au <b>front</b> de l'horloge (un instant)</td></tr>
+<tr><td>pendant E = 1 ou CLK = 1</td><td>Q suit tous les changements de D</td><td>Q ne bouge pas</td></tr>
+<tr><td>symbole</td><td>entrée E sans triangle</td><td>entrée d'horloge avec un triangle</td></tr>
+<tr><td>construction</td><td>verrou RS, deux ET et un NON</td><td>deux verrous D (maître et esclave)</td></tr>
+</table></div>
+
+<h3>6.4 Le temps de préparation et le temps de maintien</h3>
+<p>La bascule a besoin que D soit stable un peu <b>avant</b> le front (le <b>temps de préparation</b>, <i>setup time</i>) et un peu <b>après</b> (le <b>temps de maintien</b>, <i>hold time</i>). Si D change pile au moment du front, la bascule peut rester un moment dans un état intermédiaire, ni 0 ni 1, avant de tomber au hasard d'un côté : c'est la <b>métastabilité</b> (<i>metastability</i>), cousine du cas interdit du verrou RS. C'est pour ça que, dans les exercices, D ne change jamais exactement sur un front.</p>
+<div class="box nts">
+<p class="lbl">Dans l'embarqué : un bouton n'a pas d'horloge</p>
+<p>Un bouton poussoir branché sur un microcontrôleur change d'état n'importe quand, sans tenir compte de l'horloge : il finira forcément, un jour, par changer pile au moment d'un front. On le fait donc passer par deux bascules D à la suite avant de l'utiliser. Si la première devient métastable, elle a tout un cycle pour se stabiliser avant que la seconde la lise. C'est un <b>synchroniseur</b>.</p>
+</div>
+
+<h3 id="p6-autres">6.5 Les autres bascules</h3>
+<p>Logisim propose quatre bascules (bibliothèque <i>Memory</i>). Toutes réagissent au front d'horloge ; seule leur règle change :</p>
+<div class="tw"><table class="c">
+<tr><th>bascule</th><th>règle au front montant</th><th>équation</th></tr>
+<tr><td>D</td><td style="text-align:left">Q prend la valeur de D</td><td class="mr">Q<sup>+</sup> = D</td></tr>
+<tr><td>T (<i>toggle</i>)</td><td style="text-align:left">T = 0 : Q ne change pas ; T = 1 : Q s'inverse</td><td class="mr">Q<sup>+</sup> = T ⊕ Q</td></tr>
+<tr><td>JK</td><td style="text-align:left">00 : inchangé ; 10 : mise à 1 ; 01 : mise à 0 ; 11 : Q s'inverse</td><td class="mr">Q<sup>+</sup> = J·<span class="ov">Q</span> + <span class="ov">K</span>·Q</td></tr>
+<tr><td>RS synchrone</td><td style="text-align:left">comme le verrou RS, mais seulement au front</td><td class="mr">Q<sup>+</sup> = S + <span class="ov">R</span>·Q</td></tr>
+</table></div>
+<p>La bascule T avec T = 1 change d'état à chaque front montant : sa sortie a une fréquence deux fois plus petite que l'horloge. C'est un <b>diviseur de fréquence par 2</b> ; tu le retrouveras dans le compteur. Pour la JK, la combinaison 11, interdite dans le verrou RS, devient utile : elle inverse Q.</p>
+<h3>6.6 Les entrées asynchrones</h3>
+<p>Beaucoup de bascules ont aussi une entrée de <b>remise à zéro</b> (<i>reset</i> ou <i>clear</i>) et une entrée de <b>mise à 1</b> (<i>preset</i>) <b>asynchrones</b> : elles agissent tout de suite, sans attendre le front d'horloge. On s'en sert pour mettre tout le circuit dans un état connu au démarrage. Dans Logisim, le registre a une entrée marquée 0 qui fait exactement ça.</p>
+
+<div class="drill">
+<p class="lbl">Vérifie-toi (section 6)</p>
+<div class="mq" data-a="1">
+<p class="mq-q">Une bascule D a Q = 0. Pendant que CLK = 1, D passe de 0 à 1. Que vaut Q ?</p>
+<div class="mq-c"><button type="button" data-fb="Ça, c'est le comportement du verrou, transparent quand sa commande vaut 1.">1, tout de suite</button><button type="button">0, jusqu'au prochain front montant</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">La bascule ne lit D qu'au front montant. Pendant CLK = 1, son maître est fermé.</div>
+</div>
+<div class="mq" data-a="2">
+<p class="mq-q">À quoi reconnaît-on, sur un schéma, une entrée sensible au front ?</p>
+<div class="mq-c"><button type="button" data-fb="Le petit rond veut dire « inversée » (active à 0, ou front descendant).">à un petit rond</button><button type="button" data-fb="La lettre ne suffit pas : E est la commande d'un verrou.">à la lettre E</button><button type="button">à un petit triangle</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Le triangle marque une entrée d'horloge sensible au front.</div>
+</div>
+</div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="p7">
+<h2><span class="num">7</span>Le registre</h2>
+<h3>7.1 Des bascules côte à côte</h3>
+<p>Un <b>registre</b> (<i>register</i>) de n bits, c'est <b>n bascules D</b> qui reçoivent la même horloge : au front montant, elles mémorisent toutes en même temps les n bits du nombre présent sur leurs entrées. Un registre de 8 bits garde un octet. Les registres du processeur, ceux qui gardent les nombres que l'UAL va additionner, sont faits comme ça.</p>
+<h3>7.2 La commande de chargement</h3>
+<p>Un registre simple recopie ses entrées à <b>chaque</b> front. On veut souvent choisir <b>quand</b> il se charge, et garder sa valeur le reste du temps. On ajoute une entrée de <b>chargement</b> (<i>load</i>, ou <i>write enable</i>, WE).</p>
+<p>La solution : devant chaque bascule, un <b>multiplexeur 2 vers 1</b>, commandé par Load. Si Load = 1, il laisse passer la nouvelle valeur D<sub>i</sub>. Si Load = 0, il renvoie à la bascule sa propre sortie Q<sub>i</sub> : au front, elle recopie ce qu'elle contient déjà, donc rien ne change.</p>
+<p class="eq">Q<sub>i</sub><sup>+</sup> = Load·D<sub>i</sub> + <span class="ov">Load</span>·Q<sub>i</sub></p>
+<p>C'est la pratique de la séance : « construire un registre avec commande de chargement ». Change D et Load, puis donne un front d'horloge. L'historique et le chronogramme gardent la trace de chaque cycle ; trois cycles d'exemple sont déjà faits.</p>
+<div class="lab" id="reg"></div>
+<div class="box warn">
+<p class="lbl">Pourquoi pas une porte ET sur l'horloge ?</p>
+<p>Une autre idée vient vite : faire passer l'horloge dans une porte ET avec Load, pour que la bascule ne voie un front que si Load = 1. Si Load change pendant que CLK = 1, cette porte crée un front parasite, et la bascule mémorise au mauvais moment. Les fabricants de puces utilisent bien ce principe pour économiser de l'énergie (<i>clock gating</i>), mais avec des cellules spéciales. Dans tes circuits, laisse l'horloge tranquille et utilise le multiplexeur, ou l'entrée WE du registre de Logisim.</p>
+</div>
+
+<h3 id="p7-dec">7.3 Le registre à décalage</h3>
+<p>Relie maintenant chaque bascule à sa voisine : la bascule i reçoit la sortie de la bascule i − 1. À chaque front, tous les bits avancent d'une case, et un nouveau bit entre par le bout. C'est un <b>registre à décalage</b> (<i>shift register</i>).</p>
+<ul>
+<li><b>Communication série</b> : une liaison UART ou SPI, comme celles de ton STM32, envoie les bits d'un octet un par un sur un seul fil. Un registre à décalage les fait sortir l'un après l'autre à l'envoi, et les rassemble à la réception.</li>
+<li><b>Calcul</b> : décaler un nombre d'une case vers les poids forts, c'est le multiplier par 2, comme ajouter un 0 à droite en décimal multiplie par 10.</li>
+</ul>
+<div class="box cry">
+<p class="lbl">En cryptographie : le registre à décalage à rétroaction linéaire</p>
+<p>Si le bit qui entre est le XOR de certains bits du registre, on obtient un <b>LFSR</b> (<i>linear feedback shift register</i>). Bien choisi, un LFSR de n bits passe par les 2<sup>n</sup> − 1 états non nuls avant de revenir au départ : la suite de bits qu'il produit a l'air aléatoire. Ci-dessous, 4 bascules et une porte XOR (bit entrant = Q₃ ⊕ Q₂) font une suite de période 15.</p>
+<div id="lfsr"></div>
+<p>Les LFSR sont très bon marché en matériel, et ont longtemps servi au chiffrement par flot. Le chiffrement A5/1 des téléphones GSM combine trois LFSR (de 19, 22 et 23 bits) ; il est cassé. Un LFSR seul est trop prévisible : avec 2 × n bits consécutifs de sa sortie, l'algorithme de Berlekamp-Massey retrouve tout son câblage. Les chiffrements modernes à registres, comme Trivium, ajoutent des opérations non linéaires (des portes ET) dans la rétroaction. Les LFSR servent aussi à calculer les codes de détection d'erreurs (CRC) des trames Ethernet.</p>
+</div>
+
+<div class="drill">
+<p class="lbl">Vérifie-toi (section 7)</p>
+<div class="mq" data-a="0">
+<p class="mq-q">Un registre 4 bits contient 0101. On met D = 1100 et Load = 0, puis on donne un front montant. Que contient-il ?</p>
+<div class="mq-c"><button type="button">0101</button><button type="button" data-fb="Load = 0 : chaque multiplexeur renvoie à sa bascule sa propre valeur.">1100</button><button type="button" data-fb="Rien ne remet le registre à zéro ici.">0000</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Load = 0 : le registre garde 0101. Avec Load = 1, il aurait chargé 1100.</div>
+</div>
+<div class="mq" data-a="1">
+<p class="mq-q">Combien de bascules D faut-il pour un registre qui garde un nombre de 0 à 255 ?</p>
+<div class="mq-c"><button type="button" data-fb="Une bascule mémorise un bit, pas une valeur entière.">256</button><button type="button">8</button><button type="button" data-fb="Avec 4 bascules, on ne compte que jusqu'à 15.">4</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">256 valeurs = 2⁸ : 8 bits, donc 8 bascules.</div>
+</div>
+</div>
+</section>
+
+<!-- ============ 8 ============ -->
+<section id="p8">
+<h2><span class="num">8</span>Le compteur</h2>
+<h3>8.1 Un registre et un additionneur</h3>
+<p>La seconde pratique de la séance : « assembler un compteur à partir d'un registre et d'un additionneur ». On relie la sortie Q d'un registre de 4 bits à un additionneur qui calcule Q + 1, et on renvoie ce résultat sur l'entrée D du registre :</p>
+<ul>
+<li>entre deux fronts, l'additionneur calcule Q + 1 (c'est de la logique combinatoire) ;</li>
+<li>au front montant, le registre mémorise Q + 1 : <b>Q<sup>+</sup> = Q + 1</b>.</li>
+</ul>
+<p>Après 1111 vient 0000 : l'additionneur produit 1 0000, et la retenue C, qui n'a pas de bascule pour la garder, est perdue. Le compteur compte <b>modulo 16</b>, comme les additions sur 4 bits de ta page sur le binaire. C'est ici que la bascule est indispensable : avec un verrou transparent, le compteur s'emballerait (section 4.3). La bascule coupe la boucle : un seul +1 par front.</p>
+<div class="lab" id="cnt"></div>
+<h3>8.2 Ce que montre le chronogramme</h3>
+<p>Regarde les sorties du compteur dans le chronogramme. Q₀ change à chaque front : sa fréquence est la moitié de celle de l'horloge. Q₁ change deux fois moins souvent que Q₀ : sa fréquence est le quart de celle de l'horloge. Celle de Q₂ en est le huitième, celle de Q₃ le seizième. Un compteur est donc aussi un <b>diviseur de fréquence</b>.</p>
+<p>C'est ce qui se passe dans une montre à quartz : son cristal vibre à 32 768 Hz, soit 2¹⁵ Hz. Quinze divisions par 2 donnent exactement 1 Hz, un battement par seconde.</p>
+<div class="box cry">
+<p class="lbl">En sécurité matérielle : chaque bit qui change consomme</p>
+<p>Le compteur affiche, à chaque front, le nombre de bits qui ont basculé : la <b>distance de Hamming</b> entre l'ancienne et la nouvelle valeur du registre. De 0111 à 1000, les 4 bits changent ; de 1000 à 1001, un seul. Chaque bit qui bascule charge ou décharge de minuscules capacités : un circuit consomme un peu plus de courant quand plus de bits changent.</p>
+<p>Un attaquant qui mesure la consommation d'une puce pendant un chiffrement AES voit donc, à chaque front, une trace liée aux données. En la comparant, sur des milliers de mesures, avec les distances de Hamming qu'il prédit pour chaque valeur possible d'un octet de la clé, il retrouve cet octet. C'est l'<b>analyse de consommation</b> (<i>power analysis</i>), publiée en 1999 par Paul Kocher et ses collègues, et sa version par corrélation (CPA), que les tutoriels ChipWhisperer font pratiquer sur des cartes d'exercice.</p>
+</div>
+<h3>8.3 Les variantes</h3>
+<ul>
+<li><b>Avec validation</b> : le compteur ne compte que si En = 1. On branche En sur l'entrée WE du registre (ou on ajoute le multiplexeur de la section 7.2).</li>
+<li><b>Avec remise à zéro</b> : un multiplexeur choisit entre Q + 1 et 0 (remise à zéro synchrone, au front), ou on utilise l'entrée asynchrone du registre.</li>
+<li><b>Modulo 10</b> : quand le compteur vaut 9 (1001), on charge 0 au lieu de 10. On obtient un chiffre décimal, prêt pour l'afficheur 7 segments de ta page sur Karnaugh. Essaie l'option « modulo 10 » du simulateur.</li>
+<li><b>Décompteur</b> : on ajoute 1111 au lieu de 0001, c'est-à-dire −1 en complément à deux.</li>
+<li><b>Compteur avec chargement</b> : un multiplexeur choisit entre Q + 1 et une valeur donnée. C'est le <b>compteur ordinal</b> (<i>program counter</i>) du processeur : il passe à l'instruction suivante (+1) ou saute à une adresse (un branchement). Tu le retrouveras le 16 et le 30 novembre.</li>
+</ul>
+<div class="box nts">
+<p class="lbl">Le compteur asynchrone</p>
+<p>Il existe une autre façon de compter, avec des bascules T à T = 1 : l'horloge n'arrive que sur la première bascule, et chaque bascule sert d'horloge à la suivante. C'est le <b>compteur asynchrone</b> (<i>ripple counter</i>) : très simple, mais ses bits ne changent pas tous en même temps, ce qui crée des valeurs fausses pendant un court instant. Le compteur de ta séance, où toutes les bascules reçoivent la même horloge, est un compteur <b>synchrone</b>.</p>
+</div>
+</section>
+
+<!-- ============ 9 ============ -->
+<section id="p9">
+<h2><span class="num">9</span>Lire et compléter un chronogramme</h2>
+<h3>9.1 Comment on le lit</h3>
+<p>Un <b>chronogramme</b> (<i>timing diagram</i>) montre l'évolution des signaux au cours du temps. Le temps avance de gauche à droite, et chaque signal a sa ligne : en haut, il vaut 1 ; en bas, il vaut 0. Un nombre de plusieurs bits (un bus) se dessine comme une suite d'« yeux », avec la valeur écrite dedans. Les pointillés verticaux marquent les fronts montants de l'horloge.</p>
+<h3>9.2 La méthode</h3>
+<div class="box key">
+<p class="lbl">Compléter la sortie, selon le composant</p>
+<ul>
+<li><b>Bascule D</b> : à chaque front montant, lis D juste avant le front, et trace Q à ce niveau jusqu'au front suivant. Entre les fronts, Q est une ligne droite.</li>
+<li><b>Verrou D</b> : tant que E = 1, Q recopie D, changement par changement ; tant que E = 0, Q reste au niveau qu'il avait quand E est retombé.</li>
+<li><b>Verrou RS</b> : Q monte à 1 dès que S = 1, descend à 0 dès que R = 1, et ne bouge pas quand S = R = 0.</li>
+<li><b>Registre avec chargement</b> : à chaque front, si Load (ou En) vaut 1, Q prend D ; sinon, Q garde sa valeur.</li>
+<li><b>Compteur</b> : à chaque front, Q₀ s'inverse ; Q₁ s'inverse quand Q₀ valait 1 juste avant le front ; Q₂ quand Q₁ et Q₀ valaient 1, et ainsi de suite.</li>
+</ul>
+</div>
+<p>Les pièges : la valeur de départ (toujours donnée dans l'énoncé, sinon elle est inconnue jusqu'au premier front), le type de front (montant ou descendant), et la différence entre un verrou et une bascule.</p>
+<h3>9.3 À toi</h3>
+<p>Dans chaque exercice, la sortie part de la valeur donnée. <b>Clique à l'endroit où la sortie change</b> : tout ce qui suit s'inverse. Au clavier, sélectionne la ligne avec Tab, déplace-toi avec les flèches et appuie sur Entrée. Quand tu as fini, clique sur « Vérifier ».</p>
+<div class="ex"><h3>Chronogramme 1 : la bascule D</h3><p>Bascule D sensible au front montant ; au départ, Q = 0.</p><div class="chx" id="chx1"></div></div>
+<div class="ex"><h3>Chronogramme 2 : le verrou D</h3><p>Verrou D transparent quand E = 1 ; au départ, Q = 0. Attention : E n'est pas une horloge régulière.</p><div class="chx" id="chx2"></div></div>
+<div class="ex"><h3>Chronogramme 3 : le verrou RS</h3><p>Verrou RS à portes NOR ; au départ, Q = 0.</p><div class="chx" id="chx3"></div></div>
+<div class="ex"><h3>Chronogramme 4 : la bascule avec chargement</h3><p>Une bascule D avec une entrée de chargement En (comme un registre de 1 bit) ; au départ, Q = 0. Au front montant, si En = 1, Q prend D ; sinon, Q ne change pas.</p><div class="chx" id="chx4"></div></div>
+<div class="ex"><h3>Chronogramme 5 : le compteur 2 bits</h3><p>Un compteur synchrone de 2 bits Q₁Q₀ qui part de 00. Complète les deux lignes.</p><div class="chx" id="chx5"></div></div>
+</section>
+
+<!-- ============ 10 ============ -->
+<section id="p10">
+<h2><span class="num">10</span>Vue d'ensemble : la machine séquentielle synchrone</h2>
+<p>Le registre et le compteur suivent le même plan, et tous les circuits synchrones aussi :</p>
+<figure>
+<div class="fig" id="fsm"></div>
+<figcaption>Un registre garde l'état actuel. La logique combinatoire calcule l'état suivant à partir de l'état actuel et des entrées. Au front montant, le registre mémorise l'état suivant.</figcaption>
+</figure>
+<ul>
+<li><b>Le compteur</b> : l'état est Q, la logique combinatoire est l'additionneur, l'état suivant est Q + 1.</li>
+<li><b>Le registre avec chargement</b> : la logique combinatoire est le multiplexeur, l'état suivant est D ou Q selon Load.</li>
+<li><b>Un digicode</b> : l'état est le nombre de bons chiffres déjà tapés ; la logique combinatoire compare la touche appuyée avec le chiffre attendu, et avance d'un cran ou repart de zéro.</li>
+</ul>
+<p>On appelle ce plan une <b>machine à états finis</b> (<i>finite state machine</i>) : un nombre fini d'états, et des règles de passage d'un état au suivant. C'est la fonction <code>etape</code> de la section 1.2, avec une horloge qui l'appelle. Le processeur, au programme à partir du 16 novembre, est une très grande machine de ce genre : ses registres sont l'état, son UAL et son unité de commande sont la logique combinatoire, et chaque front d'horloge le fait avancer d'une étape de son cycle de recherche, décodage et exécution.</p>
+</section>
+
+<!-- ============ 11 ============ -->
+<section id="p11">
+<h2><span class="num">11</span>Mise en pratique dans Logisim</h2>
+<h3>11.1 L'horloge et les composants</h3>
+<ul>
+<li><b>L'horloge</b> : <i>Wiring › Clock</i>. Ses attributs <i>High Duration</i> et <i>Low Duration</i> règlent combien de ticks elle reste à 1 et à 0. Avec l'outil main, un clic sur l'horloge la fait avancer d'un tick.</li>
+<li><b>Faire battre l'horloge</b> : dans le menu <i>Simulate</i>, active les ticks automatiques (raccourci Ctrl+K) et choisis leur fréquence (<i>Tick Frequency</i>) ; Ctrl+T avance d'un seul tick. L'onglet <i>Simulate</i> du panneau de gauche, à côté de <i>Design</i>, propose aussi ces commandes. Les intitulés exacts peuvent varier un peu selon la version.</li>
+<li><b>Les bascules</b> : <i>Memory › D Flip-Flop</i> (et <i>T</i>, <i>J-K</i>, <i>S-R</i>). L'attribut <i>Trigger</i> choisit le front montant (<i>Rising Edge</i>), le front descendant, ou un niveau (ce qui en fait un verrou).</li>
+<li><b>Le registre</b> : <i>Memory › Register</i>, avec <i>Data Bits</i> pour la largeur. Ses broches : D (entrée), Q (sortie), WE (le chargement), l'horloge (le triangle) et une entrée marquée 0, la remise à zéro asynchrone.</li>
+<li><b>Le chronogramme</b> : <i>Simulate › Timing Diagram</i> enregistre les signaux pendant la simulation. Sers-t'en pour vérifier tes exercices de chronogramme.</li>
+<li><b>Recommencer</b> : <i>Simulate › Reset Simulation</i> (Ctrl+R) remet toutes les bascules à 0.</li>
+</ul>
+<h3>11.2 Le registre avec commande de chargement</h3>
+<ol>
+<li>Pose quatre bascules D, une horloge reliée à toutes, quatre entrées D₀ à D₃, une entrée Load et quatre sorties Q₀ à Q₃.</li>
+<li>Devant chaque bascule, pose un multiplexeur 2 vers 1 (<i>Plexers › Multiplexer</i>, <i>Select Bits</i> = 1). Entrée 0 : la sortie Q de la bascule (la boucle). Entrée 1 : D<sub>i</sub>. Sélection : Load.</li>
+<li>Teste en suivant l'état au cours du temps : charge 0101 (Load = 1, un front), change D en 1100 avec Load = 0 (un front : rien ne change), puis remets Load = 1 (un front : 1100). Note chaque étape dans un tableau.</li>
+<li>Compare avec le composant <i>Register</i> de 4 bits, en branchant Load sur WE : les deux doivent se comporter pareil.</li>
+</ol>
+<h3>11.3 Le compteur</h3>
+<ol>
+<li>Pose un registre de 4 bits et un additionneur (<i>Arithmetic › Adder</i>, <i>Data Bits</i> = 4), ou ton additionneur 4 bits de la séance précédente.</li>
+<li>Sur l'entrée B de l'additionneur, une constante 1 de 4 bits (<i>Wiring › Constant</i>, <i>Data Bits</i> = 4, valeur 0x1) ; sur sa retenue entrante, 0.</li>
+<li>Relie Q à l'entrée A de l'additionneur, et la sortie de l'additionneur à D. Relie WE à 1 (ou à une entrée En) et l'horloge au registre.</li>
+<li>Ajoute une sonde (<i>Wiring › Probe</i>) sur Q, puis fais battre l'horloge : la valeur doit faire 0, 1, 2, … 15, 0.</li>
+</ol>
+<div class="box warn">
+<p class="lbl">Les pièges</p>
+<ul>
+<li><b>Le compteur saute des valeurs</b> : vérifie l'attribut <i>Trigger</i> du registre. Sur un niveau (<i>High Level</i>), il se comporte comme un verrou transparent, et la boucle Q → Q + 1 → D tourne tant que l'horloge vaut 1.</li>
+<li><b>Logisim affiche une oscillation</b> et arrête la propagation automatique : tu as bouclé de la logique combinatoire sur elle-même sans bascule au milieu.</li>
+<li><b>Rien ne bouge</b> : les ticks ne sont pas activés, ou l'horloge n'est reliée à rien. Clique sur l'horloge avec la main pour avancer d'un tick à la fois.</li>
+</ul>
+</div>
+</section>
+
+<!-- ============ 12 ============ -->
+<section id="p12">
+<h2><span class="num">12</span>Exercices</h2>
+<p>Ces exercices ne viennent pas de ta feuille. Pose le calcul sur ta feuille avant de vérifier. Les exercices de chronogramme sont dans la section 9.3.</p>
+<div class="ex">
+<p><b>1.</b> Un processeur tourne à 2,5 GHz.</p>
+<div class="qa" data-num data-tol="0.001" data-fields="période (en ns) =::0.4;nombre de cycles en 1 µs =::2500" data-hint="T = 1 / f. Une microseconde vaut 1000 ns."></div>
+<details class="sol"><summary>Voir la correction</summary><div><p>T = 1 / (2,5 × 10⁹) s = 0,4 × 10⁻⁹ s = 0,4 ns. En 1 µs = 1000 ns, il y a 1000 / 0,4 = 2500 cycles.</p></div></details>
+</div>
+<div class="ex">
+<p><b>2.</b> Un compteur doit compter les secondes de 0 à 59.</p>
+<div class="qa" data-num data-fields="nombre minimal de bascules =::6" data-hint="Combien de bits faut-il pour écrire 59 en binaire ? 2⁵ = 32 ne suffit pas."></div>
+<details class="sol"><summary>Voir la correction</summary><div><p>Il faut 60 états. 2⁵ = 32 &lt; 60 ≤ 64 = 2⁶ : il faut 6 bits, donc 6 bascules. Le compteur doit repartir à 0 après 59 (comme le modulo 10 de la section 8.3).</p></div></details>
+</div>
+<div class="ex">
+<p><b>3.</b> Un compteur synchrone de 4 bits part de 0000.</p>
+<div class="qa" data-fields="valeur après 11 fronts =::1011;valeur après 20 fronts =::0100" data-hint="Après k fronts, il contient k modulo 16, écrit sur 4 bits."></div>
+<details class="sol"><summary>Voir la correction</summary><div><p>11 = 8 + 2 + 1 = <span class="bits">1011</span>. 20 modulo 16 = 4 = <span class="bits">0100</span> : le compteur est repassé par 0000 au 16<sup>e</sup> front.</p></div></details>
+</div>
+<div class="ex">
+<p><b>4.</b> Un registre 4 bits avec chargement contient 0000. Voici les entrées présentes à chaque front montant :</p>
+<div class="tw"><table class="c tight"><tr><th>front</th><th>1</th><th>2</th><th>3</th><th>4</th></tr><tr><td>Load</td><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr><td>D</td><td class="bits">1010</td><td class="bits">0110</td><td class="bits">0011</td><td class="bits">1111</td></tr></table></div>
+<div class="qa" data-fields="Q après le front 1 =::1010;Q après le front 2 =::1010;Q après le front 3 =::0011;Q après le front 4 =::0011" data-hint="À chaque front : Load = 1, Q prend D ; Load = 0, Q ne change pas."></div>
+</div>
+<div class="ex">
+<p><b>5.</b> Le quartz d'un circuit vibre à 16 MHz. On le relie à l'horloge d'un compteur synchrone de 4 bits.</p>
+<div class="qa" data-num data-tol="0.001" data-fields="fréquence de Q₀ (en MHz) =::8;fréquence de Q₃ (en MHz) =::1" data-hint="Chaque bit divise la fréquence du bit précédent par 2."></div>
+<details class="sol"><summary>Voir la correction</summary><div><p>Q₀ change à chaque front : il fait un cycle complet tous les 2 cycles d'horloge, donc 16 / 2 = 8 MHz. Q₃ : 16 / 2⁴ = 1 MHz.</p></div></details>
+</div>
+<div class="ex">
+<p><b>6.</b> Une bascule T reçoit T = 1 en permanence, et une horloge de 10 MHz.</p>
+<div class="mq" data-a="1">
+<p class="mq-q">Que fait sa sortie Q ?</p>
+<div class="mq-c"><button type="button" data-fb="T = 1 : Q s'inverse à chaque front, il ne peut pas rester fixe.">elle reste à 1</button><button type="button">elle oscille à 5 MHz</button><button type="button" data-fb="Q change une fois par front montant, donc une fois par cycle d'horloge : il faut deux cycles pour un aller-retour.">elle oscille à 10 MHz</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Q s'inverse à chaque front montant : un cycle complet de Q dure deux cycles d'horloge. 10 / 2 = 5 MHz : c'est un diviseur par 2.</div>
+</div>
+</div>
+<div class="ex">
+<p><b>7.</b> Un verrou RS a Q = 0. On applique, dans l'ordre : (S, R) = (1, 0), puis (0, 0), puis (0, 1), puis (0, 0), puis (1, 0).</p>
+<div class="qa" data-fields="Q après chaque étape (5 bits, sans espace) =::11001" data-hint="Mise à 1, mémorisation, mise à 0, mémorisation, mise à 1."></div>
+</div>
+<div class="ex">
+<p><b>8.</b> Un compteur 4 bits passe de 0111 à 1000.</p>
+<div class="qa" data-num data-fields="nombre de bits qui basculent =::4" data-hint="Compare les deux valeurs bit par bit, ou calcule 0111 ⊕ 1000 et compte les 1."></div>
+<details class="sol"><summary>Voir la correction</summary><div><p>0111 ⊕ 1000 = 1111 : les 4 bits basculent. C'est la distance de Hamming entre les deux valeurs. Au passage de 1000 à 1001, un seul bit bascule : la consommation n'est pas la même.</p></div></details>
+</div>
+<div class="ex">
+<p><b>9.</b> Le LFSR de la section 7.3 part de 0001.</p>
+<div class="qa" data-fields="état après 3 fronts =::1001" data-hint="À chaque front, les bits avancent d'une case vers la gauche, et le bit qui entre à droite vaut Q₃ ⊕ Q₂ (calculé avant le décalage)."></div>
+<details class="sol"><summary>Voir la correction</summary><div><p>0001 → 0010 (Q₃ ⊕ Q₂ = 0 ⊕ 0 = 0) → 0100 (0 ⊕ 0 = 0) → 1001 (0 ⊕ 1 = 1).</p></div></details>
+</div>
+</section>
+
+<!-- ============ 13 ============ -->
+<section id="p13">
+<h2><span class="num">13</span>Bilan</h2>
+<div class="box key">
+<p class="lbl">Pour l'évaluation, tu dois pouvoir, sans tes notes…</p>
+<ul>
+<li>expliquer la différence entre un circuit combinatoire et un circuit séquentiel, et dire combien d'états a un circuit à n bits de mémoire ;</li>
+<li>expliquer comment la rétroaction crée une mémoire (deux inverseurs en boucle) ;</li>
+<li>dessiner le verrou RS à portes NOR, donner sa table et expliquer le cas interdit ;</li>
+<li>construire un verrou D à partir d'un verrou RS, et dire ce que veulent dire « transparent » et « verrouillé » ;</li>
+<li>définir la période, la fréquence, le front montant, et calculer f = 1 / T ;</li>
+<li>expliquer la bascule D (maître-esclave) et la différence entre verrou et bascule ;</li>
+<li>construire un registre avec commande de chargement (une bascule et un multiplexeur par bit) ;</li>
+<li>construire un compteur avec un registre et un additionneur, et dire ce qu'il fait après 1111 ;</li>
+<li>compléter un chronogramme pour une bascule D, un verrou D, un verrou RS, un registre et un compteur.</li>
+</ul>
+</div>
+<p>La suite, le 9 novembre : la mémoire. Une mémoire, c'est un grand tableau de registres. Un décodeur choisit le mot à écrire, un multiplexeur choisit le mot à lire : les composants des deux dernières séances, assemblés.</p>
+</section>
+</main>
+
+<footer>Cours préparé à partir du plan de séances d'Architecture des ordinateurs de ta prof et de la documentation de Logisim-evolution, Paris 8, 2026-2027.</footer>

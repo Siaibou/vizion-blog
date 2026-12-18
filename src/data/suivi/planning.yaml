@@ -1,0 +1,704 @@
+# Planning des vacances, du 21/12 au 03/01. Priorité : essentiel, bonus, repos.
+# « fait » : mis à jour par Claude d'après tes bilans ; les cases cochées sur le site restent sur ton appareil.
+- id: 2026-12-21-08h00
+  date: 2026-12-21
+  debut: 08:00
+  fin: 08:30
+  matiere: Rappel et bilan
+  seance: 'Prétest, sans notes : écris tout ce que tu sais des suites (15 min), puis des nombres complexes (15 min). Garde la feuille : on la comparera le 3 janvier.'
+  support: Une feuille et un stylo
+  priorite: essentiel
+  fait: false
+- id: 2026-12-21-08h30
+  date: 2026-12-21
+  debut: 08:30
+  fin: '10:00'
+  matiere: Suites numériques
+  seance: 'Inventaire : liste sur une fiche « Démos à savoir » toutes les démonstrations du poly et des TD. Puis écris avec ∀ et ∃ « u est majorée », « u est croissante », « u converge vers ℓ », et leurs négations.'
+  support: Ton poly et tes TD ; La logique, depuis le tout début (partie 8) ; Majorants et bornes, depuis le tout début
+  priorite: essentiel
+  fait: false
+- id: 2026-12-21-10h15
+  date: 2026-12-21
+  debut: '10:15'
+  fin: '11:45'
+  matiere: Fonctions élémentaires
+  seance: 'Inventaire : liste les formules et les types d''exercices du poly et des TD (trigonométrie, complexes). Puis Cercle trigo par cœur : séries Placer et Valeurs, jusqu''à ne plus rien rater.'
+  support: Ton poly et tes TD ; Cercle trigo par cœur
+  priorite: essentiel
+  fait: false
+- id: 2026-12-21-13h15
+  date: 2026-12-21
+  debut: '13:15'
+  fin: '14:45'
+  matiere: Portfolio (GIL)
+  seance: 'Le générateur de site, sections 1 à 4 : prétest, principe, buildpage.sh, buildsite.sh. Terminal ouvert dans page_web : lance chaque script avec bash -x.'
+  support: PdM - Le générateur de site, ligne par ligne
+  priorite: essentiel
+  fait: false
+- id: 2026-12-21-15h00
+  date: 2026-12-21
+  debut: '15:00'
+  fin: '16:15'
+  matiere: Racket
+  seance: Chapitre 1 en page blanche (define, if et cond, récursivité, récursivité terminale avec accumulateur), compare avec le cours, puis 4 exercices du chapitre 1 sur papier.
+  support: PF1 - Chapitre 1 - Cours ; PF1 - Chapitre 1 - Exercices
+  priorite: essentiel
+  fait: false
+- id: 2026-12-21-18h30
+  date: 2026-12-21
+  debut: '18:30'
+  fin: '19:00'
+  matiere: Anglais
+  seance: 'Écrit : 150 mots sur ton premier semestre, relus en trois passes (méthode de la L02), puis envoie-les-moi pour correction.'
+  support: Anglais - L02 - Le nettoyage mécanique
+  priorite: bonus
+  fait: false
+- id: 2026-12-21-20h00
+  date: 2026-12-21
+  debut: '20:00'
+  fin: '20:20'
+  matiere: Rappel et bilan
+  seance: 'Bilan du jour : coche tes séances, note ce qui a bloqué (Remarques ou onglet Blocages), fais tes cartes Anki du jour. Écrans coupés à 21 h.'
+  support: Ce tableau ; Anki
+  priorite: essentiel
+  fait: false
+- id: 2026-12-22-08h00
+  date: 2026-12-22
+  debut: 08:00
+  fin: 08:30
+  matiere: Rappel et bilan
+  seance: 'Anki, puis page blanche : les définitions d''hier avec ∀ et ∃ (majorée, croissante, convergente) et leurs négations ; corrige avec le poly.'
+  support: Anki ; ton poly
+  priorite: essentiel
+  fait: false
+- id: 2026-12-22-08h30
+  date: 2026-12-22
+  debut: 08:30
+  fin: '10:00'
+  matiere: Suites numériques
+  seance: 'Convergence : la définition avec ε et N, dessinée (une bande autour de ℓ). Montre avec la définition que 1/n tend vers 0. Démo : unicité de la limite, d''abord son plan en 3 étapes, puis rédigée sans modèle.'
+  support: Ton poly ; Majorants et bornes (section 6)
+  priorite: essentiel
+  fait: false
+- id: 2026-12-22-10h15
+  date: 2026-12-22
+  debut: '10:15'
+  fin: '11:45'
+  matiere: Fonctions élémentaires
+  seance: 'Trigonométrie : retrouve les formules d''addition et de duplication à partir de cos(a + b) et sin(a + b), puis résous des équations cos x = cos a, sin x = sin a, tan x = tan a (TD).'
+  support: Outils de trigonométrie ; Cercle trigo par cœur (série Équations) ; ton TD
+  priorite: essentiel
+  fait: false
+- id: 2026-12-22-13h15
+  date: 2026-12-22
+  debut: '13:15'
+  fin: '14:45'
+  matiere: Portfolio (GIL)
+  seance: 'Le générateur de site, sections 5 à 9 : le Makefile, les dollars de bash et de make, launch.json, les limites testées, le retour sur le prétest.'
+  support: PdM - Le générateur de site, ligne par ligne
+  priorite: essentiel
+  fait: false
+- id: 2026-12-22-15h00
+  date: 2026-12-22
+  debut: '15:00'
+  fin: '16:15'
+  matiere: Pratique des machines
+  seance: 'Révisions de l''intensif : installe le terrain d''entraînement, fais le prétest, puis les sections 2 à 4 (chemins, fichiers, redirections).'
+  support: PdM - Révisions de l'intensif ; aide-mémoire Bash
+  priorite: essentiel
+  fait: false
+- id: 2026-12-22-18h30
+  date: 2026-12-22
+  debut: '18:30'
+  fin: '19:00'
+  matiere: Anglais
+  seance: Corrige toi-même les erreurs que je t'ai signalées, puis ajoute les erreurs récurrentes à ton journal.
+  support: Anglais - Journal d'erreurs
+  priorite: bonus
+  fait: false
+- id: 2026-12-22-20h00
+  date: 2026-12-22
+  debut: '20:00'
+  fin: '20:20'
+  matiere: Rappel et bilan
+  seance: 'Bilan du jour : coche tes séances, note les blocages, fais tes cartes Anki du jour.'
+  support: Ce tableau ; Anki
+  priorite: essentiel
+  fait: false
+- id: 2026-12-23-08h00
+  date: 2026-12-23
+  debut: 08:00
+  fin: 08:30
+  matiere: Rappel et bilan
+  seance: 'Anki, puis page blanche : la démo de l''unicité de la limite (vue hier).'
+  support: Anki ; fiche « Démos à savoir »
+  priorite: essentiel
+  fait: false
+- id: 2026-12-23-08h30
+  date: 2026-12-23
+  debut: 08:30
+  fin: '10:00'
+  matiere: Suites numériques
+  seance: 'Démo : toute suite convergente est bornée. Opérations sur les limites (somme, produit, quotient) et formes indéterminées : énoncés, démo de la somme si elle est au poly, 5 calculs de limites.'
+  support: Ton poly et tes TD
+  priorite: essentiel
+  fait: false
+- id: 2026-12-23-10h15
+  date: 2026-12-23
+  debut: '10:15'
+  fin: '11:45'
+  matiere: Fonctions élémentaires
+  seance: 'Complexes 1 : forme algébrique, conjugué, module et leurs propriétés (par exemple |zz''| = |z|·|z''|), inverse d''un complexe ; 10 calculs du TD.'
+  support: Ton poly et tes TD
+  priorite: essentiel
+  fait: false
+- id: 2026-12-23-13h15
+  date: 2026-12-23
+  debut: '13:15'
+  fin: '14:45'
+  matiere: Portfolio (GIL)
+  seance: 'Questions de la section 10, sans relire, à m''envoyer. Puis le contenu du portfolio (pages, CV, projets, liens) : make test, et relis tout dans le navigateur.'
+  support: PdM - Le générateur de site (section 10) ; ton dossier page_web
+  priorite: essentiel
+  fait: false
+- id: 2026-12-23-15h00
+  date: 2026-12-23
+  debut: '15:00'
+  fin: '16:15'
+  matiere: Racket
+  seance: 'Chapitre 2 : les listes (cons, first, rest, empty?), le gabarit récursif, les accumulateurs. Questions 1 à 12 du TD2 sur papier, puis vérifie dans DrRacket.'
+  support: PF1 - Chapitre 2 - Cours (parties 1 à 7) ; Guide TD2 et TP2
+  priorite: essentiel
+  fait: false
+- id: 2026-12-23-18h30
+  date: 2026-12-23
+  debut: '18:30'
+  fin: '19:00'
+  matiere: Anglais
+  seance: 'Oral : monologue de 2 minutes sur ton projet d''échange en Asie, enregistré. Réécoute-toi et note 3 erreurs.'
+  support: L'enregistreur de ton téléphone
+  priorite: bonus
+  fait: false
+- id: 2026-12-23-20h00
+  date: 2026-12-23
+  debut: '20:00'
+  fin: '20:20'
+  matiere: Rappel et bilan
+  seance: 'Bilan du jour : coche tes séances, note les blocages, fais tes cartes Anki du jour.'
+  support: Ce tableau ; Anki
+  priorite: essentiel
+  fait: false
+- id: 2026-12-24-08h00
+  date: 2026-12-24
+  debut: 08:00
+  fin: 08:30
+  matiere: Rappel et bilan
+  seance: 'Anki, puis page blanche : « convergente donc bornée » (démo d''hier) et les propriétés du module.'
+  support: Anki ; fiche « Démos à savoir »
+  priorite: essentiel
+  fait: false
+- id: 2026-12-24-08h30
+  date: 2026-12-24
+  debut: 08:30
+  fin: '10:00'
+  matiere: Suites numériques
+  seance: 'Comparaison : passage à la limite dans les inégalités, théorème des gendarmes (squeeze theorem) avec la démo du poly. Exercices : limites de sin(n)/n et de (n + (−1)ⁿ)/n.'
+  support: Ton poly et tes TD
+  priorite: essentiel
+  fait: false
+- id: 2026-12-24-10h15
+  date: 2026-12-24
+  debut: '10:15'
+  fin: '11:45'
+  matiere: Fonctions élémentaires
+  seance: 'Complexes 2 : argument, forme trigonométrique et forme exponentielle, passage de l''une à l''autre ; produit, quotient et puissances sous forme exponentielle.'
+  support: Ton poly et tes TD
+  priorite: essentiel
+  fait: false
+- id: 2026-12-24-13h15
+  date: 2026-12-24
+  debut: '13:15'
+  fin: '14:45'
+  matiere: Portfolio (GIL)
+  seance: 'Vérification finale (liens, fautes, ce que le site montre de toi en ligne), puis rendu du portfolio. Travail noté : de ma part, des indices seulement. Marge jusqu''au 27.'
+  support: Ton dossier page_web ; les consignes du cours
+  priorite: essentiel
+  fait: false
+- id: 2026-12-24-15h00
+  date: 2026-12-24
+  debut: '15:00'
+  fin: '16:15'
+  matiere: Racket
+  seance: 'Chapitre 2, suite : les fonctions en argument (map, filter, foldl, foldr) et les listes de listes. Questions 13 à 27 du TD2.'
+  support: PF1 - Chapitre 2 - Cours (parties 8 à 13) ; Guide TD2 et TP2
+  priorite: essentiel
+  fait: false
+- id: 2026-12-24-16h15
+  date: 2026-12-24
+  debut: '16:15'
+  fin: '16:30'
+  matiere: Rappel et bilan
+  seance: Bilan du jour, puis soirée libre.
+  support: Ce tableau ; Anki
+  priorite: essentiel
+  fait: false
+- id: 2026-12-25-08h00
+  date: 2026-12-25
+  debut: 08:00
+  fin: 08:15
+  matiere: Rappel et bilan
+  seance: 'Jour de repos. Si tu en as envie : Anki seulement, 15 minutes.'
+  support: Anki
+  priorite: repos
+  fait: false
+- id: 2026-12-26-08h00
+  date: 2026-12-26
+  debut: 08:00
+  fin: 08:30
+  matiere: Rappel et bilan
+  seance: 'Anki, puis page blanche : unicité de la limite (vue il y a 4 jours) ; théorème des gendarmes, énoncé et plan de la démo.'
+  support: Anki ; fiche « Démos à savoir »
+  priorite: essentiel
+  fait: false
+- id: 2026-12-26-08h30
+  date: 2026-12-26
+  debut: 08:30
+  fin: '10:00'
+  matiere: Suites numériques
+  seance: 'Suites monotones : définitions, 3 méthodes (signe de u(n+1) − u(n), quotient, récurrence). Théorème de la limite monotone (monotone convergence theorem) : la démo avec la borne supérieure.'
+  support: Ton poly ; Majorants et bornes (sections 4 et 6)
+  priorite: essentiel
+  fait: false
+- id: 2026-12-26-10h15
+  date: 2026-12-26
+  debut: '10:15'
+  fin: '11:45'
+  matiere: Fonctions élémentaires
+  seance: 'Complexes 3 : formules d''Euler et de Moivre ; linéarise cos²x et cos³x, écris cos 3x avec cos x ; équations du second degré dans ℂ (discriminant négatif).'
+  support: Ton poly et tes TD
+  priorite: essentiel
+  fait: false
+- id: 2026-12-26-13h15
+  date: 2026-12-26
+  debut: '13:15'
+  fin: '14:45'
+  matiere: Pratique des machines
+  seance: 'Révisions de l''intensif, sections 5 à 7 : processus, permissions, scripts bash.'
+  support: PdM - Révisions de l'intensif
+  priorite: essentiel
+  fait: false
+- id: 2026-12-26-15h00
+  date: 2026-12-26
+  debut: '15:00'
+  fin: '16:15'
+  matiere: Python
+  seance: 'Angles morts : la série d''exercices MDLP sur papier (exercices 1 à 14), chronométrée. Envoie-moi tes réponses et ce qui t''a fait hésiter.'
+  support: La série d'exercices MDLP que je t'ai donnée en décembre
+  priorite: bonus
+  fait: false
+- id: 2026-12-26-16h15
+  date: 2026-12-26
+  debut: '16:15'
+  fin: '16:30'
+  matiere: Rappel et bilan
+  seance: Bilan du jour, puis soirée libre.
+  support: Ce tableau ; Anki
+  priorite: essentiel
+  fait: false
+- id: 2026-12-27-08h00
+  date: 2026-12-27
+  debut: 08:00
+  fin: 08:30
+  matiere: Rappel et bilan
+  seance: 'Anki, puis page blanche : la démo de la limite monotone (hier) ; formules d''Euler et de Moivre.'
+  support: Anki ; fiche « Démos à savoir »
+  priorite: essentiel
+  fait: false
+- id: 2026-12-27-08h30
+  date: 2026-12-27
+  debut: 08:30
+  fin: '10:00'
+  matiere: Suites numériques
+  seance: Exercices du TD sur les séances du 22 au 26, cours fermé ; corrige avec le poly. Chaque erreur devient une carte Anki.
+  support: Tes TD ; Anki
+  priorite: essentiel
+  fait: false
+- id: 2026-12-27-10h15
+  date: 2026-12-27
+  debut: '10:15'
+  fin: '11:45'
+  matiere: Fonctions élémentaires
+  seance: Écris de mémoire ta fiche de formules (trigo et complexes), corrige-la avec le poly, puis exercices mélangés du TD.
+  support: Ton poly et tes TD
+  priorite: essentiel
+  fait: false
+- id: 2026-12-27-13h15
+  date: 2026-12-27
+  debut: '13:15'
+  fin: '13:45'
+  matiere: Portfolio (GIL)
+  seance: 'Date limite du rendu ce soir : vérifie que ton dépôt est bien enregistré. S''il ne l''est pas, c''est maintenant.'
+  support: La plateforme de dépôt du cours
+  priorite: essentiel
+  fait: false
+- id: 2026-12-27-13h45
+  date: 2026-12-27
+  debut: '13:45'
+  fin: '14:15'
+  matiere: Rappel et bilan
+  seance: 'Bilan de la semaine 1 : relis tes remarques, mets à jour les onglets Notions et Blocages, envoie-moi ce qui bloque pour ajuster la semaine 2. Après-midi libre.'
+  support: Ce tableau ; onglets Notions et Blocages
+  priorite: essentiel
+  fait: false
+- id: 2026-12-28-08h00
+  date: 2026-12-28
+  debut: 08:00
+  fin: 08:30
+  matiere: Rappel et bilan
+  seance: 'Anki, puis page blanche : les titres et les plans de toutes les démos de la semaine 1 ; formules de trigo.'
+  support: Anki ; fiche « Démos à savoir »
+  priorite: essentiel
+  fait: false
+- id: 2026-12-28-08h30
+  date: 2026-12-28
+  debut: 08:30
+  fin: '10:00'
+  matiere: Suites numériques
+  seance: 'Suites adjacentes (adjacent sequences) : définition, théorème et sa démo. Exemple classique à traiter : u(n) = 1 + 1/1! + … + 1/n! et v(n) = u(n) + 1/(n·n!) sont adjacentes.'
+  support: Ton poly et tes TD
+  priorite: essentiel
+  fait: false
+- id: 2026-12-28-10h15
+  date: 2026-12-28
+  debut: '10:15'
+  fin: '11:45'
+  matiere: Racket
+  seance: 'Les arbres (trees), avec ton cours et ton TD : représenter un arbre, le parcourir avec deux appels récursifs (taille, profondeur, nombre de feuilles). Envoie-moi le support si tu veux une fiche.'
+  support: Ton cours et ton TD sur les arbres ; PF1 - Chapitre 2 - Cours (partie 6.9)
+  priorite: essentiel
+  fait: false
+- id: 2026-12-28-13h15
+  date: 2026-12-28
+  debut: '13:15'
+  fin: '14:45'
+  matiere: Pratique des machines
+  seance: 'Escape game : lis tout l''énoncé, liste les étapes, commence. Travail noté : de ma part, des indices seulement.'
+  support: L'énoncé de l'escape game
+  priorite: essentiel
+  fait: false
+- id: 2026-12-28-15h00
+  date: 2026-12-28
+  debut: '15:00'
+  fin: '16:15'
+  matiere: Fonctions élémentaires
+  seance: 'Complexes : exercices du TD (formes exponentielles, puissances, racines n-ièmes si elles sont au programme), 45 min chrono, puis correction.'
+  support: Tes TD
+  priorite: essentiel
+  fait: false
+- id: 2026-12-28-18h30
+  date: 2026-12-28
+  debut: '18:30'
+  fin: '19:00'
+  matiere: Anglais
+  seance: 'Écrit : 150 mots sur un problème technique que tu as résolu, relus en trois passes, à m''envoyer.'
+  support: Anglais - L02 ; Journal d'erreurs
+  priorite: bonus
+  fait: false
+- id: 2026-12-28-20h00
+  date: 2026-12-28
+  debut: '20:00'
+  fin: '20:20'
+  matiere: Rappel et bilan
+  seance: 'Bilan du jour : coche tes séances, note les blocages, fais tes cartes Anki du jour.'
+  support: Ce tableau ; Anki
+  priorite: essentiel
+  fait: false
+- id: 2026-12-29-08h00
+  date: 2026-12-29
+  debut: 08:00
+  fin: 08:30
+  matiere: Rappel et bilan
+  seance: 'Anki, puis page blanche : la démo des suites adjacentes (hier) ; une fonction sur les arbres vue hier, réécrite de mémoire.'
+  support: Anki ; fiche « Démos à savoir »
+  priorite: essentiel
+  fait: false
+- id: 2026-12-29-08h30
+  date: 2026-12-29
+  debut: 08:30
+  fin: '10:00'
+  matiere: Suites numériques
+  seance: 'Suites extraites (subsequences) : définition, démos « si u tend vers ℓ, toute suite extraite aussi » et « si u(2n) et u(2n+1) tendent vers ℓ, alors u aussi ». Montre que ((−1)ⁿ) diverge.'
+  support: Ton poly et tes TD
+  priorite: essentiel
+  fait: false
+- id: 2026-12-29-10h15
+  date: 2026-12-29
+  debut: '10:15'
+  fin: '11:45'
+  matiere: Fonctions élémentaires
+  seance: 'Exercices du TD pas encore faits, trigo et complexes mélangés : pour chacun, nomme la méthode avant de calculer.'
+  support: Tes TD
+  priorite: essentiel
+  fait: false
+- id: 2026-12-29-13h15
+  date: 2026-12-29
+  debut: '13:15'
+  fin: '14:45'
+  matiere: Racket
+  seance: 'Arbres, suite : exercices du TD sur papier (construire, chercher, parcourir), puis teste chaque fonction dans DrRacket.'
+  support: Ton TD sur les arbres ; DrRacket
+  priorite: essentiel
+  fait: false
+- id: 2026-12-29-15h00
+  date: 2026-12-29
+  debut: '15:00'
+  fin: '16:15'
+  matiere: Pratique des machines
+  seance: 'Révisions de l''intensif, section 8 : traiter un fichier de données (sort, cut, grep, comm, paste).'
+  support: PdM - Révisions de l'intensif
+  priorite: essentiel
+  fait: false
+- id: 2026-12-29-18h30
+  date: 2026-12-29
+  debut: '18:30'
+  fin: '19:00'
+  matiere: Anglais
+  seance: Corrige les erreurs que je t'ai signalées, mets ton journal à jour, puis demande-moi la leçon L03 (la phrase anglaise) pour la rentrée.
+  support: Anglais - Journal d'erreurs
+  priorite: bonus
+  fait: false
+- id: 2026-12-29-20h00
+  date: 2026-12-29
+  debut: '20:00'
+  fin: '20:20'
+  matiere: Rappel et bilan
+  seance: 'Bilan du jour : coche tes séances, note les blocages, fais tes cartes Anki du jour.'
+  support: Ce tableau ; Anki
+  priorite: essentiel
+  fait: false
+- id: 2026-12-30-08h00
+  date: 2026-12-30
+  debut: 08:00
+  fin: 08:30
+  matiere: Rappel et bilan
+  seance: 'Anki, puis page blanche : les démos des suites extraites (hier) ; « convergente donc bornée » (vue il y a 7 jours).'
+  support: Anki ; fiche « Démos à savoir »
+  priorite: essentiel
+  fait: false
+- id: 2026-12-30-08h30
+  date: 2026-12-30
+  debut: 08:30
+  fin: '10:00'
+  matiere: Suites numériques
+  seance: 'Fin de ta fiche « Démos à savoir » : ce qui reste (par exemple limites infinies ou Bolzano-Weierstrass, s''ils sont au poly). Puis exercices du TD sur les suites extraites et adjacentes.'
+  support: Ton poly et tes TD
+  priorite: essentiel
+  fait: false
+- id: 2026-12-30-10h15
+  date: 2026-12-30
+  debut: '10:15'
+  fin: '11:45'
+  matiere: Fonctions élémentaires
+  seance: Fiche de formules en page blanche (trigo et complexes), puis refais les exercices ratés des séances précédentes.
+  support: Tes TD ; la colonne Remarques
+  priorite: essentiel
+  fait: false
+- id: 2026-12-30-13h15
+  date: 2026-12-30
+  debut: '13:15'
+  fin: '14:45'
+  matiere: Pratique des machines
+  seance: 'Escape game : suite des étapes. Note où tu bloques avant de me demander un indice.'
+  support: L'énoncé de l'escape game
+  priorite: essentiel
+  fait: false
+- id: 2026-12-30-15h00
+  date: 2026-12-30
+  debut: '15:00'
+  fin: '16:15'
+  matiere: Langage C
+  seance: 'Premier programme en C : compiler avec gcc, les types (int, float, char), printf et scanf, comparés à Python ; ce que fait le compilateur.'
+  support: Une fiche de démarrage, à me demander
+  priorite: bonus
+  fait: false
+- id: 2026-12-30-18h30
+  date: 2026-12-30
+  debut: '18:30'
+  fin: '19:00'
+  matiere: Anglais
+  seance: 'Oral : monologue de 2 minutes sur ce que tu attends du second semestre, enregistré ; compare avec celui du 23/12.'
+  support: L'enregistreur de ton téléphone
+  priorite: bonus
+  fait: false
+- id: 2026-12-30-20h00
+  date: 2026-12-30
+  debut: '20:00'
+  fin: '20:20'
+  matiere: Rappel et bilan
+  seance: 'Bilan du jour : coche tes séances, note les blocages, fais tes cartes Anki du jour.'
+  support: Ce tableau ; Anki
+  priorite: essentiel
+  fait: false
+- id: 2026-12-31-08h00
+  date: 2026-12-31
+  debut: 08:00
+  fin: 08:30
+  matiere: Rappel et bilan
+  seance: Anki, puis une démo tirée au hasard dans ta fiche, rédigée en entier sans notes ; les formes exponentielles usuelles.
+  support: Anki ; fiche « Démos à savoir »
+  priorite: essentiel
+  fait: false
+- id: 2026-12-31-08h30
+  date: 2026-12-31
+  debut: 08:30
+  fin: '10:00'
+  matiere: Suites numériques
+  seance: 'Conditions d''examen : une annale ou une feuille de TD, 1 h chrono, cours fermé, puis 30 min de correction.'
+  support: Annales ou TD
+  priorite: essentiel
+  fait: false
+- id: 2026-12-31-10h15
+  date: 2026-12-31
+  debut: '10:15'
+  fin: '11:45'
+  matiere: Racket
+  seance: Exercices mélangés de tous les chapitres, sur papier et sans DrRacket, puis vérifie chaque fonction dans DrRacket.
+  support: PF1 - Chapitres 1 et 2 ; TD sur les arbres
+  priorite: essentiel
+  fait: false
+- id: 2026-12-31-13h15
+  date: 2026-12-31
+  debut: '13:15'
+  fin: '14:45'
+  matiere: Pratique des machines
+  seance: 'Révisions de l''intensif, section 9 : le sujet de synthèse, chronométré, puis la section 10 (retour sur le prétest).'
+  support: PdM - Révisions de l'intensif
+  priorite: essentiel
+  fait: false
+- id: 2026-12-31-15h00
+  date: 2026-12-31
+  debut: '15:00'
+  fin: '16:15'
+  matiere: Pratique des machines
+  seance: 'Expressions régulières, hors contrôle : TP Regex 1 et 2 avec grep -E. Attention, \d ne marche pas avec grep -E : écris [0-9].'
+  support: TP Regex 1 et 2 ; Révisions de l'intensif (section 12)
+  priorite: bonus
+  fait: false
+- id: 2026-12-31-16h15
+  date: 2026-12-31
+  debut: '16:15'
+  fin: '16:30'
+  matiere: Rappel et bilan
+  seance: Bilan du jour, puis soirée libre.
+  support: Ce tableau ; Anki
+  priorite: essentiel
+  fait: false
+- id: 2027-01-01-08h00
+  date: 2027-01-01
+  debut: 08:00
+  fin: 08:15
+  matiere: Rappel et bilan
+  seance: 'Jour de repos. Si tu en as envie : Anki seulement, 15 minutes.'
+  support: Anki
+  priorite: repos
+  fait: false
+- id: 2027-01-02-08h00
+  date: 2027-01-02
+  debut: 08:00
+  fin: 08:30
+  matiere: Rappel et bilan
+  seance: Anki, puis écris de mémoire les titres de ta fiche « Démos à savoir », sans les démos.
+  support: Anki ; fiche « Démos à savoir »
+  priorite: essentiel
+  fait: false
+- id: 2027-01-02-08h30
+  date: 2027-01-02
+  debut: 08:30
+  fin: '10:00'
+  matiere: Suites numériques
+  seance: 'Examen blanc de suites : 1 h 30 chrono, sans notes. Demande-moi le sujet la veille.'
+  support: Sujet préparé par Claude
+  priorite: essentiel
+  fait: false
+- id: 2027-01-02-10h15
+  date: 2027-01-02
+  debut: '10:15'
+  fin: '11:45'
+  matiere: Suites numériques
+  seance: 'Correction de l''examen blanc : refais en page blanche chaque démo ratée ; chaque erreur devient une carte Anki ou une ligne de l''onglet Blocages.'
+  support: Le corrigé ; Anki ; onglet Blocages
+  priorite: essentiel
+  fait: false
+- id: 2027-01-02-13h15
+  date: 2027-01-02
+  debut: '13:15'
+  fin: '14:45'
+  matiere: Pratique des machines
+  seance: 'Escape game : termine, relis ton travail et prépare le rendu (date limite le 7 janvier).'
+  support: L'énoncé de l'escape game
+  priorite: essentiel
+  fait: false
+- id: 2027-01-02-15h00
+  date: 2027-01-02
+  debut: '15:00'
+  fin: '16:15'
+  matiere: Langage C
+  seance: 'C, suite : if, boucles for et while, fonctions ; ce qui se passe sur la pile (stack) à chaque appel.'
+  support: La fiche de démarrage C
+  priorite: bonus
+  fait: false
+- id: 2027-01-02-16h15
+  date: 2027-01-02
+  debut: '16:15'
+  fin: '16:30'
+  matiere: Rappel et bilan
+  seance: Bilan du jour, puis soirée libre.
+  support: Ce tableau ; Anki
+  priorite: essentiel
+  fait: false
+- id: 2027-01-03-08h00
+  date: 2027-01-03
+  debut: 08:00
+  fin: 08:30
+  matiere: Rappel et bilan
+  seance: Anki, puis les questions de la section 11 des Révisions de l'intensif, sans relire, à m'envoyer.
+  support: PdM - Révisions de l'intensif (section 11)
+  priorite: essentiel
+  fait: false
+- id: 2027-01-03-08h30
+  date: 2027-01-03
+  debut: 08:30
+  fin: '10:00'
+  matiere: Fonctions élémentaires
+  seance: 'Examen blanc de fonctions élémentaires : 1 h chrono, sans notes, puis 30 min de correction. Demande-moi le sujet la veille.'
+  support: Sujet préparé par Claude
+  priorite: essentiel
+  fait: false
+- id: 2027-01-03-10h15
+  date: 2027-01-03
+  debut: '10:15'
+  fin: '11:45'
+  matiere: Racket
+  seance: 'Examen blanc de Racket sur papier : 1 h, puis correction dans DrRacket. Demande-moi le sujet la veille.'
+  support: Sujet préparé par Claude ; DrRacket
+  priorite: essentiel
+  fait: false
+- id: 2027-01-03-13h15
+  date: 2027-01-03
+  debut: '13:15'
+  fin: '14:45'
+  matiere: Pratique des machines
+  seance: 'Ce que ma correction de la section 11 a montré comme fragile, puis l''aide-mémoire Bash en rappel actif : cache, récite, vérifie.'
+  support: Aide-mémoire Bash ; ma correction de la section 11
+  priorite: essentiel
+  fait: false
+- id: 2027-01-03-14h45
+  date: 2027-01-03
+  debut: '14:45'
+  fin: '15:15'
+  matiere: Rappel et bilan
+  seance: 'Bilan des deux semaines : compare avec ton prétest du 21/12, mets à jour Notions et Blocages, et prépare avec moi la semaine du 4 janvier.'
+  support: Ce tableau ; ton prétest du 21/12
+  priorite: essentiel
+  fait: false

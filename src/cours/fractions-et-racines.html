@@ -1,0 +1,476 @@
+<title>Fractions et racines, depuis le tout début</title>
+<div id="haut"></div>
+<header class="hero">
+<p class="kicker">Remise à niveau : le calcul exact</p>
+<h1>Fractions et racines, depuis le tout début<small>Calculer avec des entiers, des fractions et des racines carrées en même temps, sans calculatrice et sans valeur approchée.</small></h1>
+<p class="lede">En trigonométrie, presque toutes les réponses mélangent les trois : −1 − √3/3, (√2/2)², 1/√3. Une fois la valeur du cosinus trouvée, il reste à la calculer proprement, et c'est souvent là que l'exercice se perd. Ce cours reprend chaque règle en expliquant d'où elle vient, puis montre comment ranger un calcul qui mélange tout.</p>
+</header>
+
+<main>
+
+<!-- ============ 0 ============ -->
+<section id="p0">
+<h2><span class="num">0</span>Mode d'emploi</h2>
+<div class="box">
+<p class="lbl">Comment travailler</p>
+<ul>
+<li><b>Crayon et feuille.</b> Refais chaque exemple avant de lire la ligne suivante.</li>
+<li><b>Réponds aux questions « Vérifie-toi » avant de cliquer.</b> Une erreur ici ne coûte rien.</li>
+<li><b>Les deux outils</b> (section 1.7 pour les fractions, section 2.4 pour les racines) détaillent les étapes de n'importe quel calcul que tu leur donnes. Sers-t'en pour vérifier, pas pour remplacer ton calcul.</li>
+<li><b>L'entraînement de la section 5</b> corrige ta réponse : tape-la, et la page te dit si elle est juste et si sa forme est finie.</li>
+<li><b>Rythme conseillé :</b> sections 1 et 2 à une première séance, sections 3 à 5 à une deuxième.</li>
+</ul>
+</div>
+<div class="box nts">
+<p class="lbl">Ce que tu as déjà vu</p>
+<p>Ton cours <a href="https://claude.ai/artifact/FWhPdx31neKMqcv1h6ps8F">Le calcul, depuis le tout début</a> présente les fractions (partie 1.3) et la racine carrée (partie 1.5) en quelques paragraphes. Ce cours va plus loin : il justifie chaque règle, apprend à simplifier une racine, à enlever une racine du dénominateur, et surtout à mélanger les trois sortes de nombres dans un seul calcul.</p>
+</div>
+<h3>Où trouver quoi</h3>
+<ul class="blk">
+<li><a href="#p1"><b>1</b>Les fractions</a></li>
+<li><a href="#p2"><b>2</b>Les racines carrées</a></li>
+<li><a href="#p3"><b>3</b>Mélanger les trois</a></li>
+<li><a href="#p4"><b>4</b>Les pièges</a></li>
+<li><a href="#p5"><b>5</b>Entraînement corrigé</a></li>
+<li><a href="#p6"><b>6</b>Retour à ta feuille</a></li>
+</ul>
+</section>
+
+<!-- ============ 1 ============ -->
+<section id="p1">
+<h2><span class="num">1</span>Les fractions</h2>
+
+<h3>1.1 Ce qu'est une fraction</h3>
+<p>La fraction <span class="mr"><span class="q"><span>a</span><span>b</span></span></span> se lit de deux façons, qui disent la même chose :</p>
+<ul>
+<li><b>des parts</b> : on coupe l'unité en b parts égales, et on en prend a. Dans 3/4, on coupe en 4, on prend 3. C'est exactement la lecture des angles du cercle trigo : dans 5π/6, le dénominateur 6 donne la taille d'une part (un sixième de π), le numérateur 5 dit combien on en prend ;</li>
+<li><b>une division</b> : a/b, c'est le nombre a ÷ b. C'est le nombre qui, multiplié par b, redonne a.</li>
+</ul>
+<p>Le nombre du haut est le <b>numérateur</b> (<i>numerator</i>), celui du bas le <b>dénominateur</b> (<i>denominator</i>). Le dénominateur n'est jamais 0.</p>
+<p>Un entier est une fraction de dénominateur 1 : <span class="mr">5 = 5/1</span>. C'est ce qui permet de mélanger entiers et fractions avec les mêmes règles.</p>
+
+<h3>1.2 La règle d'or : multiplier en haut et en bas</h3>
+<div class="box key">
+<p class="lbl">Fractions égales</p>
+<p class="eq"><span class="q"><span>a</span><span>b</span></span> = <span class="q"><span>a × k</span><span>b × k</span></span> &nbsp;&nbsp; pour tout k non nul</p>
+<p>On peut multiplier (ou diviser) le numérateur et le dénominateur par le même nombre non nul : la fraction ne change pas.</p>
+</div>
+<p>Pourquoi ? Couper chaque part en k morceaux multiplie le nombre de parts par k, et le nombre de parts prises aussi. La quantité totale ne bouge pas : 1/2 d'une pizza, c'est 2/4, c'est 3/6.</p>
+<p>Cette règle sert dans les deux sens, et toutes les autres en découlent :</p>
+<ul>
+<li><b>simplifier</b>, en divisant en haut et en bas : <span class="mr">12/18 = (6 × 2)/(6 × 3) = 2/3</span>. Une fraction est <b>irréductible</b> (<i>in lowest terms</i>) quand on ne peut plus rien simplifier ;</li>
+<li><b>changer de dénominateur</b>, en multipliant : <span class="mr">2/3 = 8/12</span>. On en aura besoin pour additionner.</li>
+</ul>
+
+<h4>Les signes</h4>
+<p class="eq">−<span class="q"><span>a</span><span>b</span></span> = <span class="q"><span>−a</span><span>b</span></span> = <span class="q"><span>a</span><span>−b</span></span></p>
+<p>Les trois écritures valent le même nombre, par la règle des signes de la division. Par convention, on écrit le résultat final avec un dénominateur positif : on écrit −3/4, jamais 3/(−4). Et <span class="mr">(−3)/(−4) = 3/4</span> : on multiplie en haut et en bas par −1.</p>
+
+<h3>1.3 Multiplier</h3>
+<div class="box key">
+<p class="lbl">Produit de deux fractions</p>
+<p class="eq"><span class="q"><span>a</span><span>b</span></span> × <span class="q"><span>c</span><span>d</span></span> = <span class="q"><span>a × c</span><span>b × d</span></span></p>
+</div>
+<p>Pourquoi ? Prends <span class="mr">1/2 × 1/3</span>, « la moitié d'un tiers ». Coupe une tablette de chocolat en 3 bandes, prends une bande, puis coupe-la en 2. Le morceau obtenu est un sixième de la tablette : <span class="mr">1/2 × 1/3 = 1/6</span>. En général, couper en b puis en d donne des parts de taille 1/(b × d), et on en prend a × c.</p>
+<p>Avec un entier, on l'écrit sur 1 : <span class="mr">4 × 2/3 = 4/1 × 2/3 = 8/3</span>. Seul le numérateur est multiplié.</p>
+<div class="box nts">
+<p class="lbl">Simplifier avant de multiplier</p>
+<p>Pour <span class="mr">4/9 × 3/8</span>, inutile de calculer 12/72. Écris les facteurs : <span class="mr">(4 × 3)/(9 × 8) = (4 × 3)/(3 × 3 × 4 × 2)</span>. Le 4 et un 3 se simplifient : il reste <span class="mr">1/(3 × 2) = 1/6</span>. Les nombres restent petits, et les erreurs rares.</p>
+</div>
+
+<h3>1.4 Diviser</h3>
+<div class="box key">
+<p class="lbl">Diviser par une fraction, c'est multiplier par son inverse</p>
+<p class="eq"><span class="q"><span>a</span><span>b</span></span> ÷ <span class="q"><span>c</span><span>d</span></span> = <span class="q"><span>a</span><span>b</span></span> × <span class="q"><span>d</span><span>c</span></span> &nbsp;&nbsp; (c non nul)</p>
+</div>
+<p>L'<b>inverse</b> (<i>reciprocal</i>) de c/d est d/c, la fraction retournée, parce que <span class="mr">c/d × d/c = (c × d)/(d × c) = 1</span>.</p>
+<p>Pourquoi ça marche ? Commence par une question concrète : combien de demi-pizzas dans 3 pizzas ? Six. Donc <span class="mr">3 ÷ 1/2 = 6 = 3 × 2</span>. Diviser par 1/2, c'est multiplier par 2. En général, le résultat de x ÷ (c/d) est le nombre qui, multiplié par c/d, redonne x. Le nombre <span class="mr">x × d/c</span> convient : <span class="mr">x × d/c × c/d = x × 1 = x</span>.</p>
+<p>Une fraction de fractions est une division écrite verticalement. C'est exactement ce qui se passe quand tu calcules une tangente :</p>
+<div class="steps">
+<span class="op"></span><span>tan <span class="q"><span>π</span><span>3</span></span> = <span class="q"><span>sin(π/3)</span><span>cos(π/3)</span></span> = <span class="q"><span>√<span class="rt">3</span>/2</span><span>1/2</span></span></span>
+<span class="op">=</span><span><span class="q"><span>√<span class="rt">3</span></span><span>2</span></span> × <span class="q"><span>2</span><span>1</span></span></span>
+<span class="why">Diviser par 1/2, c'est multiplier par 2/1.</span>
+<span class="op">=</span><span>√<span class="rt">3</span></span>
+<span class="why">Le 2 du haut et le 2 du bas se simplifient.</span>
+</div>
+
+<h3>1.5 Additionner et soustraire</h3>
+<p>Avec le même dénominateur, c'est facile : des sixièmes plus des sixièmes donnent des sixièmes.</p>
+<p class="eq"><span class="q"><span>a</span><span>b</span></span> + <span class="q"><span>c</span><span>b</span></span> = <span class="q"><span>a + c</span><span>b</span></span></p>
+<p>Avec des dénominateurs différents, on ne peut pas additionner directement. 1/2 + 1/3, ce sont des parts de tailles différentes, comme 1 euro + 1 dollar : avant d'additionner, on convertit tout dans la même unité. En Python, c'est l'erreur <code>1 + "2"</code> : il faut d'abord convertir l'un des deux types.</p>
+<div class="box key">
+<p class="lbl">La méthode</p>
+<ol>
+<li>Choisis un <b>dénominateur commun</b> (<i>common denominator</i>) : un multiple des deux dénominateurs. Le produit des deux marche toujours ; le plus petit commun multiple (PPCM, <i>least common multiple</i>) donne des nombres plus petits.</li>
+<li>Réécris chaque fraction avec ce dénominateur (règle d'or, section 1.2).</li>
+<li>Additionne les numérateurs, garde le dénominateur.</li>
+<li>Simplifie si possible.</li>
+</ol>
+</div>
+<div class="steps">
+<span class="op"></span><span><span class="q"><span>5</span><span>6</span></span> − <span class="q"><span>1</span><span>4</span></span></span>
+<span class="op">=</span><span><span class="q"><span>10</span><span>12</span></span> − <span class="q"><span>3</span><span>12</span></span></span>
+<span class="why">12 est un multiple de 6 et de 4 : on multiplie la première fraction par 2/2, la seconde par 3/3.</span>
+<span class="op">=</span><span><span class="q"><span>7</span><span>12</span></span></span>
+</div>
+<h4>Un entier plus une fraction</h4>
+<p>On écrit l'entier avec le dénominateur de la fraction : <span class="mr">1 = 3/3</span>, <span class="mr">2 = 8/4</span>.</p>
+<div class="steps">
+<span class="op"></span><span>3 − <span class="q"><span>2</span><span>5</span></span> = <span class="q"><span>15</span><span>5</span></span> − <span class="q"><span>2</span><span>5</span></span> = <span class="q"><span>13</span><span>5</span></span></span>
+<span class="op"></span><span>−1 − <span class="q"><span>1</span><span>3</span></span> = <span class="q"><span>−3</span><span>3</span></span> − <span class="q"><span>1</span><span>3</span></span> = <span class="q"><span>−4</span><span>3</span></span> = −<span class="q"><span>4</span><span>3</span></span></span>
+</div>
+<div class="box warn">
+<p class="lbl">1/2 + 1/3 n'est pas 2/5</p>
+<p>On n'additionne jamais les dénominateurs. Contre-exemple : <span class="mr">1/2 + 1/2</span> vaut 1, alors que la fausse règle donnerait <span class="mr">2/4 = 1/2</span>.</p>
+</div>
+
+<h3>1.6 Le carré d'une fraction</h3>
+<p>Le carré, c'est un produit de la fraction par elle-même, donc la règle 1.3 s'applique :</p>
+<p class="eq">(<span class="q"><span>a</span><span>b</span></span>)² = <span class="q"><span>a</span><span>b</span></span> × <span class="q"><span>a</span><span>b</span></span> = <span class="q"><span>a²</span><span>b²</span></span></p>
+<p>Exemple : <span class="mr">(−1/2)² = (−1/2) × (−1/2) = 1/4</span>. Le signe disparaît, car moins par moins donne plus.</p>
+<div class="box warn">
+<p class="lbl">Les parenthèses comptent</p>
+<p><span class="mr">(−1/2)² = 1/4</span>, mais <span class="mr">−(1/2)² = −1/4</span> : sans parenthèses autour du signe moins, le carré passe avant lui. Python fait pareil : <code>-0.5**2</code> donne <code>-0.25</code>.</p>
+</div>
+
+<h3 id="outil-frac">1.7 L'outil : un calcul de fractions, étape par étape</h3>
+<div class="box widget" id="fx">
+<p>Tape deux fractions (ou des entiers) et choisis l'opération. L'outil écrit toutes les étapes, avec la règle utilisée à chacune. Les nombres négatifs s'écrivent avec un signe moins : <code>-3/4</code>.</p>
+<div class="fx-row">
+<input id="fx-a" type="text" inputmode="text" autocomplete="off" spellcheck="false" value="5/6" aria-label="Première fraction">
+<div class="fx-ops" role="group" aria-label="Opération">
+<button type="button" data-op="+" aria-pressed="false">+</button><button type="button" data-op="-" aria-pressed="true">−</button><button type="button" data-op="*" aria-pressed="false">×</button><button type="button" data-op="/" aria-pressed="false">÷</button>
+</div>
+<input id="fx-b" type="text" inputmode="text" autocomplete="off" spellcheck="false" value="1/4" aria-label="Seconde fraction">
+</div>
+<div class="presets" id="fx-pre">
+<button type="button" data-a="1/2" data-op="+" data-b="1/3">1/2 + 1/3</button>
+<button type="button" data-a="3" data-op="-" data-b="2/5">3 − 2/5</button>
+<button type="button" data-a="-1/2" data-op="+" data-b="1/3">−1/2 + 1/3</button>
+<button type="button" data-a="4/9" data-op="*" data-b="3/8">4/9 × 3/8</button>
+<button type="button" data-a="2/3" data-op="/" data-b="4/5">2/3 ÷ 4/5</button>
+<button type="button" data-a="-1" data-op="-" data-b="1/3">−1 − 1/3</button>
+</div>
+<div id="fx-out" aria-live="polite"></div>
+</div>
+
+<div class="drill">
+<p class="lbl">Vérifie-toi (section 1)</p>
+<div class="mq" data-a="2">
+<p class="mq-q">Combien vaut 2/3 + 1/6 ?</p>
+<div class="mq-c"><button type="button" data-fb="Tu as mis au même dénominateur, mais oublié de multiplier le numérateur : 2/3 = 4/6, pas 2/6.">3/6</button><button type="button" data-fb="Tu as additionné les numérateurs et les dénominateurs. Il faut un dénominateur commun : 2/3 = 4/6.">3/9</button><button type="button">5/6</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">2/3 = 4/6, donc 4/6 + 1/6 = 5/6.</div>
+</div>
+<div class="mq" data-a="2">
+<p class="mq-q">Combien vaut (1/2) ÷ (3/4) ?</p>
+<div class="mq-c"><button type="button" data-fb="Tu as retourné la première fraction. On garde 1/2 et on retourne la seconde : 1/2 × 4/3.">6/4</button><button type="button" data-fb="3/8 est le produit 1/2 × 3/4. Diviser, c'est multiplier par l'inverse, 4/3.">3/8</button><button type="button">2/3</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">1/2 × 4/3 = 4/6 = 2/3.</div>
+</div>
+<div class="mq" data-a="0">
+<p class="mq-q">Combien vaut 1 − 1/4 ?</p>
+<div class="mq-c"><button type="button">3/4</button><button type="button" data-fb="Écris 1 = 4/4, puis soustrais les numérateurs.">−3/4</button><button type="button" data-fb="On n'enlève pas 1 au numérateur et au dénominateur. Écris 1 = 4/4.">0/3</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">1 = 4/4, et 4/4 − 1/4 = 3/4.</div>
+</div>
+<div class="mq" data-a="1">
+<p class="mq-q">Combien vaut (−2/3)² ?</p>
+<div class="mq-c"><button type="button" data-fb="Le carré porte sur le numérateur et sur le dénominateur : 2² = 4 et 3² = 9.">4/3</button><button type="button">4/9</button><button type="button" data-fb="Le carré porte aussi sur le signe moins, puisqu'il est dans la parenthèse : (−2/3) × (−2/3).">−4/9</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">(−2/3) × (−2/3) = 4/9 : moins par moins donne plus.</div>
+</div>
+</div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="p2">
+<h2><span class="num">2</span>Les racines carrées</h2>
+
+<h3>2.1 La définition, et pourquoi elle est positive</h3>
+<div class="box key">
+<p class="lbl">Racine carrée (<i>square root</i>)</p>
+<p>Pour a ≥ 0, <span class="mr">√<span class="rt">a</span></span> est <b>le nombre positif ou nul</b> dont le carré vaut a.</p>
+<p class="eq">√<span class="rt">a</span> ≥ 0 &nbsp;&nbsp; et &nbsp;&nbsp; (√<span class="rt">a</span>)² = a</p>
+</div>
+<p>La racine défait le carré, comme une fonction réciproque en programmation défait une autre fonction : <code>decode(encode(x)) == x</code>. Mais il y a un problème : 3 et −3 ont le même carré, 9. Le carré « perd » le signe, et la racine ne peut pas deviner lequel c'était. Les mathématiciens ont donc choisi une convention : √9 désigne la réponse positive, 3. C'est comme <code>math.sqrt(9)</code> en Python, qui renvoie toujours <code>3.0</code>, jamais <code>-3.0</code>.</p>
+<p>Deux conséquences :</p>
+<ul>
+<li>√a n'existe pas dans ℝ pour a &lt; 0, puisqu'aucun carré n'est négatif ;</li>
+<li><span class="mr">√<span class="rt">x²</span> = |x|</span>, et pas x. Par exemple <span class="mr">√<span class="rt">(−5)²</span> = √<span class="rt">25</span> = 5 = |−5|</span>. Tu retrouves la valeur absolue du cours sur les majorants : la racine rend toujours la distance à zéro.</li>
+</ul>
+<h4>Les carrés parfaits à connaître</h4>
+<div class="tw"><table class="sq-t">
+<tr><th>n</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td><td>15</td></tr>
+<tr><th>n²</th><td>1</td><td>4</td><td>9</td><td>16</td><td>25</td><td>36</td><td>49</td><td>64</td><td>81</td><td>100</td><td>121</td><td>144</td><td>169</td><td>225</td></tr>
+</table></div>
+<p>Ce tableau sert à reconnaître les facteurs carrés cachés dans un nombre, à la section 2.4. Les racines des autres entiers, comme √2 ou √3, ne tombent pas juste. On les garde telles quelles, comme on garde 1/3 plutôt que 0,333 : c'est la valeur exacte.</p>
+
+<h3>2.2 Produit et quotient : les règles qui marchent</h3>
+<div class="box key">
+<p class="lbl">Pour a ≥ 0 et b ≥ 0</p>
+<p class="eq">√<span class="rt">a</span> × √<span class="rt">b</span> = √<span class="rt">a × b</span> &nbsp;&nbsp;&nbsp; <span class="q"><span>√<span class="rt">a</span></span><span>√<span class="rt">b</span></span></span> = √<span class="rt"><span class="q"><span>a</span><span>b</span></span></span> &nbsp;(b ≠ 0)</p>
+</div>
+<p>Pourquoi la première ? On utilise la définition : √(ab) est <b>le</b> nombre positif dont le carré vaut ab. Il suffit donc de vérifier que √a × √b est positif, et que son carré vaut ab.</p>
+<ul>
+<li>Positif : c'est un produit de deux nombres positifs.</li>
+<li>Son carré : <span class="mr">(√<span class="rt">a</span> × √<span class="rt">b</span>)² = (√<span class="rt">a</span>)² × (√<span class="rt">b</span>)² = a × b</span>. On a utilisé <span class="mr">(xy)² = x²y²</span>, qui vient de ce qu'on peut réordonner un produit : <span class="mr">xyxy = xxyy</span>.</li>
+</ul>
+<p>Comme il n'y a qu'un seul nombre positif dont le carré vaut ab, c'est forcément √(ab). La règle du quotient se démontre de la même façon.</p>
+<p>Deux cas particuliers reviennent sans arrêt :</p>
+<ul>
+<li><span class="mr">√<span class="rt">3</span> × √<span class="rt">3</span> = 3</span> : c'est la définition elle-même, (√a)² = a ;</li>
+<li><span class="mr">(k√<span class="rt">m</span>)² = k² × m</span>. Par exemple <span class="mr">(2√<span class="rt">3</span>)² = 4 × 3 = 12</span>, et <span class="mr">(√<span class="rt">3</span>/2)² = 3/4</span>.</li>
+</ul>
+
+<h3>2.3 La somme : la règle qui ne marche pas</h3>
+<div class="box warn">
+<p class="lbl">√(a + b) n'est pas √a + √b</p>
+<p>Contre-exemple : <span class="mr">√<span class="rt">9 + 16</span> = √<span class="rt">25</span> = 5</span>, mais <span class="mr">√<span class="rt">9</span> + √<span class="rt">16</span> = 3 + 4 = 7</span>.</p>
+<p>La racine se distribue sur un produit, jamais sur une somme. C'est la même famille d'erreur que <span class="mr">cos(a + b) = cos a + cos b</span>, que tu as faite à l'exercice 2.1 : une fonction n'a, en général, aucune raison de se distribuer sur une somme.</p>
+</div>
+<p>Alors comment additionner des racines ? Comme des objets. Traite √3 comme une unité, au même titre qu'une pomme ou un x en calcul littéral :</p>
+<div class="steps">
+<span class="op"></span><span>2√<span class="rt">3</span> + 5√<span class="rt">3</span> = 7√<span class="rt">3</span></span>
+<span class="why">2 pommes + 5 pommes = 7 pommes. C'est la distributivité : 2√3 + 5√3 = (2 + 5)√3.</span>
+<span class="op"></span><span>√<span class="rt">3</span> − √<span class="rt">3</span>/3 = <span class="q"><span>3√<span class="rt">3</span></span><span>3</span></span> − <span class="q"><span>√<span class="rt">3</span></span><span>3</span></span> = <span class="q"><span>2√<span class="rt">3</span></span><span>3</span></span></span>
+<span class="why">Une pomme moins un tiers de pomme. On a écrit 1 = 3/3.</span>
+<span class="op"></span><span>√<span class="rt">2</span> + √<span class="rt">3</span></span>
+<span class="why">Ne se simplifie pas : des pommes et des poires. C'est déjà le résultat final.</span>
+<span class="op"></span><span>1 + √<span class="rt">2</span></span>
+<span class="why">Ne se simplifie pas non plus : un entier et une racine sont deux sortes différentes.</span>
+</div>
+
+<h3 id="p2-simp">2.4 Simplifier une racine</h3>
+<p>√12 n'est pas une forme finie. On cherche dans 12 un facteur qui est un carré parfait :</p>
+<div class="steps">
+<span class="op"></span><span>√<span class="rt">12</span></span>
+<span class="op">=</span><span>√<span class="rt">4 × 3</span></span>
+<span class="why">4 est un carré parfait qui divise 12.</span>
+<span class="op">=</span><span>√<span class="rt">4</span> × √<span class="rt">3</span></span>
+<span class="why">La règle du produit (2.2).</span>
+<span class="op">=</span><span>2√<span class="rt">3</span></span>
+<span class="why">√4 = 2.</span>
+</div>
+<div class="box key">
+<p class="lbl">La méthode</p>
+<ol>
+<li>Cherche le <b>plus grand</b> carré parfait qui divise le nombre sous la racine : essaie 4, 9, 16, 25, 36… avec le tableau de la section 2.1.</li>
+<li>Écris le nombre comme ce carré fois le reste.</li>
+<li>Sors la racine du carré devant : <span class="mr">√<span class="rt">k² × m</span> = k√<span class="rt">m</span></span>.</li>
+</ol>
+</div>
+<p>Si tu ne prends pas le plus grand carré, ce n'est pas faux, mais ce n'est pas fini : <span class="mr">√<span class="rt">72</span> = √<span class="rt">4 × 18</span> = 2√<span class="rt">18</span></span>, et 18 contient encore 9, donc <span class="mr">2√<span class="rt">18</span> = 2 × 3√<span class="rt">2</span> = 6√<span class="rt">2</span></span>. Avec 36 directement : <span class="mr">√<span class="rt">72</span> = √<span class="rt">36 × 2</span> = 6√<span class="rt">2</span></span>.</p>
+<p>Simplifier sert à additionner : <span class="mr">√<span class="rt">12</span> + √<span class="rt">27</span></span> a l'air impossible, mais <span class="mr">2√<span class="rt">3</span> + 3√<span class="rt">3</span> = 5√<span class="rt">3</span></span>. Les deux racines étaient des pommes déguisées.</p>
+
+<div class="box widget" id="rx">
+<p class="lbl">L'outil : simplifier une racine</p>
+<p>Tape un entier positif. L'outil cherche le plus grand carré qui le divise et écrit les étapes.</p>
+<div class="labin">
+<input id="rx-n" type="text" inputmode="numeric" autocomplete="off" value="72" aria-label="Nombre sous la racine">
+</div>
+<div class="presets" id="rx-pre">
+<button type="button" data-n="12">√12</button><button type="button" data-n="18">√18</button><button type="button" data-n="27">√27</button><button type="button" data-n="48">√48</button><button type="button" data-n="50">√50</button><button type="button" data-n="72">√72</button><button type="button" data-n="75">√75</button><button type="button" data-n="200">√200</button><button type="button" data-n="30">√30</button><button type="button" data-n="144">√144</button>
+</div>
+<div id="rx-out" aria-live="polite"></div>
+</div>
+
+<h3 id="p2-ratio">2.5 Enlever la racine du dénominateur</h3>
+<p>Par convention, un résultat final n'a pas de racine au dénominateur. On écrit √3/3 plutôt que 1/√3. Les deux sont égaux, et voici comment passer de l'un à l'autre :</p>
+<div class="steps">
+<span class="op"></span><span><span class="q"><span>1</span><span>√<span class="rt">3</span></span></span></span>
+<span class="op">=</span><span><span class="q"><span>1 × √<span class="rt">3</span></span><span>√<span class="rt">3</span> × √<span class="rt">3</span></span></span></span>
+<span class="why">La règle d'or (1.2) : on multiplie en haut et en bas par √3, qui n'est pas nul.</span>
+<span class="op">=</span><span><span class="q"><span>√<span class="rt">3</span></span><span>3</span></span></span>
+<span class="why">√3 × √3 = 3 : la racine a quitté le dénominateur.</span>
+</div>
+<p>Ce geste s'appelle <b>rendre le dénominateur rationnel</b> (<i>rationalizing the denominator</i>). Il explique deux valeurs de ton cercle trigo :</p>
+<ul>
+<li><span class="mr">tan(π/6) = (1/2) ÷ (√<span class="rt">3</span>/2) = 1/2 × 2/√<span class="rt">3</span> = 1/√<span class="rt">3</span> = √<span class="rt">3</span>/3</span> ;</li>
+<li><span class="mr">cos(π/4) = 1/√<span class="rt">2</span> = √<span class="rt">2</span>/2</span>. Quand tu lis « 1/√2 » dans un livre, c'est le même nombre que ton √2/2.</li>
+</ul>
+<p>Pourquoi cette convention ? Parce qu'elle rend les additions faciles. <span class="mr">1/√<span class="rt">3</span> + √<span class="rt">3</span></span> n'a pas de dénominateur commun visible, alors que <span class="mr">√<span class="rt">3</span>/3 + √<span class="rt">3</span></span>, c'est un tiers de pomme plus une pomme : <span class="mr">√<span class="rt">3</span>/3 + 3√<span class="rt">3</span>/3 = 4√<span class="rt">3</span>/3</span>.</p>
+<p>Le même geste marche avec un coefficient : <span class="mr"><span class="q"><span>6</span><span>√<span class="rt">2</span></span></span> = <span class="q"><span>6√<span class="rt">2</span></span><span>2</span></span> = 3√<span class="rt">2</span></span>.</p>
+
+<div class="drill">
+<p class="lbl">Vérifie-toi (section 2)</p>
+<div class="mq" data-a="2">
+<p class="mq-q">Combien vaut √50 sous forme simplifiée ?</p>
+<div class="mq-c"><button type="button" data-fb="25 × 2 = 50, et √25 = 5 : c'est 5 qui sort de la racine, pas 25.">25√2</button><button type="button" data-fb="10 n'est pas un carré parfait. Cherche le plus grand carré qui divise 50.">2√10</button><button type="button">5√2</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">50 = 25 × 2, donc √50 = √25 × √2 = 5√2.</div>
+</div>
+<div class="mq" data-a="0">
+<p class="mq-q">Combien vaut 3√2 + √8 ?</p>
+<div class="mq-c"><button type="button">5√2</button><button type="button" data-fb="On n'additionne pas ce qu'il y a sous les racines. Simplifie d'abord √8.">3√10</button><button type="button" data-fb="Simplifie √8 : il contient le carré 4.">On ne peut pas simplifier</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">√8 = √4 × √2 = 2√2, puis 3√2 + 2√2 = 5√2.</div>
+</div>
+<div class="mq" data-a="0">
+<p class="mq-q">Combien vaut (√3/2)² ?</p>
+<div class="mq-c"><button type="button">3/4</button><button type="button" data-fb="(√3)² = 3 : le carré défait la racine.">√3/4</button><button type="button" data-fb="Le carré porte sur le dénominateur aussi : 2² = 4.">3/2</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">(√3)² / 2² = 3/4.</div>
+</div>
+<div class="mq" data-a="1">
+<p class="mq-q">Laquelle de ces écritures est égale à 2/√2 ?</p>
+<div class="mq-c"><button type="button" data-fb="On ne peut pas simplifier 2 avec √2 directement : ce sont deux nombres différents. Multiplie en haut et en bas par √2.">1</button><button type="button">√2</button><button type="button" data-fb="Multiplie en haut et en bas par √2 : 2√2/2.">1/2</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">2/√2 = 2√2/2 = √2.</div>
+</div>
+</div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="p3">
+<h2><span class="num">3</span>Mélanger les trois</h2>
+
+<h3>3.1 Ranger par familles</h3>
+<p>Une expression comme <span class="mr">2 − √<span class="rt">2</span>/2 + 3√<span class="rt">2</span>/4 − 1/2</span> contient deux sortes de nombres qu'on ne peut pas mélanger :</p>
+<ul>
+<li>la famille des <b>nombres sans racine</b> : 2 et −1/2 ;</li>
+<li>la famille des <b>multiples de √2</b> : −√2/2 et 3√2/4.</li>
+</ul>
+<p>Le secret, c'est d'écrire chaque terme comme « un coefficient fois √2 ». Une fraction qui contient une racine se lit ainsi :</p>
+<p class="eq"><span class="q"><span>√<span class="rt">2</span></span><span>2</span></span> = <span class="q"><span>1</span><span>2</span></span>√<span class="rt">2</span> &nbsp;&nbsp;&nbsp; <span class="q"><span>3√<span class="rt">2</span></span><span>4</span></span> = <span class="q"><span>3</span><span>4</span></span>√<span class="rt">2</span></p>
+<p>« √2 sur 2 », c'est « la moitié de √2 ». Une fois chaque terme écrit comme ça, on calcule chaque famille avec les fractions de la section 1, et seulement les coefficients.</p>
+<div class="box nts">
+<p class="lbl">En programmation</p>
+<p>Un nombre comme <span class="mr">3/2 + (1/4)√<span class="rt">2</span></span> se range dans une paire de deux champs : <code>(rationnel, coef_racine) = (3/2, 1/4)</code>. Additionner deux tels nombres, c'est additionner champ par champ : <code>(a1 + a2, b1 + b2)</code>. On ne verse jamais un champ dans l'autre, comme on n'ajoute pas une longueur à un poids.</p>
+</div>
+
+<h3>3.2 Un exemple guidé</h3>
+<div class="steps">
+<span class="op"></span><span>2 − <span class="q"><span>√<span class="rt">2</span></span><span>2</span></span> + <span class="q"><span>3√<span class="rt">2</span></span><span>4</span></span> − <span class="q"><span>1</span><span>2</span></span></span>
+<span class="op">=</span><span>(2 − <span class="q"><span>1</span><span>2</span></span>) + (−<span class="q"><span>1</span><span>2</span></span> + <span class="q"><span>3</span><span>4</span></span>)√<span class="rt">2</span></span>
+<span class="why">On range : les nombres sans racine d'un côté, les coefficients de √2 de l'autre.</span>
+<span class="op">=</span><span>(<span class="q"><span>4</span><span>2</span></span> − <span class="q"><span>1</span><span>2</span></span>) + (−<span class="q"><span>2</span><span>4</span></span> + <span class="q"><span>3</span><span>4</span></span>)√<span class="rt">2</span></span>
+<span class="why">Dénominateurs communs : 2 = 4/2, et 1/2 = 2/4.</span>
+<span class="op">=</span><span><span class="q"><span>3</span><span>2</span></span> + <span class="q"><span>1</span><span>4</span></span>√<span class="rt">2</span></span>
+<span class="op">=</span><span><span class="q"><span>3</span><span>2</span></span> + <span class="q"><span>√<span class="rt">2</span></span><span>4</span></span></span>
+<span class="why">C'est un résultat correct et fini.</span>
+<span class="op">=</span><span><span class="q"><span>6 + √<span class="rt">2</span></span><span>4</span></span></span>
+<span class="why">Autre forme, en une seule fraction : 3/2 = 6/4. Les deux formes sont acceptées.</span>
+</div>
+<div class="box warn">
+<p class="lbl">On ne simplifie que des facteurs</p>
+<p>Dans <span class="mr">(6 + √<span class="rt">2</span>)/4</span>, on n'a pas le droit de simplifier le 6 avec le 4 : le 6 est un <b>terme</b> (il est additionné), pas un <b>facteur</b> (il ne multiplie pas tout le numérateur). Si on veut simplifier par 2, il faut que 2 divise <b>chaque</b> terme du haut : <span class="mr">(6 + 2√<span class="rt">2</span>)/4 = 2(3 + √<span class="rt">2</span>)/4 = (3 + √<span class="rt">2</span>)/2</span>.</p>
+</div>
+
+<h3>3.3 Les carrés de cosinus et de sinus</h3>
+<p>La notation <span class="mr">cos² x</span> veut dire <span class="mr">(cos x)²</span> : on calcule le cosinus, puis on l'élève au carré. Ce n'est pas <span class="mr">cos(x²)</span>. Pour calculer <span class="mr">cos²(π/6)</span> :</p>
+<div class="steps">
+<span class="op"></span><span>cos²(<span class="q"><span>π</span><span>6</span></span>) = (<span class="q"><span>√<span class="rt">3</span></span><span>2</span></span>)²</span>
+<span class="op">=</span><span><span class="q"><span>(√<span class="rt">3</span>)²</span><span>2²</span></span> = <span class="q"><span>3</span><span>4</span></span></span>
+<span class="why">Le carré d'une fraction (1.6), puis la définition de la racine (2.1).</span>
+</div>
+<p>Avec un signe moins, le carré l'efface : <span class="mr">(−√<span class="rt">2</span>/2)² = 2/4 = 1/2</span>. Ces carrés sont toujours des fractions sans racine, parce que les racines de ton cercle sont √2 et √3, dont les carrés sont 2 et 3. Tu peux vérifier sur n'importe quel angle que <span class="mr">cos² x + sin² x = 1</span> : c'est le théorème de Pythagore dans le cercle de rayon 1.</p>
+
+<h3>3.4 Développer avec des racines</h3>
+<p>La distributivité et les identités remarquables (ton cours de calcul, parties 3 et 4) marchent avec les racines exactement comme avec les lettres :</p>
+<div class="steps">
+<span class="op"></span><span>√<span class="rt">2</span>(1 + √<span class="rt">2</span>) = √<span class="rt">2</span> + √<span class="rt">2</span> × √<span class="rt">2</span> = √<span class="rt">2</span> + 2</span>
+<span class="op"></span><span>(1 + √<span class="rt">3</span>)² = 1² + 2 × 1 × √<span class="rt">3</span> + (√<span class="rt">3</span>)² = 1 + 2√<span class="rt">3</span> + 3 = 4 + 2√<span class="rt">3</span></span>
+<span class="why">Identité (a + b)² = a² + 2ab + b², avec a = 1 et b = √3. Le terme du milieu ne disparaît pas.</span>
+<span class="op"></span><span>(√<span class="rt">5</span> − 1)(√<span class="rt">5</span> + 1) = (√<span class="rt">5</span>)² − 1² = 5 − 1 = 4</span>
+<span class="why">Identité (a − b)(a + b) = a² − b² : les racines disparaissent.</span>
+</div>
+
+<h3>3.5 À quoi ressemble une réponse finie</h3>
+<div class="box key">
+<p class="lbl">La forme finale</p>
+<ul>
+<li>toutes les fractions sont irréductibles, avec un dénominateur positif ;</li>
+<li>aucune racine n'est simplifiable : √12 devient 2√3 ;</li>
+<li>aucune racine au dénominateur : 1/√3 devient √3/3 ;</li>
+<li>chaque famille est regroupée en un seul terme : une partie sans racine, et un seul multiple de chaque racine.</li>
+</ul>
+<p>Deux écritures sont acceptées pour le même nombre : <span class="mr">3/2 + √<span class="rt">2</span>/4</span>, ou <span class="mr">(6 + √<span class="rt">2</span>)/4</span>.</p>
+</div>
+
+<div class="drill">
+<p class="lbl">Vérifie-toi (section 3)</p>
+<div class="mq" data-a="0">
+<p class="mq-q">Combien vaut √3 + √3/2 ?</p>
+<div class="mq-c"><button type="button">3√3/2</button><button type="button" data-fb="On n'additionne pas les dénominateurs, et √3 = 2√3/2.">2√3/3</button><button type="button" data-fb="√3 + √3 = 2√3, mais ici le second terme n'est que la moitié de √3.">2√3</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Une racine plus une demi-racine : (1 + 1/2)√3 = (3/2)√3 = 3√3/2.</div>
+</div>
+<div class="mq" data-a="1">
+<p class="mq-q">Combien vaut sin²(π/4) ?</p>
+<div class="mq-c"><button type="button" data-fb="(√2)² = 2, et 2² = 4 : il reste 2/4.">√2/4</button><button type="button">1/2</button><button type="button" data-fb="sin²x veut dire (sin x)², pas sin(x²).">sin(π²/16)</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">(√2/2)² = 2/4 = 1/2.</div>
+</div>
+<div class="mq" data-a="0">
+<p class="mq-q">(4 + √3)/2 est-il égal à 2 + √3 ?</p>
+<div class="mq-c"><button type="button">Non</button><button type="button" data-fb="Le 2 du bas divise tout le numérateur, donc les deux termes : 4/2 + √3/2.">Oui</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Non : (4 + √3)/2 = 4/2 + √3/2 = 2 + √3/2.</div>
+</div>
+</div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="p4">
+<h2><span class="num">4</span>Les pièges, et leur contre-exemple</h2>
+<p>Chaque ligne est une « règle » que le cerveau invente quand il va vite. Pour chacune, un contre-exemple suffit à prouver qu'elle est fausse (ton cours de logique : pour démolir un « pour tout », un seul cas suffit). Apprends le contre-exemple : le jour où tu doutes, recalcule-le.</p>
+<div class="tw"><table>
+<tr><th>Règle inventée</th><th>Contre-exemple</th><th>Ce qui est vrai</th></tr>
+<tr><td class="mr">a/b + c/d = (a + c)/(b + d)</td><td class="mr">1/2 + 1/2 = 1, pas 2/4</td><td>dénominateur commun (1.5)</td></tr>
+<tr><td class="mr">(a + b)/a = b</td><td class="mr">(2 + 6)/2 = 4, pas 6</td><td>on ne simplifie que des facteurs (3.2)</td></tr>
+<tr><td class="mr">√(a + b) = √a + √b</td><td class="mr">√(9 + 16) = 5, pas 7</td><td>seulement pour les produits (2.2)</td></tr>
+<tr><td class="mr">(a + b)² = a² + b²</td><td class="mr">(1 + 1)² = 4, pas 2</td><td>a² + 2ab + b²</td></tr>
+<tr><td class="mr">√(x²) = x</td><td class="mr">√((−3)²) = 3, pas −3</td><td>√(x²) = |x| (2.1)</td></tr>
+<tr><td class="mr">−3² = 9</td><td class="mr">−3² = −(3²) = −9</td><td>le carré passe avant le signe moins</td></tr>
+<tr><td class="mr">cos a + cos b = cos(a + b)</td><td class="mr">cos 0 + cos 0 = 2, pas 1</td><td>calculer chaque terme séparément</td></tr>
+<tr><td class="mr">1/√3 est une forme finie</td><td>—</td><td>on écrit √3/3 (2.5)</td></tr>
+</table></div>
+<p>Toutes ces erreurs ont la même racine : appliquer à une <b>somme</b> une règle qui n'est vraie que pour un <b>produit</b>. Quand tu hésites, demande-toi : « est-ce un produit ou une somme ? »</p>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="p5">
+<h2><span class="num">5</span>Entraînement corrigé</h2>
+<p>Calcule sur papier, puis tape ta réponse. La page vérifie la valeur, puis la forme. Écris <code>sqrt(3)</code> ou <code>√3</code> pour une racine, <code>/</code> pour une fraction, et des parenthèses si besoin : <code>(3+sqrt(3))/2</code>, <code>-4sqrt(3)/3</code>.</p>
+<div class="ex-list" id="ex-list"></div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="p6">
+<h2><span class="num">6</span>Retour à ta feuille de trigonométrie</h2>
+<p>Tu as maintenant tout ce qu'il faut pour finir l'exercice 2. Les indices sont progressifs : ouvre le suivant seulement si tu bloques.</p>
+<div class="box">
+<p class="lbl">2.2 : tan 2π/3 + tan 3π/4 + tan 5π/6 + tan 7π/3</p>
+<p>Tes quatre valeurs sont justes : <span class="mr">−√<span class="rt">3</span> + (−1) + (−√<span class="rt">3</span>/3) + √<span class="rt">3</span></span>. Il reste à calculer la somme.</p>
+<details class="hint"><summary>Indice 1</summary><div>Range les quatre termes en deux familles (section 3.1) : les nombres sans racine, et les multiples de √3.</div></details>
+<details class="hint"><summary>Indice 2</summary><div>Écris −√3/3 comme (−1/3)√3, puis additionne les coefficients de √3 : −1, −1/3 et +1.</div></details>
+<details class="hint"><summary>Indice 3</summary><div>Deux de ces coefficients s'annulent. La réponse s'écrit avec un entier et un multiple de √3 ; tu peux aussi la mettre en une seule fraction de dénominateur 3.</div></details>
+</div>
+<div class="box">
+<p class="lbl">2.3 : sin 13π/6 + sin 7π/6</p>
+<details class="hint"><summary>Indice</summary><div>Tu connais déjà sin(13π/6). Pour 7π/6 : famille π/6, et le point est sous l'axe horizontal.</div></details>
+</div>
+<div class="box">
+<p class="lbl">2.4 : cos² 4π/3 − sin² 4π/3</p>
+<details class="hint"><summary>Indice 1</summary><div>cos² x veut dire (cos x)² (section 3.3). Trouve d'abord cos(4π/3) et sin(4π/3).</div></details>
+<details class="hint"><summary>Indice 2</summary><div>Les deux carrés sont des fractions sans racine, et les signes moins disparaissent dans les carrés. Il reste une soustraction de deux quarts.</div></details>
+</div>
+<p>Envoie-moi tes trois résultats : je te dirai s'ils sont justes et bien écrits.</p>
+
+<div class="box key">
+<p class="lbl">Bilan : tu dois pouvoir, sans tes notes…</p>
+<ul>
+<li>additionner, soustraire, multiplier et diviser deux fractions, et expliquer pourquoi chaque règle marche ;</li>
+<li>écrire un entier comme une fraction de n'importe quel dénominateur ;</li>
+<li>simplifier une racine comme √48 ou √75 ;</li>
+<li>additionner des multiples d'une même racine, et dire quand on ne peut pas ;</li>
+<li>enlever une racine du dénominateur ;</li>
+<li>calculer un carré comme (−√3/2)² ;</li>
+<li>donner le contre-exemple de chaque piège de la section 4.</li>
+</ul>
+</div>
+</section>
+</main>
+
+<footer>Cours préparé à partir de tes exercices de trigonométrie (Fonctions élémentaires, feuille 1), dans la continuité de « Le calcul, depuis le tout début ». Paris 8, 2026-2027.</footer>

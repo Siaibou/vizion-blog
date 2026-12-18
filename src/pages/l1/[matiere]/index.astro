@@ -1,0 +1,117 @@
+---
+import { getCollection, render } from 'astro:content';
+import Site from '../../../layouts/Site.astro';
+import Exercices from '../../../components/Exercices.tsx';
+import ListeCours from '../../../components/ListeCours.astro';
+import { matieres, coursDe, urlCours } from '../../../data/catalogue';
+import { echeancesTriees, matiereDuSuivi, urlDuCours, dateLongue } from '../../../lib/suivi';
+import { nombreDeCartes } from '../../../lib/exercices';
+
+export function getStaticPaths() {
+  return matieres.map((m) => ({ params: { matiere: m.slug }, props: { m } }));
+}
+const { m } = Astro.props;
+const deLaMatiere = (nom: string) => matiereDuSuivi(nom)?.slug === m.slug;
+const liste = coursDe(`l1/${m.slug}`);
+const liens = Object.fromEntries(liste.map((c) => [c.slug, urlCours(c)]));
+const nCartes = nombreDeCartes(m.slug);
+const etat = (await getCollection('etats')).find((e) => e.id === m.slug);
+const { Content: Etat } = etat ? await render(etat) : { Content: undefined };
+const notions = (await getCollection('notions')).filter((n) => deLaMatiere(n.data.matiere)).map((n) => n.data);
+const blocages = (await getCollection('blocages')).filter((b) => deLaMatiere(b.data.matiere)).map((b) => b.data);
+const echeances = (await echeancesTriees()).filter((e) => e.url === `/l1/${m.slug}/`);
+const details = new Map((await getCollection('echeances')).map((e) => [e.id, e.data]));
+---
+<Site titre={m.nom} actif="l1" description={m.description}>
+  <header class="en-tete">
+    <div>
+      <p class="surtitre"><a href="/l1/">Licence 1</a> · Semestre {m.semestre} · {m.domaine}{m.detail ? ` · ${m.detail}` : ''}{m.coef ? ` · coefficient ${m.coef}` : ''}</p>
+      <h1 class="titre-page">{m.nom}</h1>
+      <p class="intro">{m.description}</p>
+    </div>
+    {liste.length > 0 && <a class="pastille" href={urlCours(liste[liste.length - 1])}>Dernier cours</a>}
+  </header>
+
+  <div class="disposition">
+    <div class="principal">
+      <h2 class="section">Cours</h2>
+      {liste.length ? <ListeCours liste={liste} /> : <p class="vide">Aucun cours publié pour l'instant. Un cours s'ajoute avec une entrée dans <code>src/data/catalogue.ts</code> (voir <code>docs/publier-un-cours.md</code>).</p>}
+
+      <h2 class="section" id="exercices">Exercices de la matière</h2>
+      <Exercices client:visible cle={m.slug} langage={m.langage ?? 'texte'} nomSerie={m.nom} liens={liens} />
+    </div>
+
+    <aside class="cote">
+      <section class="tuile">
+        <h2>Note d'état</h2>
+        {etat ? <div class="etat"><Etat /><p class="note">Mise à jour le {dateLongue(etat.data.misAJour)}.</p></div>
+          : <p class="note">Pas encore de note d'état. Elle se tient dans <code>src/content/etats/{m.slug}.md</code> : où tu en es, la prochaine étape, ce qui bloque.</p>}
+      </section>
+
+      {echeances.length > 0 && (
+        <section class="tuile">
+          <h2>Échéances</h2>
+          <ul class="simple-liste">
+            {echeances.map((e) => {
+              const d = details.get(e.id)!;
+              return (
+                <li>
+                  <span class="quand"><span data-jours={e.date} data-semaine={e.semaine ? 'true' : undefined}>{dateLongue(e.date)}</span>{e.conditionnelle ? ' · si report' : ''}</span>
+                  <b>{e.titre}</b>
+                  <span class="note">{d.evaluation}</span>
+                  {d.preparation && <span class="note">Préparer : {d.cours && urlDuCours(d.cours) ? <a href={urlDuCours(d.cours)}>{d.preparation}</a> : d.preparation}</span>}
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )}
+
+      {blocages.length > 0 && (
+        <section class="tuile">
+          <h2>Blocages</h2>
+          <ul class="simple-liste">
+            {blocages.map((b) => (
+              <li>
+                <span class={b.resolu ? 'puce juste' : 'puce corriger'}>{b.resolu ? 'résolu' : 'ouvert'}</span>
+                <b>{b.blocage}</b>
+                {b.prerequis && <span class="note">Prérequis : {b.prerequis}</span>}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {notions.length > 0 && (
+        <section class="tuile">
+          <h2>Notions</h2>
+          <ul class="notions">
+            {notions.map((n) => (
+              <li>
+                {n.cours && urlDuCours(n.cours) ? <a href={urlDuCours(n.cours)}>{n.notion}</a> : <span>{n.notion}</span>}
+                <span class:list={['puce', { juste: n.maitrise === 'maîtrisé', corriger: n.maitrise === 'à revoir' }]}>{n.maitrise}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </aside>
+  </div>
+</Site>
+
+<style>
+  .disposition { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 32px; align-items: start; }
+  .cote { display: flex; flex-direction: column; gap: 14px; margin-top: 44px; }
+  .cote h2 { font-size: 16px; font-weight: 600; margin: 0 0 10px; }
+  .etat :global(p) { margin: 0 0 10px; color: var(--creme); font-size: 14.5px; }
+  .etat :global(strong) { color: var(--ivoire); }
+  .simple-liste { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+  .simple-liste li { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; font-size: 14.5px; }
+  .simple-liste .quand { font-size: 13px; color: var(--creme); }
+  .notions { list-style: none; margin: 0; padding: 0; }
+  .notions li { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--ligne); font-size: 14px; }
+  .notions li:last-child { border-bottom: 0; }
+  .notions a { text-decoration: none; }
+  .notions a:hover { text-decoration: underline; }
+  @media (max-width: 1100px) { .disposition { grid-template-columns: minmax(0, 1fr); } .cote { margin-top: 0; } }
+</style>

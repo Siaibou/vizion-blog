@@ -1,0 +1,797 @@
+<div id="haut"></div>
+<header class="hero">
+<p class="kicker">Finance pour l'inclusion, module F01</p>
+<h1>Pourcentages et intérêts, depuis le tout début<small>Calculer ce que rapporte une épargne et ce que coûte un crédit, avec les suites de ton cours de maths.</small></h1>
+<p class="lede">Tout produit financier répond à une seule question : combien coûte le temps ? Une épargne, un crédit, un microcrédit, une avance d'argent par téléphone : à chaque fois, quelqu'un donne de l'argent aujourd'hui contre plus d'argent demain. Ce cours part des pourcentages du collège, construit les intérêts simples et composés comme des suites arithmétiques et géométriques, puis montre comment un taux affiché peut cacher un coût presque deux fois plus élevé.</p>
+</header>
+
+<main>
+
+<!-- ============ 0 ============ -->
+<section id="p0">
+<h2><span class="num">0</span>Mode d'emploi</h2>
+<div class="box">
+<p class="lbl">Comment travailler</p>
+<ul>
+<li><b>Crayon, feuille et calculatrice.</b> En finance, la calculatrice est normale. Mais pose toujours le calcul avant de taper, comme on écrit le test avant le code.</li>
+<li><b>Réponds aux questions « Vérifie-toi » avant de cliquer.</b> Une erreur ici ne coûte rien.</li>
+<li><b>Les quatre outils</b> (sections 1.5, 4.4, 5.4 et 6.3) détaillent les étapes de n'importe quel calcul que tu leur donnes. Sers-t'en pour vérifier, pas pour remplacer ton calcul.</li>
+<li><b>L'entraînement de la section 7</b> corrige ta réponse et reconnaît les erreurs les plus fréquentes.</li>
+<li><b>Rythme conseillé :</b> sections 1 à 3 à une première séance, sections 4 et 5 à une deuxième, sections 6 à 8 à une troisième. Environ 4 heures en tout.</li>
+</ul>
+</div>
+<div class="box nts">
+<p class="lbl">Ce que tu as déjà vu</p>
+<p>Un pourcentage est une fraction : si les fractions te gênent encore, la section 1 de ton cours <a href="https://claude.ai/artifact/67x1rsnNRPF5BqmhdPheid">Fractions et racines, depuis le tout début</a> suffit. Les intérêts simples et composés sont des suites arithmétiques et géométriques : si ton cours de suites numériques ne les a pas encore traitées, ce n'est pas grave, les sections 3.2 et 4.2 les reconstruisent depuis le début.</p>
+</div>
+<div class="box">
+<p class="lbl">Où ce module se place</p>
+<p>C'est le premier module de ton parcours de finance (la page <a href="finance-00-parcours.html">« Finance : le parcours vers l'inclusion financière »</a> de ton site). Il prépare F02, actualiser (ce que vaut aujourd'hui une somme promise pour plus tard), et F03, le coût réel d'un crédit. Les deux réutilisent tout ce qui suit.</p>
+</div>
+<h3>Où trouver quoi</h3>
+<ul class="blk">
+<li><a href="#p1"><b>1</b>Les pourcentages</a></li>
+<li><a href="#p2"><b>2</b>Ce qu'est un intérêt</a></li>
+<li><a href="#p3"><b>3</b>Les intérêts simples</a></li>
+<li><a href="#p4"><b>4</b>Les intérêts composés</a></li>
+<li><a href="#p5"><b>5</b>La période compte</a></li>
+<li><a href="#p6"><b>6</b>Le piège du taux flat</a></li>
+<li><a href="#p7"><b>7</b>Entraînement corrigé</a></li>
+<li><a href="#p8"><b>8</b>Bilan et glossaire</a></li>
+</ul>
+</section>
+
+<!-- ============ 1 ============ -->
+<section id="p1">
+<h2><span class="num">1</span>Les pourcentages</h2>
+
+<h3>1.1 « Pour cent » veut dire « sur cent »</h3>
+<p>Le symbole % se lit « pour cent », c'est-à-dire « sur cent ». 5 % veut dire 5 sur 100 : la fraction 5/100, ou le nombre décimal 0,05.</p>
+<p class="eq">t % = <span class="q"><span>t</span><span>100</span></span></p>
+<p>Un pourcentage n'est donc pas une sorte spéciale de nombre : c'est une fraction de dénominateur 100, écrite autrement. Toutes les règles des fractions s'appliquent. Dans les calculs, on l'écrit presque toujours sous forme décimale.</p>
+<div class="tw"><table class="n">
+<tr><th>Pourcentage</th><th>Fraction</th><th>Décimal</th></tr>
+<tr><td>50 %</td><td>1/2</td><td>0,5</td></tr>
+<tr><td>25 %</td><td>1/4</td><td>0,25</td></tr>
+<tr><td>10 %</td><td>1/10</td><td>0,1</td></tr>
+<tr><td>5 %</td><td>1/20</td><td>0,05</td></tr>
+<tr><td>1 %</td><td>1/100</td><td>0,01</td></tr>
+<tr><td>0,5 %</td><td>1/200</td><td>0,005</td></tr>
+<tr><td>100 %</td><td>1</td><td>1</td></tr>
+<tr><td>150 %</td><td>3/2</td><td>1,5</td></tr>
+</table></div>
+
+<h4>Prendre t % d'une quantité</h4>
+<p>« t % de V » veut dire <span class="mr">t/100 × V</span> : le mot « de » se traduit par une multiplication, comme dans « la moitié de 40 ».</p>
+<div class="steps">
+<span class="op"></span><span>15 % de 40 000 FCFA = 0,15 × 40 000 = 6 000 FCFA</span>
+</div>
+
+<h4>Exprimer une part en pourcentage</h4>
+<p>Dans l'autre sens, pour dire quelle part une quantité p représente d'un total T, on calcule p/T, puis on multiplie par 100. Dans un groupe d'épargne de 12 membres, 3 ont un compte en banque :</p>
+<div class="steps">
+<span class="op"></span><span>3/12 = 0,25 = 25 %</span>
+</div>
+
+<h3>1.2 Augmenter et diminuer : le coefficient multiplicateur</h3>
+<p>Un salaire de 1 500 € augmente de 4 %. Le calcul naturel se fait en deux temps : l'augmentation vaut 0,04 × 1 500 = 60 €, et on l'ajoute, ce qui donne 1 560 €. On peut le faire en une seule multiplication :</p>
+<div class="steps">
+<span class="op"></span><span>V + V × 0,04 = V × (1 + 0,04) = V × 1,04</span>
+<span class="why">On factorise par V : c'est la distributivité de ton cours de calcul, lue de droite à gauche.</span>
+<span class="op"></span><span>1 500 × 1,04 = 1 560 €</span>
+</div>
+<div class="box key">
+<p class="lbl">Le coefficient multiplicateur (growth factor)</p>
+<p>Augmenter de t %, c'est multiplier par <span class="mr">1 + t/100</span>.</p>
+<p>Diminuer de t %, c'est multiplier par <span class="mr">1 − t/100</span>.</p>
+</div>
+<div class="tw"><table class="n">
+<tr><th>Variation</th><th>Coefficient</th></tr>
+<tr><td>+4 %</td><td>× 1,04</td></tr>
+<tr><td>+50 %</td><td>× 1,5</td></tr>
+<tr><td>+100 %</td><td>× 2</td></tr>
+<tr><td>−20 %</td><td>× 0,8</td></tr>
+<tr><td>−50 %</td><td>× 0,5</td></tr>
+<tr><td>−100 %</td><td>× 0</td></tr>
+</table></div>
+<p>Le tableau se lit aussi à l'envers : un coefficient supérieur à 1 est une hausse, un coefficient inférieur à 1 est une baisse. Multiplier par 1,25, c'est augmenter de 25 % ; multiplier par 0,7, c'est baisser de 30 %.</p>
+<div class="box nts">
+<p class="lbl">Pourquoi c'est si utile</p>
+<p>Le coefficient remplace un calcul en deux temps par une seule multiplication. Et des multiplications, ça s'enchaîne. C'est exactement ce dont on aura besoin pour les intérêts composés.</p>
+</div>
+
+<h3>1.3 Des variations successives se multiplient</h3>
+<p>Un prix augmente de 10 %, puis encore de 10 %. A-t-il augmenté de 20 % ? Calcule avec 100 € : <span class="mr">100 × 1,1 = 110</span>, puis <span class="mr">110 × 1,1 = 121</span>. Il a augmenté de 21 %.</p>
+<p>Le deuxième 10 % ne s'applique pas aux 100 € de départ, mais aux 110 € : il ajoute 11 €, pas 10. L'euro de plus, ce sont les 10 % des 10 € gagnés la première fois. <b>Retiens bien cette phrase : c'est toute l'idée des intérêts composés.</b></p>
+<div class="box key">
+<p class="lbl">Variations successives</p>
+<p>On multiplie les coefficients : <span class="mr">(1 + t<sub>1</sub>) × (1 + t<sub>2</sub>) × …</span></p>
+<p>On n'additionne jamais les pourcentages.</p>
+</div>
+<div class="box warn">
+<p class="lbl">+50 % puis −50 % ne ramènent pas au départ</p>
+<p><span class="mr">100 × 1,5 × 0,5 = 75</span> : on a perdu 25 %. La baisse de 50 % porte sur 150, elle enlève 75 ; la hausse portait sur 100, elle n'avait ajouté que 50.</p>
+</div>
+
+<h3>1.4 Revenir en arrière, et les points de pourcentage</h3>
+<h4>Retrouver la valeur de départ</h4>
+<p>Une épargne vaut 1 260 € après une hausse de 5 %. Combien valait-elle avant ? Le réflexe « j'enlève 5 % » donne <span class="mr">1 260 × 0,95 = 1 197 €</span>, et c'est faux : les 5 % portaient sur l'ancienne valeur, pas sur la nouvelle. On remonte la flèche en divisant :</p>
+<div class="steps">
+<span class="op"></span><span>avant × 1,05 = 1 260</span>
+<span class="op">⇔</span><span>avant = 1 260 / 1,05 = 1 200 €</span>
+<span class="why">Vérification : 1 200 × 1,05 = 1 260.</span>
+</div>
+<p>Défaire une variation, c'est multiplier par l'inverse de son coefficient. Défaire une baisse de 20 %, c'est multiplier par <span class="mr">1/0,8 = 1,25</span> : il faut une hausse de 25 %.</p>
+
+<h4>Le taux d'évolution</h4>
+<p>Pour mesurer la variation entre une valeur de départ V<sub>d</sub> et une valeur d'arrivée V<sub>a</sub> :</p>
+<p class="eq">taux d'évolution = <span class="q"><span>V<sub>a</sub> − V<sub>d</sub></span><span>V<sub>d</sub></span></span></p>
+<p>On divise toujours par la valeur de départ. De 80 € à 92 € : <span class="mr">(92 − 80)/80 = 12/80 = 0,15</span>, soit une hausse de 15 %.</p>
+
+<h4>Points de pourcentage (percentage points)</h4>
+<p>Quand la grandeur mesurée est elle-même un pourcentage, il y a deux façons de parler de sa variation, que la presse confond souvent. D'après le Global Findex 2025 de la Banque mondiale, en Afrique subsaharienne, la part des adultes qui ont un compte est passée de 49 % en 2021 à 58 % en 2024.</p>
+<ul>
+<li><b>en points de pourcentage</b> : 58 − 49 = 9 points ;</li>
+<li><b>en pourcentage</b> : (58 − 49)/49 ≈ 0,184, soit une hausse de 18,4 %.</li>
+</ul>
+<p>Les deux phrases sont justes. Ce qui est faux, c'est de dire « une hausse de 9 % ». Tu liras des points de pourcentage dans tous les rapports sur l'inclusion financière.</p>
+
+<h3 id="outil-var">1.5 L'outil : enchaîner des variations</h3>
+<div class="box widget" id="pv">
+<p>Tape une suite de variations en pour cent, séparées par des virgules. L'outil multiplie les coefficients, suit 100 € pas à pas, et calcule la variation qui ramène au départ.</p>
+<input class="field" id="pv-in" type="text" autocomplete="off" spellcheck="false" value="+10, -10" aria-label="Les variations, en pour cent">
+<div class="presets" id="pv-pre">
+<button type="button" data-v="+10, +10">+10, +10</button>
+<button type="button" data-v="+50, -50">+50, −50</button>
+<button type="button" data-v="-20, +25">−20, +25</button>
+<button type="button" data-v="+5, +5, +5, +5, +5">cinq fois +5</button>
+<button type="button" data-v="+100, -50">+100, −50</button>
+<button type="button" data-v="-30, -30">−30, −30</button>
+</div>
+<div id="pv-out" aria-live="polite"></div>
+</div>
+
+<div class="drill">
+<p class="lbl">Vérifie-toi (section 1)</p>
+<div class="mq" data-a="1">
+<p class="mq-q">Combien valent 15 % de 60 000 FCFA ?</p>
+<div class="mq-c"><button type="button" data-fb="Tu as divisé 60 000 par 15. « 15 % de V », c'est 0,15 × V.">4 000 FCFA</button><button type="button">9 000 FCFA</button><button type="button" data-fb="Vérifie la place de la virgule : 0,15 × 60 000 = 9 000.">900 FCFA</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">0,15 × 60 000 = 9 000 FCFA.</div>
+</div>
+<div class="mq" data-a="2">
+<p class="mq-q">Un loyer augmente de 10 %, puis encore de 10 %. Au total, il a augmenté de :</p>
+<div class="mq-c"><button type="button" data-fb="Le second +10 % s'applique au loyer déjà augmenté : × 1,1 × 1,1 = × 1,21.">20 %</button><button type="button" data-fb="Deux hausses de 10 % font plus qu'une : calcule 1,1 × 1,1.">11 %</button><button type="button">21 %</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">1,1 × 1,1 = 1,21 : une hausse de 21 %.</div>
+</div>
+<div class="mq" data-a="0">
+<p class="mq-q">Après une baisse de 20 %, quelle hausse ramène au prix de départ ?</p>
+<div class="mq-c"><button type="button">25 %</button><button type="button" data-fb="Essaie avec 100 : 100 → 80 → 96. La hausse de 20 % porte sur 80, elle ne rajoute que 16.">20 %</button><button type="button" data-fb="Il faut multiplier par 1/0,8. Calcule cette fraction.">16 %</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">1/0,8 = 1,25 : il faut une hausse de 25 %. Vérification : 80 × 1,25 = 100.</div>
+</div>
+<div class="mq" data-a="1">
+<p class="mq-q">La part d'adultes qui ont un compte passe de 40 % à 50 %. Elle a augmenté de :</p>
+<div class="mq-c"><button type="button" data-fb="10, ce sont des points de pourcentage. En pourcentage, la hausse vaut 10/40.">10 %</button><button type="button">10 points de pourcentage, soit une hausse de 25 %</button><button type="button" data-fb="La différence entre 50 et 40 vaut 10 points, pas 25.">25 points de pourcentage</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">50 − 40 = 10 points, et 10/40 = 0,25 : une hausse de 25 %.</div>
+</div>
+</div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="p2">
+<h2><span class="num">2</span>Ce qu'est un intérêt</h2>
+
+<h3>2.1 Le loyer de l'argent</h3>
+<p>Quand tu loues un scooter, tu le rends à la fin, et tu paies en plus un loyer pour l'avoir utilisé. Un prêt, c'est la location d'une somme d'argent : l'emprunteur rend la somme, plus un loyer, l'<b>intérêt</b> (<i>interest</i>).</p>
+<p>Pourquoi le prêteur demande-t-il ce loyer ? Pour trois raisons, qui reviendront tout au long du parcours :</p>
+<ol>
+<li><b>il se prive de son argent</b> : pendant le prêt, il ne peut ni le dépenser ni le placer ailleurs. Ce renoncement a un prix, le <b>coût d'opportunité</b> (<i>opportunity cost</i>) ;</li>
+<li><b>il prend un risque</b> : l'emprunteur peut ne pas rembourser. C'est le <b>risque de défaut</b> (<i>default risk</i>). Plus ce risque est grand, plus le prêteur demande cher : la différence s'appelle la <b>prime de risque</b> (<i>risk premium</i>) ;</li>
+<li><b>l'argent perd de la valeur</b> : avec l'inflation, 1 000 € dans un an achèteront moins que 1 000 € aujourd'hui. Le module F04 y est consacré.</li>
+</ol>
+<div class="box nts">
+<p class="lbl">Le lien avec ton futur métier</p>
+<p>La deuxième raison est au cœur de l'exclusion financière. Une personne sans historique de crédit, sans fiche de paie et sans garantie est, pour un prêteur, un risque qu'il ne sait pas mesurer : soit il ne lui prête pas, soit il lui prête très cher. Mesurer ce risque autrement, avec d'autres données, c'est l'objet du <b>scoring de crédit</b> (<i>credit scoring</i>), un des terrains du machine learning en finance inclusive (modules F13 et F14). C'est aussi un terrain de vigilance : un modèle de scoring peut reproduire, ou cacher, une discrimination.</p>
+</div>
+
+<h3>2.2 Le vocabulaire</h3>
+<div class="box key">
+<p class="lbl">Les cinq grandeurs d'un placement ou d'un prêt</p>
+<div class="sym">
+<b>C<sub>0</sub></b><span>le <b>capital</b> (<i>principal</i>) : la somme placée ou prêtée au départ ;</span>
+<b>t</b><span>le <b>taux d'intérêt</b> (<i>interest rate</i>) <b>par période</b>, sous forme décimale : 5 % s'écrit 0,05 ;</span>
+<b>n</b><span>le <b>nombre de périodes</b> ;</span>
+<b>I</b><span>les <b>intérêts</b> : la somme payée pour l'usage du capital ;</span>
+<b>C<sub>n</sub></b><span>la <b>valeur acquise</b> (<i>future value</i>) : ce que vaut le capital après n périodes, intérêts compris.</span>
+</div>
+</div>
+<p>Un taux n'a de sens qu'avec sa période. « 3 % » ne veut rien dire ; « 3 % par an » et « 3 % par mois » sont deux prêts très différents. Prends le réflexe de toujours demander : <b>par quelle période ?</b> La section 5 montre ce qui arrive quand on oublie de poser la question.</p>
+<p>Dans toutes les formules de ce cours, t et n utilisent la même période : un taux annuel avec un nombre d'années, un taux mensuel avec un nombre de mois.</p>
+
+<h3>2.3 Le même prêt, vu des deux côtés</h3>
+<p>Awa, vendeuse de tissus, dépose 1 000 € sur un compte d'épargne qui rapporte 5 % par an. Dans un an, la banque lui devra 1 050 €. En finance, on dessine ce genre d'opération sur un <b>diagramme des flux</b> (<i>cash-flow diagram</i>) : une ligne du temps, une flèche vers le bas pour l'argent qui sort, une flèche vers le haut pour l'argent qui entre.</p>
+<figure>
+<svg viewBox="0 0 440 290" role="img" aria-label="Diagramme des flux : Awa verse 1 000 euros aujourd'hui et reçoit 1 050 euros dans un an ; la banque reçoit 1 000 euros aujourd'hui et verse 1 050 euros dans un an.">
+<defs>
+<marker id="ah-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" class="fr"/></marker>
+<marker id="ah-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" class="fg"/></marker>
+</defs>
+<text x="20" y="95" class="b">Awa</text>
+<line x1="105" y1="90" x2="418" y2="90" class="st"/><path d="M426 90l-10 -5v10z" class="fi"/>
+<line x1="150" y1="84" x2="150" y2="96" class="st"/><line x1="370" y1="84" x2="370" y2="96" class="st"/>
+<text x="150" y="74" text-anchor="middle" class="s tm">aujourd'hui</text>
+<text x="370" y="114" text-anchor="middle" class="s tm">dans 1 an</text>
+<line x1="150" y1="92" x2="150" y2="126" class="sr" marker-end="url(#ah-r)"/>
+<text x="150" y="148" text-anchor="middle" class="tr b">−1 000 €</text>
+<line x1="370" y1="88" x2="370" y2="54" class="sg" marker-end="url(#ah-g)"/>
+<text x="370" y="42" text-anchor="middle" class="tg b">+1 050 €</text>
+<text x="20" y="225" class="b">La banque</text>
+<line x1="105" y1="220" x2="418" y2="220" class="st"/><path d="M426 220l-10 -5v10z" class="fi"/>
+<line x1="150" y1="214" x2="150" y2="226" class="st"/><line x1="370" y1="214" x2="370" y2="226" class="st"/>
+<text x="150" y="244" text-anchor="middle" class="s tm">aujourd'hui</text>
+<text x="370" y="204" text-anchor="middle" class="s tm">dans 1 an</text>
+<line x1="150" y1="218" x2="150" y2="184" class="sg" marker-end="url(#ah-g)"/>
+<text x="150" y="176" text-anchor="middle" class="tg b">+1 000 €</text>
+<line x1="370" y1="222" x2="370" y2="256" class="sr" marker-end="url(#ah-r)"/>
+<text x="370" y="278" text-anchor="middle" class="tr b">−1 050 €</text>
+</svg>
+<figcaption>Le même placement vu des deux côtés : les flèches sont inversées. Les 50 € qu'Awa gagne, la banque les paie.</figcaption>
+</figure>
+<p>Une épargne et un crédit sont donc le même objet, vu de deux côtés. Quand Awa dépose de l'argent sur un compte d'épargne, c'est elle qui prête à la banque, et c'est la banque qui lui paie l'intérêt. Quand elle emprunte, les rôles s'inversent. Les formules de ce cours servent dans les deux sens : ce qu'une épargne rapporte, et ce qu'un crédit coûte.</p>
+<div class="box nts">
+<p class="lbl">Une autre façon de faire</p>
+<p>La finance islamique interdit l'intérêt fixé à l'avance (<i>riba</i>) et construit ses produits autrement, par exemple en partageant les profits et les pertes, ou en vendant un bien avec une marge connue d'avance. Elle compte beaucoup en Malaisie, en Indonésie et en Afrique de l'Ouest. Le module F11 y est consacré, et il réutilisera les calculs de ce cours pour comparer les deux approches.</p>
+</div>
+
+<div class="drill">
+<p class="lbl">Vérifie-toi (section 2)</p>
+<div class="mq" data-a="1">
+<p class="mq-q">Tu déposes 500 € sur un compte d'épargne. Qui paie l'intérêt ?</p>
+<div class="mq-c"><button type="button" data-fb="Sur un compte d'épargne, c'est toi qui prêtes ton argent à la banque : c'est elle qui paie le loyer.">Toi, à la banque</button><button type="button">La banque, à toi</button><button type="button" data-fb="L'intérêt est le loyer de l'argent prêté : il est payé par celui qui l'utilise, ici la banque.">Personne</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Déposer de l'argent, c'est le prêter à la banque : elle te paie l'intérêt.</div>
+</div>
+<div class="mq" data-a="0">
+<p class="mq-q">Un prêt affiche « 3 % ». Quelle information manque avant tout calcul ?</p>
+<div class="mq-c"><button type="button">La période : 3 % par mois, par an ?</button><button type="button" data-fb="3 % par mois et 3 % par an sont deux prêts très différents : il manque la période.">Rien, c'est clair</button><button type="button" data-fb="Le nom du prêteur ne change pas le calcul. Ce qui manque, c'est la période du taux.">Le nom du prêteur</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Un taux n'a de sens qu'avec sa période.</div>
+</div>
+<div class="mq" data-a="2">
+<p class="mq-q">Pourquoi une personne sans historique de crédit ni garantie se voit-elle souvent proposer un taux plus élevé ?</p>
+<div class="mq-c"><button type="button" data-fb="L'inflation est la même pour tous les habitants d'un pays. Ce qui change d'un emprunteur à l'autre, c'est le risque perçu.">L'inflation est plus forte pour elle</button><button type="button" data-fb="Aucune loi n'impose cela. C'est le prêteur qui ajoute une prime parce qu'il ne sait pas mesurer le risque.">La loi l'impose</button><button type="button">Le prêteur ajoute une prime de risque</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Faute d'information, le prêteur juge le risque de défaut élevé et ajoute une prime de risque.</div>
+</div>
+</div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="p3">
+<h2><span class="num">3</span>Les intérêts simples</h2>
+
+<h3>3.1 La règle</h3>
+<div class="box key">
+<p class="lbl">Intérêts simples (simple interest)</p>
+<p>Chaque période rapporte la même somme, <span class="mr">C<sub>0</sub> × t</span>, calculée sur le capital de départ seulement. Les intérêts déjà gagnés ne rapportent rien.</p>
+<p class="eq">I = C<sub>0</sub> × t × n &nbsp;&nbsp;&nbsp; C<sub>n</sub> = C<sub>0</sub> + C<sub>0</sub> t n = C<sub>0</sub>(1 + n t)</p>
+</div>
+<p>Awa place 1 000 € à 4 % par an, en intérêts simples, pendant 5 ans.</p>
+<div class="steps">
+<span class="op"></span><span>intérêts d'une année : 1 000 × 0,04 = 40 €</span>
+<span class="op"></span><span>intérêts sur 5 ans : I = 1 000 × 0,04 × 5 = 200 €</span>
+<span class="op"></span><span>valeur acquise : C<sub>5</sub> = 1 000 + 200 = 1 200 €</span>
+<span class="why">En une ligne : 1 000 × (1 + 5 × 0,04) = 1 000 × 1,2 = 1 200 €.</span>
+</div>
+
+<h3>3.2 Une suite arithmétique</h3>
+<p>Note C<sub>0</sub>, C<sub>1</sub>, C<sub>2</sub>… les valeurs acquises année après année : 1 000, 1 040, 1 080, 1 120… Chaque terme s'obtient en ajoutant 40 au précédent :</p>
+<p class="eq">C<sub>n+1</sub> = C<sub>n</sub> + 40</p>
+<p>Une suite où l'on passe d'un terme au suivant en ajoutant toujours le même nombre r s'appelle une <b>suite arithmétique</b> (<i>arithmetic sequence</i>) de <b>raison</b> r (<i>common difference</i>). Ici, la raison vaut <span class="mr">r = C<sub>0</sub> × t = 40</span>.</p>
+<h4>Pourquoi u<sub>n</sub> = u<sub>0</sub> + n r</h4>
+<p>Déroule la définition, comme on déroule une boucle à la main :</p>
+<div class="steps">
+<span class="op"></span><span>u<sub>1</sub> = u<sub>0</sub> + r</span>
+<span class="op"></span><span>u<sub>2</sub> = u<sub>1</sub> + r = u<sub>0</sub> + 2r</span>
+<span class="op"></span><span>u<sub>3</sub> = u<sub>2</sub> + r = u<sub>0</sub> + 3r</span>
+<span class="op"></span><span>…</span>
+<span class="op"></span><span>u<sub>n</sub> = u<sub>0</sub> + n r</span>
+<span class="why">n étapes, et chaque étape ajoute r une fois.</span>
+</div>
+<p>Avec u<sub>0</sub> = C<sub>0</sub> et r = C<sub>0</sub>t, on retrouve la formule de la section 3.1 : <span class="mr">C<sub>n</sub> = C<sub>0</sub> + n C<sub>0</sub>t</span>.</p>
+<pre class="code"><code>capital = 1000
+interet = 1000 * 0.04      # calculé une seule fois, sur le capital de départ
+for annee in range(1, 6):
+    capital = capital + interet
+    print(annee, capital)  # 1040.0, 1080.0, 1120.0, 1160.0, 1200.0</code></pre>
+<p>Une boucle qui ajoute une constante : c'est la définition même d'une suite arithmétique. Sur un graphique, les points (n, C<sub>n</sub>) sont alignés : en intérêts simples, la valeur acquise grandit en ligne droite (tu le verras sur le simulateur de la section 4.4).</p>
+
+<h3>3.3 Les durées qui ne tombent pas juste</h3>
+<p>La formule marche aussi quand n n'est pas un entier : 3 mois, c'est n = 3/12 = 0,25 an. Pour une durée en jours, on divise par le nombre de jours de l'année, et là, il faut lire le contrat : selon les usages, l'année compte 360 ou 365 jours. Les marchés monétaires de la zone euro, par exemple, comptent les jours exacts sur une année de 360 jours.</p>
+<div class="steps">
+<span class="op"></span><span>10 000 € à 6 % par an pendant 90 jours, année de 360 jours :</span>
+<span class="op"></span><span>I = 10 000 × 0,06 × <span class="q"><span>90</span><span>360</span></span> = 150 €</span>
+</div>
+
+<h3>3.4 Où l'on rencontre les intérêts simples</h3>
+<ul>
+<li>dans les placements et les prêts de moins d'un an ;</li>
+<li>dans le Livret A, en France : au cours de l'année, ses intérêts sont calculés par quinzaine, en intérêts simples. Le 31 décembre, ils sont ajoutés au capital, et ils rapportent à leur tour l'année suivante. D'une année sur l'autre, ce sont donc des intérêts composés (section 4) ;</li>
+<li>dans de nombreux microcrédits affichés « à taux flat » : on y calcule les intérêts sur le capital de départ pendant toute la durée du prêt, même quand l'emprunteur en a déjà remboursé une partie. La section 6 montre pourquoi c'est un piège.</li>
+</ul>
+
+<div class="drill">
+<p class="lbl">Vérifie-toi (section 3)</p>
+<div class="mq" data-a="0">
+<p class="mq-q">1 000 € à 6 % par an en intérêts simples pendant 3 ans. Valeur acquise ?</p>
+<div class="mq-c"><button type="button">1 180 €</button><button type="button" data-fb="C'est le résultat en intérêts composés. En intérêts simples, on ajoute les mêmes 60 € chaque année.">1 191,02 €</button><button type="button" data-fb="C'est la valeur après un an seulement.">1 060 €</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">1 000 × (1 + 3 × 0,06) = 1 000 × 1,18 = 1 180 €.</div>
+</div>
+<div class="mq" data-a="2">
+<p class="mq-q">En intérêts simples, la suite des valeurs acquises est :</p>
+<div class="mq-c"><button type="button" data-fb="Ce sera le cas des intérêts composés (section 4). Ici, on ajoute toujours la même somme.">géométrique de raison 1 + t</button><button type="button" data-fb="On ajoute C₀ × t euros chaque période, pas t.">arithmétique de raison t</button><button type="button">arithmétique de raison C₀ × t</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Chaque période ajoute C₀ × t : c'est une suite arithmétique de raison C₀ × t.</div>
+</div>
+<div class="mq" data-a="1">
+<p class="mq-q">6 000 € à 5 % par an en intérêts simples pendant 4 mois. Combien d'intérêts ?</p>
+<div class="mq-c"><button type="button" data-fb="5 % est un taux annuel : sur 4 mois, n = 4/12, pas 1.">300 €</button><button type="button">100 €</button><button type="button" data-fb="Tu as compté 4 ans au lieu de 4 mois : n = 4/12 d'année.">1 200 €</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">6 000 × 0,05 × 4/12 = 100 €.</div>
+</div>
+</div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="p4">
+<h2><span class="num">4</span>Les intérêts composés</h2>
+
+<h3>4.1 L'intérêt sur l'intérêt</h3>
+<p>En <b>intérêts composés</b> (<i>compound interest</i>), à la fin de chaque période, les intérêts sont ajoutés au capital : on dit qu'ils sont <b>capitalisés</b> (<i>compounded</i>). À la période suivante, ils rapportent à leur tour. Reprends les 1 000 € à 4 % par an :</p>
+<div class="tw"><table class="n">
+<tr><th>Année</th><th>Capital au début</th><th>Intérêts de l'année</th><th>Capital à la fin</th></tr>
+<tr><td>1</td><td>1 000,00</td><td>40,00</td><td>1 040,00</td></tr>
+<tr><td>2</td><td>1 040,00</td><td>41,60</td><td>1 081,60</td></tr>
+<tr><td>3</td><td>1 081,60</td><td>43,26</td><td>1 124,86</td></tr>
+<tr><td>4</td><td>1 124,86</td><td>44,99</td><td>1 169,86</td></tr>
+<tr><td>5</td><td>1 169,86</td><td>46,79</td><td>1 216,65</td></tr>
+</table></div>
+<p>La deuxième année rapporte 41,60 € au lieu de 40 € : les 40 € gagnés la première année rapportent eux aussi 4 %, soit 1,60 €. C'est la phrase de la section 1.3 : chaque pourcentage s'applique au montant déjà augmenté. Après 5 ans, Awa a 1 216,65 €, contre 1 200 € en intérêts simples.</p>
+<figure>
+<svg viewBox="0 0 440 262" role="img" aria-label="Intérêts accumulés sur 1 000 euros à 10 % par an pendant 5 ans : la part des intérêts simples augmente de 100 euros par an, la part des intérêts des intérêts grandit chaque année, de 0 à 110 euros.">
+<text x="60" y="14" class="s tm">intérêts accumulés (€)</text>
+<line x1="60" y1="200" x2="420" y2="200" class="sk"/>
+<line x1="60" y1="144.6" x2="420" y2="144.6" class="sm"/>
+<line x1="60" y1="89.2" x2="420" y2="89.2" class="sm"/>
+<line x1="60" y1="33.8" x2="420" y2="33.8" class="sm"/>
+<text x="54" y="204" text-anchor="end" class="s tm">0</text>
+<text x="54" y="148.6" text-anchor="end" class="s tm">200</text>
+<text x="54" y="93.2" text-anchor="end" class="s tm">400</text>
+<text x="54" y="37.8" text-anchor="end" class="s tm">600</text>
+<rect x="80" y="172.3" width="40" height="27.7" class="fb"/>
+<rect x="150" y="144.6" width="40" height="55.4" class="fb"/>
+<rect x="150" y="141.8" width="40" height="2.8" class="fr"/>
+<rect x="220" y="116.9" width="40" height="83.1" class="fb"/>
+<rect x="220" y="108.3" width="40" height="8.6" class="fr"/>
+<rect x="290" y="89.2" width="40" height="110.8" class="fb"/>
+<rect x="290" y="71.5" width="40" height="17.7" class="fr"/>
+<rect x="360" y="61.5" width="40" height="138.5" class="fb"/>
+<rect x="360" y="30.9" width="40" height="30.6" class="fr"/>
+<text x="100" y="166" text-anchor="middle" class="s">100</text>
+<text x="170" y="135.5" text-anchor="middle" class="s">210</text>
+<text x="240" y="102" text-anchor="middle" class="s">331</text>
+<text x="310" y="65" text-anchor="middle" class="s">464</text>
+<text x="380" y="24.5" text-anchor="middle" class="s">611</text>
+<text x="100" y="218" text-anchor="middle" class="s tm">an 1</text>
+<text x="170" y="218" text-anchor="middle" class="s tm">an 2</text>
+<text x="240" y="218" text-anchor="middle" class="s tm">an 3</text>
+<text x="310" y="218" text-anchor="middle" class="s tm">an 4</text>
+<text x="380" y="218" text-anchor="middle" class="s tm">an 5</text>
+<rect x="74" y="236" width="12" height="12" class="fb"/>
+<text x="92" y="246" class="s">intérêts simples</text>
+<rect x="224" y="236" width="12" height="12" class="fr"/>
+<text x="242" y="246" class="s">intérêts des intérêts</text>
+</svg>
+<figcaption>Le même mécanisme à 10 % par an sur 1 000 €, pour mieux le voir. En bleu, les 100 € par an des intérêts simples ; en rouge, ce que la capitalisation ajoute. La part rouge grandit chaque année : 0, 10, 31, 64, puis 111 €.</figcaption>
+</figure>
+
+<h3>4.2 Une suite géométrique</h3>
+<p>Cette fois, on passe d'une année à la suivante en multipliant toujours par le même nombre, le coefficient multiplicateur de la section 1.2 :</p>
+<p class="eq">C<sub>n+1</sub> = C<sub>n</sub> × (1 + t)</p>
+<p>Une suite où l'on passe d'un terme au suivant en multipliant toujours par le même nombre q s'appelle une <b>suite géométrique</b> (<i>geometric sequence</i>) de <b>raison</b> q (<i>common ratio</i>). Ici, q = 1 + t = 1,04.</p>
+<h4>Pourquoi u<sub>n</sub> = u<sub>0</sub> × q<sup>n</sup></h4>
+<div class="steps">
+<span class="op"></span><span>u<sub>1</sub> = u<sub>0</sub> × q</span>
+<span class="op"></span><span>u<sub>2</sub> = u<sub>1</sub> × q = u<sub>0</sub> × q<sup>2</sup></span>
+<span class="op"></span><span>u<sub>3</sub> = u<sub>2</sub> × q = u<sub>0</sub> × q<sup>3</sup></span>
+<span class="op"></span><span>…</span>
+<span class="op"></span><span>u<sub>n</sub> = u<sub>0</sub> × q<sup>n</sup></span>
+<span class="why">n étapes, et chaque étape multiplie par q une fois : en tout, on multiplie par q n fois, c'est-à-dire par qⁿ.</span>
+</div>
+<div class="box key">
+<p class="lbl">Valeur acquise en intérêts composés</p>
+<p class="eq">C<sub>n</sub> = C<sub>0</sub> × (1 + t)<sup>n</sup></p>
+</div>
+<div class="redac">
+<p class="lbl">La même chose, rédigée comme une démonstration</p>
+<p>Pour tout entier naturel n, notons P(n) la propriété « C<sub>n</sub> = C<sub>0</sub>(1 + t)<sup>n</sup> ».</p>
+<p><b>Initialisation.</b> C<sub>0</sub>(1 + t)<sup>0</sup> = C<sub>0</sub> × 1 = C<sub>0</sub> : P(0) est vraie.</p>
+<p><b>Hérédité.</b> Soit n un entier naturel tel que P(n) soit vraie. Alors C<sub>n+1</sub> = C<sub>n</sub>(1 + t) = C<sub>0</sub>(1 + t)<sup>n</sup>(1 + t) = C<sub>0</sub>(1 + t)<sup>n+1</sup> : P(n + 1) est vraie.</p>
+<p><b>Conclusion.</b> Par récurrence, P(n) est vraie pour tout entier naturel n.</p>
+<p class="note">C'est une démonstration par récurrence (<i>proof by induction</i>), le sujet du chapitre 6 de <i>How to Prove It</i>. Le déroulement ci-dessus en donne l'idée ; la récurrence la rend rigoureuse.</p>
+</div>
+<pre class="code"><code>capital = 1000
+for annee in range(1, 6):
+    capital = capital * 1.04  # l'intérêt porte sur le capital déjà augmenté
+    print(annee, round(capital, 2))
+
+print(round(1000 * 1.04 ** 5, 2))  # la formule directe : 1216.65</code></pre>
+<div class="box warn">
+<p class="lbl">L'argent et les nombres à virgule</p>
+<p>En Python, <code>0.1 + 0.2</code> donne <code>0.30000000000000004</code>. Les nombres à virgule (<i>float</i>) sont stockés en binaire, et 0,1 n'a pas d'écriture binaire finie, de même que 1/3 n'a pas d'écriture décimale finie. Pour un exercice, arrondir à la fin suffit. Mais un vrai logiciel financier ne stocke jamais de l'argent dans un float : il compte en centimes avec des entiers, ou il utilise le module <code>decimal</code>. Une erreur d'un centime, répétée sur un million de transactions, n'est plus une erreur d'arrondi.</p>
+</div>
+
+<h3>4.3 Simples contre composés</h3>
+<p>1 000 € placés à 5 % par an :</p>
+<div class="tw"><table class="n">
+<tr><th>Années</th><th>Intérêts simples</th><th>Intérêts composés</th><th>Écart</th></tr>
+<tr><td>1</td><td>1 050,00</td><td>1 050,00</td><td>0,00</td></tr>
+<tr><td>2</td><td>1 100,00</td><td>1 102,50</td><td>2,50</td></tr>
+<tr><td>5</td><td>1 250,00</td><td>1 276,28</td><td>26,28</td></tr>
+<tr><td>10</td><td>1 500,00</td><td>1 628,89</td><td>128,89</td></tr>
+<tr><td>20</td><td>2 000,00</td><td>2 653,30</td><td>653,30</td></tr>
+<tr><td>30</td><td>2 500,00</td><td>4 321,94</td><td>1 821,94</td></tr>
+</table></div>
+<p>Trois choses à remarquer :</p>
+<ol>
+<li><b>Sur une seule période, les deux règles donnent le même résultat.</b> La différence vient de la capitalisation, donc elle n'apparaît qu'à partir de la deuxième période.</li>
+<li><b>L'écart est d'abord minuscule, puis il explose.</b> Il vaut 2,50 € la deuxième année ; après 30 ans, les intérêts composés ont rapporté 3 321,94 €, contre 1 500 € en intérêts simples. Une suite arithmétique grandit en ligne droite ; une suite géométrique de raison supérieure à 1 finit toujours par la dépasser, et de très loin.</li>
+<li><b>Le mécanisme joue dans les deux sens.</b> Pour une épargne, c'est une chance. Pour une dette qu'on ne rembourse pas, c'est un piège : les intérêts impayés produisent à leur tour des intérêts. C'est ainsi qu'une petite dette peut devenir écrasante.</li>
+</ol>
+
+<h3 id="outil-sc">4.4 L'outil : simples contre composés</h3>
+<div class="box widget" id="sc">
+<p>Choisis un capital, un taux annuel et une durée. Le graphique trace les deux valeurs acquises ; le tableau donne le détail année par année.</p>
+<div class="row2">
+<div><label for="sc-c">Capital de départ</label><input class="field" id="sc-c" type="text" inputmode="decimal" autocomplete="off" value="1000"></div>
+<div><label for="sc-t">Taux annuel <span class="val" id="sc-tv"></span></label><input id="sc-t" type="range" min="0.5" max="30" step="0.5" value="5"></div>
+<div><label for="sc-n">Durée <span class="val" id="sc-nv"></span></label><input id="sc-n" type="range" min="1" max="50" step="1" value="30"></div>
+</div>
+<div class="presets" id="sc-pre">
+<button type="button" data-c="1000" data-t="5" data-n="30">Épargne à 5 % sur 30 ans</button>
+<button type="button" data-c="1000" data-t="2" data-n="40">Épargne à 2 % sur 40 ans</button>
+<button type="button" data-c="1000" data-t="24" data-n="10">Dette impayée à 24 % sur 10 ans</button>
+<button type="button" data-c="100" data-t="6" data-n="12">Prix avec 6 % d'inflation</button>
+</div>
+<div class="chart"><svg id="sc-svg" viewBox="0 0 440 262" role="img" aria-label="Graphique des valeurs acquises en intérêts simples et composés"></svg>
+<div class="legend"><span class="lk"><i></i>intérêts composés</span><span class="ls"><i></i>intérêts simples</span><span class="ld"><i></i>double du capital</span></div></div>
+<div id="sc-out" aria-live="polite"></div>
+<details class="more"><summary>Le détail année par année</summary><div class="tw" id="sc-tab"></div></details>
+</div>
+
+<h3>4.5 La règle de 72</h3>
+<p>Combien de temps faut-il pour doubler un capital ? En intérêts simples, c'est facile : il faut que n t = 1, donc n = 1/t ; à 5 %, 20 ans. En intérêts composés, il faut résoudre <span class="mr">(1 + t)<sup>n</sup> = 2</span>, ce qui demande le logarithme. Les financiers utilisent un raccourci :</p>
+<div class="box key">
+<p class="lbl">La règle de 72 (rule of 72)</p>
+<p>À t % par période, un capital double en environ <span class="mr">72 / t</span> périodes.</p>
+</div>
+<div class="tw"><table class="n">
+<tr><th>Taux</th><th>72 / t</th><th>Valeur exacte</th></tr>
+<tr><td>2 %</td><td>36</td><td>35,0</td></tr>
+<tr><td>3 %</td><td>24</td><td>23,4</td></tr>
+<tr><td>4 %</td><td>18</td><td>17,7</td></tr>
+<tr><td>6 %</td><td>12</td><td>11,9</td></tr>
+<tr><td>8 %</td><td>9</td><td>9,0</td></tr>
+<tr><td>12 %</td><td>6</td><td>6,1</td></tr>
+<tr><td>24 %</td><td>3</td><td>3,2</td></tr>
+<tr><td>36 %</td><td>2</td><td>2,3</td></tr>
+</table></div>
+<p>La règle est excellente entre 2 % et 15 %, et devient plus grossière au-delà. Pourquoi 72 ? Pour les très petits taux, la valeur exacte est proche de 69,3 / t (69,3 vient de 100 × ln 2, que tu rencontreras avec le logarithme). Pour les taux courants, 72 corrige une partie de l'écart, et il a l'avantage d'avoir beaucoup de diviseurs : 2, 3, 4, 6, 8, 9, 12.</p>
+<p>Elle sert aussi pour les dettes et pour l'inflation : une dette à 24 % par an qu'on ne rembourse pas double en 3 ans environ ; avec 6 % d'inflation par an, les prix doublent en 12 ans environ.</p>
+
+<div class="box nts">
+<p class="lbl">Où tu reverras la suite géométrique en machine learning</p>
+<ul>
+<li><b>La décroissance du taux d'apprentissage</b> (<i>learning rate decay</i>) : pendant l'entraînement d'un réseau de neurones, on multiplie souvent le taux d'apprentissage par un même coefficient inférieur à 1 à chaque étape, par exemple 0,95. C'est une suite géométrique de raison 0,95 : une baisse composée.</li>
+<li><b>La moyenne mobile exponentielle</b> (<i>exponential moving average</i>), au cœur de l'optimiseur Adam : le poids d'une observation vieille de k étapes est proportionnel à β<sup>k</sup>, une suite géométrique de raison β inférieure à 1.</li>
+</ul>
+</div>
+
+<div class="drill">
+<p class="lbl">Vérifie-toi (section 4)</p>
+<div class="mq" data-a="1">
+<p class="mq-q">2 000 € à 5 % par an en intérêts composés pendant 2 ans. Valeur acquise ?</p>
+<div class="mq-c"><button type="button" data-fb="C'est le résultat en intérêts simples. En composés, la deuxième année rapporte 5 % de 2 100 €.">2 200 €</button><button type="button">2 205 €</button><button type="button" data-fb="C'est la valeur après un an seulement.">2 100 €</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">2 000 × 1,05² = 2 000 × 1,1025 = 2 205 €.</div>
+</div>
+<div class="mq" data-a="2">
+<p class="mq-q">En intérêts composés, pourquoi la deuxième année rapporte-t-elle plus que la première ?</p>
+<div class="mq-c"><button type="button" data-fb="Le taux ne change pas : c'est la somme sur laquelle il s'applique qui a grandi.">Le taux augmente avec le temps</button><button type="button" data-fb="Personne n'ajoute de bonus : tout vient de la règle de calcul.">La banque ajoute une prime de fidélité</button><button type="button">Les intérêts de la première année rapportent à leur tour</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Les intérêts de la première année ont été ajoutés au capital : pendant la deuxième année, ils rapportent eux aussi.</div>
+</div>
+<div class="mq" data-a="0">
+<p class="mq-q">Avec la règle de 72, en combien de temps une dette à 18 % par an, jamais remboursée, double-t-elle ?</p>
+<div class="mq-c"><button type="button">4 ans environ</button><button type="button" data-fb="On divise 72 par le taux : 72/18.">18 ans environ</button><button type="button" data-fb="On divise 72 par le taux, on ne soustrait pas.">54 ans environ</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">72/18 = 4 : environ 4 ans (4,2 ans en valeur exacte).</div>
+</div>
+<div class="mq" data-a="1">
+<p class="mq-q">Quelle expression Python calcule C₁₀ pour 1 000 € à 5 % par an, en intérêts composés ?</p>
+<div class="mq-c"><button type="button" data-fb="5 % s'écrit 0,05 : le coefficient est 1,05, pas 1,5.">1000 * 1.5 ** 10</button><button type="button">1000 * 1.05 ** 10</button><button type="button" data-fb="C'est la formule des intérêts simples : C₀(1 + n t).">1000 * (1 + 0.05 * 10)</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">C₁₀ = 1 000 × 1,05¹⁰, soit environ 1 628,89 €.</div>
+</div>
+</div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="p5">
+<h2><span class="num">5</span>La période compte : taux nominal et taux effectif</h2>
+
+<h3>5.1 Un taux mensuel, ramené à l'année</h3>
+<p>Beaucoup de crédits à la consommation, et beaucoup de microcrédits, affichent un taux par mois, ou même par semaine. Pour comparer des offres, on veut un taux annuel. Il y a deux façons de l'obtenir, et elles ne donnent pas le même résultat.</p>
+<h4>Le taux nominal annuel</h4>
+<p>On multiplie le taux par période par le nombre de périodes dans l'année : 2 % par mois × 12 = 24 % par an. C'est le <b>taux nominal annuel</b> (<i>nominal annual rate</i>), aussi appelé taux proportionnel. Il ignore la capitalisation : c'est un raisonnement d'intérêts simples.</p>
+<h4>Le taux effectif annuel</h4>
+<p>On se demande ce que devient vraiment 1 € au bout d'un an quand les intérêts sont capitalisés chaque mois : <span class="mr">1 × 1,02<sup>12</sup> ≈ 1,2682</span>. Un euro devient 1,2682 € : le <b>taux effectif annuel</b> (<i>effective annual rate</i>) vaut 26,82 %.</p>
+<div class="box key">
+<p class="lbl">Taux effectif annuel</p>
+<p>Pour un taux t par période et m périodes dans l'année :</p>
+<p class="eq">t<sub>eff</sub> = (1 + t)<sup>m</sup> − 1</p>
+</div>
+<div class="tw"><table class="n">
+<tr><th>Taux par période</th><th>Nominal annuel</th><th>Effectif annuel</th></tr>
+<tr><td>0,5 % par mois</td><td>6 %</td><td>6,17 %</td></tr>
+<tr><td>1 % par mois</td><td>12 %</td><td>12,68 %</td></tr>
+<tr><td>2 % par mois</td><td>24 %</td><td>26,82 %</td></tr>
+<tr><td>3 % par mois</td><td>36 %</td><td>42,58 %</td></tr>
+<tr><td>7,5 % par mois</td><td>90 %</td><td>138,18 %</td></tr>
+<tr><td>5 % par semaine</td><td>260 %</td><td>1 164 %</td></tr>
+<tr><td>1 % par jour</td><td>365 %</td><td>3 678 %</td></tr>
+</table></div>
+<p>Plus le taux est élevé et la période courte, plus l'écart se creuse. Sur les deux dernières lignes, le taux effectif est 4 à 10 fois plus grand que le taux nominal.</p>
+<div class="box nts">
+<p class="lbl">Ce que mesure le taux effectif</p>
+<p>Un taux effectif annuel suppose que la dette court toute l'année, intérêts compris. Pour un prêt de 30 jours remboursé à temps, personne ne paie 138 %. Mais c'est le seul moyen de comparer un prêt « 7,5 % pour 30 jours » à un crédit « 20 % par an » : on met les deux sur la même règle graduée. Et pour l'emprunteur qui renouvelle son prêt de mois en mois, c'est bien ce qu'il finit par payer.</p>
+</div>
+
+<h3>5.2 Le taux équivalent : dans l'autre sens</h3>
+<p>Une banque annonce 12 % par an, effectif, et veut capitaliser chaque mois. Quel taux mensuel appliquer ? Le réflexe 12/12 = 1 % est faux : 1 % par mois donne 12,68 % par an, c'est trop. On cherche t tel que <span class="mr">(1 + t)<sup>12</sup> = 1,12</span> :</p>
+<div class="steps">
+<span class="op"></span><span>(1 + t)<sup>12</sup> = 1,12</span>
+<span class="op">⇔</span><span>1 + t = 1,12<sup>1/12</sup></span>
+<span class="why">Élever à la puissance 1/12, c'est prendre la racine douzième : le nombre qui, multiplié 12 fois par lui-même, redonne 1,12. C'est la même idée que √a = a<sup>1/2</sup>. En Python : 1.12 ** (1/12).</span>
+<span class="op">⇔</span><span>t = 1,12<sup>1/12</sup> − 1 ≈ 0,00949</span>
+</div>
+<p>Le <b>taux mensuel équivalent</b> (<i>equivalent rate</i>) vaut donc environ 0,949 %, un peu moins que 1 %.</p>
+<div class="box key">
+<p class="lbl">Taux équivalent sur une période plus courte</p>
+<p class="eq">t = (1 + t<sub>an</sub>)<sup>1/m</sup> − 1</p>
+</div>
+
+<h3>5.3 TAEG, APR : ce que dit l'étiquette</h3>
+<p>Ce qui compte pour un emprunteur, c'est le coût total : les intérêts, mais aussi les frais obligatoires (frais de dossier, assurance imposée, commissions). Dans l'Union européenne, le prêteur doit afficher le <b>TAEG</b>, taux annuel effectif global (<i>annual percentage rate of charge</i>), qui inclut ces frais et se calcule comme un taux effectif.</p>
+<p>Attention en lisant des documents américains : l'<b>APR</b> (<i>annual percentage rate</i>) des États-Unis inclut lui aussi des frais, mais c'est un taux nominal : le taux par période multiplié par le nombre de périodes. Deux acronymes qui se ressemblent, deux calculs différents.</p>
+<div class="box warn">
+<p class="lbl">Les quatre questions à poser devant un taux</p>
+<ol>
+<li>Sur quelle période ?</li>
+<li>Nominal ou effectif ?</li>
+<li>Calculé sur quel capital : celui de départ, ou celui qui reste dû ? (section 6)</li>
+<li>Quels frais sont inclus ?</li>
+</ol>
+</div>
+
+<h3 id="outil-cv">5.4 L'outil : convertir un taux</h3>
+<div class="box widget" id="cv">
+<p class="lbl">Du taux par période vers l'année</p>
+<label for="cv-a">Taux par période, en %</label>
+<input class="field" id="cv-a" type="text" inputmode="decimal" autocomplete="off" value="2">
+<div class="seg" id="cv-pa" role="group" aria-label="Période du taux">
+<button type="button" data-m="365" aria-pressed="false">par jour</button><button type="button" data-m="52" aria-pressed="false">par semaine</button><button type="button" data-m="12" aria-pressed="true">par mois</button><button type="button" data-m="4" aria-pressed="false">par trimestre</button><button type="button" data-m="2" aria-pressed="false">par semestre</button>
+</div>
+<div id="cv-a-out" aria-live="polite"></div>
+<p class="lbl" style="margin-top:22px">De l'année vers une période plus courte</p>
+<label for="cv-b">Taux effectif annuel, en %</label>
+<input class="field" id="cv-b" type="text" inputmode="decimal" autocomplete="off" value="12">
+<div class="seg" id="cv-pb" role="group" aria-label="Période cherchée">
+<button type="button" data-m="365" aria-pressed="false">par jour</button><button type="button" data-m="52" aria-pressed="false">par semaine</button><button type="button" data-m="12" aria-pressed="true">par mois</button><button type="button" data-m="4" aria-pressed="false">par trimestre</button><button type="button" data-m="2" aria-pressed="false">par semestre</button>
+</div>
+<div id="cv-b-out" aria-live="polite"></div>
+</div>
+
+<div class="drill">
+<p class="lbl">Vérifie-toi (section 5)</p>
+<div class="mq" data-a="0">
+<p class="mq-q">2 % par mois correspondent à un taux nominal annuel de :</p>
+<div class="mq-c"><button type="button">24 %</button><button type="button" data-fb="26,82 % est le taux effectif. Le nominal, c'est simplement 2 × 12.">26,82 %</button><button type="button" data-fb="2 % est le taux d'un mois. Sur l'année, il y a 12 mois.">2 %</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Nominal : 2 % × 12 = 24 %.</div>
+</div>
+<div class="mq" data-a="2">
+<p class="mq-q">Une banque affiche 6 % par an et capitalise chaque mois à 0,5 %. Le taux effectif annuel est :</p>
+<div class="mq-c"><button type="button" data-fb="6 % est le taux nominal. Avec une capitalisation mensuelle, les intérêts des premiers mois rapportent aussi.">exactement 6 %</button><button type="button" data-fb="Capitaliser plus souvent ne peut que faire grandir le résultat : chaque intérêt ajouté rapporte à son tour.">un peu moins de 6 %</button><button type="button">un peu plus de 6 %, environ 6,17 %</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">1,005¹² ≈ 1,0617 : le taux effectif vaut environ 6,17 %.</div>
+</div>
+<div class="mq" data-a="1">
+<p class="mq-q">Quel taux mensuel est équivalent à 12 % par an, effectif ?</p>
+<div class="mq-c"><button type="button" data-fb="1 % est le taux proportionnel. Capitalisé 12 fois, il donne 12,68 % : c'est trop.">exactement 1 %</button><button type="button">environ 0,949 %</button><button type="button" data-fb="Le taux mensuel équivalent est plus petit que 12/12, pas plus grand : la capitalisation fait le reste.">environ 1,05 %</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">1,12<sup>1/12</sup> − 1 ≈ 0,00949, soit 0,949 % par mois.</div>
+</div>
+<div class="mq" data-a="0">
+<p class="mq-q">Tu compares un crédit européen affiché avec un TAEG et un crédit américain affiché avec une APR. Que dois-tu vérifier ?</p>
+<div class="mq-c"><button type="button">Si chaque taux est nominal ou effectif, et quels frais il inclut</button><button type="button" data-fb="Les deux incluent des frais, mais le TAEG est un taux effectif et l'APR américaine un taux nominal.">Rien : c'est la même chose</button><button type="button" data-fb="La durée compte, mais même à durée égale, les deux taux ne se calculent pas de la même façon.">Seulement la durée</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Le TAEG est effectif, l'APR américaine est nominale : à frais égaux, l'APR paraît plus basse.</div>
+</div>
+</div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="p6">
+<h2><span class="num">6</span>Pourquoi ça compte : le piège du taux flat</h2>
+
+<h3>6.1 Deux façons de calculer les intérêts d'un prêt</h3>
+<p>Awa emprunte 100 000 FCFA à une institution de microfinance, sur 12 mois, et rembourse chaque mois. L'offre affiche « 2 % par mois ». Deux calculs sont possibles :</p>
+<ul>
+<li><b>le taux dégressif</b> (<i>declining balance</i>) : chaque mois, l'intérêt est calculé sur le <b>capital restant dû</b> (<i>outstanding balance</i>). Plus Awa rembourse, moins elle paie d'intérêts ;</li>
+<li><b>le taux flat</b> (<i>flat rate</i>) : chaque mois, l'intérêt est calculé sur le capital de départ, comme si Awa n'avait rien remboursé. C'est un calcul d'intérêts simples sur 100 000 FCFA, pendant toute la durée du prêt.</li>
+</ul>
+<p>Avec le taux flat, le calcul est très simple :</p>
+<div class="steps">
+<span class="op"></span><span>intérêts totaux : 100 000 × 0,02 × 12 = 24 000 FCFA</span>
+<span class="op"></span><span>total à rembourser : 100 000 + 24 000 = 124 000 FCFA</span>
+<span class="op"></span><span>mensualité : 124 000 / 12 ≈ 10 333 FCFA</span>
+</div>
+<div class="box nts">
+<p class="lbl">Le franc CFA</p>
+<p>Le franc CFA d'Afrique de l'Ouest (FCFA) a une parité fixe avec l'euro : 1 € = 655,957 FCFA. Les 100 000 FCFA d'Awa valent donc environ 152 €.</p>
+</div>
+
+<h3>6.2 Ce que coûte vraiment un taux flat</h3>
+<p>Regarde ce qu'Awa doit vraiment, mois après mois. Découpons chaque mensualité en une part fixe de capital, 100 000/12 ≈ 8 333 FCFA, et une part fixe d'intérêts, 2 000 FCFA. Au début du premier mois, Awa doit 100 000 FCFA ; au début du dernier, plus que 8 333. Mais elle paie 2 000 FCFA d'intérêts tous les mois.</p>
+<div class="tw"><table class="n">
+<tr><th>Mois</th><th>Capital restant dû au début du mois</th><th>Intérêts payés</th><th>Taux réel ce mois-là</th></tr>
+<tr><td>1</td><td>100 000</td><td>2 000</td><td>2,0 %</td></tr>
+<tr><td>2</td><td>91 667</td><td>2 000</td><td>2,2 %</td></tr>
+<tr><td>6</td><td>58 333</td><td>2 000</td><td>3,4 %</td></tr>
+<tr><td>10</td><td>25 000</td><td>2 000</td><td>8,0 %</td></tr>
+<tr><td>12</td><td>8 333</td><td>2 000</td><td>24,0 %</td></tr>
+</table></div>
+<p>Le dernier mois, Awa paie 2 000 FCFA d'intérêts pour 8 333 FCFA encore dus : 24 % en un seul mois. <b>Elle paie des intérêts sur de l'argent qu'elle a déjà rendu.</b></p>
+<h4>Un ordre de grandeur</h4>
+<p>En moyenne sur l'année, Awa ne doit qu'environ la moitié du prêt : 54 167 FCFA. Payer 24 000 FCFA pour disposer en moyenne de 54 167 FCFA pendant un an, c'est environ <span class="mr">24 000 / 54 167 ≈ 44 %</span> par an, soit à peu près 3,7 % par mois. Presque le double des 2 % affichés.</p>
+<h4>La valeur exacte</h4>
+<p>L'ordre de grandeur suffit pour voir le problème. Le calcul exact cherche le taux dégressif qui produirait exactement les mêmes mensualités : tu apprendras à le poser au module F03. Le simulateur ci-dessous le fait pour toi, par dichotomie (<i>bisection</i>) : il trouve 3,48 % par mois, soit un taux nominal de 41,7 % par an et un taux effectif de 50,7 %.</p>
+<div class="mq" data-a="1">
+<p class="mq-q">Avant d'ouvrir le simulateur : pour Awa, sur 12 mois et 100 000 FCFA, quelle offre coûte le moins ?</p>
+<div class="mq-c"><button type="button" data-fb="C'est le piège : le 2 % flat porte sur tout le capital, même déjà remboursé. Son taux réel est d'environ 3,48 % par mois, plus que 3 %.">2 % par mois, flat</button><button type="button">3 % par mois, dégressif</button><button type="button" data-fb="Compare les taux réels : environ 3,48 % par mois pour le flat, 3 % pour le dégressif.">Elles coûtent pareil</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Le 3 % dégressif coûte 20 555 FCFA d'intérêts (mensualité de 10 046 FCFA), contre 24 000 FCFA pour le 2 % flat. <b>Le taux affiché le plus bas est le plus cher.</b></div>
+</div>
+
+<h3 id="outil-fl">6.3 Le simulateur : flat contre dégressif</h3>
+<div class="box widget" id="fl">
+<p>Entre un prêt remboursé chaque mois. Le simulateur calcule le prêt flat, le même taux en dégressif, et le taux réel du prêt flat.</p>
+<div class="row2">
+<div><label for="fl-c">Montant emprunté</label><input class="field" id="fl-c" type="text" inputmode="decimal" autocomplete="off" value="100000"></div>
+<div><label for="fl-t">Taux affiché, % par mois</label><input class="field" id="fl-t" type="text" inputmode="decimal" autocomplete="off" value="2"></div>
+<div><label for="fl-n">Durée, en mois</label><input class="field" id="fl-n" type="text" inputmode="numeric" autocomplete="off" value="12"></div>
+</div>
+<div class="presets" id="fl-pre">
+<button type="button" data-c="100000" data-t="2" data-n="12">Awa : 100 000, 2 %, 12 mois</button>
+<button type="button" data-c="60000" data-t="3" data-n="6">60 000, 3 %, 6 mois</button>
+<button type="button" data-c="500000" data-t="1.5" data-n="24">500 000, 1,5 %, 24 mois</button>
+<button type="button" data-c="200000" data-t="4" data-n="4">200 000, 4 %, 4 mois</button>
+</div>
+<div id="fl-out" aria-live="polite"></div>
+<details class="more"><summary>Le tableau mois par mois du prêt flat</summary><div class="tw" id="fl-tab"></div></details>
+</div>
+
+<h3>6.4 Ce que ça change pour ton futur métier</h3>
+<p>Un taux élevé n'est pas forcément abusif. Prêter 100 000 FCFA demande presque autant de travail que prêter 10 millions : un agent qui se déplace, une évaluation, un suivi chaque mois. Rapporté à une petite somme, ce coût fixe pèse lourd, et une institution de microfinance doit le couvrir pour survivre. Ce qui pose problème, c'est un taux qu'on ne peut pas comparer, parce qu'il est affiché d'une façon qui le fait paraître plus bas.</p>
+<p>Et un taux bien affiché ne protège que celui qui sait le lire. Une personne qui lit difficilement le français, ou qui ne le lit pas, ne tirera rien d'un TAEG imprimé en bas d'un contrat. Lui dire, dans sa langue et à voix haute, « tu vas rembourser 10 333 FCFA par mois pendant 12 mois, soit 24 000 FCFA de plus que ce que tu as reçu », c'est déjà de l'inclusion financière. C'est exactement le genre d'outil que les technologies du langage peuvent construire.</p>
+<div class="box warn">
+<p class="lbl">Et le jour où tu le construiras</p>
+<p>Dans un assistant financier, une erreur de montant n'est pas une faute de style. Si un modèle de langage dit « 1 033 » au lieu de « 10 333 », il trompe quelqu'un sur sa dette. Les calculs doivent être faits par du code vérifié, comme les formules de ce cours ; le modèle de langage, lui, se charge de les expliquer.</p>
+</div>
+
+<div class="drill">
+<p class="lbl">Vérifie-toi (section 6)</p>
+<div class="mq" data-a="0">
+<p class="mq-q">Dans un prêt flat, sur quel montant les intérêts de chaque mois sont-ils calculés ?</p>
+<div class="mq-c"><button type="button">Sur le capital de départ</button><button type="button" data-fb="Ça, c'est le taux dégressif.">Sur le capital restant dû</button><button type="button" data-fb="La mensualité contient les intérêts ; elle ne sert pas à les calculer.">Sur la mensualité</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Sur le capital de départ, pendant toute la durée du prêt.</div>
+</div>
+<div class="mq" data-a="2">
+<p class="mq-q">Le dernier mois d'un prêt flat sur 12 mois, le taux réel de ce mois-là est :</p>
+<div class="mq-c"><button type="button" data-fb="Les intérêts restent les mêmes alors que la dette a presque disparu : rapportés à ce qui reste dû, ils pèsent bien plus.">le taux affiché</button><button type="button" data-fb="L'emprunteur paie toujours les mêmes intérêts, même le dernier mois.">nul</button><button type="button">bien plus élevé que le taux affiché</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Les intérêts restent fixes alors que la dette a presque disparu : pour Awa, 24 % ce mois-là.</div>
+</div>
+<div class="mq" data-a="1">
+<p class="mq-q">Pour expliquer le coût d'un prêt à quelqu'un qui n'est pas à l'aise avec les pourcentages, le plus clair est de donner :</p>
+<div class="mq-c"><button type="button" data-fb="Un taux, même effectif, demande de savoir le lire. Une somme d'argent se comprend tout de suite.">le taux effectif annuel</button><button type="button">la mensualité et le coût total, en FCFA</button><button type="button" data-fb="Un taux journalier paraît minuscule et cache le coût réel.">le taux par jour</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Des sommes d'argent : combien par mois, pendant combien de temps, et combien en plus de ce qu'on a reçu.</div>
+</div>
+</div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="p7">
+<h2><span class="num">7</span>Entraînement corrigé</h2>
+<p>Calcule sur papier, avec ta calculatrice si besoin, puis tape ta réponse : un nombre, avec une virgule ou un point. Tu peux ajouter l'unité (€, FCFA, %), la page l'ignore. Si ta réponse correspond à une erreur fréquente, la page te dit laquelle.</p>
+<div class="ex-list" id="ex-list"></div>
+</section>
+
+<!-- ============ 8 ============ -->
+<section id="p8">
+<h2><span class="num">8</span>Bilan et glossaire</h2>
+<div class="box key">
+<p class="lbl">Bilan : tu dois pouvoir, sans tes notes…</p>
+<ul>
+<li>calculer un pourcentage d'une quantité, et exprimer une part en pourcentage ;</li>
+<li>écrire le coefficient multiplicateur d'une hausse ou d'une baisse, et enchaîner des variations ;</li>
+<li>retrouver une valeur de départ, et distinguer points de pourcentage et pourcentage ;</li>
+<li>calculer des intérêts simples, y compris sur une durée en jours ;</li>
+<li>démontrer que C<sub>n</sub> = C<sub>0</sub>(1 + t)<sup>n</sup>, et expliquer d'où vient l'écart avec les intérêts simples ;</li>
+<li>estimer un temps de doublement avec la règle de 72 ;</li>
+<li>passer d'un taux par période à un taux nominal et à un taux effectif annuel, et faire le chemin inverse ;</li>
+<li>expliquer à quelqu'un, sans formule, pourquoi un taux flat coûte plus cher qu'il n'en a l'air.</li>
+</ul>
+</div>
+
+<h3>Trois questions pour moi</h3>
+<p>Réponds par écrit, avec tes mots, et envoie-moi tes réponses : je te dirai ce qui est juste et ce qui manque.</p>
+<ol>
+<li>Sans formule, en trois phrases au plus : pourquoi un placement à intérêts composés finit-il toujours par dépasser le même placement à intérêts simples ?</li>
+<li>Une application de prêt affiche « seulement 1 % par jour ». Calcule le taux nominal annuel et le taux effectif annuel. Puis explique pourquoi l'application préfère afficher un taux par jour.</li>
+<li>Awa hésite entre « 2 % par mois, flat » et « 3 % par mois, dégressif », sur 12 mois. Écris la phrase, sans aucun pourcentage, que tu lui dirais pour l'aider à choisir.</li>
+</ol>
+
+<h3>Glossaire du module</h3>
+<p>À recopier dans la page de glossaire de finance de ton site.</p>
+<div class="tw"><table>
+<tr><th>Français</th><th>Anglais</th></tr>
+<tr><td>pourcentage</td><td>percentage</td></tr>
+<tr><td>point de pourcentage</td><td>percentage point</td></tr>
+<tr><td>coefficient multiplicateur</td><td>growth factor, multiplier</td></tr>
+<tr><td>taux d'évolution</td><td>rate of change</td></tr>
+<tr><td>intérêt</td><td>interest</td></tr>
+<tr><td>capital</td><td>principal</td></tr>
+<tr><td>valeur acquise</td><td>future value</td></tr>
+<tr><td>intérêts simples</td><td>simple interest</td></tr>
+<tr><td>intérêts composés</td><td>compound interest</td></tr>
+<tr><td>capitaliser</td><td>to compound</td></tr>
+<tr><td>suite arithmétique, raison</td><td>arithmetic sequence, common difference</td></tr>
+<tr><td>suite géométrique, raison</td><td>geometric sequence, common ratio</td></tr>
+<tr><td>taux nominal annuel</td><td>nominal annual rate</td></tr>
+<tr><td>taux effectif annuel</td><td>effective annual rate</td></tr>
+<tr><td>taux équivalent</td><td>equivalent rate</td></tr>
+<tr><td>TAEG</td><td>annual percentage rate of charge (APRC)</td></tr>
+<tr><td>taux flat</td><td>flat rate</td></tr>
+<tr><td>taux dégressif</td><td>declining balance rate</td></tr>
+<tr><td>capital restant dû</td><td>outstanding balance</td></tr>
+<tr><td>mensualité</td><td>monthly installment</td></tr>
+<tr><td>risque de défaut</td><td>default risk</td></tr>
+<tr><td>prime de risque</td><td>risk premium</td></tr>
+<tr><td>coût d'opportunité</td><td>opportunity cost</td></tr>
+<tr><td>diagramme des flux</td><td>cash-flow diagram</td></tr>
+</table></div>
+
+<h3>La suite</h3>
+<p>Le module F02 pose la question inverse de ce cours. Si 1 000 € aujourd'hui valent 1 050 € dans un an, combien valent aujourd'hui 1 050 € promis dans un an ? C'est l'<b>actualisation</b> (<i>discounting</i>), la clé pour comparer deux offres étalées dans le temps. Demande-le-moi quand tu as fini les trois questions ci-dessus.</p>
+</section>
+</main>
+
+<footer>Module F01 du parcours de finance (page <a href="finance-00-parcours.html">« Finance : le parcours vers l'inclusion financière »</a> de ton site). Awa et tous les prêts des exemples sont fictifs. Chiffres de l'Afrique subsaharienne : Global Findex 2025, Banque mondiale. Paris 8, 2026-2027.</footer>

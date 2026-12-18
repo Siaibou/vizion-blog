@@ -1,0 +1,63 @@
+---
+// Une page de cours : fragment HTML converti (src/cours) ou leçon Markdown (src/content/cours), dans la vue scindée.
+import fs from 'node:fs';
+import path from 'node:path';
+import { getEntry, render } from 'astro:content';
+import Site from '../layouts/Site.astro';
+import VueCours from './VueCours.astro';
+import { coursDe, matiere, theme, urlCours, type Cours } from '../data/catalogue';
+import { convertirPage, estPageComplete } from '../lib/conversion.mjs';
+import '../styles/cours.css';
+
+interface Props { c: Cours }
+const { c } = Astro.props;
+
+const [type, cle] = c.rubrique.split('/') as ['l1' | 'hors-cursus', string];
+const m = type === 'l1' ? matiere(cle) : undefined;
+const t = type === 'hors-cursus' ? theme(cle) : undefined;
+const nomSerie = m?.nom ?? t?.nom ?? cle;
+const langage = m?.langage ?? 'texte';
+
+const chemin = type === 'l1'
+  ? [{ href: '/l1/', texte: 'Licence 1' }, { href: `/l1/${cle}/`, texte: nomSerie }]
+  : [{ href: '/hors-cursus/', texte: 'Hors cursus' }, { href: `/hors-cursus/${cle}/`, texte: nomSerie }];
+
+const freres = coursDe(c.rubrique);
+const i = freres.findIndex((x) => x.slug === c.slug);
+const lien = (x?: Cours) => (x ? { href: urlCours(x), texte: x.titre } : undefined);
+const liens = Object.fromEntries(freres.map((x) => [x.slug, urlCours(x)]));
+
+// Le contenu du cours : un fragment déjà converti (avec sa feuille de style et son script dans public/cours-assets),
+// ou une page complète déposée telle quelle, convertie ici au moment du build.
+const fragments = import.meta.glob<string>('../cours/*.html', { query: '?raw', import: 'default' });
+const brut = c.format === 'html' ? await fragments[`../cours/${c.slug}.html`]?.() : undefined;
+if (c.format === 'html' && brut === undefined) throw new Error(`Cours introuvable : src/cours/${c.slug}.html`);
+const page = brut !== undefined && estPageComplete(brut) ? convertirPage(brut, c.slug) : undefined;
+const html = page ? page.html : brut;
+const existe = (f: string) => fs.existsSync(path.join(process.cwd(), 'public', 'cours-assets', f));
+const css = !page && existe(`${c.slug}.css`) ? `/cours-assets/${c.slug}.css` : undefined;
+const js = !page && existe(`${c.slug}.js`) ? `/cours-assets/${c.slug}.js` : undefined;
+const scriptsExternes = [...(c.scripts ?? []), ...(page?.externes ?? [])].filter((s, i, l) => l.indexOf(s) === i);
+// Un </script> ou </style> dans le code fermerait la balise trop tôt.
+const cssEnLigne = page?.css.replace(/<\/style/gi, '<\\/style');
+const jsEnLigne = page?.js.replace(/<\/script/gi, '<\\/script');
+
+const entree = c.format === 'md' ? await getEntry('anglais', c.slug) : undefined;
+if (c.format === 'md' && !entree) throw new Error(`Leçon introuvable : src/content/cours/anglais/${c.slug}.md`);
+const { Content } = entree ? await render(entree) : { Content: undefined };
+---
+<Site titre={c.titre} description={c.resume} actif={type === 'l1' ? 'l1' : 'hors-cursus'} themeActif={t?.slug} plein>
+  <Fragment slot="tete">
+    {css && <link rel="stylesheet" href={css} />}
+    {cssEnLigne && <style is:inline set:html={cssEnLigne}></style>}
+  </Fragment>
+  <VueCours titre={c.titre} repere={c.repere} chemin={chemin} cle={cle} langage={langage} nomSerie={nomSerie}
+    slugCours={c.slug} liens={liens} precedent={lien(freres[i - 1])} suivant={lien(freres[i + 1])} note={c.note}>
+    {html !== undefined
+      ? <div class="lc" set:html={html} />
+      : <div class="prose lecon">{Content && <Content />}</div>}
+  </VueCours>
+  {scriptsExternes.map((s) => <script is:inline defer src={s} crossorigin="anonymous"></script>)}
+  {js && <script is:inline defer src={js}></script>}
+  {jsEnLigne && <script is:inline set:html={jsEnLigne}></script>}
+</Site>

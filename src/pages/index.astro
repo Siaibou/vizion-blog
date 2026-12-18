@@ -1,131 +1,128 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import { bilanLicence } from '../data/licence.js';
-import { bilanAutodidacte } from '../data/autodidacte.js';
+import { getCollection } from 'astro:content';
+import Site from '../layouts/Site.astro';
+import Icone from '../components/Icone.astro';
+import { annees, matieres, cours } from '../data/catalogue';
+import { echeancesTriees, matiereDuSuivi, dateLongue } from '../lib/suivi';
+import { clesDeSeries, nombreDeCartes } from '../lib/exercices';
 
-const licence = bilanLicence();
-const auto = bilanAutodidacte();
+const echeances = (await echeancesTriees()).filter((e) => !e.conditionnelle);
+const planning = (await getCollection('planning')).map((p) => p.data).sort((a, b) => (a.date + a.debut).localeCompare(b.date + b.debut));
+const notions = await getCollection('notions');
+const blocages = (await getCollection('blocages')).filter((b) => !b.data.resolu);
+const coursL1 = cours.filter((c) => c.rubrique.startsWith('l1/')).length;
+const cartesL1 = matieres.reduce((s, m) => s + nombreDeCartes(m.slug), 0);
+const vues = notions.filter((n) => n.data.maitrise !== 'à voir').length;
+const maitrisees = notions.filter((n) => n.data.maitrise === 'maîtrisé').length;
+const nMatieres = matieres.filter((m) => !m.horsUE).length;
+const cartesTotal = clesDeSeries().reduce((s, k) => s + nombreDeCartes(k), 0);
 ---
-
-<Layout>
-    <div class="hero">
-        <p class="kicker">Journal de progression</p>
-        <h1 class="hero-title">Vers l'<span>AI Security Engineering</span>.</h1>
-        <p class="hero-sub">
-            Je documente ici mon apprentissage, en deux parties : ma licence d'informatique, cours par cours,
-            et ce que j'apprends en autodidacte, de la cybersécurité à l'IA.
-            Les articles sont des notes que je publie pour mieux les structurer — et pour qu'on me corrige si je me trompe.
-        </p>
+<Site titre="Vizion" actif="accueil">
+  <header class="en-tete">
+    <div>
+      <p class="surtitre" data-date-du-jour>Licence d'informatique</p>
+      <h1 class="titre-page">Bonjour Siaibou</h1>
+      <p class="intro">Tes cours, tes exercices et ton suivi, au même endroit.</p>
     </div>
+    <a class="pastille" href="/l1/">Licence 1 <span class="rond"><Icone nom="fleche" /></span></a>
+  </header>
 
-    <hr />
+  <h2 class="section">Ta licence</h2>
+  <div class="annees">
+    {annees.map((a) => a.ouverte ? (
+      <a class="tuile annee ouverte" href={`/${a.slug}/`}>
+        <span class="surtitre">{a.periode} · {a.etat}</span>
+        <span class="nom">{a.nom}</span>
+        <span class="chiffres">
+          <span><b class="chiffre">{nMatieres}</b> matières</span>
+          <span><b class="chiffre">{coursL1}</b> cours</span>
+          <span><b class="chiffre">{cartesL1}</b> cartes</span>
+        </span>
+        <span class="barre-prog" aria-hidden="true"><span style={`width:${Math.round((100 * maitrisees) / Math.max(notions.length, 1))}%`}></span></span>
+        <span class="note">{vues} notions vues, {maitrisees} maîtrisée{maitrisees > 1 ? 's' : ''} sur {notions.length}</span>
+      </a>
+    ) : (
+      <div class="tuile annee fermee" aria-disabled="true">
+        <span class="surtitre">{a.periode}</span>
+        <span class="nom">{a.nom}</span>
+        <span class="note"><Icone nom="cadenas" /> {a.note}</span>
+      </div>
+    ))}
+  </div>
 
-    <h2 class="sections-title">Les deux parties</h2>
+  <div class="tableau">
+    <section class="tuile">
+      <div class="tuile-tete"><h2>Aujourd'hui</h2><a class="note" href="/suivi/#planning">Planning</a></div>
+      <ul class="liste-seances" data-aujourdhui>
+        {planning.map((p) => (
+          <li data-date={p.date} hidden class={p.priorite}>
+            <span class="heure">{p.debut}</span>
+            <span><b>{p.matiere}</b><span class="note"> · {p.priorite}</span><br /><span class="detail">{p.seance}</span></span>
+          </li>
+        ))}
+      </ul>
+      <p class="note" data-si-vide>Pas de séance prévue aujourd'hui dans le planning. <a href="/suivi/#planning">Voir le planning</a></p>
+    </section>
 
-    <div class="sections-grid">
-        <a class="section-card" href="/licence/">
-            <span class="section-tag">Cursus</span>
-            <strong>Licence</strong>
-            <span class="section-desc">Mes cours de licence d'informatique : la présentation de chaque cours, puis mes cours et notes de révision.</span>
-            <span class="section-stat">{licence.cours} cours · {licence.contenus} contenus publiés</span>
+    <section class="tuile">
+      <div class="tuile-tete"><h2>Prochaines échéances</h2><a class="note" href="/suivi/#echeances">Toutes</a></div>
+      <ul class="liste-echeances" data-garder="4">
+        {echeances.map((e) => (
+          <li data-a-venir={e.date} data-semaine={e.semaine ? 'true' : undefined}>
+            <a href={e.url ?? '/suivi/#echeances'}>
+              <span class="quand" data-jours={e.date} data-semaine={e.semaine ? 'true' : undefined}>{dateLongue(e.date)}</span>
+              <span class="quoi">{e.titre}</span>
+              <span class="note">{e.semaine ? `semaine du ${dateLongue(e.date, false)}` : dateLongue(e.date)}{e.note ? ' · travail noté' : ''}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="note" data-si-vide hidden>Aucune échéance à venir.</p>
+    </section>
+
+    <section class="tuile">
+      <div class="tuile-tete"><h2>À revoir</h2></div>
+      <p class="grand-chiffre"><b class="chiffre" data-a-revoir>0</b> <span class="note">cartes à revoir aujourd'hui</span></p>
+      <p class="note">Sur {cartesTotal} cartes, dans toutes les matières. Les boîtes de révision restent sur cet appareil.</p>
+      {blocages.length > 0 && (
+        <a class="blocage" href="/suivi/#blocages">
+          <span class="puce corriger">{blocages.length} blocage{blocages.length > 1 ? 's' : ''}</span>
+          <span>{blocages[0].data.blocage}</span>
         </a>
-        <a class="section-card" href="/autodidacte/">
-            <span class="section-tag">Hors cursus</span>
-            <strong>Autodidacte</strong>
-            <span class="section-desc">Cybersécurité, outils, projets personnels, et bientôt l'intelligence artificielle.</span>
-            <span class="section-stat">{auto.themes} thèmes · {auto.contenus} contenus publiés</span>
-        </a>
-    </div>
-</Layout>
+      )}
+    </section>
+  </div>
+</Site>
 
 <style>
-    .hero { margin-top: 2rem; margin-bottom: 2.5rem; }
-
-    .kicker {
-        font-family: var(--font-mono);
-        font-size: 0.85rem;
-        color: var(--accent);
-        text-transform: uppercase;
-        letter-spacing: 0.15em;
-        margin: 0 0 0.5rem 0;
-    }
-
-    .hero-title {
-        font-size: 2.8rem;
-        font-weight: 700;
-        letter-spacing: -0.02em;
-        line-height: 1.15;
-        margin: 0 0 1rem 0;
-        padding: 0;
-        border: none;
-    }
-    .hero-title span {
-        color: var(--accent);
-    }
-
-    .hero-sub {
-        font-size: 1.1rem;
-        color: var(--text-secondary);
-        line-height: 1.65;
-        max-width: 620px;
-    }
-
-    .sections-title {
-        font-size: 1.1rem;
-        font-family: var(--font-mono);
-        text-transform: uppercase;
-        letter-spacing: 0.1em;
-        color: var(--text-muted);
-        font-weight: 500;
-        border: none;
-        margin-top: 2.5rem;
-    }
-
-    .sections-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-        gap: 1rem;
-        margin-top: 1.5rem;
-    }
-
-    .section-card {
-        display: flex;
-        flex-direction: column;
-        gap: 0.4rem;
-        padding: 1.3rem 1.4rem;
-        background: var(--bg-card);
-        border: 1px solid var(--border);
-        border-radius: var(--radius);
-        text-decoration: none;
-        transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s ease;
-        position: relative;
-    }
-    .section-card:hover {
-        background: var(--bg-card-hover);
-        border-color: var(--accent);
-        transform: translateY(-2px);
-    }
-    .section-card .section-tag {
-        font-family: var(--font-mono);
-        font-size: 0.75rem;
-        color: var(--accent);
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
-    }
-    .section-card strong {
-        font-size: 1.2rem;
-        color: var(--text-primary);
-        font-weight: 600;
-    }
-    .section-card .section-desc {
-        font-size: 0.95rem;
-        color: var(--text-secondary);
-        line-height: 1.5;
-    }
-    .section-card .section-stat {
-        margin-top: 0.4rem;
-        font-family: var(--font-mono);
-        font-size: 0.78rem;
-        color: var(--text-muted);
-    }
+  .annees { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .annee { display: flex; flex-direction: column; gap: 10px; text-decoration: none; min-height: 210px; }
+  .annee .surtitre { margin: 0; }
+  .annee .nom { font-size: 30px; font-weight: 600; letter-spacing: -0.04em; }
+  .annee.ouverte:hover { border-color: var(--ligne-forte); background: var(--surface-2); }
+  .annee .chiffres { display: flex; gap: 18px; color: var(--sourdine); font-size: 14px; margin-top: auto; }
+  .annee .chiffres b { font-size: 26px; color: var(--ivoire); margin-right: 4px; }
+  .annee.fermee { background: transparent; border-style: dashed; color: var(--sourdine); }
+  .annee.fermee .nom { color: var(--sourdine); }
+  .annee.fermee .note { margin-top: auto; display: flex; align-items: center; gap: 8px; }
+  .annee.fermee :global(svg) { width: 16px; height: 16px; }
+  .tableau { display: grid; grid-template-columns: 1.3fr 1fr 0.8fr; gap: 14px; margin-top: 14px; }
+  .tuile-tete { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 12px; }
+  .tuile-tete h2 { font-size: 17px; font-weight: 600; margin: 0; }
+  .tuile-tete a { text-decoration: none; }
+  .liste-seances, .liste-echeances { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .liste-seances li { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 10px; font-size: 14px; }
+  .liste-seances .heure { font-family: var(--code); font-size: 13px; color: var(--sourdine); padding-top: 1px; }
+  .liste-seances .detail { color: var(--creme); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .liste-seances li.bonus b, .liste-seances li.repos b { color: var(--creme); font-weight: 500; }
+  .liste-echeances a { display: flex; flex-direction: column; gap: 1px; text-decoration: none; padding: 8px 0; border-bottom: 1px solid var(--ligne); }
+  .liste-echeances li:last-child a { border-bottom: 0; }
+  .liste-echeances .quand { font-size: 13px; color: var(--creme); }
+  .liste-echeances .quand.proche { color: var(--accent-texte); }
+  .liste-echeances .quoi { font-weight: 600; }
+  .grand-chiffre { margin: 0 0 8px; display: flex; align-items: baseline; gap: 10px; }
+  .grand-chiffre b { font-size: 56px; }
+  .blocage { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; text-decoration: none; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--ligne); font-size: 14px; color: var(--creme); }
+  @media (max-width: 1100px) { .tableau { grid-template-columns: 1fr 1fr; } .tableau > :first-child { grid-column: 1 / -1; } }
+  @media (max-width: 760px) { .annees, .tableau { grid-template-columns: minmax(0, 1fr); } .annee { min-height: 0; } }
 </style>

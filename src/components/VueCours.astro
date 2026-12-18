@@ -1,0 +1,188 @@
+---
+// La vue scindée : le cours d'un côté, les exercices de l'autre, avec un séparateur qu'on peut tirer.
+// Sur téléphone, deux onglets : Cours et Exercices.
+import Exercices from './Exercices.tsx';
+import Icone from './Icone.astro';
+import { nombreDeCartes } from '../lib/exercices';
+
+interface Lien { href: string; texte: string }
+interface Props {
+  titre: string;
+  repere?: string;
+  chemin: Lien[];
+  /** Clé de la série d'exercices (matière ou thème) */
+  cle: string;
+  langage: 'racket' | 'python' | 'zh' | 'texte';
+  nomSerie: string;
+  slugCours: string;
+  liens: Record<string, string>;
+  precedent?: Lien;
+  suivant?: Lien;
+  /** Guide d'un travail noté : indices seulement */
+  note?: boolean;
+}
+const { titre, repere, chemin, cle, langage, nomSerie, slugCours, liens, precedent, suivant, note } = Astro.props;
+const cartesDuCours = nombreDeCartes(cle, slugCours);
+const cartesDeLaSerie = nombreDeCartes(cle);
+const avecExercices = cartesDeLaSerie > 0;
+---
+<div class="vue" data-vue={avecExercices ? 'les-deux' : 'cours'} data-exos={avecExercices ? 'oui' : 'non'}>
+  <header class="vue-tete">
+    <div class="vue-titre">
+      <p class="surtitre">
+        {chemin.map((l, i) => <>{i > 0 && ' · '}<a href={l.href}>{l.texte}</a></>)}
+        {repere && <> · {repere}</>}
+      </p>
+      <h1>{titre}</h1>
+    </div>
+    {avecExercices && (
+      <div class="segment vue-modes" role="group" aria-label="Affichage">
+        <button type="button" data-mode-vue="cours" aria-pressed="false"><Icone nom="cours" /> Cours</button>
+        <button type="button" data-mode-vue="les-deux" aria-pressed="true" class="large">Les deux</button>
+        <button type="button" data-mode-vue="exercices" aria-pressed="false"><Icone nom="exercices" /> Exercices{cartesDuCours > 0 && <span class="compte">{cartesDuCours}</span>}</button>
+      </div>
+    )}
+  </header>
+
+  <div class="vue-corps">
+    <article class="volet-cours" data-pagefind-body data-pagefind-meta={`title:${titre}`}>
+      {note && <p class="bandeau-note">Guide d'un travail noté : des indices et des méthodes, jamais la solution.</p>}
+      <slot />
+      <nav class="cours-voisins" aria-label="Cours voisins">
+        {precedent ? <a href={precedent.href} class="voisin"><span class="note"><Icone nom="retour" /> Précédent</span>{precedent.texte}</a> : <span />}
+        {suivant && <a href={suivant.href} class="voisin suivant"><span class="note">Suivant <Icone nom="fleche" /></span>{suivant.texte}</a>}
+      </nav>
+    </article>
+
+    {avecExercices && (
+      <>
+        <div class="separateur" role="separator" aria-orientation="vertical" aria-label="Largeur du cours" tabindex="0" title="Tirer pour changer la largeur"></div>
+        <aside class="volet-exos" aria-label="Exercices">
+          <div class="volet-exos-tete">
+            <h2>Exercices</h2>
+            <p class="note">{nomSerie} · {cartesDeLaSerie} cartes{cartesDuCours > 0 ? `, dont ${cartesDuCours} pour ce cours` : ''}</p>
+          </div>
+          <Exercices client:idle cle={cle} langage={langage} nomSerie={nomSerie} cours={slugCours} titreCours={titre} liens={liens} />
+        </aside>
+      </>
+    )}
+  </div>
+</div>
+
+<script>
+  // Mode d'affichage, séparateur et hauteur de l'en-tête collant.
+  const vue = document.querySelector<HTMLElement>('.vue');
+  if (vue && vue.dataset.exos === 'oui') {
+    const telephone = matchMedia('(max-width: 900px)');
+    const boutons = vue.querySelectorAll<HTMLButtonElement>('[data-mode-vue]');
+    const appliquer = (m: string) => {
+      if (telephone.matches && m === 'les-deux') m = 'cours';
+      vue.dataset.vue = m;
+      boutons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.modeVue === m)));
+    };
+    let choix = 'les-deux';
+    try { choix = localStorage.getItem('vizion-vue') || 'les-deux'; } catch {}
+    if (location.hash === '#exercices') choix = 'exercices';
+    appliquer(choix);
+    boutons.forEach((b) => b.addEventListener('click', () => {
+      appliquer(b.dataset.modeVue!);
+      if (!telephone.matches) try { localStorage.setItem('vizion-vue', b.dataset.modeVue!); } catch {}
+      window.scrollTo({ top: 0 });
+    }));
+    telephone.addEventListener('change', () => appliquer(vue.dataset.vue === 'cours' && !telephone.matches ? choix : vue.dataset.vue!));
+
+    // Le séparateur : la part du cours, entre 35 % et 75 %, gardée sur cet appareil.
+    const corps = vue.querySelector<HTMLElement>('.vue-corps')!;
+    const sep = vue.querySelector<HTMLElement>('.separateur')!;
+    const poser = (p: number) => {
+      p = Math.min(75, Math.max(35, p));
+      corps.style.setProperty('--part-cours', `${p}%`);
+      return p;
+    };
+    try { const p = Number(localStorage.getItem('vizion-partage')); if (p) poser(p); } catch {}
+    let part = 0;
+    sep.addEventListener('pointerdown', (e) => {
+      sep.setPointerCapture(e.pointerId);
+      vue.classList.add('tire');
+    });
+    sep.addEventListener('pointermove', (e) => {
+      if (!sep.hasPointerCapture(e.pointerId)) return;
+      const r = corps.getBoundingClientRect();
+      part = poser(((e.clientX - r.left) / r.width) * 100);
+    });
+    const lacher = () => {
+      vue.classList.remove('tire');
+      if (part) try { localStorage.setItem('vizion-partage', String(Math.round(part))); } catch {}
+    };
+    sep.addEventListener('pointerup', lacher);
+    sep.addEventListener('pointercancel', lacher);
+    sep.addEventListener('keydown', (e) => {
+      const actuelle = parseFloat(getComputedStyle(corps).getPropertyValue('--part-cours')) || 58;
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+        e.preventDefault();
+        part = poser(actuelle + (e.key === 'ArrowLeft' ? -3 : 3));
+        lacher();
+      }
+    });
+  }
+  // L'en-tête reste visible : les ancres du cours s'arrêtent juste dessous.
+  const tete = document.querySelector<HTMLElement>('.vue-tete');
+  if (tete) {
+    const mesurer = () => document.documentElement.style.setProperty('--haut-tete', `${tete.offsetHeight}px`);
+    new ResizeObserver(mesurer).observe(tete);
+    mesurer();
+  }
+</script>
+
+<style is:global>
+  :root { --haut-tete: 92px; }
+  .vue-tete {
+    position: sticky; top: 0; z-index: 15;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px;
+    padding: 14px clamp(16px, 3vw, 36px);
+    background: color-mix(in srgb, var(--fond) 94%, transparent); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--ligne);
+  }
+  .vue-titre { min-width: 0; }
+  .vue-titre .surtitre { margin: 0 0 4px; font-size: 13px; }
+  .vue-titre h1 { margin: 0; font-size: clamp(20px, 2.4vw, 26px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.15; }
+  .vue-modes button { display: inline-flex; align-items: center; gap: 6px; }
+  .vue-modes svg { width: 16px; height: 16px; }
+  .vue-modes .compte { font-size: 11.5px; border-radius: 999px; padding: 0 7px; background: var(--surface-2); color: var(--creme); }
+  .vue-modes [aria-pressed='true'] .compte { background: var(--fond); color: var(--ivoire); }
+
+  .vue-corps { --part-cours: 58%; display: grid; grid-template-columns: minmax(0, var(--part-cours)) 9px minmax(0, 1fr); align-items: start; }
+  .volet-cours { min-width: 0; padding: 28px clamp(16px, 3vw, 40px) 80px; }
+  .volet-cours [id] { scroll-margin-top: calc(var(--haut-tete) + 12px); }
+  .separateur { position: sticky; top: var(--haut-tete); height: calc(100vh - var(--haut-tete)); cursor: col-resize; touch-action: none; display: flex; justify-content: center; }
+  .separateur::before { content: ''; width: 1px; height: 100%; background: var(--ligne); transition: background 0.15s; }
+  .separateur:hover::before, .separateur:focus-visible::before, .tire .separateur::before { background: var(--beurre); width: 2px; }
+  .tire { user-select: none; cursor: col-resize; }
+  .volet-exos {
+    position: sticky; top: var(--haut-tete); height: calc(100vh - var(--haut-tete)); overflow-y: auto; overscroll-behavior: contain;
+    padding: 24px clamp(16px, 2vw, 28px) 48px; min-width: 0; scrollbar-width: thin;
+  }
+  .volet-exos-tete h2 { margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -0.02em; }
+  .volet-exos-tete .note { margin: 4px 0 18px; }
+
+  .vue[data-vue='cours'] .vue-corps { grid-template-columns: minmax(0, 1fr); }
+  .vue[data-vue='cours'] .separateur, .vue[data-vue='cours'] .volet-exos { display: none; }
+  .vue[data-vue='cours'] .volet-cours { max-width: 980px; margin: 0 auto; width: 100%; }
+  .vue[data-vue='exercices'] .vue-corps { grid-template-columns: minmax(0, 1fr); }
+  .vue[data-vue='exercices'] .volet-cours, .vue[data-vue='exercices'] .separateur { display: none; }
+  .vue[data-vue='exercices'] .volet-exos { position: static; height: auto; overflow: visible; max-width: 820px; margin: 0 auto; width: 100%; }
+
+  .bandeau-note { max-width: 760px; margin: 0 auto 18px; border: 1px solid var(--corriger-ligne); background: var(--corriger-fond); color: var(--ivoire); border-radius: 14px; padding: 10px 14px; font-size: 14.5px; }
+  .cours-voisins { max-width: 760px; margin: 56px auto 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .voisin { display: flex; flex-direction: column; gap: 4px; text-decoration: none; border: 1px solid var(--ligne); border-radius: 16px; padding: 14px 16px; font-weight: 500; }
+  .voisin:hover { border-color: var(--ligne-forte); background: var(--surface); }
+  .voisin .note { display: inline-flex; align-items: center; gap: 6px; }
+  .voisin svg { width: 14px; height: 14px; }
+  .voisin.suivant { text-align: right; align-items: flex-end; grid-column: 2; }
+
+  @media (max-width: 900px) {
+    .vue-modes .large { display: none; }
+    .vue-tete { padding: 10px 14px; }
+    .vue-titre .surtitre { display: none; }
+  }
+</style>

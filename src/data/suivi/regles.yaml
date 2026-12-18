@@ -1,0 +1,37 @@
+# Les règles du planning, avec ce qui les fonde : établi, débattu, conseil pratique.
+- id: maths-matin
+  regle: Maths le matin, informatique l'après-midi.
+  detail: 'Les démonstrations demandent le plus d''attention : elles passent quand tu es le plus frais. L''heure idéale varie d''une personne à l''autre.'
+  statut: conseil pratique
+- id: rappel-matin
+  regle: Chaque matin, 30 minutes de rappel sans notes
+  detail: Anki, puis page blanche sur ce qui a été vu 1 à 7 jours avant. Se tester fait mieux retenir que relire (effet de test, testing effect), et des rappels espacés mieux que des rappels groupés (effet d'espacement, spacing effect).
+  statut: établi
+- id: demo-deux-temps
+  regle: Une démo s'apprend en deux temps
+  detail: Son plan en 3 ou 4 étapes, puis la rédaction complète sans modèle. Comprendre une démo sur le moment n'est pas savoir la refaire ; le plan allège la mémoire de travail.
+  statut: conseil pratique
+- id: entrelacement
+  regle: En semaine 2, les exercices de maths sont mélangés
+  detail: Suites, trigo, complexes. La pratique entrelacée (interleaving) apprend à reconnaître la bonne méthode ; l'effet est surtout démontré sur des exercices de maths.
+  statut: établi
+- id: examens-blancs
+  regle: Examens blancs chronométrés les 2 et 3 janvier
+  detail: Corrigés le jour même. Ils montrent les trous à temps, et corriger tout de suite évite de garder une erreur en mémoire.
+  statut: conseil pratique
+- id: blocs
+  regle: Blocs de 75 à 90 minutes, puis 15 minutes de pause loin de l'écran.
+  detail: Assez long pour une démo ou un exercice complet. L'idée d'un « cycle naturel » de 90 minutes de concentration, elle, n'est pas établie.
+  statut: conseil pratique
+- id: sommeil
+  regle: Écrans coupés à 21 h, coucher à 22 h, aucune séance après le bilan du soir.
+  detail: Le sommeil consolide ce qui a été appris dans la journée ; le rôle exact de chaque phase du sommeil est encore discuté.
+  statut: établi
+- id: debordement
+  regle: Si une journée déborde, supprime d'abord les séances Bonus.
+  detail: 'Garde toujours le rappel du matin et les maths : les deux UE de maths ont chacune un coefficient 4.'
+  statut: conseil pratique
+- id: repos
+  regle: Le 25 décembre et le 1er janvier sont des jours de repos, les dimanches après-midi sont libres.
+  detail: Deux semaines sans pause usent plus qu'elles ne rapportent ; déplace ces jours si tes fêtes tombent ailleurs.
+  statut: conseil pratique
