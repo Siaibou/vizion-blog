@@ -1,0 +1,530 @@
+[
+ {
+  "id": "vt-pourcentages-et-interets-001",
+  "t": "mcq",
+  "html": true,
+  "q": "Combien valent 15 % de 60 000 FCFA ?",
+  "opts": [
+   "4 000 FCFA",
+   "9 000 FCFA",
+   "900 FCFA"
+  ],
+  "fb": [
+   "Tu as divisé 60 000 par 15. « 15 % de V », c'est 0,15 × V.",
+   "",
+   "Vérifie la place de la virgule : 0,15 × 60 000 = 9 000."
+  ],
+  "a": 1,
+  "expl": "0,15 × 60 000 = 9 000 FCFA.",
+  "th": "Section 1",
+  "ancre": "p1",
+  "cours": "pourcentages-et-interets",
+  "section": "Pourcentages et intérêts, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-pourcentages-et-interets-002",
+  "t": "mcq",
+  "html": true,
+  "q": "Un loyer augmente de 10 %, puis encore de 10 %. Au total, il a augmenté de :",
+  "opts": [
+   "20 %",
+   "11 %",
+   "21 %"
+  ],
+  "fb": [
+   "Le second +10 % s'applique au loyer déjà augmenté : × 1,1 × 1,1 = × 1,21.",
+   "Deux hausses de 10 % font plus qu'une : calcule 1,1 × 1,1.",
+   ""
+  ],
+  "a": 2,
+  "expl": "1,1 × 1,1 = 1,21 : une hausse de 21 %.",
+  "th": "Section 1",
+  "ancre": "p1",
+  "cours": "pourcentages-et-interets",
+  "section": "Pourcentages et intérêts, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-pourcentages-et-interets-003",
+  "t": "mcq",
+  "html": true,
+  "q": "Après une baisse de 20 %, quelle hausse ramène au prix de départ ?",
+  "opts": [
+   "25 %",
+   "20 %",
+   "16 %"
+  ],
+  "fb": [
+   "",
+   "Essaie avec 100 : 100 → 80 → 96. La hausse de 20 % porte sur 80, elle ne rajoute que 16.",
+   "Il faut multiplier par 1/0,8. Calcule cette fraction."
+  ],
+  "a": 0,
+  "expl": "1/0,8 = 1,25 : il faut une hausse de 25 %. Vérification : 80 × 1,25 = 100.",
+  "th": "Section 1",
+  "ancre": "p1",
+  "cours": "pourcentages-et-interets",
+  "section": "Pourcentages et intérêts, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-pourcentages-et-interets-004",
+  "t": "mcq",
+  "html": true,
+  "q": "La part d'adultes qui ont un compte passe de 40 % à 50 %. Elle a augmenté de :",
+  "opts": [
+   "10 %",
+   "10 points de pourcentage, soit une hausse de 25 %",
+   "25 points de pourcentage"
+  ],
+  "fb": [
+   "10, ce sont des points de pourcentage. En pourcentage, la hausse vaut 10/40.",
+   "",
+   "La différence entre 50 et 40 vaut 10 points, pas 25."
+  ],
+  "a": 1,
+  "expl": "50 − 40 = 10 points, et 10/40 = 0,25 : une hausse de 25 %.",
+  "th": "Section 1",
+  "ancre": "p1",
+  "cours": "pourcentages-et-interets",
+  "section": "Pourcentages et intérêts, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-pourcentages-et-interets-005",
+  "t": "mcq",
+  "html": true,
+  "q": "Tu déposes 500 € sur un compte d'épargne. Qui paie l'intérêt ?",
+  "opts": [
+   "Toi, à la banque",
+   "La banque, à toi",
+   "Personne"
+  ],
+  "fb": [
+   "Sur un compte d'épargne, c'est toi qui prêtes ton argent à la banque : c'est elle qui paie le loyer.",
+   "",
+   "L'intérêt est le loyer de l'argent prêté : il est payé par celui qui l'utilise, ici la banque."
+  ],
+  "a": 1,
+  "expl": "Déposer de l'argent, c'est le prêter à la banque : elle te paie l'intérêt.",
+  "th": "Section 2",
+  "ancre": "p2",
+  "cours": "pourcentages-et-interets",
+  "section": "Pourcentages et intérêts, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-pourcentages-et-interets-006",
+  "t": "mcq",
+  "html": true,
+  "q": "Un prêt affiche « 3 % ». Quelle information manque avant tout calcul ?",
+  "opts": [
+   "La période : 3 % par mois, par an ?",
+   "Rien, c'est clair",
+   "Le nom du prêteur"
+  ],
+  "fb": [
+   "",
+   "3 % par mois et 3 % par an sont deux prêts très différents : il manque la période.",
+   "Le nom du prêteur ne change pas le calcul. Ce qui manque, c'est la période du taux."
+  ],
+  "a": 0,
+  "expl": "Un taux n'a de sens qu'avec sa période.",
+  "th": "Section 2",
+  "ancre": "p2",
+  "cours": "pourcentages-et-interets",
+  "section": "Pourcentages et intérêts, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-pourcentages-et-interets-007",
+  "t": "mcq",
+  "html": true,
+  "q": "Pourquoi une personne sans historique de crédit ni garantie se voit-elle souvent proposer un taux plus élevé ?",
+  "opts": [
+   "L'inflation est plus forte pour elle",
+   "La loi l'impose",
+   "Le prêteur ajoute une prime de risque"
+  ],
+  "fb": [
+   "L'inflation est la même pour tous les habitants d'un pays. Ce qui change d'un emprunteur à l'autre, c'est le risque perçu.",
+   "Aucune loi n'impose cela. C'est le prêteur qui ajoute une prime parce qu'il ne sait pas mesurer le risque.",
+   ""
+  ],
+  "a": 2,
+  "expl": "Faute d'information, le prêteur juge le risque de défaut élevé et ajoute une prime de risque.",
+  "th": "Section 2",
+  "ancre": "p2",
+  "cours": "pourcentages-et-interets",
+  "section": "Pourcentages et intérêts, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-pourcentages-et-interets-008",
+  "t": "mcq",
+  "html": true,
+  "q": "1 000 € à 6 % par an en intérêts simples pendant 3 ans. Valeur acquise ?",
+  "opts": [
+   "1 180 €",
+   "1 191,02 €",
+   "1 060 €"
+  ],
+  "fb": [
+   "",
+   "C'est le résultat en intérêts composés. En intérêts simples, on ajoute les mêmes 60 € chaque année.",
+   "C'est la valeur après un an seulement."
+  ],
+  "a": 0,
+  "expl": "1 000 × (1 + 3 × 0,06) = 1 000 × 1,18 = 1 180 €.",
+  "th": "Section 3",
+  "ancre": "p3",
+  "cours": "pourcentages-et-interets",
+  "section": "Pourcentages et intérêts, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-pourcentages-et-interets-009",
+  "t": "mcq",
+  "html": true,
+  "q": "En intérêts simples, la suite des valeurs acquises est :",
+  "opts": [
+   "géométrique de raison 1 + t",
+   "arithmétique de raison t",
+   "arithmétique de raison C₀ × t"
+  ],
+  "fb": [
+   "Ce sera le cas des intérêts composés (section 4). Ici, on ajoute toujours la même somme.",
+   "On ajoute C₀ × t euros chaque période, pas t.",
+   ""
+  ],
+  "a": 2,
+  "expl": "Chaque période ajoute C₀ × t : c'est une suite arithmétique de raison C₀ × t.",
+  "th": "Section 3",
+  "ancre": "p3",
+  "cours": "pourcentages-et-interets",
+  "section": "Pourcentages et intérêts, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-pourcentages-et-interets-010",
+  "t": "mcq",
+  "html": true,
+  "q": "6 000 € à 5 % par an en intérêts simples pendant 4 mois. Combien d'intérêts ?",
+  "opts": [
+   "300 €",
+   "100 €",
+   "1 200 €"
+  ],
+  "fb": [
+   "5 % est un taux annuel : sur 4 mois, n = 4/12, pas 1.",
+   "",
+   "Tu as compté 4 ans au lieu de 4 mois : n = 4/12 d'année."
+  ],
+  "a": 1,
+  "expl": "6 000 × 0,05 × 4/12 = 100 €.",
+  "th": "Section 3",
+  "ancre": "p3",
+  "cours": "pourcentages-et-interets",
+  "section": "Pourcentages et intérêts, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-pourcentages-et-interets-011",
+  "t": "mcq",
+  "html": true,
+  "q": "2 000 € à 5 % par an en intérêts composés pendant 2 ans. Valeur acquise ?",
+  "opts": [
+   "2 200 €",
+   "2 205 €",
+   "2 100 €"
+  ],
+  "fb": [
+   "C'est le résultat en intérêts simples. En composés, la deuxième année rapporte 5 % de 2 100 €.",
+   "",
+   "C'est la valeur après un an seulement."
+  ],
+  "a": 1,
+  "expl": "2 000 × 1,05² = 2 000 × 1,1025 = 2 205 €.",
+  "th": "Section 4",
+  "ancre": "p4",
+  "cours": "pourcentages-et-interets",
+  "section": "Pourcentages et intérêts, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-pourcentages-et-interets-012",
+  "t": "mcq",
+  "html": true,
+  "q": "En intérêts composés, pourquoi la deuxième année rapporte-t-elle plus que la première ?",
+  "opts": [
+   "Le taux augmente avec le temps",
+   "La banque ajoute une prime de fidélité",
+   "Les intérêts de la première année rapportent à leur tour"
+  ],
+  "fb": [
+   "Le taux ne change pas : c'est la somme sur laquelle il s'applique qui a grandi.",
+   "Personne n'ajoute de bonus : tout vient de la règle de calcul.",
+   ""
+  ],
+  "a": 2,
+  "expl": "Les intérêts de la première année ont été ajoutés au capital : pendant la deuxième année, ils rapportent eux aussi.",
+  "th": "Section 4",
+  "ancre": "p4",
+  "cours": "pourcentages-et-interets",
+  "section": "Pourcentages et intérêts, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-pourcentages-et-interets-013",
+  "t": "mcq",
+  "html": true,
+  "q": "Avec la règle de 72, en combien de temps une dette à 18 % par an, jamais remboursée, double-t-elle ?",
+  "opts": [
+   "4 ans environ",
+   "18 ans environ",
+   "54 ans environ"
+  ],
+  "fb": [
+   "",
+   "On divise 72 par le taux : 72/18.",
+   "On divise 72 par le taux, on ne soustrait pas."
+  ],
+  "a": 0,
+  "expl": "72/18 = 4 : environ 4 ans (4,2 ans en valeur exacte).",
+  "th": "Section 4",
+  "ancre": "p4",
+  "cours": "pourcentages-et-interets",
+  "section": "Pourcentages et intérêts, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-pourcentages-et-interets-014",
+  "t": "mcq",
+  "html": true,
+  "q": "Quelle expression Python calcule C₁₀ pour 1 000 € à 5 % par an, en intérêts composés ?",
+  "opts": [
+   "1000 * 1.5 ** 10",
+   "1000 * 1.05 ** 10",
+   "1000 * (1 + 0.05 * 10)"
+  ],
+  "fb": [
+   "5 % s'écrit 0,05 : le coefficient est 1,05, pas 1,5.",
+   "",
+   "C'est la formule des intérêts simples : C₀(1 + n t)."
+  ],
+  "a": 1,
+  "expl": "C₁₀ = 1 000 × 1,05¹⁰, soit environ 1 628,89 €.",
+  "th": "Section 4",
+  "ancre": "p4",
+  "cours": "pourcentages-et-interets",
+  "section": "Pourcentages et intérêts, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-pourcentages-et-interets-015",
+  "t": "mcq",
+  "html": true,
+  "q": "2 % par mois correspondent à un taux nominal annuel de :",
+  "opts": [
+   "24 %",
+   "26,82 %",
+   "2 %"
+  ],
+  "fb": [
+   "",
+   "26,82 % est le taux effectif. Le nominal, c'est simplement 2 × 12.",
+   "2 % est le taux d'un mois. Sur l'année, il y a 12 mois."
+  ],
+  "a": 0,
+  "expl": "Nominal : 2 % × 12 = 24 %.",
+  "th": "Section 5",
+  "ancre": "p5",
+  "cours": "pourcentages-et-interets",
+  "section": "Pourcentages et intérêts, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-pourcentages-et-interets-016",
+  "t": "mcq",
+  "html": true,
+  "q": "Une banque affiche 6 % par an et capitalise chaque mois à 0,5 %. Le taux effectif annuel est :",
+  "opts": [
+   "exactement 6 %",
+   "un peu moins de 6 %",
+   "un peu plus de 6 %, environ 6,17 %"
+  ],
+  "fb": [
+   "6 % est le taux nominal. Avec une capitalisation mensuelle, les intérêts des premiers mois rapportent aussi.",
+   "Capitaliser plus souvent ne peut que faire grandir le résultat : chaque intérêt ajouté rapporte à son tour.",
+   ""
+  ],
+  "a": 2,
+  "expl": "1,005¹² ≈ 1,0617 : le taux effectif vaut environ 6,17 %.",
+  "th": "Section 5",
+  "ancre": "p5",
+  "cours": "pourcentages-et-interets",
+  "section": "Pourcentages et intérêts, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-pourcentages-et-interets-017",
+  "t": "mcq",
+  "html": true,
+  "q": "Quel taux mensuel est équivalent à 12 % par an, effectif ?",
+  "opts": [
+   "exactement 1 %",
+   "environ 0,949 %",
+   "environ 1,05 %"
+  ],
+  "fb": [
+   "1 % est le taux proportionnel. Capitalisé 12 fois, il donne 12,68 % : c'est trop.",
+   "",
+   "Le taux mensuel équivalent est plus petit que 12/12, pas plus grand : la capitalisation fait le reste."
+  ],
+  "a": 1,
+  "expl": "1,12<sup>1/12</sup> − 1 ≈ 0,00949, soit 0,949 % par mois.",
+  "th": "Section 5",
+  "ancre": "p5",
+  "cours": "pourcentages-et-interets",
+  "section": "Pourcentages et intérêts, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-pourcentages-et-interets-018",
+  "t": "mcq",
+  "html": true,
+  "q": "Tu compares un crédit européen affiché avec un TAEG et un crédit américain affiché avec une APR. Que dois-tu vérifier ?",
+  "opts": [
+   "Si chaque taux est nominal ou effectif, et quels frais il inclut",
+   "Rien : c'est la même chose",
+   "Seulement la durée"
+  ],
+  "fb": [
+   "",
+   "Les deux incluent des frais, mais le TAEG est un taux effectif et l'APR américaine un taux nominal.",
+   "La durée compte, mais même à durée égale, les deux taux ne se calculent pas de la même façon."
+  ],
+  "a": 0,
+  "expl": "Le TAEG est effectif, l'APR américaine est nominale : à frais égaux, l'APR paraît plus basse.",
+  "th": "Section 5",
+  "ancre": "p5",
+  "cours": "pourcentages-et-interets",
+  "section": "Pourcentages et intérêts, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-pourcentages-et-interets-019",
+  "t": "mcq",
+  "html": true,
+  "q": "Avant d'ouvrir le simulateur : pour Awa, sur 12 mois et 100 000 FCFA, quelle offre coûte le moins ?",
+  "opts": [
+   "2 % par mois, flat",
+   "3 % par mois, dégressif",
+   "Elles coûtent pareil"
+  ],
+  "fb": [
+   "C'est le piège : le 2 % flat porte sur tout le capital, même déjà remboursé. Son taux réel est d'environ 3,48 % par mois, plus que 3 %.",
+   "",
+   "Compare les taux réels : environ 3,48 % par mois pour le flat, 3 % pour le dégressif."
+  ],
+  "a": 1,
+  "expl": "Le 3 % dégressif coûte 20 555 FCFA d'intérêts (mensualité de 10 046 FCFA), contre 24 000 FCFA pour le 2 % flat. <b>Le taux affiché le plus bas est le plus cher.</b>",
+  "th": "Vérifie-toi",
+  "ancre": "p6",
+  "cours": "pourcentages-et-interets",
+  "section": "Pourcentages et intérêts, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-pourcentages-et-interets-020",
+  "t": "mcq",
+  "html": true,
+  "q": "Dans un prêt flat, sur quel montant les intérêts de chaque mois sont-ils calculés ?",
+  "opts": [
+   "Sur le capital de départ",
+   "Sur le capital restant dû",
+   "Sur la mensualité"
+  ],
+  "fb": [
+   "",
+   "Ça, c'est le taux dégressif.",
+   "La mensualité contient les intérêts ; elle ne sert pas à les calculer."
+  ],
+  "a": 0,
+  "expl": "Sur le capital de départ, pendant toute la durée du prêt.",
+  "th": "Section 6",
+  "ancre": "p6",
+  "cours": "pourcentages-et-interets",
+  "section": "Pourcentages et intérêts, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-pourcentages-et-interets-021",
+  "t": "mcq",
+  "html": true,
+  "q": "Le dernier mois d'un prêt flat sur 12 mois, le taux réel de ce mois-là est :",
+  "opts": [
+   "le taux affiché",
+   "nul",
+   "bien plus élevé que le taux affiché"
+  ],
+  "fb": [
+   "Les intérêts restent les mêmes alors que la dette a presque disparu : rapportés à ce qui reste dû, ils pèsent bien plus.",
+   "L'emprunteur paie toujours les mêmes intérêts, même le dernier mois.",
+   ""
+  ],
+  "a": 2,
+  "expl": "Les intérêts restent fixes alors que la dette a presque disparu : pour Awa, 24 % ce mois-là.",
+  "th": "Section 6",
+  "ancre": "p6",
+  "cours": "pourcentages-et-interets",
+  "section": "Pourcentages et intérêts, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-pourcentages-et-interets-022",
+  "t": "mcq",
+  "html": true,
+  "q": "Pour expliquer le coût d'un prêt à quelqu'un qui n'est pas à l'aise avec les pourcentages, le plus clair est de donner :",
+  "opts": [
+   "le taux effectif annuel",
+   "la mensualité et le coût total, en FCFA",
+   "le taux par jour"
+  ],
+  "fb": [
+   "Un taux, même effectif, demande de savoir le lire. Une somme d'argent se comprend tout de suite.",
+   "",
+   "Un taux journalier paraît minuscule et cache le coût réel."
+  ],
+  "a": 1,
+  "expl": "Des sommes d'argent : combien par mois, pendant combien de temps, et combien en plus de ce qu'on a reçu.",
+  "th": "Section 6",
+  "ancre": "p6",
+  "cours": "pourcentages-et-interets",
+  "section": "Pourcentages et intérêts, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ }
+]

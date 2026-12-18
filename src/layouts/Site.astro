@@ -1,0 +1,73 @@
+---
+import Base from './Base.astro';
+import Icone from '../components/Icone.astro';
+import Logo from '../components/Logo.astro';
+import { themes } from '../data/catalogue';
+import { echeancesTriees } from '../lib/suivi';
+
+interface Props {
+  titre: string;
+  description?: string;
+  /** Lien actif de la barre latérale */
+  actif?: 'accueil' | 'l1' | 'suivi' | 'hors-cursus';
+  /** Thème hors cursus actif */
+  themeActif?: string;
+  /** Vue scindée : pas de marge ni de largeur maximale */
+  plein?: boolean;
+}
+const { titre, description, actif, themeActif, plein = false } = Astro.props;
+const echeances = (await echeancesTriees()).filter((e) => !e.conditionnelle);
+const cur = (v: boolean) => (v ? 'page' : undefined);
+---
+<Base titre={titre} description={description}>
+  <slot name="tete" slot="tete" />
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+  <div class="app">
+    <nav class="barre" aria-label="Navigation principale">
+      <a class="logo" href="/"><Logo /> Vizion</a>
+      <a class="nav-lien" href="/" aria-current={cur(actif === 'accueil')}><Icone nom="accueil" /> Accueil</a>
+      <a class="nav-lien" href="/l1/" aria-current={cur(actif === 'l1')}><Icone nom="licence" /> Licence 1</a>
+      <a class="nav-lien" href="/suivi/" aria-current={cur(actif === 'suivi')}><Icone nom="suivi" /> Suivi</a>
+      <a class="nav-titre" href="/hors-cursus/" aria-current={cur(actif === 'hors-cursus' && !themeActif)}>Hors cursus</a>
+      <div class="nav-themes">
+        {themes.map((t) => (
+          <a class="nav-lien petit" href={`/hors-cursus/${t.slug}/`} aria-current={cur(themeActif === t.slug)}>{t.nom}</a>
+        ))}
+      </div>
+      <div class="pied">
+        <button class="nav-lien nav-bouton" type="button" data-recherche><Icone nom="recherche" /> Recherche <kbd>Ctrl K</kbd></button>
+        <button class="nav-lien nav-bouton" type="button" data-bascule-mode><Icone nom="mode" /> <span data-libelle-mode>Mode papier</span></button>
+        <a class="carte-echeance" href="/suivi/#echeances" data-prochaine hidden>
+          <span class="quand" data-quand></span>
+          <span class="quoi" data-quoi></span>
+          <span class="ou" data-ou></span>
+        </a>
+      </div>
+    </nav>
+
+    <main class="contenu" id="contenu" data-pagefind-body={plein ? undefined : ''}>
+      {plein ? <slot /> : <div class="page"><slot /></div>}
+    </main>
+  </div>
+
+  <nav class="barre-bas" aria-label="Navigation">
+    <a href="/" aria-current={cur(actif === 'accueil')}><Icone nom="accueil" />Accueil</a>
+    <a href="/l1/" aria-current={cur(actif === 'l1')}><Icone nom="licence" />Licence 1</a>
+    <a href="/suivi/" aria-current={cur(actif === 'suivi')}><Icone nom="suivi" />Suivi</a>
+    <a href="/hors-cursus/" aria-current={cur(actif === 'hors-cursus')}><Icone nom="hors" />Hors cursus</a>
+    <button type="button" data-recherche><Icone nom="recherche" />Chercher</button>
+  </nav>
+
+  <dialog class="recherche" id="recherche" aria-label="Recherche">
+    <div class="dedans">
+      <div id="pagefind"></div>
+      <p class="note" data-recherche-absente hidden>La recherche marche sur le site construit (npm run build), pas en mode développement.</p>
+    </div>
+  </dialog>
+
+  <script type="application/json" id="donnees-echeances" set:html={JSON.stringify(echeances)} />
+</Base>
+
+<script>
+  import '../scripts/site';
+</script>

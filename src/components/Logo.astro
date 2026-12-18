@@ -1,0 +1,15 @@
+---
+// Le prisme : la lumière blanche entre, le spectre sort. Le spectre est réservé au progrès.
+interface Props { taille?: number }
+const { taille = 26 } = Astro.props;
+---
+<svg width={taille} height={taille} viewBox="0 0 32 32" aria-hidden="true">
+  <defs>
+    <linearGradient id="vz-spectre" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="var(--s1)" /><stop offset=".25" stop-color="var(--s2)" /><stop offset=".5" stop-color="var(--s3)" /><stop offset=".75" stop-color="var(--s4)" /><stop offset="1" stop-color="var(--s5)" />
+    </linearGradient>
+  </defs>
+  <path d="M2 15.5h9" stroke="var(--ivoire)" stroke-width="1.6" stroke-linecap="round" />
+  <path d="M15 5.5 24 25H6z" fill="none" stroke="var(--ivoire)" stroke-width="1.8" stroke-linejoin="round" />
+  <path d="M19.5 15.2 30 11v9.5z" fill="url(#vz-spectre)" opacity=".95" />
+</svg>

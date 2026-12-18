@@ -1,0 +1,674 @@
+<div id="haut"></div>
+<header class="hero">
+<p class="kicker">Apprendre à apprendre, module A01 sur 11</p>
+<h1>La mémoire, depuis le tout début<small>Mémoire de travail, mémoire à long terme, mémoire procédurale : comment une information entre dans ta tête, comment elle y reste, et comment elle en ressort.</small></h1>
+<p class="lede">Apprendre, c'est modifier durablement ta mémoire à long terme. Avant de parler de techniques, ce premier module pose le modèle sur lequel tout le parcours s'appuie : ce qui se passe quand tu lis un cours, pourquoi tu peux tout comprendre sur le moment et ne plus rien savoir une semaine plus tard, et pourquoi apprendre par cœur et comprendre ne s'opposent pas. Les exemples viennent de tes trois terrains : les maths, l'informatique, et les langues que tu apprends, le chinois et l'anglais. Sans ce modèle, les techniques des modules suivants ne seraient que des recettes ; avec lui, tu sauras pourquoi elles marchent, et quand elles ne marchent pas.</p>
+<ul class="meta">
+<li>Durée : environ 2 h, exercices compris</li>
+<li>Prérequis : aucun</li>
+<li>Version du 4 décembre 2026</li>
+</ul>
+</header>
+
+<main>
+
+<!-- ============ 0 ============ -->
+<section id="p0">
+<h2><span class="num">0</span>Mode d'emploi</h2>
+<div class="box">
+<p class="lbl">Comment travailler avec cette page</p>
+<ol>
+<li><b>Commence par la section 1</b> : cinq questions auxquelles tu réponds sur une feuille, avant de lire quoi que ce soit d'autre. Même au hasard. Tu sauras pourquoi à la section 10.</li>
+<li><b>Lis une section à la fois</b>, crayon en main, et réponds aux questions «&#160;Vérifie-toi&#160;» avant de cliquer.</li>
+<li><b>Fais le laboratoire de la section 4</b> : trois minutes pour voir sur toi-même l'idée la plus importante du module.</li>
+<li><b>Les questions de la section 11 sont à me renvoyer le lendemain</b>, sans relire la page. Je les corrige, et on décide ensemble si tu passes au module suivant.</li>
+</ol>
+</div>
+
+<h3>Les étiquettes</h3>
+<p>Tu m'as demandé de séparer ce qui est établi de ce qui ne l'est pas. Chaque affirmation importante porte une étiquette :</p>
+<ul class="legend">
+<li><span class="lv est">établi</span>un résultat répliqué de nombreuses fois, souvent confirmé par des méta-analyses. Ça ne veut pas dire «&#160;vrai pour toujours&#160;», mais «&#160;solide en l'état des connaissances&#160;».</li>
+<li><span class="lv deb">débattu</span>un modèle, une hypothèse ou une explication que les chercheurs discutent encore. Un phénomène peut être solide alors que son explication ne l'est pas.</li>
+<li><span class="lv cp">conseil pratique</span>ce que j'en tire pour toi : une déduction raisonnable à partir des résultats, pas un résultat testé sur des étudiants de L1 informatique.</li>
+</ul>
+<div class="box warn">
+<p class="lbl">Une limite à garder en tête</p>
+<p>Beaucoup d'expériences sur la mémoire utilisent des listes de mots, des textes courts et des délais de quelques jours, avec des étudiants volontaires. Les grands principes se retrouvent sur des matériaux plus complexes, mais leur effet n'a pas toujours la même taille. Quand je transpose un résultat à une démonstration ou à un programme en C, je le signale. Pour le vocabulaire d'une langue étrangère, en revanche, tu es au plus près des conditions de laboratoire : beaucoup de ces expériences portent justement sur des mots étrangers, comme les quarante paires de mots swahili-anglais d'une expérience célèbre sur la récupération (Karpicke et Roediger, 2008).</p>
+</div>
+<div class="box nts">
+<p class="lbl">Ce que tu sais déjà</p>
+<p>En architecture des ordinateurs, tu as vu les registres et la mémoire : ils vont servir d'analogie, avec leurs limites. Le passage du binaire à l'hexadécimal va servir d'exemple ; il est dans <a target="_blank" rel="noopener" href="https://claude.ai/artifact/Jk1cLjvFtNNsWqrjH3NpJN">Le binaire, depuis le tout début</a>. En chinois, tu manipules déjà des caractères construits à partir de composants ; en anglais, ton parcours a commencé par les collocations : ce sont deux exemples parfaits de la section 4. Et tes méthodes actuelles (Anki, la page blanche, la réécriture de tes cours sur Notein, plusieurs matières par jour) vont être examinées tout au long du parcours, en commençant ici.</p>
+</div>
+
+<h3>Le parcours</h3>
+<p>Onze modules, dans cet ordre. Chaque technique arrive juste après le mécanisme qui l'explique : le module A02 explique pourquoi le A03 marche, le A04 explique les A05 à A07.</p>
+<div class="parc">
+<div class="pgrp"><p class="pg">Retenir</p><ol class="pl">
+<li class="cur"><b>A01</b><span class="pt">La mémoire<em class="now">en cours</em></span></li>
+<li><b>A02</b><span class="pt">L'oubli, la consolidation et le sommeil</span></li>
+<li><b>A03</b><span class="pt">Se tester et espacer : récupération active, répétition espacée</span></li>
+</ol></div>
+<div class="pgrp"><p class="pg">Comprendre</p><ol class="pl">
+<li><b>A04</b><span class="pt">Comprendre, mémoriser, maîtriser : charge cognitive et schémas</span></li>
+<li><b>A05</b><span class="pt">Approfondir : interrogation élaborative, technique Feynman, double codage, enseigner</span></li>
+</ol></div>
+<div class="pgrp"><p class="pg">Maîtriser</p><ol class="pl">
+<li><b>A06</b><span class="pt">Pratiquer : exemples résolus, résolution de problèmes, pratique délibérée</span></li>
+<li><b>A07</b><span class="pt">Entrelacer et transférer : pratique entrelacée, raisonnement, transfert</span></li>
+</ol></div>
+<div class="pgrp"><p class="pg">Les conditions</p><ol class="pl">
+<li><b>A08</b><span class="pt">Attention, concentration et motivation</span></li>
+</ol></div>
+<div class="pgrp"><p class="pg">Ton terrain</p><ol class="pl">
+<li><b>A09</b><span class="pt">Apprendre les maths, l'informatique et les langues</span></li>
+</ol></div>
+<div class="pgrp"><p class="pg">Ton autonomie</p><ol class="pl">
+<li><b>A10</b><span class="pt">La métacognition : maîtrise réelle et illusions de maîtrise</span></li>
+<li><b>A11</b><span class="pt">Ton système, du chapitre à l'examen</span></li>
+</ol></div>
+</div>
+<div class="box warn">
+<p class="lbl">Le budget, et tes priorités</p>
+<p>Ce parcours sert directement ta priorité 0, les notes, à une condition : que tu l'appliques à tes vrais cours. Le piège serait de passer plus de temps à apprendre à apprendre qu'à apprendre. Trois règles :</p>
+<ul>
+<li>environ <b>1 h 30 par semaine</b>, prises sur le temps que tu passerais à relire, jamais sur tes exercices de maths ;</li>
+<li>chaque module se termine par une <b>application à un cours de la semaine</b> ;</li>
+<li>pendant les partiels, <b>pas de nouveau module</b> : tu appliques seulement ce que tu as déjà vu.</li>
+</ul>
+<p>Les exemples en langues ne sont pas une invitation à leur consacrer plus de temps : ils servent à appliquer les mêmes principes à tes cours de chinois et d'anglais, qui comptent eux aussi pour tes notes.</p>
+</div>
+
+<h3>Les mots, et où ils sont expliqués</h3>
+<ul class="blk">
+<li><a href="#p2"><b>•</b>Performance et apprentissage</a></li>
+<li><a href="#p2-op"><b>•</b>Encodage, stockage, récupération</a></li>
+<li><a href="#p3"><b>•</b>Mémoire de travail</a></li>
+<li><a href="#p4"><b>•</b>Chunking, morceau</a></li>
+<li><a href="#p5"><b>•</b>Mémoire sémantique, épisodique</a></li>
+<li><a href="#p5-reseau"><b>•</b>Indice, encodage spécifique</a></li>
+<li><a href="#p6"><b>•</b>Mémoire procédurale</a></li>
+<li><a href="#p7"><b>•</b>Profondeur de traitement</a></li>
+<li><a href="#p7-gen"><b>•</b>Effet de génération</a></li>
+<li><a href="#p8"><b>•</b>Interférence, reconstruction</a></li>
+<li><a href="#p9"><b>•</b>Neuromythes</a></li>
+<li><a href="#p11"><b>•</b>Questions à me renvoyer</a></li>
+</ul>
+</section>
+
+<!-- ============ 1 ============ -->
+<section id="p1">
+<h2><span class="num">1</span>Avant de lire : tes prédictions</h2>
+<p>Prends une feuille et réponds aux cinq questions, sans chercher et sans regarder la suite. Si tu ne sais pas, devine : une réponse fausse maintenant ne te pénalise pas, au contraire. Les réponses sont à la section 10.</p>
+<ol>
+<li>Combien d'éléments nouveaux, sans lien entre eux, peux-tu garder en tête en même temps, sans te les répéter ? Donne un nombre.</li>
+<li>Vrai ou faux : un souvenir est un enregistrement ; quand tu te souviens, tu relis l'enregistrement tel qu'il a été fait.</li>
+<li>Vrai ou faux : s'entraîner régulièrement sur une appli de jeux de mémoire rend meilleur en maths.</li>
+<li>Un programmeur expérimenté retient beaucoup mieux qu'un débutant un bout de code vu pendant quelques secondes. Retient-il aussi mieux une suite de symboles tirés au hasard ?</li>
+<li>Une définition vue en septembre ne te revient plus. À ton avis, elle a été effacée, ou tu ne sais plus la retrouver ?</li>
+</ol>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="p2">
+<h2><span class="num">2</span>Apprendre, c'est modifier ta mémoire à long terme</h2>
+<h3>2.1 Une définition de travail</h3>
+<p>Beaucoup de chercheurs en psychologie de l'éducation partent d'une définition simple : <b>apprendre, c'est modifier durablement sa mémoire à long terme</b>. Si rien n'a changé dans ta mémoire à long terme, rien n'a été appris, même si tu as tout compris pendant le cours (Kirschner, Sweller et Clark, 2006).</p>
+<p>C'est une définition, pas une découverte : elle fixe le vocabulaire. Mais elle a une conséquence immédiate, qui va revenir dans tout le parcours.</p>
+
+<h3>2.2 La performance n'est pas l'apprentissage</h3>
+<p><span class="lv est">établi</span>Les chercheurs distinguent la <b>performance</b> (<i>performance</i>), ce que tu réussis pendant l'étude ou juste après, et l'<b>apprentissage</b> (<i>learning</i>), ce qui reste des jours plus tard et que tu sais utiliser dans une situation nouvelle. Les deux peuvent diverger : certaines façons d'étudier font briller la performance et laissent peu de traces, d'autres paraissent laborieuses et font beaucoup apprendre. Et les étudiants prennent souvent leur performance du moment pour une mesure de ce qu'ils ont appris (Soderstrom et Bjork, 2015).</p>
+<div class="box img">
+<p class="lbl">Un exemple que tu connais</p>
+<p>Tu suis la correction d'un exercice de TD : tout est clair, chaque étape s'enchaîne. C'est de la performance. La vraie question est ailleurs : dans une semaine, seul devant une feuille blanche et un exercice voisin, sauras-tu le faire ? C'est ça, l'apprentissage. Le sentiment de clarté pendant la lecture n'en est pas une mesure fiable.</p>
+</div>
+
+<h3 id="p2-op">2.3 Trois opérations</h3>
+<p>Pour qu'une information soit apprise puis utilisée, trois opérations doivent réussir :</p>
+<ul>
+<li><b>l'encodage</b> (<i>encoding</i>) : l'information entre, et laisse une trace dans la mémoire à long terme ;</li>
+<li><b>le stockage</b> (<i>storage</i>) : la trace se maintient, et se stabilise avec le temps ; c'est la <b>consolidation</b> (<i>consolidation</i>), au programme du module A02 ;</li>
+<li><b>la récupération</b> (<i>retrieval</i>) : tu retrouves l'information quand tu en as besoin, et tu la ramènes dans ta mémoire de travail pour t'en servir.</li>
+</ul>
+<p>Si tu programmes, l'image d'un fichier vient tout de suite : on l'écrit sur le disque, il y reste, on le relit. L'image est utile, mais fausse sur trois points, et ce sont justement ces trois points qui comptent pour apprendre :</p>
+<ol>
+<li>ce qui s'écrit dépend de ce à quoi tu as pensé, pas de ce que tu as eu sous les yeux (section 7) ;</li>
+<li>ce qui est stocké se réorganise avec le temps et le sommeil (module A02) ;</li>
+<li><b>relire modifie le fichier</b> : chaque récupération renforce le souvenir, et peut aussi le transformer (section 8).</li>
+</ol>
+<figure>
+<div class="fig"><svg class="sv" viewBox="0 0 730 330" role="img" aria-label="Schéma du module : ce que tu perçois entre par l'attention dans la mémoire de travail ; la mémoire de travail échange avec la mémoire à long terme par l'encodage et la récupération ; la mémoire à long terme se divise en mémoire déclarative (sémantique, épisodique) et non déclarative (procédurale, amorçage, conditionnement) ; sans entretien, le contenu de la mémoire de travail est perdu.">
+<defs>
+<marker id="mka" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--blue)"/></marker>
+<marker id="mkm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--muted)"/></marker>
+</defs>
+<rect class="bx" x="10" y="115" width="130" height="80" rx="10"/>
+<text class="t" x="75" y="150" text-anchor="middle">ce que tu</text>
+<text class="t" x="75" y="170" text-anchor="middle">perçois</text>
+<line class="ar" x1="142" y1="155" x2="207" y2="155" marker-end="url(#mka)"/>
+<text class="al" x="176" y="144" text-anchor="middle">attention</text>
+<rect class="bx" x="212" y="95" width="190" height="120" rx="10"/>
+<text class="t" x="307" y="130" text-anchor="middle">mémoire de travail</text>
+<text class="s" x="307" y="160" text-anchor="middle">3 à 5 morceaux</text>
+<text class="s" x="307" y="182" text-anchor="middle">quelques secondes</text>
+<line class="ar" x1="404" y1="138" x2="477" y2="138" marker-end="url(#mka)"/>
+<text class="al" x="441" y="129" text-anchor="middle">encodage</text>
+<line class="ar" x1="480" y1="178" x2="407" y2="178" marker-end="url(#mka)"/>
+<text class="al" x="442" y="199" text-anchor="middle">récupération</text>
+<rect class="bx" x="482" y="12" width="238" height="306" rx="12"/>
+<text class="t" x="601" y="40" text-anchor="middle">mémoire à long terme</text>
+<text class="s" x="601" y="60" text-anchor="middle">pas de limite connue</text>
+<rect class="bx2" x="494" y="74" width="214" height="112" rx="8"/>
+<text class="t" x="601" y="98" text-anchor="middle">déclarative</text>
+<text class="s" x="601" y="121" text-anchor="middle">sémantique : faits, notions</text>
+<text class="s" x="601" y="142" text-anchor="middle">épisodique : événements</text>
+<text class="alm" x="601" y="168" text-anchor="middle">ce que tu peux énoncer</text>
+<rect class="bx2" x="494" y="196" width="214" height="110" rx="8"/>
+<text class="t" x="601" y="220" text-anchor="middle">non déclarative</text>
+<text class="s" x="601" y="243" text-anchor="middle">procédurale : savoir-faire</text>
+<text class="s" x="601" y="264" text-anchor="middle">amorçage, conditionnement</text>
+<text class="alm" x="601" y="290" text-anchor="middle">ce qui se voit quand tu agis</text>
+<line class="arm" x1="307" y1="216" x2="307" y2="262" marker-end="url(#mkm)"/>
+<text class="alm" x="307" y="285" text-anchor="middle">oublié s'il n'est pas entretenu</text>
+</svg></div>
+<figcaption>Le modèle du module. L'attention fait entrer une partie de ce que tu perçois dans la mémoire de travail ; l'encodage en laisse une trace dans la mémoire à long terme ; la récupération la ramène quand tu en as besoin. Les boîtes désignent des fonctions, pas des endroits du cerveau.</figcaption>
+</figure>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="p3">
+<h2><span class="num">3</span>La mémoire de travail : un établi minuscule</h2>
+<h3>3.1 Ce qu'elle fait</h3>
+<p>La <b>mémoire de travail</b> (<i>working memory</i>) garde quelques informations actives pendant que tu t'en sers : calculer 17 × 6 de tête, suivre une ligne de démonstration sans perdre l'hypothèse de vue, lire une boucle en suivant la valeur de <code>i</code>, garder en tête le début d'une phrase en anglais pendant que tu cherches comment la finir. Pense à l'établi d'un menuisier : c'est là qu'on travaille, mais il est petit, et ce qu'on n'y tient pas tombe.</p>
+<p>En architecture, tu as vu les registres du processeur : peu nombreux, très rapides, et c'est sur eux que l'UAL calcule. La mémoire de travail joue un rôle voisin. Quand une fonction a besoin de plus de variables qu'il n'y a de registres, le compilateur en range une partie dans la mémoire, plus lente : c'est le <b>déversement de registres</b> (<i>register spilling</i>). Quand ta mémoire de travail déborde, tu fais pareil : tu écris sur papier.</p>
+
+<h3>3.2 Sa capacité : une poignée d'éléments</h3>
+<p><span class="lv est">établi</span>Sa capacité est très limitée. Le chiffre célèbre de «&#160;7 plus ou moins 2&#160;» (Miller, 1956) a été mesuré dans des conditions où l'on peut se répéter les éléments et les regrouper. Quand on empêche les deux, on tombe à environ <b>3 à 5 éléments</b> (Cowan, 2001). Le nombre exact dépend du matériel et de la tâche ; ce qui compte, c'est l'ordre de grandeur : une poignée.</p>
+
+<h3>3.3 Sa durée : quelques secondes</h3>
+<p><span class="lv est">établi</span>Sans entretien, l'information disparaît vite. Dans une expérience classique, on montrait trois consonnes, puis on faisait compter à rebours de 3 en 3 pour empêcher toute répétition : en une quinzaine de secondes, le rappel s'effondrait (Peterson et Peterson, 1959).</p>
+<p><span class="lv deb">débattu</span>Pourquoi ? On a d'abord pensé à un effacement avec le temps. Mais dans ce type d'expérience, il n'y a presque pas d'oubli aux tout premiers essais : l'oubli vient en bonne partie de l'interférence avec les lettres des essais précédents (Keppel et Underwood, 1962). La part de l'effacement et celle de l'interférence sont encore discutées.</p>
+
+<h3>3.4 Comment elle est organisée</h3>
+<p><span class="lv deb">débattu</span>Le modèle le plus connu, celui de Baddeley et Hitch (1974), découpe la mémoire de travail en plusieurs composants :</p>
+<ul>
+<li>un <b>administrateur central</b> (<i>central executive</i>), qui dirige l'attention ;</li>
+<li>une <b>boucle phonologique</b> (<i>phonological loop</i>), la petite voix intérieure qui répète un numéro de téléphone ;</li>
+<li>un <b>calepin visuospatial</b> (<i>visuospatial sketchpad</i>), où tu fais tourner une figure ou suis le tracé d'une courbe ;</li>
+<li>un <b>tampon épisodique</b> (<i>episodic buffer</i>), ajouté en 2000, qui assemble les informations des autres composants et de la mémoire à long terme (Baddeley, 2000).</li>
+</ul>
+<p><span class="lv deb">débattu</span>La boucle phonologique compte beaucoup pour les langues. Une hypothèse influente en fait un outil d'apprentissage des mots nouveaux : pour retenir un mot que tu n'as jamais entendu, comme <i>xièxie</i> (<span lang="zh-Hans">谢谢</span>, merci), il faut d'abord pouvoir garder sa forme sonore quelques secondes, le temps qu'une trace durable se forme (Baddeley, Gathercole et Papagno, 1998). Le lien entre cette mémoire des sons et l'apprentissage du vocabulaire est bien observé ; son rôle exact reste discuté.</p>
+<p>D'autres modèles décrivent plutôt la mémoire de travail comme la petite partie de la mémoire à long terme qui est active à un instant donné, avec un foyer d'attention très étroit (Cowan, 2001). Cinquante ans après, le modèle de Baddeley et Hitch continue d'être révisé (Hitch et al., 2025). Les modèles se disputent sur l'architecture, mais tous s'accordent sur la limite, et c'est elle qui compte pour toi.</p>
+
+<h3>3.5 Peut-on l'agrandir ?</h3>
+<p><span class="lv est">établi</span>Sa capacité varie d'une personne à l'autre, et elle est liée aux capacités de raisonnement (Engle, 2002). D'où l'idée de l'entraîner avec des jeux ou des applis. Les méta-analyses sont nettes : on progresse sur les exercices entraînés et sur des tâches très proches, mais on ne trouve pas d'effet convaincant sur le raisonnement, la lecture ou l'arithmétique (Melby-Lervåg et Hulme, 2013 ; Melby-Lervåg, Redick et Hulme, 2016 ; Simons et al., 2016).</p>
+<p>Tu ne peux donc pas vraiment agrandir l'établi. La section 4 montre ce que tu peux faire à la place, et c'est bien plus puissant.</p>
+
+<h3>3.6 Le goulot d'étranglement de l'apprentissage</h3>
+<p>Tout ce qui est nouveau passe par la mémoire de travail. Quand trop d'éléments nouveaux doivent y tenir en même temps, elle déborde, et tu le sens : tu comprends chaque ligne d'une démonstration, mais arrivé à la dernière, tu as perdu la première ; tu suis chaque instruction d'un programme, mais tu ne sais plus ce que vaut quoi ; tu reconnais chaque mot d'un enregistrement en anglais, mais le sens de la phrase t'échappe. C'est aussi pour ça qu'on perd le fil de son idée en parlant une langue étrangère : chercher les mots et la grammaire occupe déjà presque toute la place. Ce débordement est le point de départ de la <b>théorie de la charge cognitive</b> (<i>cognitive load theory</i>), au cœur du module A04.</p>
+<div class="box img">
+<p class="lbl"><span class="lv cp">conseil pratique</span>Ce que tu peux faire dès maintenant</p>
+<ul>
+<li><b>Écris les résultats intermédiaires.</b> Le papier, ou ta tablette, sert de mémoire de travail externe : c'est ton déversement de registres.</li>
+<li><b>Cherche la structure avant les détails.</b> Avant de suivre une démonstration ligne à ligne, repère son plan («&#160;on montre A, puis B, et on conclut&#160;») : trois éléments au lieu de quinze.</li>
+<li><b>En C</b>, quand tu apprendras les pointeurs, dessine des cases mémoire avec leurs adresses : c'est de la mémoire de travail sortie de ta tête.</li>
+</ul>
+</div>
+
+<div class="drill">
+<p class="lbl">Vérifie-toi (section 3)</p>
+<div class="mq" data-a="1">
+<p class="mq-q">Pendant une démonstration, tu dois garder en tête six résultats intermédiaires que tu découvres. Que se passe-t-il le plus probablement ?</p>
+<div class="mq-c"><button type="button" data-fb="La concentration aide à entretenir l'information, mais la limite reste de quelques morceaux.">Je les garde si je me concentre assez</button><button type="button">J'en perds une partie, sauf si je les écris ou les regroupe</button><button type="button" data-fb="Sa capacité ne change pas avec l'effort du moment.">Ma mémoire de travail s'agrandit avec l'effort</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Six éléments nouveaux dépassent les 3 à 5 morceaux disponibles. Écris-les (ton déversement de registres), ou trouve ce qui les regroupe.</div>
+</div>
+<div class="mq" data-a="1">
+<p class="mq-q">Une appli t'a fait passer de 5 à 9 éléments retenus dans ses exercices de mémoire. Que prédisent les méta-analyses pour tes résultats en maths ?</p>
+<div class="mq-c"><button type="button" data-fb="C'est la promesse des applis. Les méta-analyses ne trouvent pas d'effet convaincant au-delà des tâches entraînées.">Une nette amélioration</button><button type="button">Peu ou pas d'effet : le progrès reste lié aux exercices entraînés</button><button type="button" data-fb="Rien ne prédit une baisse : le gain ne se transfère simplement pas.">Une baisse</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Les gains restent sur les tâches entraînées et très proches. Pour progresser en maths, il faut travailler les maths.</div>
+</div>
+</div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="p4">
+<h2><span class="num">4</span>Le chunking : comment ta mémoire à long terme agrandit l'établi</h2>
+<h3>4.1 Un morceau, c'est quoi ?</h3>
+<p>Essaie de retenir cette suite d'un coup d'œil : <span class="bits">FBICIANASAKGB</span>. Treize lettres, c'est bien au-delà de ta mémoire de travail. Maintenant : <span class="bits">FBI CIA NASA KGB</span>. Ce sont les mêmes lettres, mais tu n'as plus que quatre éléments à retenir, parce que chacun est déjà connu de ta mémoire à long terme.</p>
+<p>Un <b>morceau</b> (<i>chunk</i>) est une unité d'information regroupée grâce à ce que tu sais déjà ; le <b>chunking</b>, c'est ce regroupement. La limite de la mémoire de travail porte sur le nombre de morceaux, pas sur le nombre de lettres ou de symboles.</p>
+<p>Tu le pratiques déjà en binaire : <span class="bits">1101 0110</span>, ce sont huit chiffres pour un débutant ; pour qui connaît l'hexadécimal, ce sont deux morceaux, <span class="bits">D6</span>.</p>
+
+<h3>4.2 Le laboratoire</h3>
+<p>Deux essais. Une suite de lettres s'affiche pendant cinq secondes, puis disparaît : tape ce dont tu te souviens, dans l'ordre.</p>
+<div class="lab" id="lab-span">
+<p class="lbl">Laboratoire : combien de lettres tiens-tu en tête ?</p>
+<div class="row">
+<button type="button" class="btn sp-go" data-t="0">Essai 1 : des lettres au hasard</button>
+<button type="button" class="btn ghost sp-go" data-t="1" disabled>Essai 2 : d'autres lettres</button>
+</div>
+<div class="sp-show" aria-live="polite"><span class="sp-count">Les lettres s'afficheront ici, pendant cinq secondes.</span></div>
+<div class="sp-form" hidden>
+<div class="row">
+<label class="fld" style="flex:1 1 220px">Les lettres, dans l'ordre (les espaces ne comptent pas)<input class="sp-in" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
+<button type="button" class="btn sp-ok">Valider</button>
+</div>
+</div>
+<div class="sp-msg" aria-live="polite"></div>
+</div>
+<p class="note">Le score exact ne compte pas : il dépend de ta fatigue, de ta stratégie et de la durée d'affichage. Ce qui compte, c'est l'écart entre les deux essais.</p>
+
+<h3>4.3 Les échecs, le code, les maths et les langues</h3>
+<p><span class="lv est">établi</span>L'expérience fondatrice porte sur les échecs. On montre une position de partie pendant cinq secondes, puis on demande de la reconstituer. Un maître replace beaucoup plus de pièces qu'un débutant. Mais si les pièces sont posées au hasard, son avantage fond presque entièrement (Chase et Simon, 1973). Sa mémoire de travail n'est pas plus grande : il reconnaît des configurations qu'il a vues des milliers de fois, et chacune ne compte que pour un morceau.</p>
+<p>Une étude classique a retrouvé le même effet avec des programmes : des programmeurs expérimentés retiennent bien mieux qu'un débutant un vrai programme, mais leur avantage disparaît presque quand on mélange l'ordre de ses lignes (McKeithen et al., 1981). Pour un développeur expérimenté, <code>for (int i = 0; i &lt; n; i++) s += t[i];</code> est un seul morceau : «&#160;la somme d'un tableau&#160;». Pour un débutant, c'est une vingtaine de symboles à déchiffrer un par un.</p>
+<p>Et en maths : pour qui connaît la définition de la limite d'une suite, «&#160;pour tout ε &gt; 0, il existe N tel que, pour tout n ≥ N, |u<sub>n</sub> − ℓ| &lt; ε&#160;» est un morceau. Pour un débutant, c'est une douzaine d'éléments qui s'enchaînent, et toute sa mémoire de travail y passe avant même d'avoir commencé l'exercice.</p>
+<p>Et en langues, le chunking est partout. Pour qui n'a jamais vu de chinois, <span lang="zh-Hans">明</span> (<i>míng</i>, clair) est un dessin de huit traits ; si tu connais déjà <span lang="zh-Hans">日</span> (le soleil) et <span lang="zh-Hans">月</span> (la lune), ce n'est plus que deux morceaux ; pour un lecteur chinois, c'en est un seul. C'est la même hiérarchie qu'en binaire : les traits forment des composants, les composants des caractères, les caractères des mots, comme les bits forment des chiffres hexadécimaux, puis des octets.</p>
+<p><span class="lv deb">débattu</span>En anglais, un locuteur natif dispose d'un immense stock d'expressions toutes faites, comme <i>on the other hand</i>, <i>it turns out that</i> ou <i>make a mistake</i>, qu'il récupère d'un bloc. Une hypothèse ancienne et influente y voit le secret de son aisance à l'oral : il n'assemble pas chaque phrase mot à mot, il enchaîne des morceaux déjà prêts (Pawley et Syder, 1983). C'est pour ça que ton parcours d'anglais a commencé par les collocations : apprendre <i>make a mistake</i> comme un seul morceau, c'est aussi éviter le <i>do a mistake</i> calqué sur le français.</p>
+
+<h3>4.4 La conséquence la plus importante du module</h3>
+<div class="box key">
+<p class="lbl">À retenir</p>
+<p>Tu ne peux pas agrandir ta mémoire de travail, mais tu peux agrandir ce que chaque morceau contient. <b>La capacité utile de ta mémoire de travail dépend de ce que contient ta mémoire à long terme.</b> Une grande partie de ce qu'on appelle l'expertise, c'est une immense bibliothèque de morceaux et de schémas stockés en mémoire à long terme.</p>
+</div>
+<p><span class="lv deb">débattu</span>Une théorie influente va plus loin : chez l'expert, des structures de la mémoire à long terme serviraient directement de mémoire de travail étendue (Ericsson et Kintsch, 1995). Le principe général fait consensus ; le mécanisme précis reste discuté.</p>
+<p><span class="lv cp">conseil pratique</span>D'où une conséquence que beaucoup d'étudiants refusent : <b>mémoriser les bases ne s'oppose pas à comprendre, ça rend la compréhension possible</b>. Une définition, une notation, une identité remarquable, la syntaxe d'une boucle, les composants des caractères chinois, les expressions toutes faites de l'anglais : quand tout cela est devenu automatique, ça ne coûte presque rien en mémoire de travail, et toute la place reste pour ce qui est vraiment nouveau. C'est là qu'Anki trouve sa vraie place.</p>
+
+<div class="drill">
+<p class="lbl">Vérifie-toi (section 4)</p>
+<div class="mq" data-a="1">
+<p class="mq-q">Écris <span class="bits">1101 0110</span> en hexadécimal.</p>
+<div class="mq-c"><button type="button" data-fb="1101 vaut 8 + 4 + 1 = 13, et 13 s'écrit D.">B6</button><button type="button">D6</button><button type="button" data-fb="Le groupe de droite, 0110, vaut 4 + 2 = 6.">D5</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">D6 : huit chiffres deviennent deux morceaux, à condition de connaître par cœur les seize chiffres hexadécimaux.</div>
+</div>
+<div class="mq" data-a="1">
+<p class="mq-q">Pourquoi un maître d'échecs retient-il bien mieux qu'un débutant une position de partie, mais presque pas mieux une position au hasard ?</p>
+<div class="mq-c"><button type="button" data-fb="Alors il retiendrait aussi mieux les positions au hasard.">Sa mémoire de travail est plus grande</button><button type="button">Il reconnaît des configurations stockées dans sa mémoire à long terme</button><button type="button" data-fb="Sa concentration ne dépend pas de la position. Ce qui change, c'est ce qu'il y a à reconnaître.">Il se concentre mieux</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Chaque configuration connue compte pour un seul morceau. Au hasard, il n'y a plus rien à reconnaître : il retombe presque au niveau du débutant.</div>
+</div>
+<div class="mq" data-a="2">
+<p class="mq-q">Tu apprends <span lang="zh-Hans">好</span> (<i>hǎo</i>, bien), et tu connais déjà <span lang="zh-Hans">女</span> (femme) et <span lang="zh-Hans">子</span> (enfant). Pourquoi ce caractère te demande-t-il moins d'effort qu'à quelqu'un qui découvre le chinois ?</p>
+<div class="mq-c"><button type="button" data-fb="Ta mémoire de travail n'a pas grandi : c'est ce que tu y mets qui a changé.">Ma mémoire de travail est plus entraînée</button><button type="button" data-fb="Le nombre de traits est le même pour tout le monde : six.">Il a moins de traits pour moi</button><button type="button">Je le vois comme deux morceaux connus, pas comme six traits</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Les composants que tu connais sont stockés en mémoire à long terme : <span lang="zh-Hans">好</span> tient en deux morceaux. Apprendre les composants les plus fréquents, c'est préparer d'un coup tous les caractères qui les utilisent.</div>
+</div>
+</div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="p5">
+<h2><span class="num">5</span>La mémoire à long terme : une bibliothèque sans fond</h2>
+<h3>5.1 Sa capacité</h3>
+<p><span class="lv est">établi</span>On n'a jamais mis en évidence de limite à la capacité de la mémoire à long terme : personne ne «&#160;remplit&#160;» sa mémoire. En pratique, le problème n'est pas la place, mais de retrouver ce qu'on y a mis (section 8).</p>
+
+<h3>5.2 Plusieurs mémoires, pas une seule</h3>
+<p><span class="lv est">établi</span>La mémoire à long terme regroupe plusieurs systèmes, qui s'appuient sur des régions différentes du cerveau (Squire, 2004) :</p>
+<div class="tw"><table>
+<thead><tr><th>système</th><th>ce qu'il garde</th><th>exemple pour toi</th></tr></thead>
+<tbody>
+<tr><td><b>déclarative sémantique</b> (<i>semantic</i>)</td><td>les faits, les concepts, les définitions : ce que tu sais</td><td>un octet vaut 8 bits ; la définition d'une suite croissante ; <span lang="zh-Hans">谢谢</span> veut dire merci</td></tr>
+<tr><td><b>déclarative épisodique</b> (<i>episodic</i>)</td><td>les événements vécus, situés dans le temps et l'espace</td><td>le TD où tu as enfin compris les quantificateurs ; ton premier cours de chinois</td></tr>
+<tr><td><b>non déclarative : procédurale</b> (<i>procedural</i>)</td><td>les savoir-faire et les habitudes : ce que tu sais faire</td><td>taper <code>cd ..</code> sans y penser ; dériver x<sup>3</sup> ; dire <i>thank you</i> sans réfléchir</td></tr>
+<tr><td><b>non déclarative : amorçage, conditionnement</b></td><td>des effets de l'expérience passée, sans souvenir conscient</td><td>reconnaître plus vite un mot vu il y a peu</td></tr>
+</tbody>
+</table></div>
+<p>La mémoire <b>déclarative</b> (<i>declarative</i>) est celle que tu peux énoncer, «&#160;déclarer&#160;». La mémoire <b>non déclarative</b> se montre dans ce que tu fais, pas dans ce que tu racontes.</p>
+
+<h3>5.3 L'histoire de H. M.</h3>
+<p><span class="lv est">établi</span>Cette distinction vient en grande partie d'un patient, Henry Molaison, connu sous les initiales H. M. En 1953, pour soigner une épilepsie très sévère, un chirurgien lui retire une partie des deux lobes temporaux, dont une grande partie de l'hippocampe. Après l'opération, il ne peut presque plus former de nouveaux souvenirs déclaratifs : il oublie une conversation quelques minutes après l'avoir eue (Scoville et Milner, 1957).</p>
+<p>La psychologue Brenda Milner lui fait alors dessiner une étoile en ne voyant sa main que dans un miroir, une tâche difficile pour tout le monde au début. D'une séance à l'autre, il progresse normalement, alors qu'il ne se souvient pas d'avoir déjà fait l'exercice (Milner, 1962). Son savoir-faire s'est construit sans souvenir de l'avoir appris. L'hippocampe est indispensable pour former de nouveaux souvenirs déclaratifs ; les savoir-faire s'appuient surtout sur d'autres structures, comme les noyaux gris centraux et le cervelet.</p>
+
+<h3 id="p5-reseau">5.4 Une mémoire organisée en réseau</h3>
+<p><span class="lv est">établi</span>La mémoire à long terme n'est pas une liste : chaque connaissance est reliée à d'autres. On retrouve une information en partant d'un <b>indice</b> (<i>cue</i>), une question, un mot, une situation, et en suivant les liens. On la retrouve d'autant mieux que les indices présents au moment du rappel ressemblent à ceux du moment où on l'a apprise : c'est le principe d'<b>encodage spécifique</b> (<i>encoding specificity</i>) (Tulving et Thomson, 1973).</p>
+<p>Pour un informaticien, la mémoire à long terme ressemble moins à un tableau qu'on lit à une adresse qu'à un <b>graphe</b> qu'on parcourt à partir d'un sommet de départ. Une connaissance reliée à rien est comme un sommet sans arête entrante : elle est stockée, mais aucun chemin n'y mène.</p>
+<figure>
+<div class="fig"><svg class="sv" viewBox="0 0 640 300" role="img" aria-label="Schéma : un indice mène à «&#160;suite croissante&#160;» et à «&#160;fonction croissante&#160;», reliées entre elles ; «&#160;suite croissante&#160;» mène à «&#160;limite d'une suite monotone&#160;», «&#160;fonction croissante&#160;» à «&#160;dérivée positive&#160;». Une définition isolée n'est reliée à rien.">
+<defs>
+<marker id="mkb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--blue)"/></marker>
+</defs>
+<line class="ln" x1="270" y1="68" x2="270" y2="172"/>
+<line class="ar" x1="140" y1="110" x2="186" y2="58" marker-end="url(#mkb)"/>
+<line class="ar" x1="140" y1="134" x2="186" y2="184" marker-end="url(#mkb)"/>
+<line class="ar" x1="350" y1="48" x2="396" y2="48" marker-end="url(#mkb)"/>
+<line class="ar" x1="350" y1="192" x2="396" y2="192" marker-end="url(#mkb)"/>
+<rect class="bxc" x="16" y="96" width="124" height="52" rx="10"/>
+<text class="t" x="78" y="118" text-anchor="middle">indice</text>
+<text class="s" x="78" y="138" text-anchor="middle">une question</text>
+<rect class="bx" x="190" y="28" width="160" height="40" rx="8"/>
+<text class="n" x="270" y="53" text-anchor="middle">suite croissante</text>
+<rect class="bx" x="190" y="172" width="160" height="40" rx="8"/>
+<text class="n" x="270" y="197" text-anchor="middle">fonction croissante</text>
+<rect class="bx" x="400" y="28" width="224" height="40" rx="8"/>
+<text class="n" x="512" y="53" text-anchor="middle">limite d'une suite monotone</text>
+<rect class="bx" x="400" y="172" width="160" height="40" rx="8"/>
+<text class="n" x="480" y="197" text-anchor="middle">dérivée positive</text>
+<rect class="bx3" x="16" y="234" width="214" height="52" rx="10"/>
+<text class="n" x="123" y="256" text-anchor="middle">une définition isolée</text>
+<text class="s" x="123" y="276" text-anchor="middle">aucun chemin n'y mène</text>
+</svg></div>
+<figcaption>On part d'un indice et on suit les liens. La définition du bas est bien stockée, mais rien ne permet d'y arriver.</figcaption>
+</figure>
+<p><span class="lv cp">conseil pratique</span>Apprendre en profondeur, c'est en grande partie <b>créer des arêtes</b> : relier chaque nouvelle notion à ce que tu sais déjà, pour avoir plusieurs chemins d'accès. Ce sera l'objet du module A05.</p>
+<p><span class="lv cp">conseil pratique</span>En langues, ce principe a une conséquence directe. Un mot appris seulement sur une carte, toujours dans le même sens (le caractère au recto, le français au verso), revient bien quand la carte s'affiche, et beaucoup moins au milieu d'une conversation, où les indices sont tout autres : un son, une situation, une phrase en cours. Multiplie les chemins : le son, le caractère, le sens, une phrase d'exemple, et les deux sens de la carte.</p>
+
+<div class="drill">
+<p class="lbl">Vérifie-toi (section 5)</p>
+<div class="mq" data-a="0">
+<p class="mq-q">«&#160;Un groupe est un ensemble muni d'une loi associative, qui a un élément neutre, et où chaque élément a un symétrique.&#160;» Pour qui la connaît, cette définition relève de la mémoire…</p>
+<div class="mq-c"><button type="button">sémantique</button><button type="button" data-fb="L'épisodique garde des événements situés dans le temps : le jour où tu as vu cette définition, pas la définition elle-même.">épisodique</button><button type="button" data-fb="On peut l'énoncer : elle est déclarative. Savoir démontrer qu'un ensemble est un groupe demande, en plus, un savoir-faire.">procédurale</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Sémantique : un concept que tu peux énoncer. Le souvenir du cours où tu l'as apprise serait épisodique.</div>
+</div>
+<div class="mq" data-a="1">
+<p class="mq-q">H. M. progressait au dessin en miroir d'une séance à l'autre, sans se souvenir d'avoir déjà fait l'exercice. Qu'est-ce que ça montre ?</p>
+<div class="mq-c"><button type="button" data-fb="Il ne formait presque plus de nouveaux souvenirs déclaratifs : il oubliait chaque séance.">Que sa mémoire était intacte</button><button type="button">Qu'un savoir-faire peut s'acquérir sans souvenir déclaratif</button><button type="button" data-fb="Il progressait d'une séance à l'autre : quelque chose était appris et gardé.">Que le dessin en miroir ne demande aucune mémoire</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">La mémoire procédurale ne dépend pas des mêmes structures que la mémoire déclarative, qui a besoin de l'hippocampe pour former de nouveaux souvenirs.</div>
+</div>
+</div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="p6">
+<h2><span class="num">6</span>Savoir que, savoir faire : la mémoire procédurale</h2>
+<h3>6.1 Deux sortes de connaissances</h3>
+<p>Savoir que la dérivée de x<sup>n</sup> est n·x<sup>n−1</sup>, c'est une connaissance <b>déclarative</b> : tu peux l'énoncer. Dériver x<sup>3</sup> − 2x sans réfléchir, c'est un <b>savoir-faire</b> (<i>skill</i>). Savoir ce qu'est un pointeur, et manipuler des pointeurs en C sans te tromper, ce n'est pas la même chose non plus. En langue, c'est pareil : connaître la règle de la troisième personne en anglais (<i>he goes</i>) n'empêche pas de dire <i>he go</i> quand on parle vite. La règle est déclarative ; l'appliquer en parlant, sans y penser, est un savoir-faire. Tes examens, en maths, en informatique comme en langues, demandent presque toujours les deux.</p>
+
+<h3>6.2 Les trois phases d'un savoir-faire</h3>
+<p><span class="lv deb">débattu</span>Un modèle classique décrit l'acquisition d'un savoir-faire en trois phases (Fitts et Posner, 1967). C'est une description largement utilisée, pas une loi précise : les phases se chevauchent.</p>
+<div class="tw"><table>
+<thead><tr><th>phase</th><th>ce qui se passe</th><th>exemple</th></tr></thead>
+<tbody>
+<tr><td><b>cognitive</b></td><td>tu suis une règle que tu te récites ; c'est lent, plein d'erreurs, et ça occupe toute ta mémoire de travail</td><td>tes premières fonctions récursives en Racket : le cas de base, l'appel récursif, et tu vérifies chaque parenthèse ; une phrase en chinois construite mot à mot, en vérifiant l'ordre sujet, temps, lieu, verbe</td></tr>
+<tr><td><b>associative</b></td><td>les étapes s'enchaînent, les erreurs diminuent, tu as de moins en moins besoin de te réciter la règle</td><td>dériver un produit avec (uv)′ = u′v + uv′ sans relire la formule ; des tons justes, à condition de parler lentement</td></tr>
+<tr><td><b>autonome</b></td><td>rapide, presque sans effort, et difficile à expliquer pas à pas</td><td>taper <code>ls -la</code> ou <code>cd ..</code> dans un terminal ; dire <i>thank you</i> ou <span lang="zh-Hans">你好</span> (<i>nǐ hǎo</i>) sans réfléchir</td></tr>
+</tbody>
+</table></div>
+<p><span class="lv deb">débattu</span>Une théorie, celle de John Anderson (1982), explique ce passage par une «&#160;compilation&#160;» des connaissances : à force d'être appliquée, une règle déclarative devient une procédure qui s'exécute directement. L'image parle à un informaticien : une règle interprétée pas à pas devient du code compilé.</p>
+<p><span class="lv deb">débattu</span>En didactique des langues, une théorie reprend directement ce modèle : la grammaire apprise comme une règle deviendrait, avec la pratique, un savoir-faire automatisé (DeKeyser, 2020). D'autres chercheurs ont soutenu au contraire qu'une règle apprise consciemment ne devient jamais une compétence spontanée, qui viendrait seulement de l'exposition à une langue qu'on comprend (Krashen, 1982). Ce débat, dit «&#160;de l'interface&#160;», n'est pas clos. Mais les deux camps s'accordent sur un point qui te concerne : connaître la règle ne suffit pas. Il faut beaucoup de langue, en écoutant et en lisant ce que tu comprends, en parlant et en écrivant.</p>
+
+<h3>6.3 Pourquoi c'est important pour toi</h3>
+<p><span class="lv cp">conseil pratique</span>Une procédure automatisée ne coûte presque plus rien en mémoire de travail. Si chaque développement algébrique te demande toute ton attention, il ne t'en reste plus pour suivre la structure d'une démonstration. Si tu dois réfléchir à la syntaxe de chaque ligne de C, il ne t'en reste plus pour l'algorithme, ni pour la sécurité du code. Et si tu dois chercher chaque mot et chaque accord, il ne t'en reste plus pour ce que tu veux dire.</p>
+<p>Et un savoir-faire ne s'acquiert que d'une façon : <b>en faisant</b>, beaucoup, avec correction. Relire une règle, ou la mettre dans Anki, entraîne la connaissance de la règle, pas l'habileté à l'appliquer. En langue, Anki t'apprend des mots ; mais on apprend à parler en parlant, à écrire en écrivant, à comprendre l'oral en écoutant. Ce sera le module A06.</p>
+<div class="box warn">
+<p class="lbl">Une précision de vocabulaire</p>
+<p><span class="lv deb">débattu</span>En neurosciences, «&#160;mémoire procédurale&#160;» désigne surtout les habiletés motrices et les habitudes. En éducation, on parle de «&#160;connaissances procédurales&#160;» pour savoir appliquer une méthode de calcul ou un algorithme. Les deux se ressemblent (l'automatisation, le peu de mémoire de travail qu'elles demandent), mais rien ne prouve qu'elles reposent exactement sur le même système cérébral. Garde l'idée, pas l'équivalence.</p>
+</div>
+<div class="box cry">
+<p class="lbl">En sécurité : les automatismes ont un revers</p>
+<p>Une procédure automatisée ne se discute plus : tu l'exécutes sans y penser. C'est une force, et un risque. Si tu prends l'habitude de comparer un mot de passe ou un code d'authentification avec <code>strcmp</code> ou <code>memcmp</code>, qui peuvent s'arrêter au premier octet différent, le temps de réponse trahit le nombre d'octets corrects : c'est une fuite par canal temporel (<i>timing side channel</i>). Le bon moment pour automatiser la comparaison en temps constant, c'est avant que la mauvaise habitude soit prise.</p>
+</div>
+
+<div class="drill">
+<p class="lbl">Vérifie-toi (section 6)</p>
+<div class="mq" data-a="0">
+<p class="mq-q">Tu sais réciter la formule de la dérivée d'un produit, mais tu fais encore des erreurs en l'appliquant, et tu dois y penser à chaque étape. Tu es en phase…</p>
+<div class="mq-c"><button type="button">cognitive</button><button type="button" data-fb="Dans la phase associative, les étapes s'enchaînent sans que tu te récites la règle. Ici, tu en as encore besoin.">associative</button><button type="button" data-fb="En phase autonome, tu ne penserais plus aux étapes.">autonome</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Phase cognitive : la règle est déclarative, et l'appliquer occupe toute ta mémoire de travail.</div>
+</div>
+<div class="mq" data-a="2">
+<p class="mq-q">Qu'est-ce qui fait passer cette procédure vers la phase autonome ?</p>
+<div class="mq-c"><button type="button" data-fb="Relire entretient la connaissance de la règle, pas l'habileté à l'appliquer.">Relire la formule chaque jour</button><button type="button" data-fb="Anki t'aide à retrouver la formule. L'appliquer vite et juste demande de l'appliquer.">Une carte Anki sur la formule</button><button type="button">L'appliquer sur beaucoup d'exercices variés, avec correction</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Le savoir-faire se construit en faisant. La carte Anki reste utile pour l'énoncé, mais elle ne remplace pas les exercices.</div>
+</div>
+<div class="mq" data-a="1">
+<p class="mq-q">Tu connais parfaitement la règle du <i>-s</i> à la troisième personne en anglais, mais à l'oral, tu dis encore <i>he go</i>. Qu'est-ce qui te manque ?</p>
+<div class="mq-c"><button type="button" data-fb="Tu la connais déjà : la relire n'y changera rien.">La règle elle-même</button><button type="button">Son automatisation : l'appliquer en parlant, beaucoup, avec correction</button><button type="button" data-fb="Le problème n'est pas la taille de ta mémoire de travail : c'est la règle, pas encore automatique, qui l'encombre.">Une plus grande mémoire de travail</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">La connaissance est déclarative ; il manque le savoir-faire. Tant qu'il faut penser à la règle, elle saute dès que ta mémoire de travail est occupée ailleurs, par exemple à chercher tes mots.</div>
+</div>
+</div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="p7">
+<h2><span class="num">7</span>Encoder : tu retiens ce à quoi tu as pensé</h2>
+<h3>7.1 La profondeur du traitement</h3>
+<p><span class="lv est">établi</span>Dans une série d'expériences classiques, on présente des mots avec une question : le mot est-il écrit en majuscules ? Rime-t-il avec un autre mot ? Va-t-il dans une phrase donnée ? Les participants ne savent pas toujours qu'un test de mémoire suivra. Les mots traités pour leur <b>sens</b> sont ensuite bien mieux retenus que ceux traités pour leur forme ou leur son (Craik et Tulving, 1975).</p>
+<p><span class="lv deb">débattu</span>L'explication par des «&#160;niveaux de traitement&#160;» (Craik et Lockhart, 1972) a été critiquée : on mesure mal la profondeur autrement que par la mémoire qu'elle produit, ce qui tourne en rond. L'effet, lui, est solide.</p>
+<p>Le psychologue Daniel Willingham le résume en une formule : la mémoire est le résidu de la pensée (Willingham, 2009). <b>Tu retiens ce à quoi tu as pensé</b>, pas ce que tu as eu sous les yeux.</p>
+
+<h3 id="p7-gen">7.2 Produire plutôt que lire</h3>
+<p><span class="lv est">établi</span>Ce que tu produis toi-même se retient mieux que ce que tu lis : c'est l'<b>effet de génération</b> (<i>generation effect</i>) (Slamecka et Graf, 1978). Une méta-analyse de 86 études trouve un avantage moyen d'environ 0,4 écart-type, de l'ordre de 9 points de pourcentage de rappel en plus (Bertsch et al., 2007).</p>
+<p>En maths : retrouver (a + b)<sup>2</sup> = a<sup>2</sup> + 2ab + b<sup>2</sup> en développant (a + b)(a + b) laisse une trace plus solide que relire la formule. En programmation : écrire la fonction avant de regarder la correction. En langue : produire le mot chinois à partir du français, avec son ton, plutôt que relire la liste chinois-français.</p>
+
+<h3>7.3 Ce que ça dit de tes méthodes</h3>
+<ul>
+<li><b>Réécrire ton cours sur Notein.</b> <span class="lv cp">conseil pratique</span>Tout dépend de ce à quoi tu penses en écrivant. Si tu recopies en soignant la mise en page, tu traites surtout la forme. Si tu reformules, réorganises et relies chaque notion à une autre, tu traites le sens. Le geste est le même, le résultat non.</li>
+<li><b>Écrire à la main plutôt qu'au clavier.</b> <span class="lv deb">débattu</span>Une étude très médiatisée concluait que les notes manuscrites font mieux comprendre que les notes au clavier, parce qu'au clavier on recopie mot à mot (Mueller et Oppenheimer, 2014). Une réplication soignée n'a pas retrouvé de différence nette, et juge prématuré de désigner un vainqueur (Morehead, Dunlosky et Rawson, 2019). Ce qui compte, c'est le traitement, pas l'outil : ton stylet n'a rien de magique, ta façon de réécrire peut faire toute la différence.</li>
+<li><b>Écrire les caractères chinois à la main.</b> <span class="lv deb">débattu</span>Ici, la question est différente. Chez des adultes qui apprennent le chinois, écrire les caractères à la main a mieux fait retenir leur forme, tandis que taper le pinyin a mieux fait retenir leur prononciation ; les auteurs conseillent de combiner les deux (Guan et al., 2011). Les travaux sont encore peu nombreux, et viennent surtout d'une même équipe. Mais pour les caractères, ton stylet a une vraie raison d'être, à condition de travailler aussi le son.</li>
+<li><b>Lire un cours bien expliqué, y compris les miens.</b> <span class="lv cp">conseil pratique</span>Une explication claire se lit facilement, et cette facilité donne l'impression d'avoir appris. Lire sans rien produire, c'est un encodage souvent peu profond ; une grande synthèse classe d'ailleurs la relecture parmi les techniques de faible utilité (Dunlosky et al., 2013). C'est pour ça que chaque module de ce parcours se termine par des questions à faire sans relire. L'illusion de maîtrise aura son propre module, le A10.</li>
+<li><b>Anki et la page blanche</b> relèvent surtout de la récupération : c'est la section suivante.</li>
+</ul>
+
+<div class="drill">
+<p class="lbl">Vérifie-toi (section 7)</p>
+<div class="mq" data-a="1">
+<p class="mq-q">Tu recopies ton cours sur Notein en soignant la mise en page, sans reformuler. D'après cette section, que retiens-tu surtout ?</p>
+<div class="mq-c"><button type="button" data-fb="Écrire ne suffit pas : tu retiens ce à quoi tu as pensé. Si c'était la mise en page…">Le contenu, puisque je l'ai écrit moi-même</button><button type="button">Ce à quoi j'ai pensé en écrivant, ici surtout la forme</button><button type="button" data-fb="Aucun outil ne garantit la mémorisation, et l'avantage de la main sur le clavier n'est pas établi.">Tout, parce que l'écriture à la main garantit la mémorisation</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Même geste, résultat différent : reformuler et relier fait traiter le sens ; recopier proprement fait traiter la forme.</div>
+</div>
+</div>
+</section>
+
+<!-- ============ 8 ============ -->
+<section id="p8">
+<h2><span class="num">8</span>Récupérer : ce que tu ne retrouves pas ne sert à rien</h2>
+<h3>8.1 Oublier, c'est souvent ne plus trouver</h3>
+<p><span class="lv est">établi</span>Tu as sûrement déjà eu un mot sur le bout de la langue : tu sais que tu le sais, tu connais parfois sa première lettre, mais il ne vient pas. L'information est là ; c'est l'accès qui échoue. Autre indice, mesuré dès 1885 par Hermann Ebbinghaus : ce qu'on croit avoir oublié se réapprend plus vite que la première fois. C'est l'<b>économie au réapprentissage</b> (<i>savings</i>) : une trace restait (Ebbinghaus, 1885).</p>
+<p><span class="lv deb">débattu</span>Tout oubli est-il un problème d'accès, ou certaines traces disparaissent-elles vraiment ? La question n'est pas tranchée. Pour toi, la conséquence pratique est la même : ce que tu ne retrouves pas le jour de l'examen ne compte pas.</p>
+
+<h3>8.2 L'interférence</h3>
+<p><span class="lv est">établi</span>Une grande cause d'oubli est l'<b>interférence</b> (<i>interference</i>) : des souvenirs semblables se gênent. Ce que tu as appris avant gêne ce que tu apprends après (interférence proactive), et ce que tu apprends après gêne ce que tu savais avant (interférence rétroactive).</p>
+<p>Tu as des exemples sous la main : Racket, Python, Bash, et bientôt le C. Taper <code>def</code> au lieu de <code>define</code> en Racket, c'est sans doute l'habitude de Python qui interfère. Écrire <code>if (x = 0)</code> en C pour tester si x vaut 0, c'est le «&#160;=&#160;» des maths, qui veut dire «&#160;égal&#160;», qui se mélange avec le «&#160;=&#160;» du C, qui veut dire «&#160;affecter&#160;». L'erreur est si classique qu'en 2003, une tentative de porte dérobée dans le noyau Linux s'en servait pour passer inaperçue : un <code>=</code> à la place d'un <code>==</code> donnait les droits root à qui appelait une fonction d'une certaine façon. Elle a été repérée avant d'être diffusée.</p>
+<p>En langues, l'interférence est partout. Entre le français et l'anglais, ce sont les faux amis : <i>actually</i> veut dire «&#160;en fait&#160;», pas «&#160;actuellement&#160;» ; <i>eventually</i> veut dire «&#160;finalement&#160;», pas «&#160;éventuellement&#160;». À l'intérieur du chinois, des caractères presque identiques se gênent : <span lang="zh-Hans">买</span> (<i>mǎi</i>, acheter, troisième ton) et <span lang="zh-Hans">卖</span> (<i>mài</i>, vendre, quatrième ton) ne diffèrent que par un petit <span lang="zh-Hans">十</span> au-dessus et par le ton ; <span lang="zh-Hans">未</span> (<i>wèi</i>, pas encore) et <span lang="zh-Hans">末</span> (<i>mò</i>, la fin), seulement par la longueur du trait du haut. On y reviendra au module A07 : apprendre à distinguer des notions voisines demande de les travailler côte à côte, et non chacune dans son coin.</p>
+
+<h3>8.3 Récupérer, c'est reconstruire</h3>
+<p><span class="lv est">établi</span>Un souvenir n'est pas un enregistrement qu'on relit : on le <b>reconstruit</b> à chaque fois, à partir de la trace et de ce qu'on sait par ailleurs (Bartlett, 1932). Dans une expérience célèbre, des participants voient le film d'un accident de voiture ; on leur demande ensuite à quelle vitesse allaient les voitures quand elles se sont «&#160;fracassées&#160;», ou seulement «&#160;heurtées&#160;». Le verbe change les vitesses estimées, et une semaine plus tard, ceux qui ont entendu le verbe le plus fort sont plus nombreux à «&#160;se souvenir&#160;» de verre brisé, qu'il n'y avait pas dans le film (Loftus et Palmer, 1974).</p>
+<p><span class="lv est">établi</span>Conséquence : la récupération n'est pas une lecture neutre. Se rappeler une information la renforce, en général plus que de la réétudier : c'est l'<b>effet de test</b> (<i>testing effect</i>) (Roediger et Karpicke, 2006), confirmé par une méta-analyse (Rowland, 2014). C'est le mécanisme qui fait marcher Anki et ta page blanche, et ce sera tout le module A03.</p>
+<p><span class="lv cp">conseil pratique</span>Le revers : si tu te rappelles quelque chose de faux et que rien ne te corrige, c'est l'erreur que tu renforces. Une récupération doit être suivie d'une vérification. Ta page blanche le fait déjà : tu compares avec le cours. En chinois, c'est la raison de toujours vérifier le ton avec l'audio : un ton faux que tu te répètes devient un ton faux bien appris.</p>
+<p>Une image pour retenir la section : un sentier en forêt. Chaque passage le creuse un peu plus ; un sentier qu'on n'emprunte plus disparaît sous les herbes, même s'il est toujours là.</p>
+
+<div class="drill">
+<p class="lbl">Vérifie-toi (section 8)</p>
+<div class="mq" data-a="1">
+<p class="mq-q">Une définition vue en septembre ne te revient plus, mais tu la réapprends deux fois plus vite que la première fois. Qu'est-ce que ça suggère ?</p>
+<div class="mq-c"><button type="button" data-fb="Si elle avait été effacée, la réapprendre prendrait autant de temps que la première fois.">Qu'elle avait été effacée</button><button type="button">Qu'une trace restait : c'est l'accès qui manquait</button><button type="button" data-fb="Tu as sans doute progressé, mais l'économie au réapprentissage s'observe aussi sur du matériel sans lien avec le reste, comme les syllabes sans sens d'Ebbinghaus.">Que j'ai simplement progressé depuis septembre</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">C'est l'économie au réapprentissage, mesurée dès 1885 : une trace persiste même quand l'information ne revient plus.</div>
+</div>
+<div class="mq" data-a="1">
+<p class="mq-q">Tu écris <code>if (x = 0)</code> en C alors que tu voulais tester si x vaut 0. Quelle notion du module explique le mieux cette erreur ?</p>
+<div class="mq-c"><button type="button" data-fb="Le chunking regroupe des éléments ; ici, deux notions différentes se confondent.">Le chunking</button><button type="button">L'interférence</button><button type="button" data-fb="Rien ne déborde ici : c'est une notion apprise avant qui prend la place d'une autre.">La capacité de la mémoire de travail</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Interférence proactive : le «&#160;=&#160;» des maths, appris bien avant, s'impose à la place de l'opérateur de comparaison du C.</div>
+</div>
+<div class="mq" data-a="0">
+<p class="mq-q">Tu traduis <i>actually</i> par «&#160;actuellement&#160;». Quelle notion du module explique le mieux cette erreur ?</p>
+<div class="mq-c"><button type="button">L'interférence</button><button type="button" data-fb="Le mot n'est pas oublié : un mot voisin, le mot français, prend sa place.">L'oubli faute d'entretien</button><button type="button" data-fb="Il n'y a pas trop d'éléments à tenir : deux mots semblables se confondent.">La capacité de la mémoire de travail</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Interférence entre langues : le mot français, appris bien avant et presque identique, s'impose. On s'en protège en travaillant les deux côte à côte (module A07).</div>
+</div>
+</div>
+</section>
+
+<!-- ============ 9 ============ -->
+<section id="p9">
+<h2><span class="num">9</span>Ce qu'il faut retenir</h2>
+<h3>9.1 Le module en un tableau</h3>
+<div class="tw"><table>
+<thead><tr><th></th><th>mémoire de travail</th><th>mémoire déclarative</th><th>mémoire procédurale</th></tr></thead>
+<tbody>
+<tr><th>rôle</th><td>tenir et manipuler ce qui est en cours</td><td>garder les faits, les concepts, les événements</td><td>garder les savoir-faire</td></tr>
+<tr><th>capacité</th><td>3 à 5 morceaux</td><td>pas de limite connue</td><td>pas de limite connue</td></tr>
+<tr><th>durée</th><td>quelques secondes sans entretien</td><td>de quelques minutes à toute la vie, selon l'usage</td><td>très durable, une fois automatisée</td></tr>
+<tr><th>ce qui aide</th><td>on ne l'agrandit pas : on la soulage en écrivant, en regroupant, en automatisant</td><td>traiter le sens, se tester, espacer (A03, A05)</td><td>pratiquer beaucoup, avec correction (A06)</td></tr>
+<tr><th>tes outils</th><td>le papier, Notein</td><td>Anki (définitions, vocabulaire, caractères), la page blanche</td><td>les exercices, les TD, le code ; parler, écrire, écouter</td></tr>
+</tbody>
+</table></div>
+
+<h3>9.2 Les idées reçues à oublier</h3>
+<div class="box warn">
+<p class="lbl">Neuromythes et idées fausses</p>
+<ul>
+<li><b>«&#160;On n'utilise que 10 % de son cerveau.&#160;»</b> Faux : l'imagerie montre que toutes les régions servent, à des moments différents (Howard-Jones, 2014).</li>
+<li><b>«&#160;La mémoire de travail, c'est 7 éléments.&#160;»</b> Un chiffre historique, mesuré quand on peut se répéter les éléments et les regrouper. Sans ça, c'est plutôt 3 à 5.</li>
+<li><b>«&#160;Les jeux de mémoire rendent plus intelligent.&#160;»</b> Les méta-analyses ne trouvent pas d'effet convaincant sur le raisonnement ni sur les résultats scolaires.</li>
+<li><b>«&#160;Un souvenir est un enregistrement fidèle.&#160;»</b> On le reconstruit à chaque rappel, et on peut le déformer.</li>
+<li><b>«&#160;Apprendre par cœur s'oppose à comprendre.&#160;»</b> Les morceaux stockés en mémoire à long terme sont justement ce qui rend la compréhension possible.</li>
+<li><b>«&#160;Si c'est clair à la lecture, c'est appris.&#160;»</b> La clarté à la lecture mesure la performance du moment, pas l'apprentissage.</li>
+</ul>
+</div>
+</section>
+
+<!-- ============ 10 ============ -->
+<section id="p10">
+<h2><span class="num">10</span>Retour sur tes prédictions</h2>
+<p>Compare avec ce que tu as écrit à la section 1.</p>
+<details class="sol"><summary>Voir les réponses</summary><div>
+<ol>
+<li><b>Environ 3 à 5</b>, si tu ne peux ni te répéter les éléments ni les regrouper (Cowan, 2001). Si tu as répondu 7, tu as donné le chiffre de Miller (1956), mesuré dans des conditions où l'on peut se les répéter (section 3.2).</li>
+<li><b>Faux.</b> Un souvenir se reconstruit à chaque rappel (section 8.3).</li>
+<li><b>Faux, en l'état des preuves</b> : on progresse sur les jeux eux-mêmes, sans effet convaincant sur les maths (section 3.5).</li>
+<li><b>Non, ou beaucoup moins.</b> Son avantage vient des morceaux qu'il reconnaît ; dans une suite au hasard, il n'y a rien à reconnaître (section 4.3).</li>
+<li><b>Le plus souvent, tu ne sais plus la retrouver</b> : la trace reste, l'accès manque, et tu la réapprends plus vite. Mais la question de l'effacement véritable n'est pas tranchée (section 8.1).</li>
+</ol>
+</div></details>
+<div class="box nts">
+<p class="lbl">Pourquoi je t'ai fait répondre avant de lire</p>
+<p><span class="lv est">établi</span>Essayer de répondre à une question avant d'avoir appris la réponse, même en se trompant, aide à mieux retenir la bonne réponse quand on la découvre ensuite : c'est l'<b>effet de prétest</b> (<i>pretesting effect</i>). On l'a montré avec des paires de mots (Kornell, Hays et Bjork, 2009), puis avec un texte, même pour les questions où les participants s'étaient trompés (Richland, Kornell et Kao, 2009). Une revue récente conclut que les prétests améliorent souvent l'apprentissage, avec un bénéfice qui varie selon les procédures (Pan et Carpenter, 2023). Une condition : découvrir ensuite la bonne réponse.</p>
+<p>Tu viens de t'en servir sans le savoir. Au module A03, tu apprendras à t'en servir exprès, par exemple en lisant les exercices d'un chapitre avant le cours.</p>
+</div>
+</section>
+
+<!-- ============ 11 ============ -->
+<section id="p11">
+<h2><span class="num">11</span>Bilan et questions à me renvoyer</h2>
+<div class="box key">
+<p class="lbl">À la fin de ce module, tu dois pouvoir, sans tes notes…</p>
+<ul>
+<li>définir l'apprentissage comme une modification de la mémoire à long terme, et distinguer performance et apprentissage ;</li>
+<li>nommer les trois opérations (encodage, stockage, récupération), et dire où l'analogie du fichier se trompe ;</li>
+<li>donner l'ordre de grandeur de la capacité et de la durée de la mémoire de travail, et dire ce qui ne l'agrandit pas ;</li>
+<li>expliquer le chunking avec un exemple en maths, en informatique et en langue, et pourquoi il change la capacité utile de la mémoire de travail ;</li>
+<li>distinguer mémoire sémantique, épisodique et procédurale, et dire ce que montre le cas de H. M. ;</li>
+<li>décrire les trois phases d'un savoir-faire, en programmation comme en langue, et dire ce qui fait passer de l'une à l'autre ;</li>
+<li>expliquer pourquoi se souvenir renforce un souvenir, et comment ça peut aussi le déformer.</li>
+</ul>
+</div>
+
+<h3>Les questions à me renvoyer</h3>
+<p><b>Le lendemain, sans relire cette page.</b> C'est plus difficile, et c'est voulu : un rappel un peu laborieux renforce davantage qu'un rappel facile, on verra pourquoi au module A02. Écris tes réponses, puis envoie-les-moi dans notre conversation. Je les corrige, et on décide ensemble si tu passes au module A02 ou si on consolide d'abord.</p>
+
+<div class="ex">
+<h3>Question 1 : la page blanche du module</h3>
+<p>Sur une page blanche, écris tout ce que tu retiens du module : les trois opérations, la mémoire de travail (rôle, capacité, durée, ce qui l'agrandit vraiment), les systèmes de la mémoire à long terme, les trois phases d'un savoir-faire. Ensuite seulement, compare avec cette page. Envoie-moi ce que tu avais écrit, puis la liste de ce que tu avais oublié ou mal dit.</p>
+</div>
+
+<div class="ex">
+<h3>Question 2 : le diagnostic</h3>
+<p>Tu lis une démonstration de quinze lignes dans ton cours de suites numériques. Tu comprends chaque ligne, mais à la fin tu ne saurais ni la refaire, ni dire comment elle marche.</p>
+<ol type="a">
+<li>Explique ce qui se passe, avec au moins deux notions du module.</li>
+<li>Propose trois actions concrètes, et dis pour chacune quelle notion la justifie.</li>
+</ol>
+<div class="hints">
+<p>Combien d'éléments nouveaux une ligne de démonstration te demande-t-elle de garder en tête ? Et combien en faut-il pour suivre la démonstration entière ?</p>
+<p>Qu'est-ce qui transforme plusieurs éléments en un seul ? Où est stocké ce qui permet ce regroupement ?</p>
+<p>Où peut aller ce qui ne tient pas dans ta tête ? Et que faut-il pour que la démonstration ne soit pas seulement suivie, mais apprise ?</p>
+</div>
+</div>
+
+<div class="ex">
+<h3>Question 3 : tes méthodes au microscope</h3>
+<ol type="a">
+<li>Pour Anki, la page blanche et la réécriture de tes cours sur Notein : quelle opération (encodage, stockage, récupération) chacune fait-elle surtout travailler, et quel type de mémoire (déclarative ou procédurale) ?</li>
+<li>Laquelle risque d'être la moins efficace, et à quelle condition peut-elle le devenir ?</li>
+<li>Qu'est-ce qu'aucune des trois n'entraîne ? Que devrais-tu ajouter ?</li>
+</ol>
+</div>
+
+<div class="ex">
+<h3>Question 4 : et en langues</h3>
+<ol type="a">
+<li>En chinois, classe ces éléments selon qu'ils relèvent surtout de la mémoire déclarative ou d'un savoir-faire, et justifie : le sens d'un mot ; la prononciation d'un ton ; l'ordre des traits d'un caractère ; la règle de l'ordre des mots dans la phrase ; la compréhension d'une phrase entendue à vitesse normale.</li>
+<li>Écouter des vidéos ou des lives en chinois sans tout comprendre : d'après le module, que peut entraîner cette écoute, et que ne peut-elle pas entraîner ?</li>
+<li>Pour ton cours d'anglais qui commence, propose une façon de travailler les collocations qui en fasse de vrais morceaux, utilisables à l'oral, et pas seulement des cartes que tu reconnais.</li>
+</ol>
+</div>
+
+<div class="ex">
+<h3>Question 5, facultative : ta question</h3>
+<p>Une question que tu te poses après ce module, ou un point qui te semble contredire ton expérience. Les meilleures questions naissent souvent de là.</p>
+</div>
+
+<div class="box img">
+<p class="lbl"><span class="lv cp">conseil pratique</span>À appliquer cette semaine</p>
+<p>Choisis une démonstration ou un exercice corrigé de ton cours de maths de la semaine. Avant de le relire, écris son plan en trois ou quatre étapes, sans regarder. Puis vérifie, et note ce qui t'a manqué : c'est une première mesure honnête de ce que tu sais vraiment, et non de ce que tu reconnais.</p>
+<p>Et en chinois : avant de revoir ta liste de mots de la semaine, essaie de produire chaque mot à partir du français, avec son ton, puis vérifie avec l'audio. Note ceux qui ne sont pas venus.</p>
+</div>
+<p>La suite, le module A02 : l'oubli, la consolidation et le sommeil. Pourquoi on oublie si vite, ce qui se passe pendant la nuit, et pourquoi une difficulté bien choisie fait mieux apprendre.</p>
+</section>
+
+<!-- ============ sources ============ -->
+<section id="sources">
+<h2>Sources</h2>
+<p>Les références citées, par ordre alphabétique. Les liens mènent à l'article (DOI) ; beaucoup sont en accès libre si tu cherches leur titre sur Google Scholar.</p>
+<ul class="sources">
+<li>Anderson, J. R. (1982). Acquisition of cognitive skill. <i>Psychological Review</i>, 89(4), 369–406. <a href="https://doi.org/10.1037/0033-295X.89.4.369">doi:10.1037/0033-295X.89.4.369</a></li>
+<li>Baddeley, A. (2000). The episodic buffer: a new component of working memory? <i>Trends in Cognitive Sciences</i>, 4(11), 417–423. <a href="https://doi.org/10.1016/S1364-6613(00)01538-2">doi:10.1016/S1364-6613(00)01538-2</a></li>
+<li>Baddeley, A., Gathercole, S., et Papagno, C. (1998). The phonological loop as a language learning device. <i>Psychological Review</i>, 105(1), 158–173. <a href="https://doi.org/10.1037/0033-295X.105.1.158">doi:10.1037/0033-295X.105.1.158</a></li>
+<li>Baddeley, A. D., et Hitch, G. (1974). Working memory. Dans G. H. Bower (dir.), <i>The psychology of learning and motivation</i> (vol. 8, p. 47–89). Academic Press.</li>
+<li>Bartlett, F. C. (1932). <i>Remembering: A study in experimental and social psychology</i>. Cambridge University Press.</li>
+<li>Bertsch, S., Pesta, B. J., Wiscott, R., et McDaniel, M. A. (2007). The generation effect: A meta-analytic review. <i>Memory &amp; Cognition</i>, 35(2), 201–210. <a href="https://doi.org/10.3758/BF03193441">doi:10.3758/BF03193441</a></li>
+<li>Chase, W. G., et Simon, H. A. (1973). Perception in chess. <i>Cognitive Psychology</i>, 4(1), 55–81. <a href="https://doi.org/10.1016/0010-0285(73)90004-2">doi:10.1016/0010-0285(73)90004-2</a></li>
+<li>Cowan, N. (2001). The magical number 4 in short-term memory: A reconsideration of mental storage capacity. <i>Behavioral and Brain Sciences</i>, 24(1), 87–114. <a href="https://doi.org/10.1017/S0140525X01003922">doi:10.1017/S0140525X01003922</a></li>
+<li>Craik, F. I. M., et Lockhart, R. S. (1972). Levels of processing: A framework for memory research. <i>Journal of Verbal Learning and Verbal Behavior</i>, 11(6), 671–684. <a href="https://doi.org/10.1016/S0022-5371(72)80001-X">doi:10.1016/S0022-5371(72)80001-X</a></li>
+<li>Craik, F. I. M., et Tulving, E. (1975). Depth of processing and the retention of words in episodic memory. <i>Journal of Experimental Psychology: General</i>, 104(3), 268–294. <a href="https://doi.org/10.1037/0096-3445.104.3.268">doi:10.1037/0096-3445.104.3.268</a></li>
+<li>DeKeyser, R. (2020). Skill acquisition theory. Dans B. VanPatten, G. D. Keating et S. Wulff (dir.), <i>Theories in second language acquisition: An introduction</i> (3e éd.). Routledge.</li>
+<li>Dunlosky, J., Rawson, K. A., Marsh, E. J., Nathan, M. J., et Willingham, D. T. (2013). Improving students' learning with effective learning techniques. <i>Psychological Science in the Public Interest</i>, 14(1), 4–58. <a href="https://doi.org/10.1177/1529100612453266">doi:10.1177/1529100612453266</a></li>
+<li>Ebbinghaus, H. (1885). <i>Über das Gedächtnis</i>. Duncker &amp; Humblot.</li>
+<li>Engle, R. W. (2002). Working memory capacity as executive attention. <i>Current Directions in Psychological Science</i>, 11(1), 19–23.</li>
+<li>Ericsson, K. A., et Kintsch, W. (1995). Long-term working memory. <i>Psychological Review</i>, 102(2), 211–245. <a href="https://doi.org/10.1037/0033-295X.102.2.211">doi:10.1037/0033-295X.102.2.211</a></li>
+<li>Fitts, P. M., et Posner, M. I. (1967). <i>Human performance</i>. Brooks/Cole.</li>
+<li>Guan, C. Q., Liu, Y., Chan, D. H. L., Ye, F., et Perfetti, C. A. (2011). Writing strengthens orthography and alphabetic-coding strengthens phonology in learning to read Chinese. <i>Journal of Educational Psychology</i>, 103(3), 509–522. <a href="https://doi.org/10.1037/a0023730">doi:10.1037/a0023730</a></li>
+<li>Hitch, G. J., et al. (2025). The multicomponent model of working memory fifty years on. <i>Quarterly Journal of Experimental Psychology</i>, 78(2), 222–239. <a href="https://doi.org/10.1177/17470218241290909">doi:10.1177/17470218241290909</a></li>
+<li>Howard-Jones, P. A. (2014). Neuroscience and education: myths and messages. <i>Nature Reviews Neuroscience</i>, 15(12), 817–824. <a href="https://doi.org/10.1038/nrn3817">doi:10.1038/nrn3817</a></li>
+<li>Karpicke, J. D., et Roediger, H. L. (2008). The critical importance of retrieval for learning. <i>Science</i>, 319(5865), 966–968. <a href="https://doi.org/10.1126/science.1152408">doi:10.1126/science.1152408</a></li>
+<li>Keppel, G., et Underwood, B. J. (1962). Proactive inhibition in short-term retention of single items. <i>Journal of Verbal Learning and Verbal Behavior</i>, 1(3), 153–161.</li>
+<li>Kirschner, P. A., Sweller, J., et Clark, R. E. (2006). Why minimal guidance during instruction does not work. <i>Educational Psychologist</i>, 41(2), 75–86. <a href="https://doi.org/10.1207/s15326985ep4102_1">doi:10.1207/s15326985ep4102_1</a></li>
+<li>Kornell, N., Hays, M. J., et Bjork, R. A. (2009). Unsuccessful retrieval attempts enhance subsequent learning. <i>Journal of Experimental Psychology: Learning, Memory, and Cognition</i>, 35(4), 989–998. <a href="https://doi.org/10.1037/a0015729">doi:10.1037/a0015729</a></li>
+<li>Krashen, S. D. (1982). <i>Principles and practice in second language acquisition</i>. Pergamon.</li>
+<li>Loftus, E. F., et Palmer, J. C. (1974). Reconstruction of automobile destruction: An example of the interaction between language and memory. <i>Journal of Verbal Learning and Verbal Behavior</i>, 13(5), 585–589. <a href="https://doi.org/10.1016/S0022-5371(74)80011-3">doi:10.1016/S0022-5371(74)80011-3</a></li>
+<li>McKeithen, K. B., Reitman, J. S., Rueter, H. H., et Hirtle, S. C. (1981). Knowledge organization and skill differences in computer programmers. <i>Cognitive Psychology</i>, 13(3), 307–325.</li>
+<li>Melby-Lervåg, M., et Hulme, C. (2013). Is working memory training effective? A meta-analytic review. <i>Developmental Psychology</i>, 49(2), 270–291. <a href="https://doi.org/10.1037/a0028228">doi:10.1037/a0028228</a></li>
+<li>Melby-Lervåg, M., Redick, T. S., et Hulme, C. (2016). Working memory training does not improve performance on measures of intelligence or other measures of "far transfer". <i>Perspectives on Psychological Science</i>, 11(4), 512–534. <a href="https://doi.org/10.1177/1745691616635612">doi:10.1177/1745691616635612</a></li>
+<li>Miller, G. A. (1956). The magical number seven, plus or minus two. <i>Psychological Review</i>, 63(2), 81–97. <a href="https://doi.org/10.1037/h0043158">doi:10.1037/h0043158</a></li>
+<li>Milner, B. (1962). Les troubles de la mémoire accompagnant des lésions hippocampiques bilatérales. Dans P. Passouant (dir.), <i>Physiologie de l'hippocampe</i> (p. 257–272). Éditions du CNRS.</li>
+<li>Morehead, K., Dunlosky, J., et Rawson, K. A. (2019). How much mightier is the pen than the keyboard for note-taking? A replication and extension of Mueller and Oppenheimer (2014). <i>Educational Psychology Review</i>, 31, 753–780. <a href="https://doi.org/10.1007/s10648-019-09468-2">doi:10.1007/s10648-019-09468-2</a></li>
+<li>Mueller, P. A., et Oppenheimer, D. M. (2014). The pen is mightier than the keyboard: Advantages of longhand over laptop note taking. <i>Psychological Science</i>, 25(6), 1159–1168. <a href="https://doi.org/10.1177/0956797614524581">doi:10.1177/0956797614524581</a></li>
+<li>Pan, S. C., et Carpenter, S. K. (2023). Prequestioning and pretesting effects: A review of empirical research, theoretical perspectives, and implications for educational practice. <i>Educational Psychology Review</i>, 35, 97. <a href="https://doi.org/10.1007/s10648-023-09814-5">doi:10.1007/s10648-023-09814-5</a></li>
+<li>Pawley, A., et Syder, F. H. (1983). Two puzzles for linguistic theory: Nativelike selection and nativelike fluency. Dans J. C. Richards et R. W. Schmidt (dir.), <i>Language and communication</i> (p. 191–226). Longman.</li>
+<li>Peterson, L. R., et Peterson, M. J. (1959). Short-term retention of individual verbal items. <i>Journal of Experimental Psychology</i>, 58(3), 193–198.</li>
+<li>Richland, L. E., Kornell, N., et Kao, L. S. (2009). The pretesting effect: Do unsuccessful retrieval attempts enhance learning? <i>Journal of Experimental Psychology: Applied</i>, 15(3), 243–257. <a href="https://doi.org/10.1037/a0016496">doi:10.1037/a0016496</a></li>
+<li>Roediger, H. L., et Karpicke, J. D. (2006). Test-enhanced learning: Taking memory tests improves long-term retention. <i>Psychological Science</i>, 17(3), 249–255. <a href="https://doi.org/10.1111/j.1467-9280.2006.01693.x">doi:10.1111/j.1467-9280.2006.01693.x</a></li>
+<li>Rowland, C. A. (2014). The effect of testing versus restudy on retention: A meta-analytic review of the testing effect. <i>Psychological Bulletin</i>, 140(6), 1432–1463. <a href="https://doi.org/10.1037/a0037559">doi:10.1037/a0037559</a></li>
+<li>Scoville, W. B., et Milner, B. (1957). Loss of recent memory after bilateral hippocampal lesions. <i>Journal of Neurology, Neurosurgery, and Psychiatry</i>, 20(1), 11–21. <a href="https://doi.org/10.1136/jnnp.20.1.11">doi:10.1136/jnnp.20.1.11</a></li>
+<li>Simons, D. J., Boot, W. R., Charness, N., et al. (2016). Do "brain-training" programs work? <i>Psychological Science in the Public Interest</i>, 17(3), 103–186. <a href="https://doi.org/10.1177/1529100616661983">doi:10.1177/1529100616661983</a></li>
+<li>Slamecka, N. J., et Graf, P. (1978). The generation effect: Delineation of a phenomenon. <i>Journal of Experimental Psychology: Human Learning and Memory</i>, 4(6), 592–604. <a href="https://doi.org/10.1037/0278-7393.4.6.592">doi:10.1037/0278-7393.4.6.592</a></li>
+<li>Soderstrom, N. C., et Bjork, R. A. (2015). Learning versus performance: An integrative review. <i>Perspectives on Psychological Science</i>, 10(2), 176–199. <a href="https://doi.org/10.1177/1745691615569000">doi:10.1177/1745691615569000</a></li>
+<li>Squire, L. R. (2004). Memory systems of the brain: A brief history and current perspective. <i>Neurobiology of Learning and Memory</i>, 82(3), 171–177. <a href="https://doi.org/10.1016/j.nlm.2004.06.005">doi:10.1016/j.nlm.2004.06.005</a></li>
+<li>Tulving, E., et Thomson, D. M. (1973). Encoding specificity and retrieval processes in episodic memory. <i>Psychological Review</i>, 80(5), 352–373. <a href="https://doi.org/10.1037/h0020071">doi:10.1037/h0020071</a></li>
+<li>Willingham, D. T. (2009). <i>Why don't students like school?</i> Jossey-Bass.</li>
+</ul>
+<p><b>Pour aller plus loin, en français</b> : Stanislas Dehaene, <i>Apprendre ! Les talents du cerveau, le défi des machines</i>, Odile Jacob, 2018. Un livre accessible d'un neuroscientifique, qui recoupe une bonne partie de ce parcours.</p>
+</section>
+
+</main>
+
+<footer>Module A01 du parcours «&#160;Apprendre à apprendre&#160;», version du 4 décembre 2026. Les étiquettes reflètent l'état des connaissances à cette date. Paris 8, 2026-2027.</footer>

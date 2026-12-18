@@ -1,0 +1,28 @@
+---
+import Site from '../../layouts/Site.astro';
+import CarteMatiere from '../../components/CarteMatiere.astro';
+import { annees, matieres } from '../../data/catalogue';
+
+const l1 = annees[0];
+const semestres = [
+  { n: 1, titre: 'Semestre 1', note: 'De septembre à janvier' },
+  { n: 2, titre: 'Semestre 2', note: 'De janvier à mai' },
+];
+---
+<Site titre="Licence 1" actif="l1" description="Les matières de la Licence 1 d'informatique, avec la spécialisation en mathématiques.">
+  <header class="en-tete">
+    <div>
+      <p class="surtitre"><a href="/">Accueil</a> · {l1.periode}</p>
+      <h1 class="titre-page">Licence 1</h1>
+      <p class="intro">Informatique à l'Université Paris 8, avec la spécialisation externe en mathématiques. Chaque carte ouvre une matière : ses cours, ses exercices, sa note d'état et ses échéances.</p>
+    </div>
+  </header>
+  {semestres.map((s) => (
+    <section>
+      <h2 class="section">{s.titre} <span class="note">· {s.note}</span></h2>
+      <div class="grille">
+        {matieres.filter((m) => m.semestre === s.n).map((m) => <CarteMatiere m={m} />)}
+      </div>
+    </section>
+  ))}
+</Site>

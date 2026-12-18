@@ -34,8 +34,9 @@ export async function onRequest({ request, next, env }) {
     if (i >= 0) {
       const utilisateur = decode.slice(0, i);
       const motDePasse = decode.slice(i + 1);
-      const userOk = !env.SITE_USER || egal(utilisateur, env.SITE_USER);
-      const mdpOk = egal(motDePasse, attendu);
+      // Les deux comparaisons sont toujours faites, même si l'identifiant est faux.
+      const userOk = env.SITE_USER ? await egal(utilisateur, env.SITE_USER) : true;
+      const mdpOk = await egal(motDePasse, attendu);
       if (userOk && mdpOk) {
         const reponse = await next();
         // Empêche les caches partagés de servir une page protégée à quelqu'un d'autre.
@@ -49,18 +50,28 @@ export async function onRequest({ request, next, env }) {
   return new Response("Accès réservé.", {
     status: 401,
     headers: {
-      "WWW-Authenticate": 'Basic realm="Vizion Blog", charset="UTF-8"',
+      "WWW-Authenticate": 'Basic realm="Vizion", charset="UTF-8"',
       "Cache-Control": "no-store",
       "Content-Type": "text/plain; charset=utf-8",
     },
   });
 }
 
-// Comparaison en temps constant : on parcourt toujours toute la chaîne,
-// pour ne pas révéler par le temps de réponse combien de caractères sont justes.
-function egal(a, b) {
-  if (a.length !== b.length) return false;
+// Comparaison en temps constant.
+// L'ancienne version sortait tout de suite quand les longueurs différaient :
+// le temps de réponse révélait alors la longueur du mot de passe.
+// On compare maintenant les empreintes SHA-256 des deux chaînes : elles font
+// toujours 32 octets, quelle que soit la longueur du mot de passe, et la boucle
+// parcourt toujours les 32 octets sans s'arrêter à la première différence.
+const encodeur = new TextEncoder();
+
+async function empreinte(texte) {
+  return new Uint8Array(await crypto.subtle.digest("SHA-256", encodeur.encode(texte)));
+}
+
+async function egal(a, b) {
+  const [ea, eb] = await Promise.all([empreinte(a), empreinte(b)]);
   let r = 0;
-  for (let k = 0; k < a.length; k++) r |= a.charCodeAt(k) ^ b.charCodeAt(k);
+  for (let k = 0; k < ea.length; k++) r |= ea[k] ^ eb[k];
   return r === 0;
 }

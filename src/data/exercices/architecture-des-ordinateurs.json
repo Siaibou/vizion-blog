@@ -1,0 +1,2284 @@
+[
+ {
+  "id": "vt-le-binaire-001",
+  "t": "mcq",
+  "html": true,
+  "q": "Combien de valeurs différentes peut-on écrire avec 6 bits ?",
+  "opts": [
+   "6",
+   "12",
+   "64",
+   "63"
+  ],
+  "fb": [
+   "Chaque bit double le nombre de possibilités : ce n'est pas une addition.",
+   "2 × 6 additionne les bits au lieu de doubler à chaque bit.",
+   "",
+   "63 est le plus grand entier qu'on peut écrire, pas le nombre de valeurs : il faut compter le 0."
+  ],
+  "a": 2,
+  "expl": "2⁶ = 64 valeurs, de 0 à 63.",
+  "th": "Section 1",
+  "ancre": "p1",
+  "cours": "le-binaire",
+  "section": "Le binaire, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-le-binaire-002",
+  "t": "mcq",
+  "html": true,
+  "q": "Combien de bits faut-il au minimum pour numéroter 100 objets ?",
+  "opts": [
+   "6",
+   "7",
+   "8"
+  ],
+  "fb": [
+   "2⁶ = 64 : il manque 36 numéros.",
+   "",
+   "8 bits marchent, mais ce n'est pas le minimum."
+  ],
+  "a": 1,
+  "expl": "2⁶ = 64 < 100 ≤ 128 = 2⁷. Donc 7 bits.",
+  "th": "Section 1",
+  "ancre": "p1",
+  "cours": "le-binaire",
+  "section": "Le binaire, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-le-binaire-003",
+  "t": "mcq",
+  "html": true,
+  "q": "Quel est le plus grand entier qu'on peut écrire sur 16 bits, en non signé ?",
+  "opts": [
+   "65 536",
+   "65 535",
+   "32 767"
+  ],
+  "fb": [
+   "65 536, c'est le nombre de valeurs. Comme on commence à 0, la plus grande est une de moins.",
+   "",
+   "Ce sera la réponse pour les nombres signés en complément à deux (section 6). Ici, les nombres sont positifs."
+  ],
+  "a": 1,
+  "expl": "2¹⁶ − 1 = 65 535, le plus grand numéro de port.",
+  "th": "Section 1",
+  "ancre": "p1",
+  "cours": "le-binaire",
+  "section": "Le binaire, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-le-binaire-004",
+  "t": "mcq",
+  "html": true,
+  "q": "Un mot de 32 bits, c'est combien d'octets ?",
+  "opts": [
+   "4",
+   "32",
+   "16"
+  ],
+  "fb": [
+   "",
+   "Un octet fait 8 bits.",
+   "Un octet fait 8 bits, pas 2."
+  ],
+  "a": 0,
+  "expl": "32 / 8 = 4 octets.",
+  "th": "Section 1",
+  "ancre": "p1",
+  "cours": "le-binaire",
+  "section": "Le binaire, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-le-binaire-005",
+  "t": "mcq",
+  "html": true,
+  "q": "Que vaut (25)₉ en décimal ?",
+  "opts": [
+   "25",
+   "23",
+   "47"
+  ],
+  "fb": [
+   "Le 2 est en position 1 : il vaut 2 × 9, pas 2 × 10.",
+   "",
+   "Le 5 est en position 0 : il vaut 5 × 9⁰ = 5, pas 5 × 9."
+  ],
+  "a": 1,
+  "expl": "2 × 9 + 5 × 1 = 23. C'est l'exemple de tes notes.",
+  "th": "Section 2",
+  "ancre": "p2",
+  "cours": "le-binaire",
+  "section": "Le binaire, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-le-binaire-006",
+  "t": "mcq",
+  "html": true,
+  "q": "Que vaut (10)₁₆ en décimal ?",
+  "opts": [
+   "10",
+   "A",
+   "16"
+  ],
+  "fb": [
+   "Le 1 est en position 1, il vaut 1 × 16.",
+   "A vaut 10. Ici, c'est 1 suivi de 0.",
+   ""
+  ],
+  "a": 2,
+  "expl": "1 × 16 + 0 = 16. En toute base b, « 10 » désigne le nombre b lui-même.",
+  "th": "Section 2",
+  "ancre": "p2",
+  "cours": "le-binaire",
+  "section": "Le binaire, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-le-binaire-007",
+  "t": "mcq",
+  "html": true,
+  "q": "Quel est le plus grand chiffre en base 8 ?",
+  "opts": [
+   "7",
+   "8"
+  ],
+  "fb": [
+   "",
+   "En base 10, le plus grand chiffre est 9, pas 10. En base 8, c'est donc…"
+  ],
+  "a": 0,
+  "expl": "Les chiffres vont de 0 à b − 1, donc de 0 à 7.",
+  "th": "Section 2",
+  "ancre": "p2",
+  "cours": "le-binaire",
+  "section": "Le binaire, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-le-binaire-008",
+  "t": "mcq",
+  "html": true,
+  "q": "Dans (1000)₂, combien vaut le 1 ?",
+  "opts": [
+   "1",
+   "1000",
+   "8"
+  ],
+  "fb": [
+   "Il est en position 3.",
+   "Il est en position 3 : 2³, pas 10³.",
+   ""
+  ],
+  "a": 2,
+  "expl": "Position 3, donc 2³ = 8.",
+  "th": "Section 2",
+  "ancre": "p2",
+  "cours": "le-binaire",
+  "section": "Le binaire, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-le-binaire-009",
+  "t": "mcq",
+  "html": true,
+  "q": "Que vaut (1101)₂ en décimal ?",
+  "opts": [
+   "11",
+   "13",
+   "14"
+  ],
+  "fb": [
+   "Tu as lu les bits à l'envers : le bit de droite est en position 0.",
+   "",
+   "Regarde les poids : 8, 4, 2, 1."
+  ],
+  "a": 1,
+  "expl": "8 + 4 + 1 = 13.",
+  "th": "Section 3",
+  "ancre": "p3",
+  "cours": "le-binaire",
+  "section": "Le binaire, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-le-binaire-010",
+  "t": "mcq",
+  "html": true,
+  "q": "Comment s'écrit (7F)₁₆ en binaire ?",
+  "opts": [
+   "<span class=\"bits\">0111 1111</span>",
+   "111 1111 1111",
+   "1111 1111"
+  ],
+  "fb": [
+   "",
+   "F vaut 15 = 1111, et 7 = 0111. Chaque chiffre hexadécimal fait exactement 4 bits.",
+   "Ça, c'est (FF)₁₆ = 255."
+  ],
+  "a": 0,
+  "expl": "7 → 0111, F → 1111. (7F)₁₆ = 127, le plus grand entier positif d'un octet signé (section 6).",
+  "th": "Section 3",
+  "ancre": "p3",
+  "cours": "le-binaire",
+  "section": "Le binaire, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-le-binaire-011",
+  "t": "mcq",
+  "html": true,
+  "q": "Comment s'écrit (101110)₂ en octal ?",
+  "opts": [
+   "2E",
+   "55",
+   "56"
+  ],
+  "fb": [
+   "Tu as fait des paquets de 4 (10 1110 → 2E) : c'est l'hexadécimal.",
+   "Le paquet 110 vaut 6, pas 5.",
+   ""
+  ],
+  "a": 2,
+  "expl": "101 | 110 → 5 et 6. Vérification : 5 × 8 + 6 = 46 = 32 + 8 + 4 + 2.",
+  "th": "Section 3",
+  "ancre": "p3",
+  "cours": "le-binaire",
+  "section": "Le binaire, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-le-binaire-012",
+  "t": "mcq",
+  "html": true,
+  "q": "Pour convertir 1 000 en binaire par divisions, le premier reste obtenu est…",
+  "opts": [
+   "le bit de gauche",
+   "le bit des unités (position 0)"
+  ],
+  "fb": [
+   "Le premier reste vient de la première division, celle du nombre entier : il donne le chiffre le plus à droite.",
+   ""
+  ],
+  "a": 1,
+  "expl": "1 000 mod 2 = 0 : c'est le bit de droite, et 1 000 est pair. D'où la lecture de bas en haut.",
+  "th": "Section 3",
+  "ancre": "p3",
+  "cours": "le-binaire",
+  "section": "Le binaire, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-le-binaire-013",
+  "t": "mcq",
+  "html": true,
+  "q": "(111)₂ + (1)₂ = ?",
+  "opts": [
+   "112",
+   "000",
+   "(1000)₂"
+  ],
+  "fb": [
+   "1 + 1 = 10 : il y a une retenue, qui se propage.",
+   "Les retenues se propagent jusqu'au bout : un chiffre de plus apparaît à gauche.",
+   ""
+  ],
+  "a": 2,
+  "expl": "7 + 1 = 8. Comme 999 + 1 = 1 000 : toutes les roues repassent à 0.",
+  "th": "Section 4",
+  "ancre": "p4",
+  "cours": "le-binaire",
+  "section": "Le binaire, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-le-binaire-014",
+  "t": "mcq",
+  "html": true,
+  "q": "En hexadécimal, 9 + 8 = ?",
+  "opts": [
+   "17",
+   "(11)₁₆",
+   "F"
+  ],
+  "fb": [
+   "17 est l'écriture décimale. En base 16, 17 = 16 + 1.",
+   "",
+   "F vaut 15, pas 17."
+  ],
+  "a": 1,
+  "expl": "17 ≥ 16 : on écrit 17 − 16 = 1 et on retient 1. Résultat (11)₁₆.",
+  "th": "Section 4",
+  "ancre": "p4",
+  "cours": "le-binaire",
+  "section": "Le binaire, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-le-binaire-015",
+  "t": "mcq",
+  "html": true,
+  "q": "En binaire, 1000 − 1 = ?",
+  "opts": [
+   "111",
+   "0001",
+   "999"
+  ],
+  "fb": [
+   "",
+   "Les zéros traversés par l'emprunt deviennent 1 (la base moins 1), pas 0.",
+   "Les zéros traversés deviennent 1 en binaire, pas 9."
+  ],
+  "a": 0,
+  "expl": "8 − 1 = 7 = (111)₂. Les trois zéros traversés deviennent des 1.",
+  "th": "Section 4",
+  "ancre": "p4",
+  "cours": "le-binaire",
+  "section": "Le binaire, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-le-binaire-016",
+  "t": "mcq",
+  "html": true,
+  "q": "En complément à deux sur 8 bits, quel est l'opposé de <span class=\"bits\">0001 0100</span> (20) ?",
+  "opts": [
+   "1110 1011",
+   "1110 1100",
+   "1001 0100"
+  ],
+  "fb": [
+   "Ça, c'est seulement l'inversion : le complément à un. Il manque le + 1.",
+   "",
+   "Ça, c'est le signe et valeur absolue."
+  ],
+  "a": 1,
+  "expl": "Inversé : 1110 1011, puis + 1 : 1110 1100. Vérifie : −128 + 64 + 32 + 8 + 4 = −20.",
+  "th": "Section 6",
+  "ancre": "p6",
+  "cours": "le-binaire",
+  "section": "Le binaire, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-le-binaire-017",
+  "t": "mcq",
+  "html": true,
+  "q": "Que vaut <span class=\"bits\">1111 1111</span> en complément à deux ?",
+  "opts": [
+   "255",
+   "−0",
+   "−1"
+  ],
+  "fb": [
+   "255, c'est la lecture non signée.",
+   "−0, c'est la lecture en complément à un.",
+   ""
+  ],
+  "a": 2,
+  "expl": "−128 + 127 = −1. C'est dans tes notes : « −1 = 1111 1111 ».",
+  "th": "Section 6",
+  "ancre": "p6",
+  "cours": "le-binaire",
+  "section": "Le binaire, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-le-binaire-018",
+  "t": "mcq",
+  "html": true,
+  "q": "Sur 8 bits en complément à deux, la plage est…",
+  "opts": [
+   "de −128 à 127",
+   "de −127 à 127",
+   "de 0 à 255"
+  ],
+  "fb": [
+   "",
+   "C'est la plage du signe et valeur absolue et du complément à un, qui ont deux zéros.",
+   "Ça, c'est le non signé."
+  ],
+  "a": 0,
+  "expl": "256 motifs : 128 négatifs (−128 à −1), le zéro, et 127 positifs.",
+  "th": "Section 6",
+  "ancre": "p6",
+  "cours": "le-binaire",
+  "section": "Le binaire, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-le-binaire-019",
+  "t": "mcq",
+  "html": true,
+  "q": "Combien de zéros différents y a-t-il en complément à un ?",
+  "opts": [
+   "un seul",
+   "deux"
+  ],
+  "fb": [
+   "Inverse 0000 0000 : que trouves-tu ?",
+   ""
+  ],
+  "a": 1,
+  "expl": "0000 0000 et 1111 1111. C'est un des défauts que le complément à deux corrige.",
+  "th": "Section 6",
+  "ancre": "p6",
+  "cours": "le-binaire",
+  "section": "Le binaire, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-le-binaire-020",
+  "t": "mcq",
+  "html": true,
+  "q": "Pour passer −3 (<span class=\"bits\">1111 1101</span>) de 8 à 16 bits, on écrit…",
+  "opts": [
+   "<span class=\"bits\">1111 1111 1111 1101</span>",
+   "0000 0000 1111 1101"
+  ],
+  "fb": [
+   "",
+   "Ce nombre vaut 253 : compléter un négatif avec des zéros change sa valeur."
+  ],
+  "a": 0,
+  "expl": "On recopie le bit de signe : extension de signe.",
+  "th": "Section 6",
+  "ancre": "p6",
+  "cours": "le-binaire",
+  "section": "Le binaire, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-le-binaire-021",
+  "t": "mcq",
+  "html": true,
+  "q": "Sur 8 bits en complément à deux, que donne 100 + 100 ?",
+  "opts": [
+   "200, sans problème",
+   "un débordement : les bits se lisent −56",
+   "une retenue sortante, C = 1"
+  ],
+  "fb": [
+   "200 dépasse 127 : il ne tient pas en complément à deux sur 8 bits.",
+   "",
+   "Pose l'addition : 0110 0100 + 0110 0100. Aucune retenue ne sort à gauche."
+  ],
+  "a": 1,
+  "expl": "0110 0100 + 0110 0100 = 1100 1000 = −56 : positif + positif = négatif, V = 1. Et C = 0.",
+  "th": "Section 7",
+  "ancre": "p7",
+  "cours": "le-binaire",
+  "section": "Le binaire, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-le-binaire-022",
+  "t": "mcq",
+  "html": true,
+  "q": "Peut-il y avoir débordement en calculant 120 + (−120) ?",
+  "opts": [
+   "oui",
+   "non"
+  ],
+  "fb": [
+   "Les deux nombres sont de signes opposés : le résultat est entre eux deux.",
+   ""
+  ],
+  "a": 1,
+  "expl": "Signes opposés : jamais de débordement. Il y aura une retenue sortante, mais elle est ignorée.",
+  "th": "Section 7",
+  "ancre": "p7",
+  "cours": "le-binaire",
+  "section": "Le binaire, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-le-binaire-023",
+  "t": "mcq",
+  "html": true,
+  "q": "Pour calculer 30 − 12 en complément à deux, la machine calcule…",
+  "opts": [
+   "30 − 12 avec des emprunts",
+   "(−30) + (−12)",
+   "30 + (−12)"
+  ],
+  "fb": [
+   "Le processeur n'a pas de circuit de soustraction séparé.",
+   "Seul 12 change de signe.",
+   ""
+  ],
+  "a": 2,
+  "expl": "A − B = A + (−B), avec −12 = 1111 0100.",
+  "th": "Section 7",
+  "ancre": "p7",
+  "cours": "le-binaire",
+  "section": "Le binaire, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-le-binaire-024",
+  "t": "mcq",
+  "html": true,
+  "q": "Une retenue sort à gauche pendant une addition en complément à deux. Le résultat signé est…",
+  "opts": [
+   "peut-être juste : il faut regarder V",
+   "forcément faux"
+  ],
+  "fb": [
+   "",
+   "Revois l'exemple 2 (58 + (−32)) : une retenue sort et le résultat est juste."
+  ],
+  "a": 0,
+  "expl": "En signé, la retenue sortante ne veut rien dire. Seul le débordement V compte.",
+  "th": "Section 7",
+  "ancre": "p7",
+  "cours": "le-binaire",
+  "section": "Le binaire, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-les-encodages-001",
+  "t": "mcq",
+  "html": true,
+  "q": "Un mot de passe stocké en Base64 est-il protégé ?",
+  "opts": [
+   "oui, il faut une clé pour le lire",
+   "non, n'importe qui peut le décoder",
+   "seulement s'il est long"
+  ],
+  "fb": [
+   "Le Base64 n'a pas de clé : sa règle est publique.",
+   "",
+   "La longueur ne change rien : le décodage suit une règle publique."
+  ],
+  "a": 1,
+  "expl": "Encoder, c'est changer d'écriture sans clé. Pour protéger un mot de passe, on ne l'encode pas : on le hache avec une fonction prévue pour ça.",
+  "th": "Section 1",
+  "ancre": "p1",
+  "cours": "les-encodages",
+  "section": "Les encodages, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-les-encodages-002",
+  "t": "mcq",
+  "html": true,
+  "q": "Combien de valeurs différentes un octet peut-il prendre ?",
+  "opts": [
+   "255",
+   "256",
+   "8"
+  ],
+  "fb": [
+   "255 est la plus grande valeur, pas le nombre de valeurs : n'oublie pas le 0.",
+   "",
+   "8, c'est le nombre de bits d'un octet."
+  ],
+  "a": 1,
+  "expl": "2⁸ = 256 valeurs, de 0 à 255.",
+  "th": "Section 1",
+  "ancre": "p1",
+  "cours": "les-encodages",
+  "section": "Les encodages, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-les-encodages-003",
+  "t": "mcq",
+  "html": true,
+  "q": "Tu retrouves le clair d'un message chiffré sans connaître la clé, en exploitant une faiblesse. Tu l'as…",
+  "opts": [
+   "déchiffré",
+   "décrypté",
+   "décodé"
+  ],
+  "fb": [
+   "Déchiffrer, c'est avec la clé.",
+   "",
+   "Décoder, c'est inverser un encodage, qui n'a pas de clé."
+  ],
+  "a": 1,
+  "expl": "Décrypter, c'est retrouver le clair sans la clé.",
+  "th": "Section 1",
+  "ancre": "p1",
+  "cours": "les-encodages",
+  "section": "Les encodages, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-les-encodages-004",
+  "t": "mcq",
+  "html": true,
+  "q": "Que vaut ord('a') − ord('A') ?",
+  "opts": [
+   "1",
+   "26",
+   "32"
+  ],
+  "fb": [
+   "Les deux lettres ne sont pas voisines dans la table : regarde leurs colonnes.",
+   "26 est le nombre de lettres. La différence des codes tient en un seul bit.",
+   ""
+  ],
+  "a": 2,
+  "expl": "97 − 65 = 32 = 0x20 : la casse tient dans le bit de poids 32.",
+  "th": "Section 2",
+  "ancre": "p2",
+  "cours": "les-encodages",
+  "section": "Les encodages, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-les-encodages-005",
+  "t": "mcq",
+  "html": true,
+  "q": "Que donne b'Hi!'[1] ?",
+  "opts": [
+   "'i'",
+   "105",
+   "b'i'"
+  ],
+  "fb": [
+   "Ce serait le résultat de 'Hi!'[1], sur un str. Un élément d'un bytes est un entier.",
+   "",
+   "Ce serait le résultat de la tranche b'Hi!'[1:2]."
+  ],
+  "a": 1,
+  "expl": "Un bytes est une suite d'entiers : l'élément d'indice 1 est l'octet 105, le code de 'i'.",
+  "th": "Section 2",
+  "ancre": "p2",
+  "cours": "les-encodages",
+  "section": "Les encodages, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-les-encodages-006",
+  "t": "mcq",
+  "html": true,
+  "q": "Combien d'octets occupe 'clé' en UTF-8 ?",
+  "opts": [
+   "3",
+   "4",
+   "6"
+  ],
+  "fb": [
+   "c et l prennent un octet chacun, mais é en prend deux.",
+   "",
+   "Seul le é dépasse 127."
+  ],
+  "a": 1,
+  "expl": "c et l : 1 octet chacun ; é : 2 octets (c3 a9). Total 4, alors que len('clé') vaut 3.",
+  "th": "Section 2",
+  "ancre": "p2",
+  "cours": "les-encodages",
+  "section": "Les encodages, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-les-encodages-007",
+  "t": "mcq",
+  "html": true,
+  "q": "Le caractère '0' et l'octet nul, c'est…",
+  "opts": [
+   "le même octet",
+   "deux octets différents, 0x30 et 0x00"
+  ],
+  "fb": [
+   "Le caractère '0' a le code 48, c'est-à-dire 0x30.",
+   ""
+  ],
+  "a": 1,
+  "expl": "'0' est un caractère imprimable de code 48. L'octet 0x00 est le caractère de contrôle NUL.",
+  "th": "Section 2",
+  "ancre": "p2",
+  "cours": "les-encodages",
+  "section": "Les encodages, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-les-encodages-008",
+  "t": "mcq",
+  "html": true,
+  "q": "Combien de caractères fait l'écriture hexadécimale d'un bloc AES de 16 octets ?",
+  "opts": [
+   "16",
+   "32",
+   "128"
+  ],
+  "fb": [
+   "Chaque octet donne deux chiffres.",
+   "",
+   "128, c'est le nombre de bits du bloc."
+  ],
+  "a": 1,
+  "expl": "Deux chiffres par octet : 32 caractères.",
+  "th": "Section 3",
+  "ancre": "p3",
+  "cours": "les-encodages",
+  "section": "Les encodages, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-les-encodages-009",
+  "t": "mcq",
+  "html": true,
+  "q": "Dans une chaîne d'octets en hexadécimal, comment s'écrit l'octet 10 ?",
+  "opts": [
+   "a",
+   "0a",
+   "10"
+  ],
+  "fb": [
+   "Sans le zéro de tête, la chaîne ne se découpe plus par paires.",
+   "",
+   "(10)₁₆ vaut 16."
+  ],
+  "a": 1,
+  "expl": "Toujours deux chiffres : 0a.",
+  "th": "Section 3",
+  "ancre": "p3",
+  "cours": "les-encodages",
+  "section": "Les encodages, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-les-encodages-010",
+  "t": "mcq",
+  "html": true,
+  "q": "Que donne bytes.fromhex('abc') ?",
+  "opts": [
+   "b'\\xab\\x0c'",
+   "une erreur, car la longueur est impaire",
+   "b'abc'"
+  ],
+  "fb": [
+   "fromhex ne complète rien tout seul : il lit les chiffres par paires.",
+   "",
+   "'abc' est lu comme des chiffres hexadécimaux, pas comme du texte."
+  ],
+  "a": 1,
+  "expl": "Trois chiffres ne font pas un nombre entier d'octets : ValueError, à la position 3.",
+  "th": "Section 3",
+  "ancre": "p3",
+  "cours": "les-encodages",
+  "section": "Les encodages, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-les-encodages-011",
+  "t": "mcq",
+  "html": true,
+  "q": "Que donne hex(10) ?",
+  "opts": [
+   "'0a'",
+   "'0xa'",
+   "'a'"
+  ],
+  "fb": [
+   "hex() écrit un nombre : sans zéro de tête, avec le préfixe 0x.",
+   "",
+   "hex() ajoute toujours le préfixe 0x."
+  ],
+  "a": 1,
+  "expl": "hex() écrit un nombre. Pour des octets, utilise .hex(), ou format(n, '02x') pour un seul octet.",
+  "th": "Section 3",
+  "ancre": "p3",
+  "cours": "les-encodages",
+  "section": "Les encodages, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-les-encodages-012",
+  "t": "mcq",
+  "html": true,
+  "q": "Combien de bits porte un caractère Base64 ?",
+  "opts": [
+   "4",
+   "6",
+   "8"
+  ],
+  "fb": [
+   "Ça, c'est un chiffre hexadécimal : 16 = 2⁴.",
+   "",
+   "8 bits, c'est un octet. Le Base64 a 64 = 2⁶ symboles."
+  ],
+  "a": 1,
+  "expl": "64 = 2⁶ : chaque caractère porte 6 bits.",
+  "th": "Section 4",
+  "ancre": "p4",
+  "cours": "les-encodages",
+  "section": "Les encodages, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-les-encodages-013",
+  "t": "mcq",
+  "html": true,
+  "q": "Combien de caractères Base64 pour 5 octets ?",
+  "opts": [
+   "6",
+   "7",
+   "8"
+  ],
+  "fb": [
+   "6 caractères ne portent que 36 bits, il en faut 40.",
+   "Le résultat a toujours une longueur multiple de 4 : compte les =.",
+   ""
+  ],
+  "a": 2,
+  "expl": "⌈5/3⌉ = 2 groupes, donc 8 caractères, dont un = (le dernier groupe contient 2 octets).",
+  "th": "Section 4",
+  "ancre": "p4",
+  "cours": "les-encodages",
+  "section": "Les encodages, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-les-encodages-014",
+  "t": "mcq",
+  "html": true,
+  "q": "Une chaîne Base64 se termine par ==. Combien d'octets contient son dernier groupe ?",
+  "opts": [
+   "1",
+   "2",
+   "3"
+  ],
+  "fb": [
+   "",
+   "Deux octets font 16 bits : 3 caractères et un seul =.",
+   "Un groupe complet n'a pas de =."
+  ],
+  "a": 0,
+  "expl": "1 octet, 8 bits : 2 caractères (12 bits, dont 4 de remplissage), puis deux =.",
+  "th": "Section 4",
+  "ancre": "p4",
+  "cours": "les-encodages",
+  "section": "Les encodages, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-les-encodages-015",
+  "t": "mcq",
+  "html": true,
+  "q": "Que vaut (0x414553 >> 18) & 0x3F ?",
+  "opts": [
+   "16",
+   "65",
+   "0x414553"
+  ],
+  "fb": [
+   "",
+   "0x41 = 65 est le premier octet entier ; le premier caractère n'en prend que les 6 bits de gauche.",
+   "Le décalage de 18 ne garde que les 6 bits de gauche des 24."
+  ],
+  "a": 0,
+  "expl": "Les 6 bits de gauche, 010000 = 16 : la lettre Q.",
+  "th": "Section 4",
+  "ancre": "p4",
+  "cours": "les-encodages",
+  "section": "Les encodages, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-les-encodages-016",
+  "t": "mcq",
+  "html": true,
+  "q": "On te donne '4869' et on te demande son Base64 « après décodage de l'hexadécimal ». Tu encodes…",
+  "opts": [
+   "les 4 octets 34 38 36 39",
+   "les 2 octets 48 69"
+  ],
+  "fb": [
+   "34 38 36 39 sont les codes ASCII des caractères '4', '8', '6', '9' : tu encoderais l'écriture, pas les octets.",
+   ""
+  ],
+  "a": 1,
+  "expl": "On décode d'abord : bytes.fromhex('4869') donne b'Hi', dont le Base64 est SGk=.",
+  "th": "Section 4",
+  "ancre": "p4",
+  "cours": "les-encodages",
+  "section": "Les encodages, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-les-encodages-017",
+  "t": "mcq",
+  "html": true,
+  "q": "En base 256, combien de « chiffres » (d'octets) faut-il pour écrire 65 536 ?",
+  "opts": [
+   "2",
+   "3",
+   "5"
+  ],
+  "fb": [
+   "Deux octets montent au plus à 256² − 1 = 65 535.",
+   "",
+   "5, c'est le nombre de chiffres décimaux."
+  ],
+  "a": 1,
+  "expl": "65 536 = 1 × 256² : ses octets sont 01 00 00.",
+  "th": "Section 5",
+  "ancre": "p5",
+  "cours": "les-encodages",
+  "section": "Les encodages, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-les-encodages-018",
+  "t": "mcq",
+  "html": true,
+  "q": "Que vaut bytes_to_long(b'\\x01\\x00') ?",
+  "opts": [
+   "1",
+   "100",
+   "256"
+  ],
+  "fb": [
+   "Le 01 est en position 1 : il vaut 1 × 256.",
+   "On n'est pas en base 10.",
+   ""
+  ],
+  "a": 2,
+  "expl": "1 × 256 + 0 = 256.",
+  "th": "Section 5",
+  "ancre": "p5",
+  "cours": "les-encodages",
+  "section": "Les encodages, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-les-encodages-019",
+  "t": "mcq",
+  "html": true,
+  "q": "Que donne <code>long_to_bytes(bytes_to_long(b'\\x00\\x00AB'))</code> ?",
+  "opts": [
+   "b'\\x00\\x00AB'",
+   "b'AB'"
+  ],
+  "fb": [
+   "Les zéros de tête ne changent pas le nombre : ils ne reviennent pas.",
+   ""
+  ],
+  "a": 1,
+  "expl": "Les deux octets nuls sont perdus : il faut connaître la longueur pour les retrouver.",
+  "th": "Section 5",
+  "ancre": "p5",
+  "cours": "les-encodages",
+  "section": "Les encodages, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-les-encodages-020",
+  "t": "mcq",
+  "html": true,
+  "q": "Sur ton i5, l'entier 32 bits 0x00000001 est rangé en mémoire comme…",
+  "opts": [
+   "00 00 00 01",
+   "01 00 00 00"
+  ],
+  "fb": [
+   "C'est l'ordre gros-boutiste. Le x86 est petit-boutiste.",
+   ""
+  ],
+  "a": 1,
+  "expl": "Petit-boutiste : l'octet de poids faible, 01, à la plus petite adresse.",
+  "th": "Section 5",
+  "ancre": "p5",
+  "cours": "les-encodages",
+  "section": "Les encodages, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-les-encodages-021",
+  "t": "mcq",
+  "html": true,
+  "q": "Combien d'octets faut-il pour écrire un nombre de 23 bits ?",
+  "opts": [
+   "2",
+   "3",
+   "23"
+  ],
+  "fb": [
+   "2 octets = 16 bits : c'est trop peu.",
+   "",
+   "23, c'est le nombre de bits."
+  ],
+  "a": 1,
+  "expl": "⌈23/8⌉ = 3, c'est-à-dire (23 + 7) // 8.",
+  "th": "Section 5",
+  "ancre": "p5",
+  "cours": "les-encodages",
+  "section": "Les encodages, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-les-encodages-022",
+  "t": "mcq",
+  "html": true,
+  "q": "'SGVsbG8=' est très probablement…",
+  "opts": [
+   "de l'hexadécimal",
+   "du Base64",
+   "un grand entier"
+  ],
+  "fb": [
+   "S, G, V, l ne sont pas des chiffres hexadécimaux.",
+   "",
+   "Un nombre décimal ne contient pas de lettres."
+  ],
+  "a": 1,
+  "expl": "Des lettres des deux casses, une longueur de 8, un = final : du Base64. Il se décode en b'Hello'.",
+  "th": "Section 6",
+  "ancre": "p6",
+  "cours": "les-encodages",
+  "section": "Les encodages, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-les-encodages-023",
+  "t": "mcq",
+  "html": true,
+  "q": "Tu tiens des bytes et tu veux un grand entier. Quelle fonction ?",
+  "opts": [
+   "bytes.fromhex",
+   "bytes_to_long",
+   "ord"
+  ],
+  "fb": [
+   "fromhex part d'un texte hexadécimal, pas d'octets.",
+   "",
+   "ord ne prend qu'un seul caractère."
+  ],
+  "a": 1,
+  "expl": "Des octets vers un entier : bytes_to_long(b), ou int.from_bytes(b, 'big').",
+  "th": "Section 6",
+  "ancre": "p6",
+  "cours": "les-encodages",
+  "section": "Les encodages, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-les-encodages-024",
+  "t": "mcq",
+  "html": true,
+  "q": "Quelle écriture est la plus courte pour 30 octets ?",
+  "opts": [
+   "l'hexadécimal",
+   "le Base64",
+   "le nombre décimal"
+  ],
+  "fb": [
+   "Deux caractères par octet : 60.",
+   "",
+   "Environ 2,4 chiffres par octet : jusqu'à 73 chiffres."
+  ],
+  "a": 1,
+  "expl": "Le Base64 : 40 caractères, contre 60 en hexadécimal et jusqu'à 73 chiffres en décimal.",
+  "th": "Section 6",
+  "ancre": "p6",
+  "cours": "les-encodages",
+  "section": "Les encodages, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-les-portes-logiques-001",
+  "t": "mcq",
+  "html": true,
+  "q": "Quelle porte donne 1 seulement quand ses deux entrées valent 0 ?",
+  "opts": [
+   "NAND",
+   "ET",
+   "XOR",
+   "NOR"
+  ],
+  "fb": [
+   "NAND vaut 1 sur trois lignes sur quatre.",
+   "ET donne 1 quand les deux entrées valent 1.",
+   "XOR donne 0 quand les deux entrées sont égales.",
+   ""
+  ],
+  "a": 3,
+  "expl": "NOR = NON (a OU b) : il faut qu'aucune entrée ne soit à 1.",
+  "th": "Section 2",
+  "ancre": "p2",
+  "cours": "les-portes-logiques",
+  "section": "Les portes logiques, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-les-portes-logiques-002",
+  "t": "mcq",
+  "html": true,
+  "q": "Quelle porte détecte que deux bits sont différents ?",
+  "opts": [
+   "OU",
+   "NAND",
+   "XOR"
+  ],
+  "fb": [
+   "OU donne aussi 1 quand les deux bits valent 1, alors qu'ils sont égaux.",
+   "NAND donne 1 pour 0 et 0, qui sont égaux.",
+   ""
+  ],
+  "a": 2,
+  "expl": "XOR vaut 1 exactement sur les lignes 01 et 10.",
+  "th": "Section 2",
+  "ancre": "p2",
+  "cours": "les-portes-logiques",
+  "section": "Les portes logiques, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-les-portes-logiques-003",
+  "t": "mcq",
+  "html": true,
+  "q": "Que vaut NAND(1, 1) ?",
+  "opts": [
+   "0",
+   "1"
+  ],
+  "fb": [
+   "",
+   "ET(1, 1) vaut 1, et NAND inverse le résultat de ET."
+  ],
+  "a": 0,
+  "expl": "ET(1, 1) = 1, inversé : 0. C'est la seule ligne où NAND vaut 0.",
+  "th": "Section 2",
+  "ancre": "p2",
+  "cours": "les-portes-logiques",
+  "section": "Les portes logiques, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-les-portes-logiques-004",
+  "t": "mcq",
+  "html": true,
+  "q": "Combien de lignes a la table d'un circuit à 4 entrées ?",
+  "opts": [
+   "8",
+   "16",
+   "32"
+  ],
+  "fb": [
+   "Chaque entrée double le nombre de lignes.",
+   "",
+   "Ça, ce serait pour 5 entrées."
+  ],
+  "a": 1,
+  "expl": "2⁴ = 16 lignes, de 0000 à 1111.",
+  "th": "Section 3",
+  "ancre": "p3",
+  "cours": "les-portes-logiques",
+  "section": "Les portes logiques, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-les-portes-logiques-005",
+  "t": "mcq",
+  "html": true,
+  "q": "Une porte XOR (parité) à 3 entrées reçoit 1, 1 et 1. Sa sortie ?",
+  "opts": [
+   "1",
+   "0"
+  ],
+  "fb": [
+   "",
+   "Trois 1, c'est un nombre impair de 1."
+  ],
+  "a": 0,
+  "expl": "1 ⊕ 1 = 0, puis 0 ⊕ 1 = 1. Mais attention au réglage de Logisim.",
+  "th": "Section 3",
+  "ancre": "p3",
+  "cours": "les-portes-logiques",
+  "section": "Les portes logiques, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-les-portes-logiques-006",
+  "t": "mcq",
+  "html": true,
+  "q": "Que vaut a + b·c pour a = 0, b = 1, c = 1 ?",
+  "opts": [
+   "0",
+   "1"
+  ],
+  "fb": [
+   "b·c passe en premier : 1·1 = 1, puis 0 + 1.",
+   ""
+  ],
+  "a": 1,
+  "expl": "b·c = 1, puis 0 + 1 = 1.",
+  "th": "Section 4",
+  "ancre": "p4",
+  "cours": "les-portes-logiques",
+  "section": "Les portes logiques, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-les-portes-logiques-007",
+  "t": "mcq",
+  "html": true,
+  "q": "Pour a = 1 et b = 0, que valent <span class=\"bits\" style=\"font-family:var(--serif);font-size:1.05em\"><span class=\"ov\">a·b</span></span> (une seule barre longue : non(a·b)) et <span class=\"bits\" style=\"font-family:var(--serif);font-size:1.05em\"><span class=\"ov\">a</span>·<span class=\"ov\">b</span></span> (deux barres courtes : (non a)·(non b)) ? Pas besoin de table : on calcule une seule ligne.",
+  "opts": [
+   "1 et 0",
+   "0 et 1",
+   "1 et 1"
+  ],
+  "fb": [
+   "",
+   "Calcule d'abord a·b = 0, puis inverse. Pour l'autre, ā = 0.",
+   "Les deux expressions ne sont pas équivalentes."
+  ],
+  "a": 0,
+  "expl": "<span class=\"ov\">a·b</span> = <span class=\"ov\">0</span> = 1, alors que <span class=\"ov\">a</span>·<span class=\"ov\">b</span> = 0·1 = 0. Une barre longue n'est pas deux barres courtes.",
+  "th": "Section 4",
+  "ancre": "p4",
+  "cours": "les-portes-logiques",
+  "section": "Les portes logiques, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-les-portes-logiques-008",
+  "t": "mcq",
+  "html": true,
+  "q": "En algèbre de Boole, 1 + 1 = ?",
+  "opts": [
+   "10",
+   "2",
+   "1"
+  ],
+  "fb": [
+   "Ça, c'est l'addition binaire (page sur le binaire).",
+   "Le + booléen est un OU.",
+   ""
+  ],
+  "a": 2,
+  "expl": "Vrai ou vrai, c'est vrai : 1.",
+  "th": "Section 4",
+  "ancre": "p4",
+  "cours": "les-portes-logiques",
+  "section": "Les portes logiques, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-les-portes-logiques-009",
+  "t": "mcq",
+  "html": true,
+  "q": "Dans S = (a + b)·<span class=\"ov\">c</span>, quelle porte touche la sortie ?",
+  "opts": [
+   "un OU",
+   "un ET",
+   "un NON"
+  ],
+  "fb": [
+   "Les parenthèses font calculer a + b d'abord : le OU est à l'intérieur.",
+   "",
+   "Le NON ne porte que sur c."
+  ],
+  "a": 1,
+  "expl": "La dernière opération est le ·, entre (a + b) et <span class=\"ov\">c</span>.",
+  "th": "Section 5",
+  "ancre": "p5",
+  "cours": "les-portes-logiques",
+  "section": "Les portes logiques, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-les-portes-logiques-010",
+  "t": "mcq",
+  "html": true,
+  "q": "Deux circuits ont des portes différentes mais la même table de vérité. Ils sont…",
+  "opts": [
+   "équivalents",
+   "différents, puisque leurs portes diffèrent"
+  ],
+  "fb": [
+   "",
+   "La table de vérité décrit entièrement ce que fait un circuit."
+  ],
+  "a": 0,
+  "expl": "Seule la table compte pour dire ce que calcule un circuit.",
+  "th": "Section 5",
+  "ancre": "p5",
+  "cours": "les-portes-logiques",
+  "section": "Les portes logiques, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-boole-et-karnaugh-001",
+  "t": "mcq",
+  "html": true,
+  "q": "Que vaut a + 1 ?",
+  "opts": [
+   "a",
+   "a + 1, on ne peut pas simplifier",
+   "1"
+  ],
+  "fb": [
+   "Essaie a = 0 puis a = 1.",
+   "En algèbre de Boole, + est un OU.",
+   ""
+  ],
+  "a": 2,
+  "expl": "« a ou vrai » est toujours vrai : élément absorbant.",
+  "th": "Section 2",
+  "ancre": "p2",
+  "cours": "boole-et-karnaugh",
+  "section": "Boole et Karnaugh, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-boole-et-karnaugh-002",
+  "t": "mcq",
+  "html": true,
+  "q": "Que vaut a·<span class=\"ov\">a</span> ?",
+  "opts": [
+   "0",
+   "1",
+   "a²"
+  ],
+  "fb": [
+   "",
+   "a et non a ne peuvent pas valoir 1 en même temps.",
+   "Il n'y a pas de puissances : et ici, ce sont a et son contraire."
+  ],
+  "a": 0,
+  "expl": "Loi du complément : une chose et son contraire ne sont jamais vraies ensemble.",
+  "th": "Section 2",
+  "ancre": "p2",
+  "cours": "boole-et-karnaugh",
+  "section": "Boole et Karnaugh, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-boole-et-karnaugh-003",
+  "t": "mcq",
+  "html": true,
+  "q": "Que vaut a + <span class=\"ov\">a</span>·b ?",
+  "opts": [
+   "a",
+   "a + b",
+   "b"
+  ],
+  "fb": [
+   "Pour a = 0 et b = 1, l'expression vaut 1.",
+   "",
+   "Pour a = 1, l'expression vaut 1 quel que soit b."
+  ],
+  "a": 1,
+  "expl": "Si a vaut 1, tout vaut 1. Sinon, <span class=\"ov\">a</span> = 1 et il reste b. Donc a + b.",
+  "th": "Section 2",
+  "ancre": "p2",
+  "cours": "boole-et-karnaugh",
+  "section": "Boole et Karnaugh, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-boole-et-karnaugh-004",
+  "t": "mcq",
+  "html": true,
+  "q": "On sait que a + b = a + c. Peut-on en déduire que b = c ?",
+  "opts": [
+   "oui, comme en calcul ordinaire",
+   "non"
+  ],
+  "fb": [
+   "Essaie a = 1 : les deux côtés valent 1, quels que soient b et c.",
+   ""
+  ],
+  "a": 1,
+  "expl": "Avec a = 1, b = 0 et c = 1, l'égalité est vraie et pourtant b ≠ c.",
+  "th": "Section 2",
+  "ancre": "p2",
+  "cours": "boole-et-karnaugh",
+  "section": "Boole et Karnaugh, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-boole-et-karnaugh-005",
+  "t": "mcq",
+  "html": true,
+  "q": "Quel est le minterme de la ligne a = 1, b = 1, c = 0 ?",
+  "opts": [
+   "(<span class=\"ov\">a</span> + <span class=\"ov\">b</span> + c)",
+   "a·b·<span class=\"ov\">c</span>",
+   "a·b·c"
+  ],
+  "fb": [
+   "C'est la règle des maxtermes, et un maxterme est un OU.",
+   "",
+   "Une lettre qui vaut 1 s'écrit telle quelle."
+  ],
+  "a": 1,
+  "expl": "c vaut 0, donc c est barré. C'est m6.",
+  "th": "Section 4",
+  "ancre": "p4",
+  "cours": "boole-et-karnaugh",
+  "section": "Boole et Karnaugh, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-boole-et-karnaugh-006",
+  "t": "mcq",
+  "html": true,
+  "q": "Une fonction de 3 entrées vaut 1 sur 5 lignes. Combien de termes a sa somme de produits canonique ?",
+  "opts": [
+   "3",
+   "8",
+   "5"
+  ],
+  "fb": [
+   "3, c'est le nombre de lignes à 0 : ce serait le nombre de termes du produit de sommes. Pour la somme de produits, on écrit un minterme par ligne à 1.",
+   "8 est le nombre total de lignes. On n'écrit un minterme que pour les lignes à 1.",
+   ""
+  ],
+  "a": 2,
+  "expl": "5 mintermes. Le produit de sommes en aurait 3 : ici, il serait plus court.",
+  "th": "Section 4",
+  "ancre": "p4",
+  "cours": "boole-et-karnaugh",
+  "section": "Boole et Karnaugh, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-boole-et-karnaugh-007",
+  "t": "mcq",
+  "html": true,
+  "q": "Que vaut le maxterme (a + <span class=\"ov\">b</span> + c) sur la ligne a = 0, b = 1, c = 0 ?",
+  "opts": [
+   "0",
+   "1"
+  ],
+  "fb": [
+   "",
+   "0 + 0 + 0 : aucun morceau du OU ne vaut 1."
+  ],
+  "a": 0,
+  "expl": "0 + <span class=\"ov\">1</span> + 0 = 0 + 0 + 0 = 0. C'est sa seule ligne à 0.",
+  "th": "Section 4",
+  "ancre": "p4",
+  "cours": "boole-et-karnaugh",
+  "section": "Boole et Karnaugh, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-boole-et-karnaugh-008",
+  "t": "mcq",
+  "html": true,
+  "q": "Dans quel ordre écrit-on les colonnes d'un tableau de Karnaugh quand elles portent deux lettres (comme bc) ?",
+  "opts": [
+   "00, 01, 10, 11",
+   "00, 11, 01, 10",
+   "00, 01, 11, 10"
+  ],
+  "fb": [
+   "Entre 01 et 10, deux bits changent : ces cases ne seraient pas voisines au sens de Karnaugh.",
+   "Entre 00 et 11, deux bits changent.",
+   ""
+  ],
+  "a": 2,
+  "expl": "L'ordre de Gray : un seul bit change d'une colonne à la suivante, y compris de la dernière à la première.",
+  "th": "Section 5",
+  "ancre": "p5",
+  "cours": "boole-et-karnaugh",
+  "section": "Boole et Karnaugh, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-boole-et-karnaugh-009",
+  "t": "mcq",
+  "html": true,
+  "q": "Dans une grille à 4 lettres, un groupe de 4 cases donne un terme de…",
+  "opts": [
+   "4 lettres",
+   "2 lettres",
+   "1 lettre"
+  ],
+  "fb": [
+   "4 cases = 2², donc 2 lettres changent et disparaissent.",
+   "",
+   "Une seule lettre resterait pour un groupe de 8 cases."
+  ],
+  "a": 1,
+  "expl": "4 cases = 2², donc 2 lettres disparaissent : il en reste 4 − 2 = 2.",
+  "th": "Section 5",
+  "ancre": "p5",
+  "cours": "boole-et-karnaugh",
+  "section": "Boole et Karnaugh, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-boole-et-karnaugh-010",
+  "t": "mcq",
+  "html": true,
+  "q": "Peut-on faire un groupe de 3 cases alignées ?",
+  "opts": [
+   "non",
+   "oui, s'il n'y a que des 1"
+  ],
+  "fb": [
+   "",
+   "3 n'est pas une puissance de 2 : aucun terme ne correspond à 3 cases."
+  ],
+  "a": 0,
+  "expl": "On fait deux groupes de 2 qui se chevauchent sur la case du milieu.",
+  "th": "Section 5",
+  "ancre": "p5",
+  "cours": "boole-et-karnaugh",
+  "section": "Boole et Karnaugh, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-boole-et-karnaugh-011",
+  "t": "mcq",
+  "html": true,
+  "q": "Une case X se trouve à côté d'un groupe. On…",
+  "opts": [
+   "doit l'inclure",
+   "l'inclut seulement si le groupe devient plus grand",
+   "n'a pas le droit de l'inclure"
+  ],
+  "fb": [
+   "Un X n'a pas l'obligation d'être couvert.",
+   "",
+   "Un X peut servir à agrandir un groupe : c'est tout son intérêt."
+  ],
+  "a": 1,
+  "expl": "Le X est un joker : on le prend s'il aide, on l'ignore sinon.",
+  "th": "Section 5",
+  "ancre": "p5",
+  "cours": "boole-et-karnaugh",
+  "section": "Boole et Karnaugh, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-les-composants-combinatoires-001",
+  "t": "mcq",
+  "html": true,
+  "q": "Un circuit donne parfois 0, parfois 1, pour exactement les mêmes entrées. Est-il combinatoire ?",
+  "opts": [
+   "oui",
+   "non"
+  ],
+  "fb": [
+   "Un circuit combinatoire donne toujours la même sortie pour les mêmes entrées.",
+   ""
+  ],
+  "a": 1,
+  "expl": "Si la sortie change sans que les entrées changent, le circuit dépend d'autre chose : d'un état mémorisé. Il est séquentiel.",
+  "th": "Section 1",
+  "ancre": "p1",
+  "cours": "les-composants-combinatoires",
+  "section": "Les composants combinatoires, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-les-composants-combinatoires-002",
+  "t": "mcq",
+  "html": true,
+  "q": "Combien de valeurs différentes un bus de 8 fils peut-il transporter ?",
+  "opts": [
+   "8",
+   "16",
+   "256"
+  ],
+  "fb": [
+   "8 fils, c'est 8 bits : chaque fil double le nombre de possibilités.",
+   "16, c'est 2⁴ : le nombre de valeurs de 4 bits.",
+   ""
+  ],
+  "a": 2,
+  "expl": "2⁸ = 256 valeurs, de 0 à 255 en non signé : un octet.",
+  "th": "Section 1",
+  "ancre": "p1",
+  "cours": "les-composants-combinatoires",
+  "section": "Les composants combinatoires, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-les-composants-combinatoires-003",
+  "t": "mcq",
+  "html": true,
+  "q": "Combien de bits de sélection faut-il pour un MUX 16 vers 1 ?",
+  "opts": [
+   "2",
+   "4",
+   "16"
+  ],
+  "fb": [
+   "Avec 2 bits, on ne numérote que 4 entrées.",
+   "",
+   "16 est le nombre d'entrées de données, pas de bits de sélection."
+  ],
+  "a": 1,
+  "expl": "2⁴ = 16 : il faut 4 bits pour écrire un numéro de 0 à 15.",
+  "th": "Section 2",
+  "ancre": "p2",
+  "cours": "les-composants-combinatoires",
+  "section": "Les composants combinatoires, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-les-composants-combinatoires-004",
+  "t": "mcq",
+  "html": true,
+  "q": "Un MUX 4 vers 1 reçoit s₁s₀ = 10. Quelle entrée passe sur la sortie ?",
+  "opts": [
+   "D₁",
+   "D₀",
+   "D₂"
+  ],
+  "fb": [
+   "10 n'est pas lu comme « dix » ni comme le chiffre 1 : c'est un nombre binaire.",
+   "Pour D₀, il faudrait s₁s₀ = 00.",
+   ""
+  ],
+  "a": 2,
+  "expl": "(10)₂ = 2 : c'est D₂.",
+  "th": "Section 2",
+  "ancre": "p2",
+  "cours": "les-composants-combinatoires",
+  "section": "Les composants combinatoires, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-les-composants-combinatoires-005",
+  "t": "mcq",
+  "html": true,
+  "q": "Dans Y = <span class=\"ov\">s</span>·D₀ + s·D₁, avec s = 1, D₀ = 1 et D₁ = 0, que vaut Y ?",
+  "opts": [
+   "0",
+   "1"
+  ],
+  "fb": [
+   "",
+   "s = 1 ferme le robinet de D₀ : seul D₁ passe."
+  ],
+  "a": 0,
+  "expl": "<span class=\"ov\">1</span>·1 + 1·0 = 0 + 0 = 0 : on recopie D₁.",
+  "th": "Section 2",
+  "ancre": "p2",
+  "cours": "les-composants-combinatoires",
+  "section": "Les composants combinatoires, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-les-composants-combinatoires-006",
+  "t": "mcq",
+  "html": true,
+  "q": "Un décodeur 3 vers 8 reçoit A₂A₁A₀ = 101. Quelles sorties valent 1 ?",
+  "opts": [
+   "Y₀ et Y₂",
+   "Y₅ seulement",
+   "Y₁ seulement"
+  ],
+  "fb": [
+   "Un décodeur n'allume qu'une seule sortie.",
+   "",
+   "101 se lit en binaire : 4 + 0 + 1."
+  ],
+  "a": 1,
+  "expl": "(101)₂ = 5 : seule Y₅ vaut 1.",
+  "th": "Section 3",
+  "ancre": "p3",
+  "cours": "les-composants-combinatoires",
+  "section": "Les composants combinatoires, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-les-composants-combinatoires-007",
+  "t": "mcq",
+  "html": true,
+  "q": "Combien de sorties a un décodeur à 4 entrées ?",
+  "opts": [
+   "16",
+   "4",
+   "8"
+  ],
+  "fb": [
+   "",
+   "Il y a une sortie par valeur possible de l'entrée.",
+   "Une par valeur : 4 bits donnent 2⁴ valeurs."
+  ],
+  "a": 0,
+  "expl": "2⁴ = 16 sorties, Y₀ à Y₁₅.",
+  "th": "Section 3",
+  "ancre": "p3",
+  "cours": "les-composants-combinatoires",
+  "section": "Les composants combinatoires, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-les-composants-combinatoires-008",
+  "t": "mcq",
+  "html": true,
+  "q": "Un décodeur 2 vers 4 a son entrée de validation E à 0 et reçoit A₁A₀ = 11. Que vaut Y₃ ?",
+  "opts": [
+   "1",
+   "on ne peut pas savoir",
+   "0"
+  ],
+  "fb": [
+   "Avec E = 0, le décodeur est éteint.",
+   "Les sorties ont toujours une valeur : ici, elles sont forcées.",
+   ""
+  ],
+  "a": 2,
+  "expl": "Y₃ = E·A₁·A₀ = 0·1·1 = 0. Toutes les sorties sont à 0.",
+  "th": "Section 3",
+  "ancre": "p3",
+  "cours": "les-composants-combinatoires",
+  "section": "Les composants combinatoires, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-les-composants-combinatoires-009",
+  "t": "mcq",
+  "html": true,
+  "q": "Un additionneur complet reçoit A = 1, B = 1, Cin = 1. Que valent Cout et S ?",
+  "opts": [
+   "Cout = 1, S = 0",
+   "Cout = 0, S = 1",
+   "Cout = 1, S = 1"
+  ],
+  "fb": [
+   "1 + 1 + 1 = 3, qui ne s'écrit pas 10 en binaire.",
+   "La somme vaut 3 : elle ne tient pas sur un seul bit.",
+   ""
+  ],
+  "a": 2,
+  "expl": "1 + 1 + 1 = 3 = (11)₂ : Cout = 1 et S = 1. On vérifie : 2·1 + 1 = 3.",
+  "th": "Section 4",
+  "ancre": "p4",
+  "cours": "les-composants-combinatoires",
+  "section": "Les composants combinatoires, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-les-composants-combinatoires-010",
+  "t": "mcq",
+  "html": true,
+  "q": "Pourquoi ne peut-on pas additionner deux nombres de 4 bits avec quatre demi-additionneurs ?",
+  "opts": [
+   "Parce qu'ils ne savent pas ajouter la retenue de la colonne précédente.",
+   "Parce qu'ils ne produisent pas de retenue."
+  ],
+  "fb": [
+   "",
+   "Un demi-additionneur produit bien une retenue (R) : le problème est qu'il ne peut pas en recevoir une."
+  ],
+  "a": 0,
+  "expl": "Seule la colonne de droite n'a pas de retenue entrante : toutes les autres ont trois bits à additionner.",
+  "th": "Section 4",
+  "ancre": "p4",
+  "cours": "les-composants-combinatoires",
+  "section": "Les composants combinatoires, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-les-composants-combinatoires-011",
+  "t": "mcq",
+  "html": true,
+  "q": "Combien d'additionneurs complets faut-il pour additionner deux nombres de 8 bits ?",
+  "opts": [
+   "4",
+   "8",
+   "16"
+  ],
+  "fb": [
+   "Il en faut un par colonne.",
+   "",
+   "Il n'y a qu'un étage par colonne, pas un par bit d'entrée."
+  ],
+  "a": 1,
+  "expl": "Un par colonne : 8. La colonne 0 pourrait se contenter d'un demi-additionneur, mais garder un additionneur complet permet d'utiliser sa retenue entrante (section 6).",
+  "th": "Section 5",
+  "ancre": "p5",
+  "cours": "les-composants-combinatoires",
+  "section": "Les composants combinatoires, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-les-composants-combinatoires-012",
+  "t": "mcq",
+  "html": true,
+  "q": "Une addition de 4 bits donne C = 1 et V = 0. Les nombres sont signés. Le résultat est-il juste ?",
+  "opts": [
+   "oui",
+   "non, puisque C = 1"
+  ],
+  "fb": [
+   "",
+   "C concerne les nombres non signés. En signé, c'est V qu'on regarde."
+  ],
+  "a": 0,
+  "expl": "En signé, seul V compte : V = 0, donc le résultat sur 4 bits est juste. Exemple : −1 + 1 = 0.",
+  "th": "Section 5",
+  "ancre": "p5",
+  "cours": "les-composants-combinatoires",
+  "section": "Les composants combinatoires, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-les-composants-combinatoires-013",
+  "t": "mcq",
+  "html": true,
+  "q": "Dans l'additionneur-soustracteur, M = 1. Que vaut la retenue entrante c₀ ?",
+  "opts": [
+   "0",
+   "1"
+  ],
+  "fb": [
+   "Sans ce 1, on calculerait A + B̄, c'est-à-dire A − B − 1.",
+   ""
+  ],
+  "a": 1,
+  "expl": "c₀ = M = 1 : c'est le « + 1 » du complément à deux.",
+  "th": "Section 6",
+  "ancre": "p6",
+  "cours": "les-composants-combinatoires",
+  "section": "Les composants combinatoires, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-les-composants-combinatoires-014",
+  "t": "mcq",
+  "html": true,
+  "q": "Le circuit calcule 0011 − 0101 en non signé et donne C = 0. Qu'est-ce que ça veut dire ?",
+  "opts": [
+   "Il y a eu un emprunt : 3 < 5, le résultat non signé est faux.",
+   "Tout va bien : pas de retenue, pas de problème."
+  ],
+  "fb": [
+   "",
+   "Après une soustraction, c'est C = 1 qui veut dire « pas d'emprunt »."
+  ],
+  "a": 0,
+  "expl": "C = 0 après une soustraction veut dire A < B. Le résultat <span class=\"bits\">1110</span> vaut −2 en signé, ce qui est juste (V = 0), mais 14 en non signé, ce qui est faux.",
+  "th": "Section 6",
+  "ancre": "p6",
+  "cours": "les-composants-combinatoires",
+  "section": "Les composants combinatoires, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-les-composants-combinatoires-015",
+  "t": "mcq",
+  "html": true,
+  "q": "Dans une UAL, qui décide quelle opération sort ?",
+  "opts": [
+   "Seule l'opération demandée est calculée.",
+   "Un multiplexeur, commandé par le code d'opération."
+  ],
+  "fb": [
+   "Toutes les opérations sont calculées, quel que soit le code.",
+   ""
+  ],
+  "a": 1,
+  "expl": "Toutes les unités calculent en parallèle ; le code d'opération est la sélection du multiplexeur de sortie.",
+  "th": "Section 7",
+  "ancre": "p7",
+  "cours": "les-composants-combinatoires",
+  "section": "Les composants combinatoires, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-les-composants-combinatoires-016",
+  "t": "mcq",
+  "html": true,
+  "q": "Le résultat de l'UAL est <span class=\"bits\">1000</span>. Que valent Z et N ?",
+  "opts": [
+   "Z = 1, N = 1",
+   "Z = 0, N = 0",
+   "Z = 0, N = 1"
+  ],
+  "fb": [
+   "Z vaut 1 seulement si tous les bits sont à 0.",
+   "N recopie le bit de poids fort.",
+   ""
+  ],
+  "a": 2,
+  "expl": "Le résultat n'est pas nul (Z = 0) et son bit de poids fort vaut 1 (N = 1) : en signé, c'est −8.",
+  "th": "Section 7",
+  "ancre": "p7",
+  "cours": "les-composants-combinatoires",
+  "section": "Les composants combinatoires, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-les-composants-combinatoires-017",
+  "t": "mcq",
+  "html": true,
+  "q": "Quelle porte à deux entrées ce montage réalise-t-il, avec s₁ et s₀ comme entrées ?",
+  "opts": [
+   "XOR",
+   "ET",
+   "XNOR (détecteur d'égalité)"
+  ],
+  "fb": [
+   "XOR vaudrait 1 pour 01 et 10.",
+   "ET vaudrait 0 pour 00.",
+   ""
+  ],
+  "a": 2,
+  "expl": "Y vaut 1 pour 00 et 11, quand s₁ = s₀ : c'est un XNOR. Les constantes sur D₀ à D₃ sont sa table de vérité.",
+  "th": "Vérifie-toi",
+  "ancre": "p9",
+  "cours": "les-composants-combinatoires",
+  "section": "Les composants combinatoires, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-les-composants-combinatoires-018",
+  "t": "mcq",
+  "html": true,
+  "q": "Que faut-il brancher sur leurs entrées de validation ?",
+  "opts": [
+   "E = 1 pour les deux",
+   "E = <span class=\"ov\">A₂</span> pour le premier, E = A₂ pour le second",
+   "E = A₀ pour le premier, E = <span class=\"ov\">A₀</span> pour le second"
+  ],
+  "fb": [
+   "Les deux décodeurs seraient actifs en même temps : deux sorties à 1.",
+   "",
+   "A₀ est déjà utilisé à l'intérieur des deux décodeurs."
+  ],
+  "a": 1,
+  "expl": "Les nombres 0 à 3 ont A₂ = 0, les nombres 4 à 7 ont A₂ = 1 : A₂ choisit le décodeur, A₁A₀ choisit la sortie dans ce décodeur.",
+  "th": "Vérifie-toi",
+  "ancre": "p9",
+  "cours": "les-composants-combinatoires",
+  "section": "Les composants combinatoires, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-les-composants-combinatoires-019",
+  "t": "mcq",
+  "html": true,
+  "q": "Que valent <code>masque</code> et le résultat ?",
+  "opts": [
+   "masque = 0x00000000, et la fonction renvoie a",
+   "masque = 0xFFFFFFFF, et la fonction renvoie b",
+   "masque = 0x00000000, et la fonction renvoie 0"
+  ],
+  "fb": [
+   "",
+   "-0 vaut 0 : aucun bit n'est à 1.",
+   "Calcule (0 & b) | (~0 & a)."
+  ],
+  "a": 0,
+  "expl": "(0 & b) = 0 et (~0 & a) = (0xFFFFFFFF & a) = a. Le robinet de a est ouvert, celui de b est fermé.",
+  "th": "Vérifie-toi",
+  "ancre": "p9",
+  "cours": "les-composants-combinatoires",
+  "section": "Les composants combinatoires, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-la-logique-sequentielle-001",
+  "t": "mcq",
+  "html": true,
+  "q": "Un verrou RS a Q = 1. On met S = 0 et R = 0. Que vaut Q ?",
+  "opts": [
+   "0",
+   "on ne peut pas savoir",
+   "1"
+  ],
+  "fb": [
+   "S = R = 0, c'est la mémorisation : rien ne remet Q à 0.",
+   "L'état précédent est connu : Q = 1.",
+   ""
+  ],
+  "a": 2,
+  "expl": "S = R = 0 : le verrou garde sa valeur, Q = 1.",
+  "th": "Section 3",
+  "ancre": "p3",
+  "cours": "la-logique-sequentielle",
+  "section": "La logique séquentielle, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-la-logique-sequentielle-002",
+  "t": "mcq",
+  "html": true,
+  "q": "Dans un verrou RS à portes NOR, que valent Q et <span class=\"ov\">Q</span> pendant que S = R = 1 ?",
+  "opts": [
+   "Q = 0 et <span class=\"ov\">Q</span> = 0",
+   "Q = 1 et <span class=\"ov\">Q</span> = 1",
+   "Q garde sa valeur"
+  ],
+  "fb": [
+   "",
+   "Un 1 sur une entrée d'un NOR force sa sortie à 0, et chaque NOR reçoit un 1.",
+   "Chaque porte reçoit un 1 : les deux sorties sont forcées."
+  ],
+  "a": 0,
+  "expl": "Les deux NOR reçoivent un 1 : les deux sorties valent 0. C'est une des raisons de l'interdiction.",
+  "th": "Section 3",
+  "ancre": "p3",
+  "cours": "la-logique-sequentielle",
+  "section": "La logique séquentielle, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-la-logique-sequentielle-003",
+  "t": "mcq",
+  "html": true,
+  "q": "Une horloge a une fréquence de 2 GHz. Quelle est sa période ?",
+  "opts": [
+   "2 ns",
+   "0,5 ns",
+   "0,2 ns"
+  ],
+  "fb": [
+   "T = 1 / f : plus la fréquence est grande, plus la période est courte.",
+   "",
+   "1 / (2 × 10⁹) s = 0,5 × 10⁻⁹ s."
+  ],
+  "a": 1,
+  "expl": "T = 1 / (2 × 10⁹ Hz) = 0,5 × 10⁻⁹ s = 0,5 ns.",
+  "th": "Section 5",
+  "ancre": "p5",
+  "cours": "la-logique-sequentielle",
+  "section": "La logique séquentielle, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-la-logique-sequentielle-004",
+  "t": "mcq",
+  "html": true,
+  "q": "Le plus long trajet combinatoire d'un circuit dure 4 ns. Quelle fréquence d'horloge maximale peut-il supporter ?",
+  "opts": [
+   "250 MHz",
+   "4 GHz",
+   "40 MHz"
+  ],
+  "fb": [
+   "",
+   "4 GHz correspondrait à une période de 0,25 ns : le calcul n'aurait pas le temps de finir.",
+   "Calcule 1 / (4 × 10⁻⁹ s)."
+  ],
+  "a": 0,
+  "expl": "T ≥ 4 ns, donc f ≤ 1 / (4 ns) = 0,25 GHz = 250 MHz.",
+  "th": "Section 5",
+  "ancre": "p5",
+  "cours": "la-logique-sequentielle",
+  "section": "La logique séquentielle, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-la-logique-sequentielle-005",
+  "t": "mcq",
+  "html": true,
+  "q": "Une bascule D a Q = 0. Pendant que CLK = 1, D passe de 0 à 1. Que vaut Q ?",
+  "opts": [
+   "1, tout de suite",
+   "0, jusqu'au prochain front montant"
+  ],
+  "fb": [
+   "Ça, c'est le comportement du verrou, transparent quand sa commande vaut 1.",
+   ""
+  ],
+  "a": 1,
+  "expl": "La bascule ne lit D qu'au front montant. Pendant CLK = 1, son maître est fermé.",
+  "th": "Section 6",
+  "ancre": "p6",
+  "cours": "la-logique-sequentielle",
+  "section": "La logique séquentielle, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-la-logique-sequentielle-006",
+  "t": "mcq",
+  "html": true,
+  "q": "À quoi reconnaît-on, sur un schéma, une entrée sensible au front ?",
+  "opts": [
+   "à un petit rond",
+   "à la lettre E",
+   "à un petit triangle"
+  ],
+  "fb": [
+   "Le petit rond veut dire « inversée » (active à 0, ou front descendant).",
+   "La lettre ne suffit pas : E est la commande d'un verrou.",
+   ""
+  ],
+  "a": 2,
+  "expl": "Le triangle marque une entrée d'horloge sensible au front.",
+  "th": "Section 6",
+  "ancre": "p6",
+  "cours": "la-logique-sequentielle",
+  "section": "La logique séquentielle, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-la-logique-sequentielle-007",
+  "t": "mcq",
+  "html": true,
+  "q": "Un registre 4 bits contient 0101. On met D = 1100 et Load = 0, puis on donne un front montant. Que contient-il ?",
+  "opts": [
+   "0101",
+   "1100",
+   "0000"
+  ],
+  "fb": [
+   "",
+   "Load = 0 : chaque multiplexeur renvoie à sa bascule sa propre valeur.",
+   "Rien ne remet le registre à zéro ici."
+  ],
+  "a": 0,
+  "expl": "Load = 0 : le registre garde 0101. Avec Load = 1, il aurait chargé 1100.",
+  "th": "Section 7",
+  "ancre": "p7",
+  "cours": "la-logique-sequentielle",
+  "section": "La logique séquentielle, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-la-logique-sequentielle-008",
+  "t": "mcq",
+  "html": true,
+  "q": "Combien de bascules D faut-il pour un registre qui garde un nombre de 0 à 255 ?",
+  "opts": [
+   "256",
+   "8",
+   "4"
+  ],
+  "fb": [
+   "Une bascule mémorise un bit, pas une valeur entière.",
+   "",
+   "Avec 4 bascules, on ne compte que jusqu'à 15."
+  ],
+  "a": 1,
+  "expl": "256 valeurs = 2⁸ : 8 bits, donc 8 bascules.",
+  "th": "Section 7",
+  "ancre": "p7",
+  "cours": "la-logique-sequentielle",
+  "section": "La logique séquentielle, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-la-logique-sequentielle-009",
+  "t": "mcq",
+  "html": true,
+  "q": "Que fait sa sortie Q ?",
+  "opts": [
+   "elle reste à 1",
+   "elle oscille à 5 MHz",
+   "elle oscille à 10 MHz"
+  ],
+  "fb": [
+   "T = 1 : Q s'inverse à chaque front, il ne peut pas rester fixe.",
+   "",
+   "Q change une fois par front montant, donc une fois par cycle d'horloge : il faut deux cycles pour un aller-retour."
+  ],
+  "a": 1,
+  "expl": "Q s'inverse à chaque front montant : un cycle complet de Q dure deux cycles d'horloge. 10 / 2 = 5 MHz : c'est un diviseur par 2.",
+  "th": "Vérifie-toi",
+  "ancre": "p12",
+  "cours": "la-logique-sequentielle",
+  "section": "La logique séquentielle, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ }
+]

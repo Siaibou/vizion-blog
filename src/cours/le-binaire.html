@@ -1,0 +1,796 @@
+<div id="haut"></div>
+<header class="hero">
+<p class="kicker">Architecture des ordinateurs, séances du 21 et du 28 septembre</p>
+<h1>Le binaire, depuis le tout début<small>Bits, bases, conversions, nombres négatifs, et les calculs que fait vraiment le processeur.</small></h1>
+<p class="lede">Tes notes contiennent presque tout le programme des deux premières séances, mais dans l'ordre où le cours s'est déroulé, avec des essais, des ratures et quelques erreurs. On reprend tout dans l'ordre logique : ce qu'est un bit, comment on écrit un nombre dans n'importe quelle base, comment on calcule, et surtout comment une machine qui ne connaît que 0 et 1 représente un nombre négatif. Six laboratoires te laissent manipuler les bits toi-même.</p>
+</header>
+
+<main>
+
+<!-- ============ 0 ============ -->
+<section id="p0">
+<h2><span class="num">0</span>Mode d'emploi</h2>
+<div class="box">
+<p class="lbl">Comment travailler</p>
+<ul>
+<li><b>Lis dans l'ordre.</b> Les sections 1 à 5 couvrent la séance du 21 septembre, les sections 6 à 8 celle du 28.</li>
+<li><b>Garde une feuille à côté.</b> Pose chaque calcul à la main avant de regarder le mien ou d'utiliser un laboratoire.</li>
+<li><b>Réponds aux questions « Vérifie-toi » avant de cliquer.</b> Une erreur ici ne coûte rien.</li>
+<li><b>Vérifie toujours en décimal.</b> Un calcul binaire se contrôle en vingt secondes en repassant en base 10. C'est ton test unitaire.</li>
+<li><b>Rythme conseillé :</b> sections 1 à 4 à une première séance, 5 à 7 à une deuxième (la 7 est la plus importante), puis 8 et 9.</li>
+</ul>
+</div>
+<div class="box nts">
+<p class="lbl">Où ça se place dans le semestre</p>
+<p>D'après le plan de ta prof, le 5 octobre est consacré aux portes logiques, et le 19 octobre tu construiras dans Logisim un additionneur capable de soustraire. Cet additionneur calcule exactement comme dans la section 7 de cette page : les deux cours vont ensemble. Les portes logiques ont leur propre page : <a href="/l1/architecture-des-ordinateurs/les-portes-logiques/">Les portes logiques, depuis le tout début</a>.</p>
+</div>
+<h3>Les mots, et où ils sont expliqués</h3>
+<ul class="blk">
+<li><a href="#p1"><b>•</b>Bit, octet, mot</a></li>
+<li><a href="#p1-nb"><b>•</b>Combien de bits faut-il ?</a></li>
+<li><a href="#p2"><b>•</b>Bases 2, 8, 10 et 16</a></li>
+<li><a href="#p3"><b>•</b>Les conversions</a></li>
+<li><a href="#p4"><b>•</b>Addition et soustraction</a></li>
+<li><a href="#p5"><b>•</b>Taille fixe, retenue sortante</a></li>
+<li><a href="#p6-sva"><b>•</b>Signe et valeur absolue</a></li>
+<li><a href="#p6-c1"><b>•</b>Complément à un</a></li>
+<li><a href="#p6-c2"><b>•</b>Complément à deux</a></li>
+<li><a href="#p7"><b>•</b>Calculer avec des signés</a></li>
+<li><a href="#p7-flags"><b>•</b>Retenue ou débordement ?</a></li>
+<li><a href="#p8"><b>•</b>Caractères et nombres à virgule</a></li>
+<li><a href="#p9"><b>•</b>Relecture de tes notes</a></li>
+</ul>
+</section>
+
+<!-- ============ 1 ============ -->
+<section id="p1">
+<h2><span class="num">1</span>Le bit, l'octet, le mot</h2>
+
+<h3>1.1 Le bit</h3>
+<p>Un processeur contient des milliards de minuscules interrupteurs électroniques, les transistors. Chacun est dans un état parmi deux. Tes notes le disent ainsi : 0, le courant ne passe pas ; 1, le courant passe. En réalité, on mesure plutôt une tension : basse pour 0, haute pour 1. L'idée reste la même : deux états, faciles à distinguer.</p>
+<p>Un chiffre qui ne peut valoir que 0 ou 1 s'appelle un <b>bit</b> (<i>binary digit</i>, chiffre binaire). C'est la plus petite quantité d'information possible : la réponse à une question par oui ou par non.</p>
+<div class="box img">
+<p class="lbl">Pourquoi deux états, et pas dix ?</p>
+<p>Distinguer dix niveaux de tension serait fragile : avec un peu de bruit électrique, un 6 deviendrait un 7. Avec deux niveaux très éloignés, l'erreur est presque impossible. C'est le principe d'un interrupteur de lumière : il n'a pas de position « à moitié allumé ».</p>
+</div>
+
+<h3>1.2 Octet et mot</h3>
+<div class="tw"><table>
+<tr><th>Nom</th><th>Taille</th><th>Exemple, usage</th></tr>
+<tr><td>bit (<i>bit</i>)</td><td>1 bit</td><td><span class="bits">0</span> ou <span class="bits">1</span></td></tr>
+<tr><td>quartet (<i>nibble</i>)</td><td>4 bits</td><td><span class="bits">1011</span> ; exactement un chiffre hexadécimal (section 3.4)</td></tr>
+<tr><td>octet (<i>byte</i>)</td><td>8 bits</td><td><span class="bits">1010 0111</span> ; la plus petite case de la mémoire qui a sa propre adresse</td></tr>
+<tr><td>mot (<i>word</i>)</td><td>16, 32 ou 64 bits selon la machine</td><td>la taille des nombres que le processeur traite en une seule opération</td></tr>
+</table></div>
+<p>Ton i5-1135G7 est un processeur 64 bits : ses registres de calcul contiennent des mots de 64 bits. En français, un octet fait toujours 8 bits, alors que la taille d'un mot dépend de la machine. C'est pourquoi on précise toujours le nombre de bits.</p>
+<p class="note">Attention aux outils x86 (débogueurs, désassembleurs) : par tradition, WORD y désigne 16 bits, DWORD 32 bits et QWORD 64 bits, quel que soit le processeur.</p>
+<p>On écrit les bits par paquets de 4 pour les lire plus facilement, comme on écrit 65 536 avec une espace : <span class="bits">1010 0111</span> plutôt que <span class="bits">10100111</span>.</p>
+
+<h3 id="p1-nb">1.3 Combien de valeurs avec n bits ?</h3>
+<p>Avec 1 bit, on écrit 2 valeurs : 0 et 1. Avec 2 bits, 4 valeurs : 00, 01, 10, 11. Chaque bit ajouté double le nombre de possibilités : on reprend toutes les combinaisons précédentes, une fois avec un 0 devant, une fois avec un 1 devant.</p>
+<div class="box key">
+<p class="lbl">À retenir</p>
+<p>Avec n bits, on peut écrire <b>2<sup>n</sup></b> combinaisons différentes. Utilisées pour des entiers positifs, elles vont de <b>0 à 2<sup>n</sup> − 1</b>.</p>
+</div>
+<p>Pourquoi « − 1 » ? Parce qu'on commence à 0. Avec 3 chiffres décimaux, il y a 10³ = 1 000 combinaisons, de 000 à 999 : la plus grande vaut 1 000 − 1. Pour l'octet, 2⁸ = 256 combinaisons, de 0 à 255 : c'est le « de 0 à 255 » de tes notes.</p>
+<div class="tw"><table class="c">
+<tr><th>n bits</th><th>2<sup>n</sup> valeurs</th><th>entiers de 0 à</th><th>où on le rencontre</th></tr>
+<tr><td>1</td><td>2</td><td>1</td><td style="text-align:left">vrai ou faux</td></tr>
+<tr><td>4</td><td>16</td><td>15</td><td style="text-align:left">un chiffre hexadécimal</td></tr>
+<tr><td>8</td><td>256</td><td>255</td><td style="text-align:left">un octet ; une composante de couleur en CSS</td></tr>
+<tr><td>10</td><td>1 024</td><td>1 023</td><td style="text-align:left">2¹⁰ = 1 024 ≈ 1 000 : d'où le préfixe « kibi » (Ki)</td></tr>
+<tr><td>16</td><td>65 536</td><td>65 535</td><td style="text-align:left">un numéro de port TCP ou UDP</td></tr>
+<tr><td>32</td><td>4 294 967 296</td><td>4 294 967 295</td><td style="text-align:left">une adresse IPv4</td></tr>
+<tr><td>64</td><td>≈ 1,8 × 10¹⁹</td><td>≈ 1,8 × 10¹⁹</td><td style="text-align:left">un registre de ton processeur</td></tr>
+</table></div>
+<p>Les puissances de 2 de ton cours sont à connaître par cœur, au moins jusqu'à 2¹⁰ : 1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1 024.</p>
+
+<h4>La question inverse : combien de bits faut-il ?</h4>
+<p>Elle revient sans cesse en TD. Pour représenter N valeurs différentes, il faut le plus petit n tel que <b>2<sup>n</sup> ≥ N</b>.</p>
+<ul>
+<li>Numéroter les 30 étudiants d'un groupe : 2⁴ = 16 ne suffit pas, 2⁵ = 32 suffit. Il faut <b>5 bits</b> (numéros 0 à 29).</li>
+<li>Écrire tous les entiers de 0 à 200 : cela fait 201 valeurs. 2⁷ = 128 ne suffit pas, 2⁸ = 256 suffit. Il faut <b>8 bits</b>.</li>
+<li>Distinguer 1 000 valeurs : 2¹⁰ = 1 024, donc <b>10 bits</b>.</li>
+</ul>
+<div class="box warn">
+<p class="lbl">Le piège du « + 1 »</p>
+<p>Pour écrire les entiers de 0 à N, il y a N + 1 valeurs. Pour aller jusqu'à 256 inclus, 8 bits ne suffisent pas : 256 s'écrit <span class="bits">1 0000 0000</span>, avec 9 bits.</p>
+</div>
+<div class="box nts">
+<p class="lbl">ko ou Kio ?</p>
+<p>Un Kio (kibioctet) vaut 1 024 octets, un ko (kilooctet) vaut 1 000 octets. Les fabricants de disques comptent en puissances de 10, beaucoup de logiciels en puissances de 2. C'est pourquoi un SSD de 512 Go s'affiche autour de 477 Gio : 512 × 10⁹ / 2³⁰ ≈ 476,8.</p>
+</div>
+
+<h3>1.4 Laboratoire : l'octet</h3>
+<p>Clique sur les bits pour les allumer ou les éteindre. Chaque bit allumé ajoute son poids, écrit au-dessus. Essaie d'écrire 167, puis 255, puis 128.</p>
+<div class="lab octet" id="oct1" data-mode="simple" data-v="167"></div>
+
+<div class="drill">
+<p class="lbl">Vérifie-toi (section 1)</p>
+<div class="mq" data-a="2">
+<p class="mq-q">Combien de valeurs différentes peut-on écrire avec 6 bits ?</p>
+<div class="mq-c"><button type="button" data-fb="Chaque bit double le nombre de possibilités : ce n'est pas une addition.">6</button><button type="button" data-fb="2 × 6 additionne les bits au lieu de doubler à chaque bit.">12</button><button type="button">64</button><button type="button" data-fb="63 est le plus grand entier qu'on peut écrire, pas le nombre de valeurs : il faut compter le 0.">63</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">2⁶ = 64 valeurs, de 0 à 63.</div>
+</div>
+<div class="mq" data-a="1">
+<p class="mq-q">Combien de bits faut-il au minimum pour numéroter 100 objets ?</p>
+<div class="mq-c"><button type="button" data-fb="2⁶ = 64 : il manque 36 numéros.">6</button><button type="button">7</button><button type="button" data-fb="8 bits marchent, mais ce n'est pas le minimum.">8</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">2⁶ = 64 &lt; 100 ≤ 128 = 2⁷. Donc 7 bits.</div>
+</div>
+<div class="mq" data-a="1">
+<p class="mq-q">Quel est le plus grand entier qu'on peut écrire sur 16 bits, en non signé ?</p>
+<div class="mq-c"><button type="button" data-fb="65 536, c'est le nombre de valeurs. Comme on commence à 0, la plus grande est une de moins.">65 536</button><button type="button">65 535</button><button type="button" data-fb="Ce sera la réponse pour les nombres signés en complément à deux (section 6). Ici, les nombres sont positifs.">32 767</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">2¹⁶ − 1 = 65 535, le plus grand numéro de port.</div>
+</div>
+<div class="mq" data-a="0">
+<p class="mq-q">Un mot de 32 bits, c'est combien d'octets ?</p>
+<div class="mq-c"><button type="button">4</button><button type="button" data-fb="Un octet fait 8 bits.">32</button><button type="button" data-fb="Un octet fait 8 bits, pas 2.">16</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">32 / 8 = 4 octets.</div>
+</div>
+</div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="p2">
+<h2><span class="num">2</span>La numération positionnelle</h2>
+
+<h3>2.1 Ce que veut dire « 2026 »</h3>
+<p>Tu as écrit cet exemple dans tes notes. On le reprend, parce que tout le reste en découle.</p>
+<div class="steps">
+<span class="op"></span><span>2026 = 2 × 10³ + 0 × 10² + 2 × 10¹ + 6 × 10⁰</span>
+<span class="op">=</span><span>2 000 + 0 + 20 + 6</span>
+</div>
+<p>Chaque chiffre est multiplié par une puissance de 10 qui dépend de sa <b>position</b>. On numérote les positions à partir de la droite, en commençant à 0, comme les indices d'une liste en Python. Le même chiffre 2 vaut 2 000 en position 3, et 20 en position 1. C'est pour ça qu'on parle de <b>numération positionnelle</b> (<i>positional notation</i>). Les chiffres romains, eux, ne sont pas positionnels : dans XXX, chaque X vaut dix, quelle que soit sa place.</p>
+
+<h3>2.2 Changer de base</h3>
+<p>Le nombre 10 n'a rien de spécial : il vient de nos dix doigts. On peut remplacer 10 par n'importe quel entier b ≥ 2, qu'on appelle la <b>base</b>.</p>
+<div class="box key">
+<p class="lbl">Numération en base b</p>
+<p>On utilise b chiffres, de 0 à b − 1. Le chiffre placé en position k vaut <b>chiffre × b<sup>k</sup></b>, et la valeur du nombre est la somme de ces produits :</p>
+<p class="eq">(c<sub>n−1</sub> … c<sub>1</sub> c<sub>0</sub>)<sub>b</sub> = c<sub>n−1</sub> × b<sup>n−1</sup> + … + c<sub>1</sub> × b + c<sub>0</sub></p>
+<p>C'est la formule encadrée dans tes notes : « chiffre × base<sup>position</sup> ».</p>
+</div>
+<div class="tw"><table>
+<tr><th>Base</th><th>Nom</th><th>Chiffres</th><th>Poids des positions</th></tr>
+<tr><td>2</td><td>binaire</td><td><span class="bits">0 1</span></td><td>1, 2, 4, 8, 16, 32…</td></tr>
+<tr><td>8</td><td>octal</td><td><span class="bits">0 1 2 3 4 5 6 7</span></td><td>1, 8, 64, 512…</td></tr>
+<tr><td>10</td><td>décimal</td><td><span class="bits">0 1 … 9</span></td><td>1, 10, 100, 1 000…</td></tr>
+<tr><td>16</td><td>hexadécimal</td><td><span class="bits">0 … 9 A B C D E F</span></td><td>1, 16, 256, 4 096…</td></tr>
+</table></div>
+<p>En base 16, il faut seize chiffres, et nos chiffres s'arrêtent à 9. On emprunte donc des lettres : <b>A = 10, B = 11, C = 12, D = 13, E = 14, F = 15</b>. Chacune est <i>un seul</i> chiffre : dans (1A)₁₆, le A vaut 10 unités, et le nombre vaut 1 × 16 + 10 = 26.</p>
+<p>On écrit la base en indice : (1010)₂ = (10)₁₀. Sans indice, « 10 » est ambigu : dix en décimal, deux en binaire, huit en octal, seize en hexadécimal.</p>
+<div class="box nts">
+<p class="lbl">Dans tes outils de tous les jours</p>
+<ul>
+<li><b>En Python</b>, les préfixes <code>0b</code>, <code>0o</code> et <code>0x</code> indiquent la base : <code>0b1010 == 10</code>. Les fonctions <code>bin(167)</code>, <code>oct(167)</code>, <code>hex(167)</code> convertissent, et <code>int('5D7', 16)</code> fait l'inverse. Sers-t'en pour vérifier tes calculs, jamais pour les faire à ta place.</li>
+<li><b>En CSS</b>, dans ton cours de site personnel, une couleur <code>#FF8800</code> est trois octets écrits en hexadécimal : rouge FF = 255, vert 88 = 136, bleu 00 = 0.</li>
+</ul>
+</div>
+
+<h3>2.3 Compter : le compteur kilométrique</h3>
+<p>Un compteur kilométrique a des roues numérotées de 0 à 9. Quand une roue passe de 9 à 0, elle fait avancer d'un cran la roue de gauche : c'est la <b>retenue</b> (<i>carry</i>). En base b, c'est pareil, mais chaque roue n'a que b chiffres. En binaire, une roue n'a que 0 et 1 : dès qu'elle dépasse 1, elle repasse à 0 et pousse sa voisine. C'est pourquoi <span class="bits">0111 + 1 = 1000</span> : trois roues repassent à 0 d'un coup, exactement comme 999 + 1 = 1 000.</p>
+<div class="lab" id="odo"></div>
+<p>Ton tableau de 0 à 21 se lit avec cette image. La colonne de droite alterne 0, 1, 0, 1. La suivante change tous les 2 nombres, la suivante tous les 4, puis tous les 8. Chaque colonne change deux fois moins souvent que sa voisine de droite.</p>
+
+<h3>2.4 Pourquoi l'octal et l'hexadécimal ?</h3>
+<p>Le binaire est long à écrire et facile à mal recopier : 1 495 s'écrit <span class="bits">101 1101 0111</span>. L'octal et l'hexadécimal servent d'abréviations, parce que <b>8 = 2³ et 16 = 2⁴</b>. Un chiffre octal remplace exactement 3 bits, et un chiffre hexadécimal exactement 4 bits (section 3.4). Un octet s'écrit donc toujours avec 2 chiffres hexadécimaux, de 00 à FF.</p>
+<p>C'est pour ça que les adresses mémoire s'écrivent en hexadécimal, comme tu l'as noté. Dans un débogueur, ou sur Root-Me, tu verras des adresses comme <code>0x7ffd3a2c1e40</code>.</p>
+
+<div class="drill">
+<p class="lbl">Vérifie-toi (section 2)</p>
+<div class="mq" data-a="1">
+<p class="mq-q">Que vaut (25)₉ en décimal ?</p>
+<div class="mq-c"><button type="button" data-fb="Le 2 est en position 1 : il vaut 2 × 9, pas 2 × 10.">25</button><button type="button">23</button><button type="button" data-fb="Le 5 est en position 0 : il vaut 5 × 9⁰ = 5, pas 5 × 9.">47</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">2 × 9 + 5 × 1 = 23. C'est l'exemple de tes notes.</div>
+</div>
+<div class="mq" data-a="2">
+<p class="mq-q">Que vaut (10)₁₆ en décimal ?</p>
+<div class="mq-c"><button type="button" data-fb="Le 1 est en position 1, il vaut 1 × 16.">10</button><button type="button" data-fb="A vaut 10. Ici, c'est 1 suivi de 0.">A</button><button type="button">16</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">1 × 16 + 0 = 16. En toute base b, « 10 » désigne le nombre b lui-même.</div>
+</div>
+<div class="mq" data-a="0">
+<p class="mq-q">Quel est le plus grand chiffre en base 8 ?</p>
+<div class="mq-c"><button type="button">7</button><button type="button" data-fb="En base 10, le plus grand chiffre est 9, pas 10. En base 8, c'est donc…">8</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Les chiffres vont de 0 à b − 1, donc de 0 à 7.</div>
+</div>
+<div class="mq" data-a="2">
+<p class="mq-q">Dans (1000)₂, combien vaut le 1 ?</p>
+<div class="mq-c"><button type="button" data-fb="Il est en position 3.">1</button><button type="button" data-fb="Il est en position 3 : 2³, pas 10³.">1000</button><button type="button">8</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Position 3, donc 2³ = 8.</div>
+</div>
+</div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="p3">
+<h2><span class="num">3</span>Les conversions</h2>
+
+<h3>3.1 D'une base b vers la base 10</h3>
+<p>On applique la définition : chaque chiffre, multiplié par la base puissance sa position, puis on additionne.</p>
+<div class="steps">
+<span class="op"></span><span>(1011011)₂ = 64 + 16 + 8 + 2 + 1 = 91</span>
+<span class="why">Comme dans tes notes : on écrit les poids 64, 32, 16, 8, 4, 2, 1 au-dessus des bits, et on additionne ceux qui sont sous un 1.</span>
+<span class="op"></span><span>(247)₈ = 2 × 64 + 4 × 8 + 7 = 128 + 32 + 7 = 167</span>
+<span class="op"></span><span>(5D7)₁₆ = 5 × 256 + 13 × 16 + 7 = 1 280 + 208 + 7 = 1 495</span>
+<span class="why">D vaut 13. Pense à remplacer les lettres avant de multiplier.</span>
+<span class="op"></span><span>(25)₉ = 2 × 9 + 5 = 23</span>
+</div>
+<div class="box img">
+<p class="lbl">La méthode du programmeur (Horner)</p>
+<p>On lit les chiffres de gauche à droite, et on fait à chaque fois : valeur = valeur × base + chiffre. Pour (1011011)₂ : 1, puis 1 × 2 + 0 = 2, puis 2 × 2 + 1 = 5, puis 11, 22, 45, 91. Pas besoin de connaître les puissances, et c'est exactement ce que fait <code>int('1011011', 2)</code> :</p>
+<pre class="code"><code>def vers_decimal(chiffres, base):
+    valeur = 0
+    for c in chiffres:
+        valeur = valeur * base + int(c, 16)
+    return valeur</code></pre>
+</div>
+
+<h3>3.2 De la base 10 vers une base b : les divisions successives</h3>
+<p>On divise le nombre par b et on note le reste. On recommence avec le quotient, jusqu'à obtenir un quotient nul. Le résultat s'écrit avec les restes, <b>lus du dernier au premier</b>. Voici ton exemple de 72 en binaire :</p>
+<div class="tw"><table class="c tight divs">
+<tr><th>division</th><th>quotient</th><th>reste</th></tr>
+<tr><td>72 ÷ 2</td><td>36</td><td class="rest">0</td></tr>
+<tr><td>36 ÷ 2</td><td>18</td><td class="rest">0</td></tr>
+<tr><td>18 ÷ 2</td><td>9</td><td class="rest">0</td></tr>
+<tr><td>9 ÷ 2</td><td>4</td><td class="rest">1</td></tr>
+<tr><td>4 ÷ 2</td><td>2</td><td class="rest">0</td></tr>
+<tr><td>2 ÷ 2</td><td>1</td><td class="rest">0</td></tr>
+<tr><td>1 ÷ 2</td><td>0</td><td class="rest">1</td></tr>
+</table></div>
+<p>On lit la colonne des restes de bas en haut : (72)₁₀ = (1001000)₂, soit <span class="bits">0100 1000</span> sur 8 bits. Vérification : 64 + 8 = 72.</p>
+<p><b>Pourquoi lire à l'envers ?</b> Fais la même chose en base 10 avec 2026 : 2026 ÷ 10 = 202, reste 6. Le reste, c'est le chiffre le plus à droite, et diviser par 10 décale le nombre d'un cran vers la droite. En base 2, c'est pareil : le premier reste, 72 mod 2, est le chiffre des unités (position 0). Les restes sortent donc de droite à gauche, et il faut les relire dans l'autre sens. En Python :</p>
+<pre class="code"><code>def vers_base(n, b):
+    chiffres = ""
+    while n &gt; 0:
+        chiffres = "0123456789ABCDEF"[n % b] + chiffres   # on ajoute à GAUCHE
+        n = n // b
+    return chiffres or "0"</code></pre>
+<p>La méthode marche pour toutes les bases. Ton exemple en base 8 : 167 ÷ 8 = 20 reste 7 ; 20 ÷ 8 = 2 reste 4 ; 2 ÷ 8 = 0 reste 2. Donc (167)₁₀ = (247)₈.</p>
+
+<h3>3.3 Méthode 2 : retirer les puissances</h3>
+<p>Imagine que tu dois payer 167 € avec des billets de 128, 64, 32, 16, 8, 4, 2 et 1 €, chaque billet au plus une fois. Tu prends le plus gros billet possible, puis le suivant, et ainsi de suite. C'est ce que tu as fait pour 167 :</p>
+<div class="steps">
+<span class="op">128</span><span>oui : il reste 167 − 128 = 39</span>
+<span class="op">64</span><span>non (64 &gt; 39)</span>
+<span class="op">32</span><span>oui : il reste 39 − 32 = 7</span>
+<span class="op">16, 8</span><span>non</span>
+<span class="op">4, 2, 1</span><span>oui, oui, oui : 7 = 4 + 2 + 1</span>
+</div>
+<p>Les billets pris donnent les 1 : (167)₁₀ = <span class="bits">1010 0111</span>. Cette méthode est la plus rapide quand tu connais tes puissances de 2. Pour les bases 8 et 16, les divisions sont plus sûres.</p>
+
+<h3>3.4 Binaire, octal, hexadécimal : les paquets</h3>
+<div class="box key">
+<p class="lbl">La méthode des paquets</p>
+<p><b>Binaire vers octal :</b> on coupe le nombre en paquets de 3 bits <b>en partant de la droite</b>, on complète le dernier paquet à gauche avec des zéros, et on remplace chaque paquet par son chiffre (de 0 à 7).</p>
+<p><b>Binaire vers hexadécimal :</b> pareil, avec des paquets de 4 bits.</p>
+<p><b>Dans l'autre sens,</b> on remplace chaque chiffre par son paquet de 3 ou 4 bits.</p>
+</div>
+<p>Ton exemple, 1 495 = <span class="bits">10111010111</span>. Les zéros ajoutés à gauche sont en gris.</p>
+<div class="grpw">
+<p class="grpt">paquets de 3 bits → (2727)₈</p>
+<div class="grp" role="img" aria-label="10111010111 en paquets de 3 bits"><span class="gcell"><span class="gb"><span class="pad">0</span>10</span><span class="gd">2</span></span><span class="gcell"><span class="gb">111</span><span class="gd">7</span></span><span class="gcell"><span class="gb">010</span><span class="gd">2</span></span><span class="gcell"><span class="gb">111</span><span class="gd">7</span></span></div>
+<p class="grpt">paquets de 4 bits → (5D7)₁₆</p>
+<div class="grp" role="img" aria-label="10111010111 en paquets de 4 bits"><span class="gcell"><span class="gb"><span class="pad">0</span>101</span><span class="gd">5</span></span><span class="gcell"><span class="gb">1101</span><span class="gd">D</span></span><span class="gcell"><span class="gb">0111</span><span class="gd">7</span></span></div>
+</div>
+<p><b>Pourquoi ça marche ?</b> Un paquet de 3 bits vaut de 0 à 7, exactement un chiffre octal. Et les paquets successifs, en partant de la droite, pèsent 2⁰, 2³, 2⁶, c'est-à-dire 1, 8, 64 : les puissances de 8. Le découpage ne change pas le nombre, il le relit seulement par blocs.</p>
+<div class="box warn">
+<p class="lbl">Toujours couper depuis la droite</p>
+<p>Si tu coupes <span class="bits">10111010111</span> depuis la gauche (101 110 101 11), tu obtiens n'importe quoi. C'est la position 0, les unités, qui doit tomber dans le premier paquet.</p>
+</div>
+<p>Le tableau à connaître par cœur, avec les 16 paquets de 4 bits. Les 8 premiers donnent aussi les paquets de 3 bits de l'octal (on enlève le 0 de tête).</p>
+<div class="tw"><table class="c hex16">
+<tr><th>hexa</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>A</td><td>B</td><td>C</td><td>D</td><td>E</td><td>F</td></tr>
+<tr><th>décimal</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td><td>14</td><td>15</td></tr>
+<tr><th>binaire</th><td class="bits">0000</td><td class="bits">0001</td><td class="bits">0010</td><td class="bits">0011</td><td class="bits">0100</td><td class="bits">0101</td><td class="bits">0110</td><td class="bits">0111</td><td class="bits">1000</td><td class="bits">1001</td><td class="bits">1010</td><td class="bits">1011</td><td class="bits">1100</td><td class="bits">1101</td><td class="bits">1110</td><td class="bits">1111</td></tr>
+</table></div>
+<p>Ton deuxième exemple, 267 = <span class="bits">1 0000 1011</span> : en paquets de 3, <span class="bits">100 001 011</span> donne (413)₈ ; en paquets de 4, <span class="bits">0001 0000 1011</span> donne (10B)₁₆.</p>
+
+<h3>3.5 Entre octal et hexadécimal : le binaire sert de pont</h3>
+<p>8 et 16 ne sont pas des puissances l'une de l'autre, il n'y a donc pas de raccourci direct. On passe par le binaire, comme dans tes notes avec (ACDC)₁₆ :</p>
+<div class="steps">
+<span class="op"></span><span>(ACDC)₁₆ = <span class="bits">1010 1100 1101 1100</span></span>
+<span class="why">Chaque chiffre hexadécimal devient son paquet de 4 bits.</span>
+<span class="op">=</span><span><span class="bits">1 010 110 011 011 100</span></span>
+<span class="why">On recoupe en paquets de 3, toujours depuis la droite.</span>
+<span class="op">=</span><span>(126334)₈</span>
+</div>
+
+<h3>3.6 Laboratoire : le convertisseur</h3>
+<p>Tape un nombre et choisis sa base. La page affiche ses quatre écritures, les paquets de bits, et les divisions successives vers la base de ton choix. Fais toujours la conversion à la main d'abord.</p>
+<div class="lab" id="conv"></div>
+
+<div class="drill">
+<p class="lbl">Vérifie-toi (section 3)</p>
+<div class="mq" data-a="1">
+<p class="mq-q">Que vaut (1101)₂ en décimal ?</p>
+<div class="mq-c"><button type="button" data-fb="Tu as lu les bits à l'envers : le bit de droite est en position 0.">11</button><button type="button">13</button><button type="button" data-fb="Regarde les poids : 8, 4, 2, 1.">14</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">8 + 4 + 1 = 13.</div>
+</div>
+<div class="mq" data-a="0">
+<p class="mq-q">Comment s'écrit (7F)₁₆ en binaire ?</p>
+<div class="mq-c"><button type="button"><span class="bits">0111 1111</span></button><button type="button" data-fb="F vaut 15 = 1111, et 7 = 0111. Chaque chiffre hexadécimal fait exactement 4 bits.">111 1111 1111</button><button type="button" data-fb="Ça, c'est (FF)₁₆ = 255.">1111 1111</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">7 → 0111, F → 1111. (7F)₁₆ = 127, le plus grand entier positif d'un octet signé (section 6).</div>
+</div>
+<div class="mq" data-a="2">
+<p class="mq-q">Comment s'écrit (101110)₂ en octal ?</p>
+<div class="mq-c"><button type="button" data-fb="Tu as fait des paquets de 4 (10 1110 → 2E) : c'est l'hexadécimal.">2E</button><button type="button" data-fb="Le paquet 110 vaut 6, pas 5.">55</button><button type="button">56</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">101 | 110 → 5 et 6. Vérification : 5 × 8 + 6 = 46 = 32 + 8 + 4 + 2.</div>
+</div>
+<div class="mq" data-a="1">
+<p class="mq-q">Pour convertir 1 000 en binaire par divisions, le premier reste obtenu est…</p>
+<div class="mq-c"><button type="button" data-fb="Le premier reste vient de la première division, celle du nombre entier : il donne le chiffre le plus à droite.">le bit de gauche</button><button type="button">le bit des unités (position 0)</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">1 000 mod 2 = 0 : c'est le bit de droite, et 1 000 est pair. D'où la lecture de bas en haut.</div>
+</div>
+</div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="p4">
+<h2><span class="num">4</span>Additionner et soustraire, dans n'importe quelle base</h2>
+
+<h3>4.1 L'addition binaire</h3>
+<p>On pose l'addition en colonnes, comme à l'école, en partant de la droite. Il n'y a que quatre cas à connaître :</p>
+<div class="tw"><table class="c tight">
+<tr><th>calcul</th><th>résultat</th><th>j'écris</th><th>je retiens</th></tr>
+<tr><td>0 + 0</td><td class="bits">0</td><td>0</td><td>0</td></tr>
+<tr><td>0 + 1 ou 1 + 0</td><td class="bits">1</td><td>1</td><td>0</td></tr>
+<tr><td>1 + 1</td><td class="bits">10</td><td>0</td><td>1</td></tr>
+<tr><td>1 + 1 + 1 (avec une retenue)</td><td class="bits">11</td><td>1</td><td>1</td></tr>
+</table></div>
+<p>« 1 + 1 = 10 » se lit « un plus un égale deux », écrit en binaire : j'écris 0, je retiens 1. Les deux additions de tes notes, avec leurs retenues en rouge :</p>
+<div class="pose-w"><table class="pose"><tr class="cr"><td class="op"></td><td class="x">1</td><td class="">1</td><td class="">1</td><td class="">1</td><td class=""></td><td class="nt">retenues</td></tr><tr><td class="op"></td><td class="x"></td><td class="">1</td><td class="">0</td><td class="">1</td><td class="">1</td><td class="nt">11</td></tr><tr><td class="op">+</td><td class="x"></td><td class="">0</td><td class="">1</td><td class="">1</td><td class="">1</td><td class="nt">7</td></tr><tr class="res"><td class="op"></td><td class="x d">1</td><td class="d">0</td><td class="d">0</td><td class="d">1</td><td class="d">0</td><td class="nt">18</td></tr></table></div>
+<div class="pose-w"><table class="pose"><tr class="cr"><td class="op"></td><td class="x"></td><td class=""></td><td class=""></td><td class=""></td><td class="">1</td><td class="g">1</td><td class="">1</td><td class=""></td><td class=""></td><td class="nt">retenues</td></tr><tr><td class="op"></td><td class="x"></td><td class="">0</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="g">1</td><td class="">1</td><td class="">1</td><td class="">0</td><td class="nt">14</td></tr><tr><td class="op">+</td><td class="x"></td><td class="">0</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="g">1</td><td class="">1</td><td class="">1</td><td class="">1</td><td class="nt">15</td></tr><tr class="res"><td class="op"></td><td class="x"></td><td class="d">0</td><td class="d">0</td><td class="d">0</td><td class="d">1</td><td class="d g">1</td><td class="d">1</td><td class="d">0</td><td class="d">1</td><td class="nt">29</td></tr></table></div>
+
+<h3>4.2 La même règle dans toutes les bases</h3>
+<div class="box key">
+<p class="lbl">Addition en base b</p>
+<p>Dans chaque colonne, on additionne les deux chiffres et la retenue éventuelle. Si la somme est plus petite que b, on l'écrit. Sinon, on écrit <b>somme − b</b> et on retient 1.</p>
+<p>C'est la phrase de tes notes : « si on dépasse, on écrit de combien on dépasse, et on retient 1 ».</p>
+</div>
+<p>Ton addition en octal, colonne par colonne en partant de la droite (les sommes de chaque colonne sont faites en décimal, de tête) : 2 + 4 = 6 ; 7 + 3 = 10, qui dépasse 8, donc j'écris 10 − 8 = 2 et je retiens 1 ; 6 + 3 + 1 = 10, j'écris 2, je retiens 1 ; 5 + 6 + 1 = 12, j'écris 4, je retiens 1 ; 2 + 2 + 1 = 5 ; 1 + 1 = 2.</p>
+<div class="pose-w"><table class="pose"><tr class="cr"><td class="op"></td><td class="x"></td><td class=""></td><td class="">1</td><td class="">1</td><td class="">1</td><td class=""></td><td class=""></td><td class="nt">retenues</td></tr><tr><td class="op"></td><td class="x"></td><td class="">1</td><td class="">2</td><td class="">5</td><td class="">6</td><td class="">7</td><td class="">2</td><td class="nt">(ABBA)₁₆ = 43 962</td></tr><tr><td class="op">+</td><td class="x"></td><td class="">1</td><td class="">2</td><td class="">6</td><td class="">3</td><td class="">3</td><td class="">4</td><td class="nt">(ACDC)₁₆ = 44 252</td></tr><tr class="res"><td class="op"></td><td class="x"></td><td class="d">2</td><td class="d">5</td><td class="d">4</td><td class="d">2</td><td class="d">2</td><td class="d">6</td><td class="nt">88 214</td></tr></table></div>
+<p>Ton addition en hexadécimal : A + C = 10 + 12 = 22, j'écris 22 − 16 = 6, je retiens 1 ; B + D + 1 = 11 + 13 + 1 = 25, j'écris 9 ; B + C + 1 = 24, j'écris 8 ; A + A + 1 = 21, j'écris 5, et la dernière retenue donne un chiffre de plus.</p>
+<div class="pose-w"><table class="pose"><tr class="cr"><td class="op"></td><td class="x">1</td><td class="">1</td><td class="">1</td><td class="">1</td><td class=""></td><td class="nt">retenues</td></tr><tr><td class="op"></td><td class="x"></td><td class="">A</td><td class="">B</td><td class="">B</td><td class="">A</td><td class="nt">43 962</td></tr><tr><td class="op">+</td><td class="x"></td><td class="">A</td><td class="">C</td><td class="">D</td><td class="">C</td><td class="nt">44 252</td></tr><tr class="res"><td class="op"></td><td class="x d">1</td><td class="d">5</td><td class="d">8</td><td class="d">9</td><td class="d">6</td><td class="nt">88 214</td></tr></table></div>
+
+<h3>4.3 La soustraction : l'emprunt</h3>
+<p>Quand le chiffre du haut est trop petit, on emprunte 1 à la colonne de gauche. Ce 1 vaut une base entière dans la colonne actuelle : 10 en décimal, 2 en binaire, 8 en octal, 16 en hexadécimal. C'est ta note : « on ajoute 16 à celui qui emprunte, on retire 1 à sa voisine ».</p>
+<div class="box key">
+<p class="lbl">Soustraction en base b</p>
+<p>Si le chiffre du haut est plus petit que celui du bas, on lui ajoute b, et on retire 1 au chiffre du haut de la colonne de gauche.</p>
+<p>Si cette colonne de gauche contient 0, elle emprunte à son tour à sa propre voisine, et <b>le 0 traversé devient b − 1</b> : 9 en décimal, 1 en binaire, 7 en octal, F en hexadécimal. C'est le piège de 100 − 1 = 99.</p>
+</div>
+<p>C'est la soustraction qu'on a faite ensemble. Les « −1 » marquent les colonnes qui ont prêté 1 à leur voisine de droite. À la position 3, on emprunte à travers la position 4, qui vaut 0 et devient 1 :</p>
+<div class="pose-w"><table class="pose"><tr class="cr"><td class="op"></td><td class="x"></td><td class="">−1</td><td class="">−1</td><td class="">−1</td><td class=""></td><td class=""></td><td class=""></td><td class="nt">emprunts</td></tr><tr><td class="op"></td><td class="x"></td><td class="">1</td><td class="">0</td><td class="">1</td><td class="">0</td><td class="">1</td><td class="">1</td><td class="nt">43</td></tr><tr><td class="op">−</td><td class="x"></td><td class="">0</td><td class="">0</td><td class="">1</td><td class="">1</td><td class="">0</td><td class="">1</td><td class="nt">13</td></tr><tr class="res"><td class="op"></td><td class="x"></td><td class="d">0</td><td class="d">1</td><td class="d">1</td><td class="d">1</td><td class="d">1</td><td class="d">0</td><td class="nt">30</td></tr></table></div>
+<p>Ton exemple en hexadécimal : 9 − A est impossible, donc 9 + 16 = 25 et 25 − 10 = 15 = F ; le E a prêté, il devient D, et D − 8 = 5 ; enfin 1 − 0 = 1.</p>
+<div class="pose-w"><table class="pose"><tr class="cr"><td class="op"></td><td class="x"></td><td class=""></td><td class="">−1</td><td class=""></td><td class="nt">emprunts</td></tr><tr><td class="op"></td><td class="x"></td><td class="">1</td><td class="">E</td><td class="">9</td><td class="nt">489</td></tr><tr><td class="op">−</td><td class="x"></td><td class="">0</td><td class="">8</td><td class="">A</td><td class="nt">138</td></tr><tr class="res"><td class="op"></td><td class="x"></td><td class="d">1</td><td class="d">5</td><td class="d">F</td><td class="nt">351</td></tr></table></div>
+
+<h3>4.4 Laboratoire : poser une opération</h3>
+<p>Choisis une base et une opération, tape deux nombres, et suis le calcul colonne par colonne avec le bouton « Colonne suivante ».</p>
+<div class="lab" id="poseur"></div>
+
+<div class="drill">
+<p class="lbl">Vérifie-toi (section 4)</p>
+<div class="mq" data-a="2">
+<p class="mq-q">(111)₂ + (1)₂ = ?</p>
+<div class="mq-c"><button type="button" data-fb="1 + 1 = 10 : il y a une retenue, qui se propage.">112</button><button type="button" data-fb="Les retenues se propagent jusqu'au bout : un chiffre de plus apparaît à gauche.">000</button><button type="button">(1000)₂</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">7 + 1 = 8. Comme 999 + 1 = 1 000 : toutes les roues repassent à 0.</div>
+</div>
+<div class="mq" data-a="1">
+<p class="mq-q">En hexadécimal, 9 + 8 = ?</p>
+<div class="mq-c"><button type="button" data-fb="17 est l'écriture décimale. En base 16, 17 = 16 + 1.">17</button><button type="button">(11)₁₆</button><button type="button" data-fb="F vaut 15, pas 17.">F</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">17 ≥ 16 : on écrit 17 − 16 = 1 et on retient 1. Résultat (11)₁₆.</div>
+</div>
+<div class="mq" data-a="0">
+<p class="mq-q">En binaire, 1000 − 1 = ?</p>
+<div class="mq-c"><button type="button">111</button><button type="button" data-fb="Les zéros traversés par l'emprunt deviennent 1 (la base moins 1), pas 0.">0001</button><button type="button" data-fb="Les zéros traversés deviennent 1 en binaire, pas 9.">999</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">8 − 1 = 7 = (111)₂. Les trois zéros traversés deviennent des 1.</div>
+</div>
+</div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="p5">
+<h2><span class="num">5</span>Taille fixe : ce que fait vraiment la machine</h2>
+<p>Sur papier, quand une addition dépasse, on ajoute un chiffre à gauche. Une machine ne peut pas : un registre de 8 bits a 8 cases, pas une de plus. Le bit qui devrait sortir à gauche est perdu pour le résultat. On l'appelle la <b>retenue sortante</b> (<i>carry out</i>).</p>
+<div class="pose-w"><table class="pose"><tr class="cr"><td class="op"></td><td class="x">1</td><td class="">1</td><td class="">1</td><td class="">1</td><td class="">1</td><td class="g">1</td><td class="">1</td><td class="">1</td><td class=""></td><td class="nt">retenues</td></tr><tr><td class="op"></td><td class="x"></td><td class="">1</td><td class="">1</td><td class="">1</td><td class="">1</td><td class="g">1</td><td class="">1</td><td class="">1</td><td class="">1</td><td class="nt">255</td></tr><tr><td class="op">+</td><td class="x"></td><td class="">0</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="g">0</td><td class="">0</td><td class="">0</td><td class="">1</td><td class="nt">1</td></tr><tr class="res"><td class="op"></td><td class="x lost" title="retenue sortante">1</td><td class="d">0</td><td class="d">0</td><td class="d">0</td><td class="d">0</td><td class="d g">0</td><td class="d">0</td><td class="d">0</td><td class="d">0</td><td class="nt">0 : la retenue est sortie</td></tr></table></div>
+<p>Sur 8 bits, 255 + 1 donne 0. Le compteur kilométrique fait pareil : après 999 999 km, il affiche 000 000.</p>
+<div class="box key">
+<p class="lbl">Entiers non signés (<i>unsigned</i>) sur n bits</p>
+<p>Ils vont de 0 à 2<sup>n</sup> − 1. Quand une addition produit une retenue sortante, le résultat affiché est faux : le vrai résultat ne tient pas sur n bits. Le processeur range ce bit dans un indicateur (<i>flag</i>) appelé <b>C</b>, pour <i>carry</i>.</p>
+</div>
+<p>Autrement dit, sur n bits, la machine calcule <b>modulo 2<sup>n</sup></b> : elle ne garde que le reste de la division par 2<sup>n</sup>. 255 + 1 = 256, et 256 modulo 256 = 0. Retiens bien cette idée : c'est elle qui va permettre de représenter les nombres négatifs.</p>
+<p>En Python, les entiers n'ont pas de taille fixe : <code>255 + 1</code> donne 256. Mais en C, en Java, ou avec NumPy, les entiers ont une taille fixe et ce phénomène arrive vraiment (section 7.6).</p>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="p6">
+<h2><span class="num">6</span>Les nombres négatifs</h2>
+
+<h3>6.1 Le problème</h3>
+<p>En mémoire, il n'y a pas de signe « − » : il n'y a que des bits. Il faut donc une <b>convention</b>, une règle fixée à l'avance qui dit quelles suites de bits représentent des nombres négatifs. Tes notes en contiennent trois, présentées dans un ordre logique : chacune corrige un défaut de la précédente.</p>
+<div class="box key">
+<p class="lbl">Le principe le plus important de cette page</p>
+<p>Une suite de bits ne veut rien dire toute seule. <span class="bits">1001 0110</span> vaut 150, −22, −105 ou −106 selon la convention avec laquelle on la lit. Ce n'est pas la mémoire qui décide, c'est le programme, à travers le type de la variable.</p>
+</div>
+<p>C'est comme la date 03/04 : le 3 avril en France, le 4 mars aux États-Unis. Les chiffres sont les mêmes, la convention de lecture change tout.</p>
+
+<h3 id="p6-sva">6.2 Signe et valeur absolue</h3>
+<p>C'est la première idée de tes notes (page 5) : on réserve le bit de gauche, appelé <b>bit de poids fort</b> (<i>most significant bit</i>), au signe. 0 pour +, 1 pour −. Les 7 autres bits donnent la valeur absolue (<i>sign-magnitude</i>).</p>
+<div class="tw"><table class="c tight">
+<tr><th>nombre</th><th>signe</th><th>valeur absolue sur 7 bits</th><th>sur 8 bits</th></tr>
+<tr><td>+5</td><td>0</td><td class="bits">000 0101</td><td class="bits">0000 0101</td></tr>
+<tr><td>−5</td><td>1</td><td class="bits">000 0101</td><td class="bits">1000 0101</td></tr>
+<tr><td>−1</td><td>1</td><td class="bits">000 0001</td><td class="bits">1000 0001</td></tr>
+</table></div>
+<p>Sur 8 bits, on va de −127 à +127. C'est simple à lire, mais il y a deux défauts graves.</p>
+<ul>
+<li><b>Deux zéros</b> : <span class="bits">0000 0000</span> (+0) et <span class="bits">1000 0000</span> (−0, dans tes notes). Pour tester si un nombre est nul, il faudrait vérifier deux motifs.</li>
+<li><b>L'addition ordinaire ne marche plus.</b> Avec l'additionneur de la section 4, 1 + (−1) donne −2 :</li>
+</ul>
+<div class="pose-w"><table class="pose"><tr class="cr"><td class="op"></td><td class="x"></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class="g"></td><td class=""></td><td class="">1</td><td class=""></td><td class="nt">retenues</td></tr><tr><td class="op"></td><td class="x"></td><td class="">0</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="g">0</td><td class="">0</td><td class="">0</td><td class="">1</td><td class="nt">+1</td></tr><tr><td class="op">+</td><td class="x"></td><td class="">1</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="g">0</td><td class="">0</td><td class="">0</td><td class="">1</td><td class="nt">−1 en signe et valeur absolue</td></tr><tr class="res"><td class="op"></td><td class="x"></td><td class="d">1</td><td class="d">0</td><td class="d">0</td><td class="d">0</td><td class="d g">0</td><td class="d">0</td><td class="d">1</td><td class="d">0</td><td class="nt">−2 : faux</td></tr></table></div>
+<p>Il faudrait un circuit spécial qui compare les signes, puis additionne ou soustrait les valeurs absolues. C'est faisable, mais lourd.</p>
+
+<h3 id="p6-c1">6.3 Complément à un</h3>
+<p>Deuxième idée, avec ta définition : « je prends la valeur positive et je l'inverse ». Pour obtenir −x, on <b>inverse chaque bit</b> de x : les 0 deviennent 1 et les 1 deviennent 0 (<i>ones' complement</i>).</p>
+<div class="steps">
+<span class="op">7</span><span><span class="bits">0000 0111</span></span>
+<span class="op">−7</span><span><span class="bits">1111 1000</span></span>
+<span class="why">Chaque bit est changé sur place.</span>
+</div>
+<div class="box warn">
+<p class="lbl">Inverser n'est pas retourner</p>
+<p>Page 6 de tes notes, tu as écrit −7 = <span class="bits">1110 0000</span> en complément à un. C'est <span class="bits">0000 0111</span> lu dans un miroir : tu as retourné l'ordre des bits. Inverser, c'est changer chaque bit <b>sans le déplacer</b>. Tu l'as d'ailleurs corrigé un peu plus bas, avec −7 = <span class="bits">1111 1000</span>.</p>
+</div>
+<p>Le bit de gauche indique toujours le signe, et on va encore de −127 à +127. Il reste deux zéros : <span class="bits">0000 0000</span> et <span class="bits">1111 1111</span> (le « −0 = 1111 1111 » de tes notes).</p>
+<p>L'addition marche presque, à une correction près, la <b>retenue circulaire</b> (<i>end-around carry</i>) : si une retenue sort à gauche, on ne la jette pas, on la rajoute au résultat. Exemple, 5 + (−3) :</p>
+<div class="pose-w"><table class="pose"><tr class="cr"><td class="op"></td><td class="x">1</td><td class="">1</td><td class="">1</td><td class="">1</td><td class="">1</td><td class="g">1</td><td class=""></td><td class=""></td><td class=""></td><td class="nt">retenues</td></tr><tr><td class="op"></td><td class="x"></td><td class="">0</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="g">0</td><td class="">1</td><td class="">0</td><td class="">1</td><td class="nt">5</td></tr><tr><td class="op">+</td><td class="x"></td><td class="">1</td><td class="">1</td><td class="">1</td><td class="">1</td><td class="g">1</td><td class="">1</td><td class="">0</td><td class="">0</td><td class="nt">−3 en complément à un</td></tr><tr class="res"><td class="op"></td><td class="x eac" title="retenue sortante">1</td><td class="d">0</td><td class="d">0</td><td class="d">0</td><td class="d">0</td><td class="d g">0</td><td class="d">0</td><td class="d">0</td><td class="d">1</td><td class="nt">une retenue sort : on la garde</td></tr></table></div>
+<div class="pose-w"><table class="pose"><tr class="cr"><td class="op"></td><td class="x"></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class="g"></td><td class=""></td><td class="">1</td><td class=""></td><td class="nt">retenues</td></tr><tr><td class="op"></td><td class="x"></td><td class="">0</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="g">0</td><td class="">0</td><td class="">0</td><td class="">1</td><td class="nt">résultat sans la retenue</td></tr><tr><td class="op">+</td><td class="x"></td><td class="">0</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="g">0</td><td class="">0</td><td class="">0</td><td class="">1</td><td class="nt">+ la retenue circulaire</td></tr><tr class="res"><td class="op"></td><td class="x"></td><td class="d">0</td><td class="d">0</td><td class="d">0</td><td class="d">0</td><td class="d g">0</td><td class="d">0</td><td class="d">1</td><td class="d">0</td><td class="nt">2 : juste</td></tr></table></div>
+<p><b>Pourquoi ce + 1 ?</b> Inverser 8 bits, c'est calculer 255 − x : on soustrait x de <span class="bits">1111 1111</span>, colonne par colonne, sans jamais d'emprunt. Donc en complément à un, −3 est codé par 255 − 3. Quand la somme dépasse 255, la retenue qui sort fait perdre 256, soit 1 de trop par rapport aux 255 utilisés. On rend ce 1 en l'ajoutant.</p>
+<p>C'est l'exemple sur 16 bits en bas de la page 8 de tes notes : 3 292 + (−1 406) = 1 886.</p>
+<div class="pose-w"><table class="pose"><tr class="cr"><td class="op"></td><td class="x">1</td><td class="">1</td><td class="">1</td><td class="">1</td><td class="">1</td><td class="g"></td><td class=""></td><td class=""></td><td class="">1</td><td class="g"></td><td class=""></td><td class=""></td><td class=""></td><td class="g"></td><td class=""></td><td class=""></td><td class=""></td><td class="nt">retenues</td></tr><tr><td class="op"></td><td class="x"></td><td class="">0</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="g">1</td><td class="">1</td><td class="">0</td><td class="">0</td><td class="g">1</td><td class="">1</td><td class="">0</td><td class="">1</td><td class="g">1</td><td class="">1</td><td class="">0</td><td class="">0</td><td class="nt">3 292</td></tr><tr><td class="op">+</td><td class="x"></td><td class="">1</td><td class="">1</td><td class="">1</td><td class="">1</td><td class="g">1</td><td class="">0</td><td class="">1</td><td class="">0</td><td class="g">1</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="g">0</td><td class="">0</td><td class="">0</td><td class="">1</td><td class="nt">−1 406 en complément à un</td></tr><tr class="res"><td class="op"></td><td class="x eac" title="retenue sortante">1</td><td class="d">0</td><td class="d">0</td><td class="d">0</td><td class="d">0</td><td class="d g">0</td><td class="d">1</td><td class="d">1</td><td class="d">1</td><td class="d g">0</td><td class="d">1</td><td class="d">0</td><td class="d">1</td><td class="d g">1</td><td class="d">1</td><td class="d">0</td><td class="d">1</td><td class="nt">une retenue sort</td></tr></table></div>
+<div class="pose-w"><table class="pose"><tr class="cr"><td class="op"></td><td class="x"></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class="g"></td><td class=""></td><td class=""></td><td class=""></td><td class="g"></td><td class=""></td><td class=""></td><td class=""></td><td class="g"></td><td class=""></td><td class="">1</td><td class=""></td><td class="nt">retenues</td></tr><tr><td class="op"></td><td class="x"></td><td class="">0</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="g">0</td><td class="">1</td><td class="">1</td><td class="">1</td><td class="g">0</td><td class="">1</td><td class="">0</td><td class="">1</td><td class="g">1</td><td class="">1</td><td class="">0</td><td class="">1</td><td class="nt">résultat sans la retenue</td></tr><tr><td class="op">+</td><td class="x"></td><td class="">0</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="g">0</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="g">0</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="g">0</td><td class="">0</td><td class="">0</td><td class="">1</td><td class="nt">+ la retenue circulaire, une fois</td></tr><tr class="res"><td class="op"></td><td class="x"></td><td class="d">0</td><td class="d">0</td><td class="d">0</td><td class="d">0</td><td class="d g">0</td><td class="d">1</td><td class="d">1</td><td class="d">1</td><td class="d g">0</td><td class="d">1</td><td class="d">0</td><td class="d">1</td><td class="d g">1</td><td class="d">1</td><td class="d">1</td><td class="d">0</td><td class="nt">1 886</td></tr></table></div>
+<div class="box warn">
+<p class="lbl">Une seule retenue circulaire</p>
+<p>La retenue circulaire s'ajoute une seule fois. Dans tes notes, tu as ajouté 1 une deuxième fois, dans le cadre du bas, et obtenu <span class="bits">0000 0111 0101 1111</span>. Ce deuxième + 1 est en trop : le résultat est <span class="bits">0000 0111 0101 1110</span> = 1 886.</p>
+</div>
+<p>Restent deux défauts : deux zéros, et une addition qui demande parfois un deuxième passage dans l'additionneur.</p>
+
+<h3 id="p6-c2">6.4 Complément à deux</h3>
+<p>C'est la convention de tous les processeurs actuels, le tien compris. Pour obtenir −x, on <b>inverse tous les bits, puis on ajoute 1</b> (<i>two's complement</i>). C'est la ligne de tes notes : « complément à 1, et je rajoute 1 à la fin ».</p>
+<div class="steps">
+<span class="op">7</span><span><span class="bits">0000 0111</span></span>
+<span class="op">inversé</span><span><span class="bits">1111 1000</span></span>
+<span class="op">+ 1</span><span><span class="bits">1111 1001</span> = −7</span>
+</div>
+<div class="tw"><table class="c tight">
+<tr><th>x</th><th>x en binaire</th><th>inversé</th><th>+ 1 = −x</th></tr>
+<tr><td>1</td><td class="bits">0000 0001</td><td class="bits">1111 1110</td><td class="bits">1111 1111</td></tr>
+<tr><td>7</td><td class="bits">0000 0111</td><td class="bits">1111 1000</td><td class="bits">1111 1001</td></tr>
+<tr><td>32</td><td class="bits">0010 0000</td><td class="bits">1101 1111</td><td class="bits">1110 0000</td></tr>
+<tr><td>58</td><td class="bits">0011 1010</td><td class="bits">1100 0101</td><td class="bits">1100 0110</td></tr>
+<tr><td>100</td><td class="bits">0110 0100</td><td class="bits">1001 1011</td><td class="bits">1001 1100</td></tr>
+<tr><td>127</td><td class="bits">0111 1111</td><td class="bits">1000 0000</td><td class="bits">1000 0001</td></tr>
+</table></div>
+<p>Les lignes 32 et 58 sont dans tes notes, et elles sont justes.</p>
+<ul>
+<li><b>Un seul zéro.</b> Comme dans tes notes : on inverse <span class="bits">0000 0000</span>, on obtient <span class="bits">1111 1111</span>, on ajoute 1 et on obtient <span class="bits">1 0000 0000</span>. Sur 8 bits, le 1 de gauche tombe : −0 = 0.</li>
+<li><b>De −128 à +127</b> sur 8 bits. En général, de −2<sup>n−1</sup> à 2<sup>n−1</sup> − 1 sur n bits. Il y a un négatif de plus que de positifs, parce que 0 occupe une place du côté où le bit de gauche vaut 0.</li>
+<li><b>−128 = <span class="bits">1000 0000</span></b> est un cas spécial : son opposé est lui-même (inverser donne <span class="bits">0111 1111</span>, + 1 redonne <span class="bits">1000 0000</span>). Sur 8 bits, +128 n'existe pas.</li>
+</ul>
+
+<h4>Pourquoi « inverser puis ajouter 1 » donne l'opposé</h4>
+<p>Reviens à la section 5 : sur 8 bits, la machine calcule modulo 256. Ajouter 256 ne change rien, puisque ce 256 est une retenue qui tombe à gauche. Pour la machine, −7 et 256 − 7 = 249 sont donc le même nombre. On représente −7 par le motif de 249 : <span class="bits">1111 1001</span>.</p>
+<div class="pose-w"><table class="pose"><tr class="cr"><td class="op"></td><td class="x">1</td><td class="">1</td><td class="">1</td><td class="">1</td><td class="">1</td><td class="g">1</td><td class="">1</td><td class="">1</td><td class=""></td><td class="nt">retenues</td></tr><tr><td class="op"></td><td class="x"></td><td class="">0</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="g">0</td><td class="">1</td><td class="">1</td><td class="">1</td><td class="nt">7</td></tr><tr><td class="op">+</td><td class="x"></td><td class="">1</td><td class="">1</td><td class="">1</td><td class="">1</td><td class="g">1</td><td class="">0</td><td class="">0</td><td class="">1</td><td class="nt">249, c'est-à-dire −7</td></tr><tr class="res"><td class="op"></td><td class="x lost" title="retenue sortante">1</td><td class="d">0</td><td class="d">0</td><td class="d">0</td><td class="d">0</td><td class="d g">0</td><td class="d">0</td><td class="d">0</td><td class="d">0</td><td class="nt">0 (la retenue tombe)</td></tr></table></div>
+<p>Ajouté à 7, ce motif donne 0 : il se comporte exactement comme −7. Et « inverser puis + 1 » calcule justement 256 − x : inverser donne 255 − x (section 6.3), et ajouter 1 donne 256 − x.</p>
+<div class="box img">
+<p class="lbl">L'image de l'horloge</p>
+<p>Sur une horloge de 12 heures, reculer de 3 heures ou avancer de 9 heures mène à la même heure : pour l'horloge, −3 et +9 sont le même déplacement. Sur 8 bits, l'horloge a 256 positions, et −7 se confond avec +249. Le laboratoire de la section 7.4 dessine cette horloge pour 4 bits.</p>
+</div>
+
+<h4>Lire un nombre négatif</h4>
+<ul>
+<li><b>Méthode 1 : refaire « inverser + 1 ».</b> L'opération est son propre inverse, puisque l'opposé de l'opposé est le nombre de départ. Pour <span class="bits">1100 0110</span> : inversé <span class="bits">0011 1001</span>, + 1 donne <span class="bits">0011 1010</span> = 58. Donc <span class="bits">1100 0110</span> = −58.</li>
+<li><b>Méthode 2 : le bit de gauche pèse −128.</b> En complément à deux, les poids sont −128, 64, 32, 16, 8, 4, 2, 1. Ainsi <span class="bits">1111 1001</span> = −128 + 64 + 32 + 16 + 8 + 1 = −7. C'est la méthode la plus rapide, et elle explique pourquoi le bit de gauche donne le signe : les 7 autres bits valent au plus 127, ce qui ne compense jamais −128.</li>
+</ul>
+<div class="box img">
+<p class="lbl">Astuce de calcul</p>
+<p>Pour obtenir −x plus vite : en partant de la droite, recopie les bits jusqu'au premier 1 inclus, puis inverse tous les autres. Pour 58 = <span class="bits">0011 1010</span>, on recopie « 10 », on inverse « 001110 » en « 110001 », et on obtient <span class="bits">1100 0110</span>.</p>
+</div>
+
+<h3>6.5 Les trois conventions côte à côte, sur 4 bits</h3>
+<p>Les lignes grisées commencent par un 1 : ce sont celles que chaque convention lit comme négatives, ou comme −0 (sauf en non signé, bien sûr).</p>
+<div class="tw"><table class="c tight r4"><tr><th>bits</th><th>non signé</th><th>signe et valeur absolue</th><th>complément à un</th><th>complément à deux</th></tr><tr><td class="bits">0000</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td class="bits">0001</td><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr><td class="bits">0010</td><td>2</td><td>2</td><td>2</td><td>2</td></tr><tr><td class="bits">0011</td><td>3</td><td>3</td><td>3</td><td>3</td></tr><tr><td class="bits">0100</td><td>4</td><td>4</td><td>4</td><td>4</td></tr><tr><td class="bits">0101</td><td>5</td><td>5</td><td>5</td><td>5</td></tr><tr><td class="bits">0110</td><td>6</td><td>6</td><td>6</td><td>6</td></tr><tr><td class="bits">0111</td><td>7</td><td>7</td><td>7</td><td>7</td></tr><tr class="neg"><td class="bits">1000</td><td>8</td><td>−0</td><td>−7</td><td>−8</td></tr><tr class="neg"><td class="bits">1001</td><td>9</td><td>−1</td><td>−6</td><td>−7</td></tr><tr class="neg"><td class="bits">1010</td><td>10</td><td>−2</td><td>−5</td><td>−6</td></tr><tr class="neg"><td class="bits">1011</td><td>11</td><td>−3</td><td>−4</td><td>−5</td></tr><tr class="neg"><td class="bits">1100</td><td>12</td><td>−4</td><td>−3</td><td>−4</td></tr><tr class="neg"><td class="bits">1101</td><td>13</td><td>−5</td><td>−2</td><td>−3</td></tr><tr class="neg"><td class="bits">1110</td><td>14</td><td>−6</td><td>−1</td><td>−2</td></tr><tr class="neg"><td class="bits">1111</td><td>15</td><td>−7</td><td>−0</td><td>−1</td></tr></table></div>
+<p>Regarde la dernière colonne : de 0000 à 0111, on compte de 0 à 7 ; puis à 1000, on saute à −8 et on remonte jusqu'à −1. Les négatifs sont les grands nombres non signés, décalés de 16 : 1001 vaut 9 en non signé et 9 − 16 = −7 en complément à deux.</p>
+
+<h3>6.6 Laboratoire : une même suite de bits, plusieurs lectures</h3>
+<p>C'est un savoir-faire demandé par ta prof : interpréter une même suite de bits selon différentes conventions. Clique sur les bits et compare les lectures.</p>
+<div class="lab octet" id="oct2" data-mode="full" data-v="150"></div>
+
+<h3>6.7 Passer de 8 à 16 bits : l'extension de signe</h3>
+<p>Pour écrire un nombre signé sur plus de bits, on recopie le bit de signe à gauche (<i>sign extension</i>) :</p>
+<div class="steps">
+<span class="op">+7</span><span><span class="bits">0000 0111</span> → <span class="bits">0000 0000 0000 0111</span></span>
+<span class="op">−7</span><span><span class="bits">1111 1001</span> → <span class="bits">1111 1111 1111 1001</span></span>
+</div>
+<p>Compléter un négatif avec des zéros changerait sa valeur : <span class="bits">0000 0000 1111 1001</span> vaut 249. Avec des 1, c'est juste : sur 16 bits, −7 se code par 65 536 − 7 = 65 529, qui s'écrit bien <span class="bits">1111 1111 1111 1001</span>.</p>
+
+<div class="drill">
+<p class="lbl">Vérifie-toi (section 6)</p>
+<div class="mq" data-a="1">
+<p class="mq-q">En complément à deux sur 8 bits, quel est l'opposé de <span class="bits">0001 0100</span> (20) ?</p>
+<div class="mq-c"><button type="button" data-fb="Ça, c'est seulement l'inversion : le complément à un. Il manque le + 1.">1110 1011</button><button type="button">1110 1100</button><button type="button" data-fb="Ça, c'est le signe et valeur absolue.">1001 0100</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Inversé : 1110 1011, puis + 1 : 1110 1100. Vérifie : −128 + 64 + 32 + 8 + 4 = −20.</div>
+</div>
+<div class="mq" data-a="2">
+<p class="mq-q">Que vaut <span class="bits">1111 1111</span> en complément à deux ?</p>
+<div class="mq-c"><button type="button" data-fb="255, c'est la lecture non signée.">255</button><button type="button" data-fb="−0, c'est la lecture en complément à un.">−0</button><button type="button">−1</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">−128 + 127 = −1. C'est dans tes notes : « −1 = 1111 1111 ».</div>
+</div>
+<div class="mq" data-a="0">
+<p class="mq-q">Sur 8 bits en complément à deux, la plage est…</p>
+<div class="mq-c"><button type="button">de −128 à 127</button><button type="button" data-fb="C'est la plage du signe et valeur absolue et du complément à un, qui ont deux zéros.">de −127 à 127</button><button type="button" data-fb="Ça, c'est le non signé.">de 0 à 255</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">256 motifs : 128 négatifs (−128 à −1), le zéro, et 127 positifs.</div>
+</div>
+<div class="mq" data-a="1">
+<p class="mq-q">Combien de zéros différents y a-t-il en complément à un ?</p>
+<div class="mq-c"><button type="button" data-fb="Inverse 0000 0000 : que trouves-tu ?">un seul</button><button type="button">deux</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">0000 0000 et 1111 1111. C'est un des défauts que le complément à deux corrige.</div>
+</div>
+<div class="mq" data-a="0">
+<p class="mq-q">Pour passer −3 (<span class="bits">1111 1101</span>) de 8 à 16 bits, on écrit…</p>
+<div class="mq-c"><button type="button"><span class="bits">1111 1111 1111 1101</span></button><button type="button" data-fb="Ce nombre vaut 253 : compléter un négatif avec des zéros change sa valeur.">0000 0000 1111 1101</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">On recopie le bit de signe : extension de signe.</div>
+</div>
+</div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="p7">
+<h2><span class="num">7</span>Additionner et soustraire des nombres signés</h2>
+
+<h3>7.1 La bonne nouvelle</h3>
+<p>En complément à deux, on additionne <b>exactement comme en non signé</b>, avec le même circuit, et on ignore la retenue qui sort à gauche. Sur 8 bits, elle vaut 256, et l'enlever ne change rien au calcul modulo 256 (section 6.4).</p>
+<p>Et la soustraction n'a pas besoin de circuit à elle : <b>A − B se calcule comme A + (−B)</b>. C'est la raison pour laquelle tous les processeurs utilisent le complément à deux : un seul additionneur fait les additions et les soustractions, sur les nombres signés comme non signés. Ta note sur l'UAL, « addition seulement », vient de là (on la précise en section 9).</p>
+
+<h3>7.2 La méthode, en six étapes</h3>
+<div class="box key">
+<p class="lbl">Calculer A + B ou A − B en complément à deux sur n bits</p>
+<ol>
+<li><b>Fixe la taille</b> n (8 bits, sauf indication contraire), et vérifie que A et B tiennent dans la plage, de −128 à 127 sur 8 bits.</li>
+<li><b>Code chaque nombre.</b> Un positif s'écrit en binaire, complété à gauche par des 0. Un négatif : on code sa valeur absolue, on inverse, on ajoute 1.</li>
+<li><b>Si c'est une soustraction, remplace − B par + (−B)</b>, en prenant le complément à deux de B.</li>
+<li><b>Additionne</b> colonne par colonne, et <b>ignore la retenue</b> qui sort à gauche.</li>
+<li><b>Contrôle le débordement</b> : si A et (±B) ont le même signe et que le résultat a le signe opposé, il est faux (section 7.4). Cas particulier : −(−128) n'existe pas sur 8 bits, donc soustraire −128 déborde dès que A est positif ou nul.</li>
+<li><b>Lis le résultat</b> (si le bit de gauche vaut 1, il est négatif : section 6.4) <b>et vérifie en décimal.</b></li>
+</ol>
+</div>
+<p class="note">Règle d'or de l'étape 2 : on ne prend l'opposé que des nombres précédés d'un signe −. Dans 32 + (−58), seul 58 est négatif.</p>
+
+<h3>7.3 Cinq exemples détaillés</h3>
+<h4>Exemple 1 : 32 + (−58), l'exemple de tes notes</h4>
+<div class="steps">
+<span class="op">32</span><span><span class="bits">0010 0000</span></span>
+<span class="op">−58</span><span><span class="bits">1100 0110</span></span>
+<span class="why">58 = 0011 1010, inversé 1100 0101, + 1.</span>
+</div>
+<div class="pose-w"><table class="pose"><tr><td class="op"></td><td class="x"></td><td class="">0</td><td class="">0</td><td class="">1</td><td class="">0</td><td class="g">0</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="nt">32</td></tr><tr><td class="op">+</td><td class="x"></td><td class="">1</td><td class="">1</td><td class="">0</td><td class="">0</td><td class="g">0</td><td class="">1</td><td class="">1</td><td class="">0</td><td class="nt">−58</td></tr><tr class="res"><td class="op"></td><td class="x"></td><td class="d">1</td><td class="d">1</td><td class="d">1</td><td class="d">0</td><td class="d g">0</td><td class="d">1</td><td class="d">1</td><td class="d">0</td><td class="nt">−26</td></tr></table></div>
+<p>Le bit de gauche vaut 1 : le résultat est négatif. On refait « inverser + 1 » : <span class="bits">0001 1001</span> + 1 = <span class="bits">0001 1010</span> = 26. Le résultat est −26, et 32 − 58 = −26.</p>
+<div class="box warn">
+<p class="lbl">Ce qui s'est passé dans tes notes</p>
+<p>Tu as posé <span class="bits">1110 0000 + 1100 0110</span>, c'est-à-dire (−32) + (−58). Ton addition est juste (elle donne −90, voir l'exemple 3), mais ce n'était pas le calcul demandé : dans 32 + (−58), le 32 est positif. Plus bas, pour 58 + (−32), tu as de nouveau pris −58 au lieu de 58.</p>
+</div>
+
+<h4>Exemple 2 : 58 + (−32), avec une retenue qui sort</h4>
+<div class="pose-w"><table class="pose"><tr class="cr"><td class="op"></td><td class="x">1</td><td class="">1</td><td class="">1</td><td class=""></td><td class=""></td><td class="g"></td><td class=""></td><td class=""></td><td class=""></td><td class="nt">retenues</td></tr><tr><td class="op"></td><td class="x"></td><td class="">0</td><td class="">0</td><td class="">1</td><td class="">1</td><td class="g">1</td><td class="">0</td><td class="">1</td><td class="">0</td><td class="nt">58</td></tr><tr><td class="op">+</td><td class="x"></td><td class="">1</td><td class="">1</td><td class="">1</td><td class="">0</td><td class="g">0</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="nt">−32</td></tr><tr class="res"><td class="op"></td><td class="x lost" title="retenue sortante">1</td><td class="d">0</td><td class="d">0</td><td class="d">0</td><td class="d">1</td><td class="d g">1</td><td class="d">0</td><td class="d">1</td><td class="d">0</td><td class="nt">26 (retenue ignorée)</td></tr></table></div>
+<p>Une retenue sort à gauche. En complément à deux, ce n'est pas une erreur : on l'ignore, et le résultat <span class="bits">0001 1010</span> = 26 est juste.</p>
+
+<h4>Exemple 3 : (−32) + (−58), le calcul que tu as fait</h4>
+<div class="pose-w"><table class="pose"><tr class="cr"><td class="op"></td><td class="x">1</td><td class="">1</td><td class=""></td><td class=""></td><td class=""></td><td class="g"></td><td class=""></td><td class=""></td><td class=""></td><td class="nt">retenues</td></tr><tr><td class="op"></td><td class="x"></td><td class="">1</td><td class="">1</td><td class="">1</td><td class="">0</td><td class="g">0</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="nt">−32</td></tr><tr><td class="op">+</td><td class="x"></td><td class="">1</td><td class="">1</td><td class="">0</td><td class="">0</td><td class="g">0</td><td class="">1</td><td class="">1</td><td class="">0</td><td class="nt">−58</td></tr><tr class="res"><td class="op"></td><td class="x lost" title="retenue sortante">1</td><td class="d">1</td><td class="d">0</td><td class="d">1</td><td class="d">0</td><td class="d g">0</td><td class="d">1</td><td class="d">1</td><td class="d">0</td><td class="nt">−90 (retenue ignorée)</td></tr></table></div>
+<p>Lecture : −128 + 32 + 4 + 2 = −90. Deux négatifs donnent un négatif : tout va bien.</p>
+
+<h4>Exemple 4 : une soustraction, 45 − 100</h4>
+<div class="steps">
+<span class="op"></span><span>45 − 100 = 45 + (−100)</span>
+<span class="op">45</span><span><span class="bits">0010 1101</span></span>
+<span class="op">−100</span><span><span class="bits">1001 1100</span></span>
+<span class="why">100 = 0110 0100, inversé 1001 1011, + 1.</span>
+</div>
+<div class="pose-w"><table class="pose"><tr class="cr"><td class="op"></td><td class="x"></td><td class=""></td><td class="">1</td><td class="">1</td><td class="">1</td><td class="g">1</td><td class=""></td><td class=""></td><td class=""></td><td class="nt">retenues</td></tr><tr><td class="op"></td><td class="x"></td><td class="">0</td><td class="">0</td><td class="">1</td><td class="">0</td><td class="g">1</td><td class="">1</td><td class="">0</td><td class="">1</td><td class="nt">45</td></tr><tr><td class="op">+</td><td class="x"></td><td class="">1</td><td class="">0</td><td class="">0</td><td class="">1</td><td class="g">1</td><td class="">1</td><td class="">0</td><td class="">0</td><td class="nt">−100</td></tr><tr class="res"><td class="op"></td><td class="x"></td><td class="d">1</td><td class="d">1</td><td class="d">0</td><td class="d">0</td><td class="d g">1</td><td class="d">0</td><td class="d">0</td><td class="d">1</td><td class="nt">−55</td></tr></table></div>
+<p>Lecture : −128 + 64 + 8 + 1 = −55. Et 45 − 100 = −55.</p>
+
+<h4>Exemple 5 : soustraire un négatif, −20 − (−50)</h4>
+<div class="steps">
+<span class="op"></span><span>−20 − (−50) = −20 + 50</span>
+<span class="why">Soustraire −50, c'est ajouter son opposé, +50.</span>
+<span class="op">−20</span><span><span class="bits">1110 1100</span></span>
+<span class="op">50</span><span><span class="bits">0011 0010</span></span>
+</div>
+<div class="pose-w"><table class="pose"><tr class="cr"><td class="op"></td><td class="x">1</td><td class="">1</td><td class="">1</td><td class=""></td><td class=""></td><td class="g"></td><td class=""></td><td class=""></td><td class=""></td><td class="nt">retenues</td></tr><tr><td class="op"></td><td class="x"></td><td class="">1</td><td class="">1</td><td class="">1</td><td class="">0</td><td class="g">1</td><td class="">1</td><td class="">0</td><td class="">0</td><td class="nt">−20</td></tr><tr><td class="op">+</td><td class="x"></td><td class="">0</td><td class="">0</td><td class="">1</td><td class="">1</td><td class="g">0</td><td class="">0</td><td class="">1</td><td class="">0</td><td class="nt">50</td></tr><tr class="res"><td class="op"></td><td class="x lost" title="retenue sortante">1</td><td class="d">0</td><td class="d">0</td><td class="d">0</td><td class="d">1</td><td class="d g">1</td><td class="d">1</td><td class="d">1</td><td class="d">0</td><td class="nt">30 (retenue ignorée)</td></tr></table></div>
+<p>Retenue ignorée, résultat <span class="bits">0001 1110</span> = 30.</p>
+
+<h3 id="p7-flags">7.4 Retenue ou débordement ?</h3>
+<p>Ta prof demande de distinguer ces deux phénomènes, que presque tout le monde confond au début.</p>
+<div class="tw"><table>
+<tr><th></th><th>Retenue (<i>carry</i>), indicateur C</th><th>Débordement (<i>overflow</i>), indicateur V</th></tr>
+<tr><th>Ce que c'est</th><td>le bit qui sort à gauche de l'addition</td><td>le vrai résultat signé sort de la plage (−128 à 127 sur 8 bits)</td></tr>
+<tr><th>Qui est concerné</th><td>les entiers non signés</td><td>les entiers signés en complément à deux</td></tr>
+<tr><th>Comment le repérer</th><td>une retenue sort de la colonne de gauche</td><td>deux nombres de même signe donnent un résultat de signe opposé</td></tr>
+<tr><th>Ce qu'il signifie</th><td>en addition, le résultat <b>non signé</b> est faux</td><td>le résultat <b>signé</b> est faux</td></tr>
+</table></div>
+<p class="note">Ce sens de C vaut pour l'addition. Après une soustraction faite comme A + (−B), la retenue change de sens : sur les processeurs ARM, C = 1 veut dire « pas d'emprunt », et les processeurs x86 l'inversent. Pour une soustraction, retiens surtout V.</p>
+<div class="box key">
+<p class="lbl">La règle du débordement</p>
+<p>Il y a débordement quand on additionne deux nombres <b>de même signe</b> et qu'on obtient un résultat <b>de l'autre signe</b> : positif + positif = négatif, ou négatif + négatif = positif.</p>
+<p>Si les deux nombres sont de signes opposés, le débordement est impossible : le résultat est entre les deux, donc il tient forcément.</p>
+<p>Le circuit utilise une règle équivalente : il y a débordement quand la retenue qui <b>entre</b> dans la colonne de gauche est différente de celle qui en <b>sort</b>. « Différent », c'est la porte XOR de la <a href="/l1/architecture-des-ordinateurs/les-portes-logiques/">page sur les portes logiques</a>.</p>
+</div>
+<p>Les quatre cas possibles, sur 8 bits. Chaque addition est lue deux fois : en non signé et en signé.</p>
+<h4>C = 0, V = 0 : 5 + 3</h4>
+<div class="pose-w"><table class="pose"><tr class="cr"><td class="op"></td><td class="x"></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class="g">1</td><td class="">1</td><td class="">1</td><td class=""></td><td class="nt">retenues</td></tr><tr><td class="op"></td><td class="x"></td><td class="">0</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="g">0</td><td class="">1</td><td class="">0</td><td class="">1</td><td class="nt">5</td></tr><tr><td class="op">+</td><td class="x"></td><td class="">0</td><td class="">0</td><td class="">0</td><td class="">0</td><td class="g">0</td><td class="">0</td><td class="">1</td><td class="">1</td><td class="nt">3</td></tr><tr class="res"><td class="op"></td><td class="x"></td><td class="d">0</td><td class="d">0</td><td class="d">0</td><td class="d">0</td><td class="d g">1</td><td class="d">0</td><td class="d">0</td><td class="d">0</td><td class="nt">8 : juste dans les deux lectures</td></tr></table></div>
+<h4>C = 1, V = 0 : (−1) + (−1)</h4>
+<div class="pose-w"><table class="pose"><tr class="cr"><td class="op"></td><td class="x">1</td><td class="">1</td><td class="">1</td><td class="">1</td><td class="">1</td><td class="g">1</td><td class="">1</td><td class="">1</td><td class=""></td><td class="nt">retenues</td></tr><tr><td class="op"></td><td class="x"></td><td class="">1</td><td class="">1</td><td class="">1</td><td class="">1</td><td class="g">1</td><td class="">1</td><td class="">1</td><td class="">1</td><td class="nt">255 non signé, −1 signé</td></tr><tr><td class="op">+</td><td class="x"></td><td class="">1</td><td class="">1</td><td class="">1</td><td class="">1</td><td class="g">1</td><td class="">1</td><td class="">1</td><td class="">1</td><td class="nt">255 non signé, −1 signé</td></tr><tr class="res"><td class="op"></td><td class="x lost" title="retenue sortante">1</td><td class="d">1</td><td class="d">1</td><td class="d">1</td><td class="d">1</td><td class="d g">1</td><td class="d">1</td><td class="d">1</td><td class="d">0</td><td class="nt">non signé 254 : faux ; signé −2 : juste</td></tr></table></div>
+<p>En signé, le résultat −2 est juste. En non signé, ces bits valent 255 + 255 = 510, qui ne tient pas sur 8 bits : la retenue le signale.</p>
+<h4>C = 0, V = 1 : 100 + 50</h4>
+<div class="pose-w"><table class="pose"><tr class="cr"><td class="op"></td><td class="x"></td><td class="">1</td><td class="">1</td><td class=""></td><td class=""></td><td class="g"></td><td class=""></td><td class=""></td><td class=""></td><td class="nt">retenues</td></tr><tr><td class="op"></td><td class="x"></td><td class="">0</td><td class="">1</td><td class="">1</td><td class="">0</td><td class="g">0</td><td class="">1</td><td class="">0</td><td class="">0</td><td class="nt">100</td></tr><tr><td class="op">+</td><td class="x"></td><td class="">0</td><td class="">0</td><td class="">1</td><td class="">1</td><td class="g">0</td><td class="">0</td><td class="">1</td><td class="">0</td><td class="nt">50</td></tr><tr class="res"><td class="op"></td><td class="x"></td><td class="d">1</td><td class="d">0</td><td class="d">0</td><td class="d">1</td><td class="d g">0</td><td class="d">1</td><td class="d">1</td><td class="d">0</td><td class="nt">non signé 150 : juste ; signé −106 : faux</td></tr></table></div>
+<p>Positif + positif donne un nombre qui commence par 1 : négatif. Le vrai résultat, 150, dépasse 127. En non signé, en revanche, 100 + 50 = 150 est juste.</p>
+<h4>C = 1, V = 1 : (−100) + (−50)</h4>
+<div class="pose-w"><table class="pose"><tr class="cr"><td class="op"></td><td class="x">1</td><td class=""></td><td class=""></td><td class="">1</td><td class="">1</td><td class="g">1</td><td class=""></td><td class=""></td><td class=""></td><td class="nt">retenues</td></tr><tr><td class="op"></td><td class="x"></td><td class="">1</td><td class="">0</td><td class="">0</td><td class="">1</td><td class="g">1</td><td class="">1</td><td class="">0</td><td class="">0</td><td class="nt">156 non signé, −100 signé</td></tr><tr><td class="op">+</td><td class="x"></td><td class="">1</td><td class="">1</td><td class="">0</td><td class="">0</td><td class="g">1</td><td class="">1</td><td class="">1</td><td class="">0</td><td class="nt">206 non signé, −50 signé</td></tr><tr class="res"><td class="op"></td><td class="x lost" title="retenue sortante">1</td><td class="d">0</td><td class="d">1</td><td class="d">1</td><td class="d">0</td><td class="d g">1</td><td class="d">0</td><td class="d">1</td><td class="d">0</td><td class="nt">non signé 106 : faux ; signé 106 : faux</td></tr></table></div>
+<p>Négatif + négatif donne un positif : −150 est en dessous de −128. Faux dans les deux lectures.</p>
+
+<h4>Laboratoire : le cercle des 4 bits</h4>
+<p>Voici l'horloge de la section 6.4, pour 4 bits. À l'extérieur, la lecture non signée (0 à 15) ; à l'intérieur, le complément à deux (−8 à 7). Clique sur une case pour choisir A, et règle B avec ses 4 bits. L'arc extérieur montre l'addition non signée : s'il franchit la frontière du haut (15 → 0), C = 1. L'arc intérieur montre l'addition signée : s'il franchit la frontière du bas (7 → −8), V = 1. Les deux arcs arrivent sur la même case : ce sont les mêmes bits, lus de deux façons.</p>
+<div class="lab" id="ring"></div>
+
+<h3>7.5 Laboratoire : une mini-UAL sur 8 bits</h3>
+<p>Tape deux nombres entre −128 et 255, ou deux suites de 8 bits, puis choisis + ou −. La page applique la méthode de la section 7.2 et affiche les indicateurs C et V, avec les deux lectures du résultat.</p>
+<div class="lab" id="alu"></div>
+
+<h3>7.6 Pourquoi ça compte en sécurité</h3>
+<div class="box nts">
+<p class="lbl">Débordement d'entier (<i>integer overflow</i>)</p>
+<p>En Python, un entier grandit autant qu'il faut : pas de débordement. Mais dans les langages où les entiers ont une taille fixe (C, C++, Java, Rust compilé en mode <i>release</i>), un débordement peut passer inaperçu. C'est une famille de failles bien connue, répertoriée sous le nom <b>CWE-190</b> (<i>Integer Overflow or Wraparound</i>) : un calcul de taille qui déborde donne un petit nombre, et un test de sécurité passe alors qu'il devrait échouer. En C ou en C++, le programme peut alors écrire en dehors de la mémoire prévue ; Java et Rust vérifient les bornes des tableaux et s'arrêtent sur une erreur. En C, le débordement d'un entier signé n'est même pas garanti de « faire le tour » : c'est un comportement indéfini.</p>
+<p>Et ça te concerne aussi en IA : les modèles quantifiés stockent leurs poids en <code>int8</code>, c'est-à-dire en complément à deux sur 8 bits, de −128 à 127. Tu peux le voir sur ta machine :</p>
+<pre class="code"><code>&gt;&gt;&gt; import numpy as np
+&gt;&gt;&gt; np.array([127], dtype=np.int8) + 1
+array([-128], dtype=int8)</code></pre>
+<p>127 + 1 = −128 : on vient de franchir la frontière du bas du cercle.</p>
+</div>
+
+<div class="drill">
+<p class="lbl">Vérifie-toi (section 7)</p>
+<div class="mq" data-a="1">
+<p class="mq-q">Sur 8 bits en complément à deux, que donne 100 + 100 ?</p>
+<div class="mq-c"><button type="button" data-fb="200 dépasse 127 : il ne tient pas en complément à deux sur 8 bits.">200, sans problème</button><button type="button">un débordement : les bits se lisent −56</button><button type="button" data-fb="Pose l'addition : 0110 0100 + 0110 0100. Aucune retenue ne sort à gauche.">une retenue sortante, C = 1</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">0110 0100 + 0110 0100 = 1100 1000 = −56 : positif + positif = négatif, V = 1. Et C = 0.</div>
+</div>
+<div class="mq" data-a="1">
+<p class="mq-q">Peut-il y avoir débordement en calculant 120 + (−120) ?</p>
+<div class="mq-c"><button type="button" data-fb="Les deux nombres sont de signes opposés : le résultat est entre eux deux.">oui</button><button type="button">non</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Signes opposés : jamais de débordement. Il y aura une retenue sortante, mais elle est ignorée.</div>
+</div>
+<div class="mq" data-a="2">
+<p class="mq-q">Pour calculer 30 − 12 en complément à deux, la machine calcule…</p>
+<div class="mq-c"><button type="button" data-fb="Le processeur n'a pas de circuit de soustraction séparé.">30 − 12 avec des emprunts</button><button type="button" data-fb="Seul 12 change de signe.">(−30) + (−12)</button><button type="button">30 + (−12)</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">A − B = A + (−B), avec −12 = 1111 0100.</div>
+</div>
+<div class="mq" data-a="0">
+<p class="mq-q">Une retenue sort à gauche pendant une addition en complément à deux. Le résultat signé est…</p>
+<div class="mq-c"><button type="button">peut-être juste : il faut regarder V</button><button type="button" data-fb="Revois l'exemple 2 (58 + (−32)) : une retenue sort et le résultat est juste.">forcément faux</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">En signé, la retenue sortante ne veut rien dire. Seul le débordement V compte.</div>
+</div>
+</div>
+<details class="check"><summary>À poser sur ta feuille, puis à vérifier</summary><ol>
+<li>Calcule 75 − 90 sur 8 bits.<details><summary>Réponse</summary><div>75 = <span class="bits">0100 1011</span> ; −90 = <span class="bits">1010 0110</span> (90 = 0101 1010, inversé 1010 0101, + 1). Somme : <span class="bits">1111 0001</span>, pas de retenue, pas de débordement. Lecture : −128 + 64 + 32 + 16 + 1 = −15.</div></details></li>
+<li>Calcule −100 − 30 sur 8 bits. Que remarques-tu ?<details><summary>Réponse</summary><div>−100 = <span class="bits">1001 1100</span> ; −30 = <span class="bits">1110 0010</span>. Somme : <span class="bits">1 0111 1110</span>, on ignore la retenue : <span class="bits">0111 1110</span> = 126. Négatif + négatif = positif : débordement, V = 1. Le vrai résultat, −130, est en dessous de −128.</div></details></li>
+<li>Calcule 127 + 1 sur 8 bits, et compare avec la sortie de NumPy en 7.6.<details><summary>Réponse</summary><div><span class="bits">0111 1111 + 0000 0001 = 1000 0000</span> = −128. Débordement : c'est exactement ce qu'affiche NumPy.</div></details></li>
+</ol></details>
+</section>
+
+<!-- ============ 8 ============ -->
+<section id="p8">
+<h2><span class="num">8</span>Aperçu : caractères et nombres à virgule</h2>
+<p>Le programme de la séance du 28 septembre mentionne un « aperçu » de ces deux codages. Voici l'essentiel.</p>
+
+<h3>8.1 Les caractères</h3>
+<p>Un texte est une suite de nombres : chaque caractère a un numéro, fixé par une table. La plus ancienne, <b>ASCII</b>, numérote 128 caractères sur 7 bits.</p>
+<div class="tw"><table class="c tight">
+<tr><th>caractère</th><th>décimal</th><th>hexa</th><th>binaire</th></tr>
+<tr><td>espace</td><td>32</td><td>20</td><td class="bits">0010 0000</td></tr>
+<tr><td>'0'</td><td>48</td><td>30</td><td class="bits">0011 0000</td></tr>
+<tr><td>'9'</td><td>57</td><td>39</td><td class="bits">0011 1001</td></tr>
+<tr><td>'A'</td><td>65</td><td>41</td><td class="bits">0100 0001</td></tr>
+<tr><td>'Z'</td><td>90</td><td>5A</td><td class="bits">0101 1010</td></tr>
+<tr><td>'a'</td><td>97</td><td>61</td><td class="bits">0110 0001</td></tr>
+</table></div>
+<ul>
+<li>Le caractère '7' n'est pas le nombre 7 : il vaut 55. Pour retrouver le chiffre, on soustrait le code de '0' : 55 − 48 = 7.</li>
+<li>Une minuscule et sa majuscule diffèrent de 32 = <span class="bits">0010 0000</span> : un seul bit. Changer la casse, c'est inverser ce bit.</li>
+<li>En Python, <code>ord('A')</code> donne 65 et <code>chr(97)</code> donne 'a'.</li>
+</ul>
+<p>Aujourd'hui, on utilise <b>Unicode</b>, qui numérote plus de 150 000 caractères, et <b>UTF-8</b>, qui les écrit sur 1 à 4 octets. Les caractères ASCII gardent leur octet unique ; « é » prend 2 octets, <code>C3 A9</code>. Si un texte UTF-8 est relu octet par octet comme un ancien codage (Latin-1), chaque octet devient un caractère, et « é » s'affiche « Ã© ». Tu as sûrement déjà vu ce bug sur des sites mal configurés.</p>
+
+<h3>8.2 Les nombres à virgule</h3>
+<p><b>Virgule fixe.</b> On prolonge les poids après la virgule : 2⁻¹ = 0,5, 2⁻² = 0,25, 2⁻³ = 0,125… Ainsi (101,1)₂ = 4 + 1 + 0,5 = 5,5.</p>
+<p><b>Virgule flottante</b> (<i>floating point</i>). On écrit le nombre comme en notation scientifique, 6,02 × 10²³, mais en base 2 : un bit de signe, un exposant, et une mantisse (<i>significand</i>) qui contient les chiffres significatifs. La norme <b>IEEE 754</b> fixe deux formats courants :</p>
+<div class="tw"><table class="c tight">
+<tr><th>format</th><th>total</th><th>signe</th><th>exposant</th><th>mantisse</th></tr>
+<tr><td>simple précision (<code>float</code>)</td><td>32 bits</td><td>1</td><td>8</td><td>23</td></tr>
+<tr><td>double précision (<code>double</code>, le <code>float</code> de Python)</td><td>64 bits</td><td>1</td><td>11</td><td>52</td></tr>
+</table></div>
+<p>Conséquence importante : 0,1 n'a pas d'écriture binaire finie. Il s'écrit (0,000110011001100…)₂, avec une suite qui se répète sans fin, comme 1/3 = 0,333… en décimal. La machine doit arrondir, et :</p>
+<pre class="code"><code>&gt;&gt;&gt; 0.1 + 0.2
+0.30000000000000004
+&gt;&gt;&gt; 0.1 + 0.2 == 0.3
+False</code></pre>
+<p>Évite donc de comparer deux flottants avec <code>==</code>. En Python, utilise plutôt <code>math.isclose</code>.</p>
+</section>
+
+<!-- ============ 9 ============ -->
+<section id="p9">
+<h2><span class="num">9</span>Relecture de tes notes</h2>
+<h3>Ce qui est juste</h3>
+<ul>
+<li>Toutes tes conversions : (1011011)₂ = 91, 110110 = 54, 72 = <span class="bits">0100 1000</span>, 167 = <span class="bits">1010 0111</span> = (247)₈, 1 495 = (2727)₈ = (5D7)₁₆, 267 = (413)₈ = (10B)₁₆, (25)₉ = 23, (ACDC)₁₆ = (126334)₈.</li>
+<li>Ton tableau des entiers de 0 à 21, et les règles « paquets de 3 pour l'octal, paquets de 4 pour l'hexadécimal ».</li>
+<li>Les additions binaires (1011 + 0111, 7 + 9, 14 + 15), l'addition ABBA + ACDC en hexadécimal, les soustractions 1E9 − 8A = 15F et 2026 − 1999 = 27.</li>
+<li>Les compléments à deux de −32 et de −58, et le « un seul zéro » du complément à deux.</li>
+</ul>
+<h3>Ce qu'il faut corriger</h3>
+<ol>
+<li><b>−7 en complément à un (page 6).</b> <span class="bits">1110 0000</span> est le miroir de <span class="bits">0000 0111</span>, pas son inversion. Complément à un : <span class="bits">1111 1000</span> ; complément à deux : <span class="bits">1111 1001</span> (section 6.3).</li>
+<li><b>La liste de −7 à −11 (page 6).</b> Les valeurs <span class="bits">1111 1000</span>, <span class="bits">1111 0111</span>, <span class="bits">1111 0110</span>, <span class="bits">1111 0101</span>, <span class="bits">1111 0100</span> sont en <b>complément à un</b>. Écris-le à côté. En complément à deux, chaque valeur a 1 de plus : −7 = <span class="bits">1111 1001</span>, −8 = <span class="bits">1111 1000</span>, −9 = <span class="bits">1111 0111</span>, −10 = <span class="bits">1111 0110</span>, −11 = <span class="bits">1111 0101</span>. Complète les lignes −12 à −15, restées vides, dans les deux conventions.</li>
+<li><b>32 + (−58) et 58 + (−32) (page 7).</b> Tu as utilisé −32 au lieu de 32, puis −58 au lieu de 58. Tes additions calculent en fait (−32) + (−58) = −90 (section 7.3).</li>
+<li><b>L'addition en octal (page 8).</b> 125672 + 126334 = <b>254226</b>, pas 154226 : dans la colonne de gauche, 1 + 1 = 2. Vérification : 43 962 + 44 252 = 88 214 = (254226)₈.</li>
+<li><b>Un titre inversé (page 7).</b> <span class="bits">1010 1011 1011 1010</span> → (125672)₈ est la conversion de ABBA, pas de ACDC.</li>
+<li><b>Le complément à un sur 16 bits (page 8).</b> La retenue circulaire s'ajoute une seule fois : le résultat est <span class="bits">0000 0111 0101 1110</span> = 1 886 (section 6.3).</li>
+<li><b>« 1000 0000 = −0 », « 1000 0001 = −1 » (page 5)</b> : c'est juste, mais seulement en signe et valeur absolue. « −0 = 1111 1111 » est du complément à un, et « −1 = 1111 1111 » du complément à deux. Écris toujours la convention à côté d'un nombre signé : la même suite de bits change de valeur d'une convention à l'autre.</li>
+<li><b>« UAL : addition seulement » (page 5).</b> L'UAL (unité arithmétique et logique, <i>ALU</i>) fait aussi des opérations logiques (ET, OU, XOR…) : c'est le L de UAL. Ce qui est vrai, c'est qu'il n'y a pas de circuit de soustraction séparé (section 7.1).</li>
+<li><b>« RAM : donne les instructions au processeur » (page 5).</b> La RAM ne fait rien d'elle-même : elle stocke les instructions et les données, et c'est le processeur qui va les chercher. Tu verras ce cycle le 16 novembre.</li>
+<li><b>« 32 cases = 2³¹ » (page 5).</b> Sur 32 bits, il y a 2³² motifs. L'idée de tes notes, c'est qu'un bit sert au signe : en complément à deux, on va de −2³¹ à 2³¹ − 1, soit environ ± 2,1 milliards.</li>
+</ol>
+</section>
+
+<!-- ============ 10 ============ -->
+<section id="p11">
+<h2><span class="num">10</span>Bilan</h2>
+<div class="box key">
+<p class="lbl">Avant l'évaluation du 2 novembre, tu dois pouvoir, sans tes notes…</p>
+<ul>
+<li>dire combien de valeurs on écrit avec n bits, et combien de bits il faut pour N valeurs ;</li>
+<li>convertir entre les bases 2, 8, 10 et 16 dans tous les sens, et expliquer pourquoi on lit les restes de bas en haut ;</li>
+<li>poser une addition et une soustraction en base 2, 8 et 16, avec retenues et emprunts ;</li>
+<li>coder un entier en signe et valeur absolue, en complément à un et en complément à deux, et dire les défauts des deux premiers ;</li>
+<li>expliquer pourquoi « inverser puis + 1 » donne l'opposé (l'horloge modulo 256) ;</li>
+<li>calculer A + B et A − B en complément à deux, et dire s'il y a retenue, débordement, les deux ou aucun ;</li>
+<li>lire une même suite de bits en non signé et en complément à deux.</li>
+</ul>
+</div>
+<p>La suite : la page <a href="/l1/architecture-des-ordinateurs/les-portes-logiques/">Les portes logiques, depuis le tout début</a>, pour la séance du 5 octobre. Tu y verras comment deux portes suffisent pour additionner deux bits.</p>
+</section>
+</main>
+
+<footer>Cours préparé à partir de tes notes d'Architecture des ordinateurs (séances des 21 et 28 septembre) et du plan de séances de ta prof, Paris 8, 2026-2027.</footer>

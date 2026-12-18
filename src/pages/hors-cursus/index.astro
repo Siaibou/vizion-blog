@@ -1,0 +1,42 @@
+---
+import { getCollection } from 'astro:content';
+import Site from '../../layouts/Site.astro';
+import { themes, coursDe, renvois } from '../../data/catalogue';
+import { nombreDeCartes } from '../../lib/exercices';
+
+const articles = await getCollection('articles');
+---
+<Site titre="Hors cursus" actif="hors-cursus" description="Ce que j'apprends en dehors de la licence.">
+  <header class="en-tete">
+    <div>
+      <p class="surtitre"><a href="/">Accueil</a></p>
+      <h1 class="titre-page">Hors cursus</h1>
+      <p class="intro">Ce que tu apprends en dehors des UE : apprendre à apprendre, cybersécurité, projets, outils, finance, intelligence artificielle et spiritualité.</p>
+    </div>
+  </header>
+  <div class="grille themes">
+    {themes.map((t) => {
+      const nCours = coursDe(`hors-cursus/${t.slug}`).length + renvois.filter((r) => r.theme === t.slug).length;
+      const nArticles = articles.filter((a) => a.data.theme === t.slug).length;
+      const nCartes = nombreDeCartes(t.slug);
+      const parts = [nCours && `${nCours} cours`, nArticles && `${nArticles} article${nArticles > 1 ? 's' : ''}`, nCartes && `${nCartes} cartes`].filter(Boolean);
+      return (
+        <a class:list={['tuile', 'theme', { vide: !parts.length }]} href={`/hors-cursus/${t.slug}/`}>
+          <span class="nom">{t.nom}</span>
+          <span class="desc">{t.description}</span>
+          <span class="note">{parts.length ? parts.join(' · ') : 'Rien de publié pour l’instant'}</span>
+        </a>
+      );
+    })}
+  </div>
+</Site>
+
+<style>
+  .themes { margin-top: 32px; }
+  .theme { display: flex; flex-direction: column; gap: 10px; min-height: 170px; text-decoration: none; }
+  .theme:hover { border-color: var(--ligne-forte); background: var(--surface-2); }
+  .theme.vide { background: transparent; border-style: dashed; }
+  .nom { font-size: 21px; font-weight: 600; letter-spacing: -0.03em; }
+  .desc { color: var(--sourdine); font-size: 14px; }
+  .theme .note { margin-top: auto; }
+</style>

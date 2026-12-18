@@ -1,0 +1,696 @@
+[
+ {
+  "id": "vt-a01-la-memoire-001",
+  "t": "mcq",
+  "html": true,
+  "q": "Pendant une démonstration, tu dois garder en tête six résultats intermédiaires que tu découvres. Que se passe-t-il le plus probablement ?",
+  "opts": [
+   "Je les garde si je me concentre assez",
+   "J'en perds une partie, sauf si je les écris ou les regroupe",
+   "Ma mémoire de travail s'agrandit avec l'effort"
+  ],
+  "fb": [
+   "La concentration aide à entretenir l'information, mais la limite reste de quelques morceaux.",
+   "",
+   "Sa capacité ne change pas avec l'effort du moment."
+  ],
+  "a": 1,
+  "expl": "Six éléments nouveaux dépassent les 3 à 5 morceaux disponibles. Écris-les (ton déversement de registres), ou trouve ce qui les regroupe.",
+  "th": "Section 3",
+  "ancre": "p3",
+  "cours": "a01-la-memoire",
+  "section": "La mémoire, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-a01-la-memoire-002",
+  "t": "mcq",
+  "html": true,
+  "q": "Une appli t'a fait passer de 5 à 9 éléments retenus dans ses exercices de mémoire. Que prédisent les méta-analyses pour tes résultats en maths ?",
+  "opts": [
+   "Une nette amélioration",
+   "Peu ou pas d'effet : le progrès reste lié aux exercices entraînés",
+   "Une baisse"
+  ],
+  "fb": [
+   "C'est la promesse des applis. Les méta-analyses ne trouvent pas d'effet convaincant au-delà des tâches entraînées.",
+   "",
+   "Rien ne prédit une baisse : le gain ne se transfère simplement pas."
+  ],
+  "a": 1,
+  "expl": "Les gains restent sur les tâches entraînées et très proches. Pour progresser en maths, il faut travailler les maths.",
+  "th": "Section 3",
+  "ancre": "p3",
+  "cours": "a01-la-memoire",
+  "section": "La mémoire, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-a01-la-memoire-003",
+  "t": "mcq",
+  "html": true,
+  "q": "Écris <span class=\"bits\">1101 0110</span> en hexadécimal.",
+  "opts": [
+   "B6",
+   "D6",
+   "D5"
+  ],
+  "fb": [
+   "1101 vaut 8 + 4 + 1 = 13, et 13 s'écrit D.",
+   "",
+   "Le groupe de droite, 0110, vaut 4 + 2 = 6."
+  ],
+  "a": 1,
+  "expl": "D6 : huit chiffres deviennent deux morceaux, à condition de connaître par cœur les seize chiffres hexadécimaux.",
+  "th": "Section 4",
+  "ancre": "p4",
+  "cours": "a01-la-memoire",
+  "section": "La mémoire, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-a01-la-memoire-004",
+  "t": "mcq",
+  "html": true,
+  "q": "Pourquoi un maître d'échecs retient-il bien mieux qu'un débutant une position de partie, mais presque pas mieux une position au hasard ?",
+  "opts": [
+   "Sa mémoire de travail est plus grande",
+   "Il reconnaît des configurations stockées dans sa mémoire à long terme",
+   "Il se concentre mieux"
+  ],
+  "fb": [
+   "Alors il retiendrait aussi mieux les positions au hasard.",
+   "",
+   "Sa concentration ne dépend pas de la position. Ce qui change, c'est ce qu'il y a à reconnaître."
+  ],
+  "a": 1,
+  "expl": "Chaque configuration connue compte pour un seul morceau. Au hasard, il n'y a plus rien à reconnaître : il retombe presque au niveau du débutant.",
+  "th": "Section 4",
+  "ancre": "p4",
+  "cours": "a01-la-memoire",
+  "section": "La mémoire, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-a01-la-memoire-005",
+  "t": "mcq",
+  "html": true,
+  "q": "Tu apprends <span lang=\"zh-Hans\">好</span> (<i>hǎo</i>, bien), et tu connais déjà <span lang=\"zh-Hans\">女</span> (femme) et <span lang=\"zh-Hans\">子</span> (enfant). Pourquoi ce caractère te demande-t-il moins d'effort qu'à quelqu'un qui découvre le chinois ?",
+  "opts": [
+   "Ma mémoire de travail est plus entraînée",
+   "Il a moins de traits pour moi",
+   "Je le vois comme deux morceaux connus, pas comme six traits"
+  ],
+  "fb": [
+   "Ta mémoire de travail n'a pas grandi : c'est ce que tu y mets qui a changé.",
+   "Le nombre de traits est le même pour tout le monde : six.",
+   ""
+  ],
+  "a": 2,
+  "expl": "Les composants que tu connais sont stockés en mémoire à long terme : <span lang=\"zh-Hans\">好</span> tient en deux morceaux. Apprendre les composants les plus fréquents, c'est préparer d'un coup tous les caractères qui les utilisent.",
+  "th": "Section 4",
+  "ancre": "p4",
+  "cours": "a01-la-memoire",
+  "section": "La mémoire, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-a01-la-memoire-006",
+  "t": "mcq",
+  "html": true,
+  "q": "« Un groupe est un ensemble muni d'une loi associative, qui a un élément neutre, et où chaque élément a un symétrique. » Pour qui la connaît, cette définition relève de la mémoire…",
+  "opts": [
+   "sémantique",
+   "épisodique",
+   "procédurale"
+  ],
+  "fb": [
+   "",
+   "L'épisodique garde des événements situés dans le temps : le jour où tu as vu cette définition, pas la définition elle-même.",
+   "On peut l'énoncer : elle est déclarative. Savoir démontrer qu'un ensemble est un groupe demande, en plus, un savoir-faire."
+  ],
+  "a": 0,
+  "expl": "Sémantique : un concept que tu peux énoncer. Le souvenir du cours où tu l'as apprise serait épisodique.",
+  "th": "Section 5",
+  "ancre": "p5",
+  "cours": "a01-la-memoire",
+  "section": "La mémoire, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-a01-la-memoire-007",
+  "t": "mcq",
+  "html": true,
+  "q": "H. M. progressait au dessin en miroir d'une séance à l'autre, sans se souvenir d'avoir déjà fait l'exercice. Qu'est-ce que ça montre ?",
+  "opts": [
+   "Que sa mémoire était intacte",
+   "Qu'un savoir-faire peut s'acquérir sans souvenir déclaratif",
+   "Que le dessin en miroir ne demande aucune mémoire"
+  ],
+  "fb": [
+   "Il ne formait presque plus de nouveaux souvenirs déclaratifs : il oubliait chaque séance.",
+   "",
+   "Il progressait d'une séance à l'autre : quelque chose était appris et gardé."
+  ],
+  "a": 1,
+  "expl": "La mémoire procédurale ne dépend pas des mêmes structures que la mémoire déclarative, qui a besoin de l'hippocampe pour former de nouveaux souvenirs.",
+  "th": "Section 5",
+  "ancre": "p5",
+  "cours": "a01-la-memoire",
+  "section": "La mémoire, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-a01-la-memoire-008",
+  "t": "mcq",
+  "html": true,
+  "q": "Tu sais réciter la formule de la dérivée d'un produit, mais tu fais encore des erreurs en l'appliquant, et tu dois y penser à chaque étape. Tu es en phase…",
+  "opts": [
+   "cognitive",
+   "associative",
+   "autonome"
+  ],
+  "fb": [
+   "",
+   "Dans la phase associative, les étapes s'enchaînent sans que tu te récites la règle. Ici, tu en as encore besoin.",
+   "En phase autonome, tu ne penserais plus aux étapes."
+  ],
+  "a": 0,
+  "expl": "Phase cognitive : la règle est déclarative, et l'appliquer occupe toute ta mémoire de travail.",
+  "th": "Section 6",
+  "ancre": "p6",
+  "cours": "a01-la-memoire",
+  "section": "La mémoire, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-a01-la-memoire-009",
+  "t": "mcq",
+  "html": true,
+  "q": "Qu'est-ce qui fait passer cette procédure vers la phase autonome ?",
+  "opts": [
+   "Relire la formule chaque jour",
+   "Une carte Anki sur la formule",
+   "L'appliquer sur beaucoup d'exercices variés, avec correction"
+  ],
+  "fb": [
+   "Relire entretient la connaissance de la règle, pas l'habileté à l'appliquer.",
+   "Anki t'aide à retrouver la formule. L'appliquer vite et juste demande de l'appliquer.",
+   ""
+  ],
+  "a": 2,
+  "expl": "Le savoir-faire se construit en faisant. La carte Anki reste utile pour l'énoncé, mais elle ne remplace pas les exercices.",
+  "th": "Section 6",
+  "ancre": "p6",
+  "cours": "a01-la-memoire",
+  "section": "La mémoire, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-a01-la-memoire-010",
+  "t": "mcq",
+  "html": true,
+  "q": "Tu connais parfaitement la règle du <i>-s</i> à la troisième personne en anglais, mais à l'oral, tu dis encore <i>he go</i>. Qu'est-ce qui te manque ?",
+  "opts": [
+   "La règle elle-même",
+   "Son automatisation : l'appliquer en parlant, beaucoup, avec correction",
+   "Une plus grande mémoire de travail"
+  ],
+  "fb": [
+   "Tu la connais déjà : la relire n'y changera rien.",
+   "",
+   "Le problème n'est pas la taille de ta mémoire de travail : c'est la règle, pas encore automatique, qui l'encombre."
+  ],
+  "a": 1,
+  "expl": "La connaissance est déclarative ; il manque le savoir-faire. Tant qu'il faut penser à la règle, elle saute dès que ta mémoire de travail est occupée ailleurs, par exemple à chercher tes mots.",
+  "th": "Section 6",
+  "ancre": "p6",
+  "cours": "a01-la-memoire",
+  "section": "La mémoire, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-a01-la-memoire-011",
+  "t": "mcq",
+  "html": true,
+  "q": "Tu recopies ton cours sur Notein en soignant la mise en page, sans reformuler. D'après cette section, que retiens-tu surtout ?",
+  "opts": [
+   "Le contenu, puisque je l'ai écrit moi-même",
+   "Ce à quoi j'ai pensé en écrivant, ici surtout la forme",
+   "Tout, parce que l'écriture à la main garantit la mémorisation"
+  ],
+  "fb": [
+   "Écrire ne suffit pas : tu retiens ce à quoi tu as pensé. Si c'était la mise en page…",
+   "",
+   "Aucun outil ne garantit la mémorisation, et l'avantage de la main sur le clavier n'est pas établi."
+  ],
+  "a": 1,
+  "expl": "Même geste, résultat différent : reformuler et relier fait traiter le sens ; recopier proprement fait traiter la forme.",
+  "th": "Section 7",
+  "ancre": "p7",
+  "cours": "a01-la-memoire",
+  "section": "La mémoire, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-a01-la-memoire-012",
+  "t": "mcq",
+  "html": true,
+  "q": "Une définition vue en septembre ne te revient plus, mais tu la réapprends deux fois plus vite que la première fois. Qu'est-ce que ça suggère ?",
+  "opts": [
+   "Qu'elle avait été effacée",
+   "Qu'une trace restait : c'est l'accès qui manquait",
+   "Que j'ai simplement progressé depuis septembre"
+  ],
+  "fb": [
+   "Si elle avait été effacée, la réapprendre prendrait autant de temps que la première fois.",
+   "",
+   "Tu as sans doute progressé, mais l'économie au réapprentissage s'observe aussi sur du matériel sans lien avec le reste, comme les syllabes sans sens d'Ebbinghaus."
+  ],
+  "a": 1,
+  "expl": "C'est l'économie au réapprentissage, mesurée dès 1885 : une trace persiste même quand l'information ne revient plus.",
+  "th": "Section 8",
+  "ancre": "p8",
+  "cours": "a01-la-memoire",
+  "section": "La mémoire, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-a01-la-memoire-013",
+  "t": "mcq",
+  "html": true,
+  "q": "Tu écris <code>if (x = 0)</code> en C alors que tu voulais tester si x vaut 0. Quelle notion du module explique le mieux cette erreur ?",
+  "opts": [
+   "Le chunking",
+   "L'interférence",
+   "La capacité de la mémoire de travail"
+  ],
+  "fb": [
+   "Le chunking regroupe des éléments ; ici, deux notions différentes se confondent.",
+   "",
+   "Rien ne déborde ici : c'est une notion apprise avant qui prend la place d'une autre."
+  ],
+  "a": 1,
+  "expl": "Interférence proactive : le « = » des maths, appris bien avant, s'impose à la place de l'opérateur de comparaison du C.",
+  "th": "Section 8",
+  "ancre": "p8",
+  "cours": "a01-la-memoire",
+  "section": "La mémoire, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-a01-la-memoire-014",
+  "t": "mcq",
+  "html": true,
+  "q": "Tu traduis <i>actually</i> par « actuellement ». Quelle notion du module explique le mieux cette erreur ?",
+  "opts": [
+   "L'interférence",
+   "L'oubli faute d'entretien",
+   "La capacité de la mémoire de travail"
+  ],
+  "fb": [
+   "",
+   "Le mot n'est pas oublié : un mot voisin, le mot français, prend sa place.",
+   "Il n'y a pas trop d'éléments à tenir : deux mots semblables se confondent."
+  ],
+  "a": 0,
+  "expl": "Interférence entre langues : le mot français, appris bien avant et presque identique, s'impose. On s'en protège en travaillant les deux côte à côte (module A07).",
+  "th": "Section 8",
+  "ancre": "p8",
+  "cours": "a01-la-memoire",
+  "section": "La mémoire, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-a02-l-oubli-la-consolidation-et-le-sommeil-001",
+  "t": "mcq",
+  "html": true,
+  "q": "Tu as appris une liste en 30 minutes. Une semaine plus tard, tu la réapprends en 24 minutes. Quelle est l'économie ?",
+  "opts": [
+   "80 %",
+   "20 %",
+   "24 %"
+  ],
+  "fb": [
+   "80 % est la part du travail que tu as dû refaire (24 sur 30). L'économie, c'est ce que tu n'as pas eu à refaire.",
+   "",
+   "24 est un temps en minutes, pas un pourcentage. Calcule (30 − 24) ÷ 30."
+  ],
+  "a": 1,
+  "expl": "(30 − 24) ÷ 30 = 6 ÷ 30 = 0,2 : tu as gagné un cinquième du travail. Une trace restait, même si tu ne savais plus réciter.",
+  "th": "Section 2",
+  "ancre": "p2",
+  "cours": "a02-l-oubli-la-consolidation-et-le-sommeil",
+  "section": "L'oubli, la consolidation et le sommeil",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-a02-l-oubli-la-consolidation-et-le-sommeil-002",
+  "t": "mcq",
+  "html": true,
+  "q": "D'après les données d'Ebbinghaus, quand l'oubli est-il le plus rapide ?",
+  "opts": [
+   "Au même rythme chaque jour",
+   "Dans la première heure",
+   "Au bout d'un mois"
+  ],
+  "fb": [
+   "Justement non : la courbe est très raide au début, puis presque plate.",
+   "",
+   "Au bout d'un mois, l'oubli est devenu très lent : il ne reste plus grand-chose à perdre, et ce qui reste tient."
+  ],
+  "a": 1,
+  "expl": "En une heure, l'économie tombe de 100 % à 44 % ; entre le premier et le trente-et-unième jour, elle ne perd plus qu'une douzaine de points.",
+  "th": "Section 2",
+  "ancre": "p2",
+  "cours": "a02-l-oubli-la-consolidation-et-le-sommeil",
+  "section": "L'oubli, la consolidation et le sommeil",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-a02-l-oubli-la-consolidation-et-le-sommeil-003",
+  "t": "mcq",
+  "html": true,
+  "q": "Un site affirme : « on oublie 70 % d'un cours en 24 heures ». Qu'en penser ?",
+  "opts": [
+   "C'est la courbe d'Ebbinghaus, donc c'est vrai pour tout cours",
+   "C'est un chiffre de syllabes sans sens, qu'on ne peut pas appliquer tel quel à un cours compris",
+   "C'est faux : on n'oublie rien en 24 heures"
+  ],
+  "fb": [
+   "Ebbinghaus mesurait des syllabes sans sens, pas des cours : on ne peut pas transposer le chiffre tel quel.",
+   "",
+   "On oublie bien, et vite : le chiffre est seulement trop précis pour être appliqué à n'importe quel cours."
+  ],
+  "a": 1,
+  "expl": "Un cours compris et relié s'oublie moins vite que des syllabes sans sens, mais il s'oublie : d'où l'intérêt de revenir dessus tôt.",
+  "th": "Section 2",
+  "ancre": "p2",
+  "cours": "a02-l-oubli-la-consolidation-et-le-sommeil",
+  "section": "L'oubli, la consolidation et le sommeil",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-a02-l-oubli-la-consolidation-et-le-sommeil-004",
+  "t": "mcq",
+  "html": true,
+  "q": "Le mot chinois pour « réviser » ne te revient pas. On te souffle « fù… », et <span lang=\"zh-Hans\">复习</span> (<i>fùxí</i>) revient aussitôt. Quelle cause d'oubli était en jeu ?",
+  "opts": [
+   "Le déclin : la trace s'était effacée",
+   "Un échec de récupération : la trace était là, il manquait un indice",
+   "L'interférence avec un autre mot"
+  ],
+  "fb": [
+   "Si la trace s'était effacée, l'indice n'aurait rien ramené.",
+   "",
+   "Aucun mot voisin n'a pris sa place : il manquait seulement un point d'entrée."
+  ],
+  "a": 1,
+  "expl": "Le mot était stocké ; c'est l'accès qui manquait. Un bon indice (le son, une phrase, une situation) suffit alors à le faire revenir.",
+  "th": "Section 3",
+  "ancre": "p3",
+  "cours": "a02-l-oubli-la-consolidation-et-le-sommeil",
+  "section": "L'oubli, la consolidation et le sommeil",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-a02-l-oubli-la-consolidation-et-le-sommeil-005",
+  "t": "mcq",
+  "html": true,
+  "q": "Tu apprends <span lang=\"zh-Hans\">买</span> (<i>mǎi</i>, acheter) et <span lang=\"zh-Hans\">卖</span> (<i>mài</i>, vendre) le même soir. Le lendemain, tu les échanges. Quelle cause ?",
+  "opts": [
+   "L'interférence",
+   "Le déclin",
+   "Un manque de sommeil"
+  ],
+  "fb": [
+   "",
+   "Tu ne les as pas oubliés : tu les confonds. Ce sont deux traces trop semblables qui se gênent.",
+   "Le sommeil aide à consolider, mais ici l'erreur vient de la ressemblance entre les deux caractères."
+  ],
+  "a": 0,
+  "expl": "Deux traces très proches (même syllabe, presque le même caractère) entrent en compétition. On s'en protège en les travaillant côte à côte, en insistant sur ce qui les distingue : le <span lang=\"zh-Hans\">十</span> du haut et le ton.",
+  "th": "Section 3",
+  "ancre": "p3",
+  "cours": "a02-l-oubli-la-consolidation-et-le-sommeil",
+  "section": "L'oubli, la consolidation et le sommeil",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-a02-l-oubli-la-consolidation-et-le-sommeil-006",
+  "t": "mcq",
+  "html": true,
+  "q": "Dans ta copie du module A01, tu avais rangé la réécriture du cours dans le « stockage ». Pourquoi est-ce plutôt de l'encodage ?",
+  "opts": [
+   "Parce que réécrire fait entrer l'information et en laisse une trace : c'est ce que tu fais pendant que tu travailles",
+   "Parce que la réécriture ne sert à rien",
+   "Parce que le stockage se fait uniquement pendant le sommeil"
+  ],
+  "fb": [
+   "",
+   "La réécriture peut être utile si tu reformules (A01, section 7.3). La question porte sur l'opération qu'elle fait travailler.",
+   "Le sommeil y contribue beaucoup, mais la consolidation commence dès l'apprentissage et continue aussi pendant l'éveil."
+  ],
+  "a": 0,
+  "expl": "Le stockage, lui, se fait après coup, sans toi : tu n'en contrôles que les conditions (le temps, le repos, le sommeil).",
+  "th": "Section 4",
+  "ancre": "p4",
+  "cours": "a02-l-oubli-la-consolidation-et-le-sommeil",
+  "section": "L'oubli, la consolidation et le sommeil",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-a02-l-oubli-la-consolidation-et-le-sommeil-007",
+  "t": "mcq",
+  "html": true,
+  "q": "Après une lésion de l'hippocampe, quels souvenirs sont en général les plus touchés ?",
+  "opts": [
+   "Les souvenirs d'enfance",
+   "Les souvenirs formés juste avant la lésion",
+   "Tous, de la même façon"
+  ],
+  "fb": [
+   "Ce sont au contraire les mieux protégés : ils ont eu le temps de se consolider dans le néocortex.",
+   "",
+   "L'atteinte suit un gradient : elle dépend de l'âge du souvenir."
+  ],
+  "a": 1,
+  "expl": "C'est le gradient de la loi de Ribot : plus un souvenir est ancien, plus il a eu le temps d'être consolidé, et moins il dépend de l'hippocampe.",
+  "th": "Section 4",
+  "ancre": "p4",
+  "cours": "a02-l-oubli-la-consolidation-et-le-sommeil",
+  "section": "L'oubli, la consolidation et le sommeil",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-a02-l-oubli-la-consolidation-et-le-sommeil-008",
+  "t": "mcq",
+  "html": true,
+  "q": "Partiel de PF1 demain à 9 h. Il te reste deux chapitres à revoir, et il est 19 h. Quel plan ce module soutient-il ?",
+  "opts": [
+   "Une nuit blanche : douze heures de révision en plus",
+   "Réviser jusqu'à 3 h, puis dormir 5 heures",
+   "Réviser activement jusqu'à 22 h 30, dormir 7 à 9 heures, faire un court rappel au réveil"
+  ],
+  "fb": [
+   "La nuit blanche nuit à l'encodage pendant la nuit, à la consolidation de ce que tu as révisé et à ta récupération le matin.",
+   "Dormir trop peu a, d'après une méta-analyse récente, des effets sur la mémorisation comparables à ceux d'une nuit blanche.",
+   ""
+  ],
+  "a": 2,
+  "expl": "Tu sacrifies un peu de volume, mais tu gagnes l'essentiel : consolider ce que tu as révisé, et arriver à l'épreuve capable de le retrouver.",
+  "th": "Section 5",
+  "ancre": "p5",
+  "cours": "a02-l-oubli-la-consolidation-et-le-sommeil",
+  "section": "L'oubli, la consolidation et le sommeil",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-a02-l-oubli-la-consolidation-et-le-sommeil-009",
+  "t": "mcq",
+  "html": true,
+  "q": "Dans l'expérience de Dumay et Gaskell, quand les mots nouveaux commencent-ils à se comporter comme de vrais mots, en concurrence avec les mots proches qu'on connaît déjà ?",
+  "opts": [
+   "Tout de suite après l'apprentissage",
+   "Après une nuit de sommeil",
+   "Après douze heures, éveillé ou endormi"
+  ],
+  "fb": [
+   "Juste après l'apprentissage, on les connaît, mais ils ne sont pas encore intégrés au lexique.",
+   "",
+   "Les mots appris le matin ne le faisaient pas après douze heures d'éveil : il fallait que la nuit soit passée."
+  ],
+  "a": 1,
+  "expl": "Connaître un mot et l'intégrer à son lexique sont deux étapes ; la seconde a eu besoin d'une nuit.",
+  "th": "Section 5",
+  "ancre": "p5",
+  "cours": "a02-l-oubli-la-consolidation-et-le-sommeil",
+  "section": "L'oubli, la consolidation et le sommeil",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-a02-l-oubli-la-consolidation-et-le-sommeil-010",
+  "t": "mcq",
+  "html": true,
+  "q": "Vrai ou faux : il est établi qu'une nuit de sommeil améliore à elle seule un savoir-faire moteur, comme taper une séquence au clavier.",
+  "opts": [
+   "Vrai, c'est établi",
+   "C'est débattu : les gains observés s'expliquent en grande partie par des biais de méthode"
+  ],
+  "fb": [
+   "C'était l'idée dominante, mais une méta-analyse attribue l'essentiel de ces gains à des biais de méthode.",
+   ""
+  ],
+  "a": 1,
+  "expl": "Le sommeil stabilise probablement ce que tu as appris ; pour progresser dans un savoir-faire, ce qui est établi, c'est la pratique avec correction.",
+  "th": "Section 5",
+  "ancre": "p5",
+  "cours": "a02-l-oubli-la-consolidation-et-le-sommeil",
+  "section": "L'oubli, la consolidation et le sommeil",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-a02-l-oubli-la-consolidation-et-le-sommeil-011",
+  "t": "mcq",
+  "html": true,
+  "q": "La veille du partiel, tu relis quatre fois ta fiche sur <code>let</code> et <code>let*</code>. Le matin, tu la récites ; un mois plus tard, il n'en reste presque rien. Dans quel état était cette connaissance la veille au soir ?",
+  "opts": [
+   "Stockage élevé, récupération élevée",
+   "Stockage faible, récupération élevée",
+   "Stockage élevé, récupération faible"
+  ],
+  "fb": [
+   "Si elle avait été bien ancrée, il en resterait quelque chose un mois plus tard.",
+   "",
+   "La veille au soir, tu la récitais sans peine : sa force de récupération était élevée."
+  ],
+  "a": 1,
+  "expl": "Tout était accessible sur le moment, mais peu ancré : c'est le portrait du bachotage.",
+  "th": "Section 6",
+  "ancre": "p6",
+  "cours": "a02-l-oubli-la-consolidation-et-le-sommeil",
+  "section": "L'oubli, la consolidation et le sommeil",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-a02-l-oubli-la-consolidation-et-le-sommeil-012",
+  "t": "mcq",
+  "html": true,
+  "q": "Selon la théorie de Bjork et Bjork, quand un rappel augmente-t-il le plus la force de stockage ?",
+  "opts": [
+   "Juste après l'avoir lue, quand elle est encore très accessible",
+   "Quand elle est devenue difficile à retrouver, mais que tu la retrouves quand même",
+   "Quand tu ne la retrouves pas, et que tu ne vérifies pas la réponse"
+  ],
+  "fb": [
+   "Quand l'information est encore très accessible, la rappeler n'apporte presque rien de plus.",
+   "",
+   "Sans réponse retrouvée ni correction, il n'y a rien à renforcer, et une réponse fausse peut se fixer (A01, section 8.3)."
+  ],
+  "a": 1,
+  "expl": "Plus la force de récupération est basse au moment d'un rappel réussi, plus la force de stockage augmente : c'est pour ça qu'on espace les révisions.",
+  "th": "Section 6",
+  "ancre": "p6",
+  "cours": "a02-l-oubli-la-consolidation-et-le-sommeil",
+  "section": "L'oubli, la consolidation et le sommeil",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-a02-l-oubli-la-consolidation-et-le-sommeil-013",
+  "t": "mcq",
+  "html": true,
+  "q": "Laquelle de ces difficultés est désirable ?",
+  "opts": [
+   "Lire ton cours dans une police difficile à lire",
+   "Refaire de mémoire un exercice de la semaine dernière avant de regarder la correction",
+   "Écouter un podcast en chinois à vitesse native, au niveau A1"
+  ],
+  "fb": [
+   "Une police difficile à lire ralentit la lecture, mais les études sur la Sans Forgetica, conçue pour ça, ne trouvent pas de gain de mémoire.",
+   "",
+   "Trop difficile : si tu ne comprends rien, il n'y a presque rien à traiter, donc presque rien à retenir."
+  ],
+  "a": 1,
+  "expl": "Difficile, mais à ta portée, et suivie d'une correction : les trois conditions sont réunies.",
+  "th": "Section 7",
+  "ancre": "p7",
+  "cours": "a02-l-oubli-la-consolidation-et-le-sommeil",
+  "section": "L'oubli, la consolidation et le sommeil",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-a02-l-oubli-la-consolidation-et-le-sommeil-014",
+  "t": "mcq",
+  "html": true,
+  "q": "Après 40 minutes d'exercices sur les listes en Racket, tu réussis tout. Que faire du reste de ta séance ?",
+  "opts": [
+   "Enchaîner trente exercices du même type pour bien fixer",
+   "Passer à une autre matière, et refaire un exercice sur les listes demain ou après-demain",
+   "Relire le cours sur les listes"
+  ],
+  "fb": [
+   "C'est du surapprentissage : dans l'étude de Rohrer et Taylor, ces exercices en plus, faits dans la même séance, n'avaient aucun effet une ou quatre semaines plus tard.",
+   "",
+   "Relire, c'est revenir à une activité peu efficace (A01, section 7.3), alors que tu sais déjà faire."
+  ],
+  "a": 1,
+  "expl": "Demain, la notion sera un peu moins accessible : le même exercice demandera un effort, et cet effort l'ancrera bien davantage qu'aujourd'hui.",
+  "th": "Section 8",
+  "ancre": "p8",
+  "cours": "a02-l-oubli-la-consolidation-et-le-sommeil",
+  "section": "L'oubli, la consolidation et le sommeil",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-a02-l-oubli-la-consolidation-et-le-sommeil-015",
+  "t": "mcq",
+  "html": true,
+  "q": "Quelle affirmation sur l'attention et la fatigue est la mieux soutenue par les études ?",
+  "opts": [
+   "L'attention d'un étudiant décroche au bout de 10 minutes",
+   "La volonté s'épuise comme une batterie",
+   "Aucune durée précise n'est établie ; ce qui compte surtout, c'est de répartir le travail"
+  ],
+  "fb": [
+   "Ce chiffre repose sur très peu de données, souvent mal interprétées.",
+   "Une réplication menée par 23 laboratoires n'a pas retrouvé cet effet ; s'il existe, il est faible.",
+   ""
+  ],
+  "a": 2,
+  "expl": "L'attention fluctue, mais le levier le mieux établi n'est pas la durée d'une séance : c'est la répartition des séances dans le temps.",
+  "th": "Section 8",
+  "ancre": "p8",
+  "cours": "a02-l-oubli-la-consolidation-et-le-sommeil",
+  "section": "L'oubli, la consolidation et le sommeil",
+  "source": "genere",
+  "origine": "verifie-toi"
+ }
+]

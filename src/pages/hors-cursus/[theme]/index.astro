@@ -1,0 +1,97 @@
+---
+import { getCollection } from 'astro:content';
+import Site from '../../../layouts/Site.astro';
+import ListeCours from '../../../components/ListeCours.astro';
+import Exercices from '../../../components/Exercices.tsx';
+import { themes, coursDe, cours, renvois, urlCours } from '../../../data/catalogue';
+import { nombreDeCartes } from '../../../lib/exercices';
+import { urlDuCours } from '../../../lib/suivi';
+
+export function getStaticPaths() {
+  return themes.map((t) => ({ params: { theme: t.slug }, props: { t } }));
+}
+const { t } = Astro.props;
+const liste = coursDe(`hors-cursus/${t.slug}`);
+const autres = renvois.filter((r) => r.theme === t.slug).map((r) => {
+  const c = cours.find((x) => x.slug === r.cours)!;
+  return { ...c, titre: r.titre, repere: r.repere, resume: r.resume, renvoi: 'rangé en Licence 1' };
+});
+const articles = (await getCollection('articles'))
+  .filter((a) => a.data.theme === t.slug)
+  .sort((a, b) => a.data.ordre - b.data.ordre || a.id.localeCompare(b.id));
+const nCartes = nombreDeCartes(t.slug);
+const liens = Object.fromEntries(liste.map((c) => [c.slug, urlCours(c)]));
+const modules = t.slug === 'apprendre-a-apprendre' ? (await getCollection('apprendre')).map((m) => ({ id: m.id, ...m.data })) : [];
+---
+<Site titre={t.nom} actif="hors-cursus" themeActif={t.slug} description={t.description}>
+  <header class="en-tete">
+    <div>
+      <p class="surtitre"><a href="/hors-cursus/">Hors cursus</a></p>
+      <h1 class="titre-page">{t.nom}</h1>
+      <p class="intro">{t.description}</p>
+    </div>
+  </header>
+
+  {modules.length > 0 && (
+    <>
+      <h2 class="section">La formation, module par module</h2>
+      <ol class="modules">
+        {modules.map((m) => (
+          <li class:list={[m.statut.replace(/\s/g, '-')]}>
+            <span class="id">{m.id}</span>
+            {m.cours && urlDuCours(m.cours) ? <a href={urlDuCours(m.cours)}>{m.titre}</a> : <span class="note">{m.titre ?? 'à venir'}</span>}
+            <span class="note">{m.statut}</span>
+          </li>
+        ))}
+      </ol>
+    </>
+  )}
+
+  {(liste.length > 0 || autres.length > 0) && (
+    <>
+      <h2 class="section">Cours</h2>
+      <ListeCours liste={[...liste, ...autres]} />
+    </>
+  )}
+
+  {articles.length > 0 && (
+    <>
+      <h2 class="section">Articles</h2>
+      <ul class="articles">
+        {articles.map((a) => (
+          <li>
+            <a href={`/hors-cursus/${t.slug}/${a.id}/`}>
+              <span class="titre">{a.data.title}</span>
+              {a.data.description && <span class="note">{a.data.description}</span>}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </>
+  )}
+
+  {nCartes > 0 && (
+    <>
+      <h2 class="section" id="exercices">Exercices</h2>
+      <div class="exos-theme"><Exercices client:visible cle={t.slug} langage="texte" nomSerie={t.nom} liens={liens} /></div>
+    </>
+  )}
+
+  {!liste.length && !autres.length && !articles.length && !modules.length && (
+    <p class="vide">Rien de publié ici pour l'instant. Un article s'ajoute dans <code>src/content/articles/</code> avec <code>theme: {t.slug}</code>.</p>
+  )}
+</Site>
+
+<style>
+  .articles { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ligne); }
+  .articles a { display: flex; flex-direction: column; gap: 3px; padding: 14px 6px; border-bottom: 1px solid var(--ligne); text-decoration: none; }
+  .articles a:hover { background: var(--surface); }
+  .articles .titre { font-weight: 600; font-size: 16.5px; }
+  .exos-theme { max-width: 820px; }
+  .modules { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 8px; }
+  .modules li { display: flex; flex-direction: column; gap: 2px; border: 1px solid var(--ligne); border-radius: 14px; padding: 12px 14px; }
+  .modules .id { font-family: var(--code); font-size: 12.5px; color: var(--sourdine); }
+  .modules a { font-weight: 600; text-decoration: none; }
+  .modules li.terminé { border-color: var(--juste-ligne); }
+  .modules li.en-cours { border-color: var(--beurre); }
+</style>

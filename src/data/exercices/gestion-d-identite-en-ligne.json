@@ -1,0 +1,170 @@
+[
+ {
+  "id": "vt-le-generateur-de-site-001",
+  "t": "mcq",
+  "html": true,
+  "q": "Pourquoi le message d'usage se termine-t-il par <code>&gt;&amp;2</code> ?",
+  "opts": [
+   "Pour qu'il s'affiche à l'écran",
+   "Pour qu'il parte sur la sortie d'erreur, et jamais dans un fichier où l'on redirige la sortie standard",
+   "Pour arrêter le script avec le code 2"
+  ],
+  "fb": [
+   "Il s'affiche à l'écran dans les deux cas. La différence apparaît quand on redirige.",
+   "",
+   ">&2 ne quitte pas : c'est exit 1, à la ligne suivante, qui arrête le script."
+  ],
+  "a": 1,
+  "expl": "Si quelqu'un écrit <code>./scripts/buildpage.sh &gt; page.html</code> sans argument, le message reste à l'écran et <code>page.html</code> ne reçoit pas de faux HTML.",
+  "th": "Section 3",
+  "ancre": "p3",
+  "cours": "le-generateur-de-site",
+  "section": "Le générateur de site, ligne par ligne",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-le-generateur-de-site-002",
+  "t": "mcq",
+  "html": true,
+  "q": "Dans <code>sed \"s~href=\\\"${FILE}\\\"~&amp; class=\\\"current\\\"~\"</code>, que vaut <code>&amp;</code> pour la page <code>cv.html</code> ?",
+  "opts": [
+   "href=\"cv.html\"",
+   "cv.html",
+   "rien, c'est une erreur"
+  ],
+  "fb": [
+   "",
+   "& ne désigne pas une variable du shell : c'est sed qui l'interprète, dans le remplacement.",
+   "Ici, & n'est pas une redirection ni un « et » : dans le remplacement de sed, il a un sens à lui."
+  ],
+  "a": 0,
+  "expl": "Tout le texte trouvé par le motif, guillemets compris. Le remplacement remet donc le motif tel quel, puis ajoute <code> class=\"current\"</code>.",
+  "th": "Section 3",
+  "ancre": "p3",
+  "cours": "le-generateur-de-site",
+  "section": "Le générateur de site, ligne par ligne",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-le-generateur-de-site-003",
+  "t": "mcq",
+  "html": true,
+  "q": "Pourquoi <code>FILE</code> est-il calculé deux fois, dans la fonction et dans la partie principale ?",
+  "opts": [
+   "Parce que les deux valeurs sont différentes",
+   "Pour déclarer la variable avant de s'en servir",
+   "Parce que la redirection est préparée avant que la fonction ne s'exécute"
+  ],
+  "fb": [
+   "Il a la même valeur aux deux endroits.",
+   "Bash n'a pas besoin de « réserver » une variable.",
+   ""
+  ],
+  "a": 2,
+  "expl": "Le shell remplace <code>${FILE}</code> dans <code>&gt; \"public/${FILE}\"</code> et ouvre le fichier avant de lancer <code>buildpage</code>. Si seule la fonction calculait <code>FILE</code>, la destination serait <code>public/</code>, un dossier : erreur.",
+  "th": "Section 3",
+  "ancre": "p3",
+  "cours": "le-generateur-de-site",
+  "section": "Le générateur de site, ligne par ligne",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-le-generateur-de-site-004",
+  "t": "mcq",
+  "html": true,
+  "q": "Pendant le premier tour de boucle, que vaut <code>$page</code> ?",
+  "opts": [
+   "Le contenu de pages/cv.html",
+   "La chaîne pages/cv.html",
+   "La chaîne cv.html"
+  ],
+  "fb": [
+   "La variable contient un nom de fichier. C'est cat ou tail qui liraient le contenu.",
+   "",
+   "Le préfixe n'est retiré que dans l'affichage, avec ${page#pages/}. La variable elle-même garde le chemin complet."
+  ],
+  "a": 1,
+  "expl": "Le premier nom de la liste triée : <code>pages/cv.html</code>. Le contenu n'entre jamais dans la variable.",
+  "th": "Section 4",
+  "ancre": "p4",
+  "cours": "le-generateur-de-site",
+  "section": "Le générateur de site, ligne par ligne",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-le-generateur-de-site-005",
+  "t": "mcq",
+  "html": true,
+  "q": "Tu supprimes <code>pages/liens.html</code>, puis tu lances <code>buildsite.sh</code>. Que devient <code>public/liens.html</code> ?",
+  "opts": [
+   "Il disparaît",
+   "Il reste, avec l'ancien contenu",
+   "Il est reconstruit vide"
+  ],
+  "fb": [
+   "",
+   "Le script commence par rm -rf public/ : l'ancien fichier est supprimé avant toute construction.",
+   "Le script ne construit que les pages qui existent dans pages/."
+  ],
+  "a": 0,
+  "expl": "Tout <code>public/</code> est supprimé au départ, et on ne reconstruit que les pages qui existent. Le lien vers <code>liens.html</code> du menu, lui, reste dans <code>before.html</code> : il mènera à une page introuvable.",
+  "th": "Section 4",
+  "ancre": "p4",
+  "cours": "le-generateur-de-site",
+  "section": "Le générateur de site, ligne par ligne",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-le-generateur-de-site-006",
+  "t": "mcq",
+  "html": true,
+  "q": "Pour fabriquer <code>public/projets.html</code>, que vaut <code>$&lt;</code> ?",
+  "opts": [
+   "public/projets.html",
+   "pages/projets.html layout/before.html layout/after.html",
+   "pages/projets.html"
+  ],
+  "fb": [
+   "Ça, c'est la cible. Elle se note $@ dans make.",
+   "Ce sont toutes les dépendances : c'est $^. $< n'en garde que la première.",
+   ""
+  ],
+  "a": 2,
+  "expl": "La première dépendance de la règle générique, avec <code>%</code> remplacé par <code>projets</code>.",
+  "th": "Section 5",
+  "ancre": "p5",
+  "cours": "le-generateur-de-site",
+  "section": "Le générateur de site, ligne par ligne",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-le-generateur-de-site-007",
+  "t": "mcq",
+  "html": true,
+  "q": "Tu tapes <code>make</code> deux fois de suite sans rien modifier. Que se passe-t-il la deuxième fois ?",
+  "opts": [
+   "Tout est reconstruit",
+   "Rien : toutes les cibles sont à jour",
+   "Seule la feuille de style est recopiée"
+  ],
+  "fb": [
+   "Ça, c'est ce que fait buildsite.sh, pas make.",
+   "",
+   "Seule une ressource modifiée provoque la copie."
+  ],
+  "a": 1,
+  "expl": "<code>make: Nothing to be done for 'all'.</code> C'est tout l'intérêt de make par rapport au script.",
+  "th": "Section 5",
+  "ancre": "p5",
+  "cours": "le-generateur-de-site",
+  "section": "Le générateur de site, ligne par ligne",
+  "source": "genere",
+  "origine": "verifie-toi"
+ }
+]

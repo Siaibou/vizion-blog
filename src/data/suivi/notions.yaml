@@ -1,0 +1,31 @@
+# Les notions vues, par matière. Maîtrise : à voir, vu, à revoir, maîtrisé.
+# « cours » : slug du cours du site (src/data/catalogue.ts), quand il existe.
+- { id: archi-binaire, matiere: Architecture des ordinateurs, notion: Le binaire, maitrise: vu, cours: le-binaire }
+- { id: archi-encodages, matiere: Architecture des ordinateurs, notion: Les encodages, maitrise: vu, cours: les-encodages }
+- { id: archi-portes, matiere: Architecture des ordinateurs, notion: Les portes logiques, maitrise: vu, cours: les-portes-logiques }
+- { id: archi-boole, matiere: Architecture des ordinateurs, notion: Algèbre de Boole et tableaux de Karnaugh, maitrise: à revoir, cours: boole-et-karnaugh }
+- { id: archi-combinatoires, matiere: Architecture des ordinateurs, notion: "Composants combinatoires (MUX, décodeur, additionneur, UAL)", maitrise: vu, cours: les-composants-combinatoires }
+- { id: archi-sequentielle, matiere: Architecture des ordinateurs, notion: Logique séquentielle, maitrise: vu, cours: la-logique-sequentielle }
+- { id: pf-ch1, matiere: Programmation fonctionnelle (Racket), notion: "Chapitre 1 : penser et écrire en Racket", maitrise: vu, cours: chapitre-1-cours }
+- { id: pf-ch2, matiere: Programmation fonctionnelle (Racket), notion: "Chapitre 2 : les listes", maitrise: vu, cours: chapitre-2-cours }
+- { id: suites-logique, matiere: Suites numériques, notion: Logique, maitrise: vu, cours: la-logique }
+- { id: suites-majorants, matiere: Suites numériques, notion: Majorants et bornes, maitrise: vu, cours: majorants-et-bornes }
+- { id: fe-trigo, matiere: Fonctions élémentaires, notion: Trigonométrie et cercle trigonométrique, maitrise: vu, cours: geometrie-et-trigonometrie }
+- { id: anglais-collocations, matiere: Anglais, notion: Les collocations, maitrise: vu, cours: l01-les-collocations }
+- { id: anglais-nettoyage, matiere: Anglais, notion: Le nettoyage mécanique, maitrise: vu, cours: l02-le-nettoyage-mecanique }
+- { id: mdlp-flot, matiere: Méthodologie de la programmation, notion: Flot de contrôle et structures de contrôle, maitrise: vu, source: "Cours 1 + cartes Anki" }
+- { id: mdlp-boucles, matiere: Méthodologie de la programmation, notion: "Boucles for et while, range()", maitrise: vu, source: "Cours 1 + cartes Anki" }
+- { id: mdlp-fonctions, matiere: Méthodologie de la programmation, notion: "Fonctions : déclaration, appel, paramètres, return", maitrise: vu, source: "Cours 1 + cartes Anki" }
+- { id: mdlp-if, matiere: Méthodologie de la programmation, notion: "Branchements conditionnels if / elif / else", maitrise: vu, source: "Cours 1 + cartes Anki" }
+- { id: mdlp-expression, matiere: Méthodologie de la programmation, notion: Expression vs instruction, maitrise: vu, source: "Cours 3 + cartes Anki" }
+- { id: mdlp-types, matiere: Méthodologie de la programmation, notion: "Types numériques (int, float) et opérateurs (/, //, %, **)", maitrise: vu, source: "Cours 3 + cartes Anki" }
+- { id: mdlp-str, matiere: Méthodologie de la programmation, notion: "Chaînes de caractères (str), indices et découpage", maitrise: vu, source: "Cours 3 + cartes Anki" }
+- { id: mdlp-listes, matiere: Méthodologie de la programmation, notion: Listes (list) et leurs méthodes, maitrise: vu, source: "Cours 3 + cartes Anki" }
+- { id: mdlp-dict, matiere: Méthodologie de la programmation, notion: Tuples et dictionnaires (dict), maitrise: vu, source: "Cours 3 + cartes Anki" }
+- { id: mdlp-bool, matiere: Méthodologie de la programmation, notion: Booléens et comparaisons, maitrise: vu, source: "Cours 3 + cartes Anki" }
+- { id: mdlp-variables, matiere: Méthodologie de la programmation, notion: Variables et affectation, maitrise: vu, source: "Cours 3 + cartes Anki" }
+- { id: mdlp-io, matiere: Méthodologie de la programmation, notion: "Entrées et sorties : print, input", maitrise: vu, source: "Cours 3 + cartes Anki" }
+- { id: mdlp-erreurs, matiere: Méthodologie de la programmation, notion: "Erreurs et exceptions (try, except, raise)", maitrise: vu, source: "Cours 4 + cartes Anki" }
+- { id: mdlp-imbriquees, matiere: Méthodologie de la programmation, notion: Boucles imbriquées, maitrise: vu, source: "Cours 4 + cartes Anki" }
+- { id: mdlp-recursivite, matiere: Méthodologie de la programmation, notion: "Récursivité (cas de base, appel récursif)", maitrise: vu, source: "Cours 4 + cartes Anki" }
+- { id: mdlp-karel, matiere: Méthodologie de la programmation, notion: "Programmation avec Karel : décomposer en fonctions, conditions if et boucles while", maitrise: vu, source: "Cours 2 (Code in Place)" }

@@ -1,0 +1,647 @@
+<title>PF1 - Chapitre 2 - Guide TD2 et TP2</title>
+<header class="hero" id="haut">
+
+<p class="kicker">Programmation fonctionnelle 1, chapitre 2</p>
+<h1>Guide du TD2, de la slide 17 et du TP2<small>TD2 (27 questions et leurs solutions), slide 17 du CM2, TP2</small></h1>
+<p class="meta">Racket 8.10 · note du 4 octobre 2026</p>
+<div class="predict-box">
+<button type="button" id="predict" class="predict-btn" aria-pressed="false">Mode prédiction</button>
+<p>Floute les résultats <code>; →</code> dans le code : prédis-les sur papier, puis clique sur un résultat pour le révéler.</p>
+</div>
+</header>
+<main>
+<div class="box idea"><p class="lbl">À quoi sert ce guide</p><p>Le TD2 contient déjà ses solutions. Ce guide ne les remplace pas : il t'aide à les <strong>trouver toi-même</strong> avec des indices progressifs, puis à <strong>lire</strong> la solution de ton enseignant, et il corrige celles qui sont fausses. Il propose aussi les exercices de la slide 17, avec des solutions (des indices seulement pour ceux qui ressemblent trop au TP2), et, pour le TP2, des indices seulement.</p>
+</div>
+<h2 id="p0"><span class="num">0</span>Mode d'emploi</h2>
+<ul><li><strong>Le cours d'abord.</strong> Chaque question renvoie à une partie de <a href="https://claude.ai/artifact/WzkBF7z7gNpiXw7Src8c5J">PF1 - Chapitre 2 - Cours</a> : si une notion te bloque, relis-la avant d'ouvrir les indices.</li><li><strong>La méthode, pour chaque question</strong> :<ol><li>lis l'énoncé, et recopie ses exemples : ce sont tes tests ;</li><li>repère la <strong>famille</strong> de la question (réduire, chercher, transformer, garder, compteur, deux listes, profondeur : cours, partie 6) ;</li><li>réponds aux quatre questions (cours, partie 6.1) : que renvoyer pour la liste vide ? comment passer du résultat sur le reste au résultat complet ? l'appel récursif porte-t-il sur une liste plus courte ? quels tests ?</li><li>écris la fonction <strong>sur papier</strong>, comme au DST, puis tape-la dans DrRacket ;</li><li>teste-la avec le fichier <code>PF1-ch2-autocorrection.rkt</code> ;</li><li>compare enfin avec la solution du PDF.</li></ol>
+</li><li><strong>Les indices sont repliés.</strong> Ouvre-les un par un, et seulement après avoir cherché une dizaine de minutes. Chaque indice en dit un peu plus que le précédent. La rubrique « La solution du PDF, expliquée » est repliée elle aussi : ne l'ouvre qu'une fois ta version écrite.</li><li><strong>Le fichier d'autocorrection</strong> : ouvre <code>PF1-ch2-autocorrection.rkt</code> dans DrRacket, remplace chaque <code>(error ... "à écrire")</code> par ton code, puis clique sur Exécuter (Run). Les séries de tests sont en bas du fichier : enlève le <code>;</code> devant une ligne <code>(run-tests ...)</code> pour activer la série suivante. Si l'exécution ne s'arrête pas, une de tes fonctions boucle : clique sur Stop.</li><li><strong>Recopie le code du PDF à la main.</strong> Les solutions du TD utilisent une apostrophe typographique (’) : collée dans DrRacket, elle provoque <code>’: unbound identifier</code>.</li><li><strong>Les blocs de solution de ce guide sont complets</strong> : chacun redéfinit les fonctions auxiliaires dont il a besoin. Dans le fichier d'autocorrection, où certaines existent déjà (<code>my-reverse</code>, <code>my-member</code>), ne les recopie pas une seconde fois : deux définitions du même nom provoquent <code>module: identifier already defined</code>.</li></ul>
+<p><strong>Plan</strong></p>
+<ol><li><a href="#p1">1. Répéter des éléments (questions 1 à 3)</a></li><li><a href="#p2">2. Accéder par position (questions 4 et 5)</a></li><li><a href="#p3">3. Les listes de listes (questions 6 et 7)</a></li><li><a href="#p4">4. Deux listes, et l'ordre des éléments (questions 8 à 10)</a></li><li><a href="#p5">5. Chercher et supprimer (questions 11 et 12)</a></li><li><a href="#p6">6. Le début et la fin d'une liste (questions 13 à 16)</a></li><li><a href="#p7">7. Réduire une liste (questions 17 à 19)</a></li><li><a href="#p8">8. Modifier une liste, moyenne et écart-type (questions 20 à 22)</a></li><li><a href="#p9">9. Les problèmes (questions 23 à 27)</a></li><li><a href="#p10">10. Les exercices de la slide 17</a></li><li><a href="#p11">11. Le TP2, des indices seulement</a></li></ol>
+<h2 id="p1"><span class="num">1</span>Répéter des éléments (questions 1 à 3)</h2>
+<h3 id="question-1-list-list2">Question 1 : list-&gt;list2</h3>
+<p><strong>Famille</strong> : transformer chaque élément, en construisant une nouvelle liste avec <code>cons</code> (cours, parties 4.1 et 6.4). La seule nouveauté : chaque élément en produit <strong>deux</strong>.</p>
+<details class="fold hint"><summary>Indice 1</summary><div class="fold-body"><p>Que doit renvoyer <code>(list-&gt;list2 '())</code> ?</p>
+</div></details>
+<details class="fold hint"><summary>Indice 2</summary><div class="fold-body"><p>Fais l'acte de confiance (cours, partie 6.1) : suppose que <code>(list-&gt;list2 (rest x))</code> renvoie la bonne réponse. Pour <code>'(1 2 3)</code>, c'est <code>'(2 2 3 3)</code>. Que manque-t-il devant, et combien de <code>cons</code> faut-il pour l'ajouter ?</p>
+</div></details>
+<details class="fold ex"><summary>Les cinq solutions du PDF, expliquées</summary><div class="fold-body"><ol><li>Deux <code>cons</code> emboîtés : le <code>cons</code> intérieur ajoute une copie de la tête devant le reste dupliqué, le <code>cons</code> extérieur en ajoute une seconde.</li><li><code>(append (list (first x) (first x)) ...)</code> : on fabrique une petite liste de deux éléments, puis on la colle devant. <code>append</code> ne recopie ici que les deux cellules de la petite liste : le coût reste proportionnel à la longueur, comme avec deux <code>cons</code>, avec simplement un peu plus de cellules fabriquées.</li><li>La même chose que la première, avec un <code>let</code> qui nomme <code>(first x)</code> une seule fois (chapitre 1, partie 8.1).</li><li><code>map</code> transforme <code>'(1 2 3)</code> en <code>'((1 1) (2 2) (3 3))</code>, puis <code>flatten</code> aplatit le tout.</li><li><code>foldr</code> reconstruit la liste de droite à gauche (cours, partie 8.4) : la fonction <code>f</code> reçoit un élément h et la liste t déjà construite pour la suite, et ajoute h deux fois devant t.</li></ol>
+<p>La trace de la première solution :</p>
+<div class="code txt"><pre><code>(list-&gt;list2 '(1 2))
+(cons 1 (cons 1 (list-&gt;list2 '(2))))
+(cons 1 (cons 1 (cons 2 (cons 2 (list-&gt;list2 '())))))
+(cons 1 (cons 1 (cons 2 (cons 2 '()))))
+'(1 1 2 2)</code></pre></div>
+</div></details>
+<p><strong>Piège</strong> : la quatrième solution n'est juste que pour une liste plate, parce que <code>flatten</code> aplatit aussi les éléments qui étaient déjà des listes.</p>
+<div class="code"><div class="code-bar"><span>Racket</span><button type="button" class="copy">Copier</button></div><pre><code><span class="par">(</span><span class="kw">define</span> <span class="par">(</span>list-&gt;list2 x<span class="par">)</span>
+  <span class="par">(</span><span class="kw">define</span> <span class="par">(</span>f e<span class="par">)</span> <span class="par">(</span>list e e<span class="par">)</span><span class="par">)</span>
+  <span class="par">(</span>flatten <span class="par">(</span>map f x<span class="par">)</span><span class="par">)</span><span class="par">)</span>
+<span class="par">(</span>list-&gt;list2 <span class="quo">'</span><span class="par">(</span><span class="par">(</span><span class="cst">1</span><span class="par">)</span> <span class="cst">2</span><span class="par">)</span><span class="par">)</span>   <span class="res">; → '(1 1 2 2)</span></code></pre></div>
+<p>La première solution donne <code>'((1) (1) 2 2)</code>, le bon résultat : chaque élément, y compris la liste <code>'(1)</code>, est dupliqué tel quel.</p>
+<h3 id="question-2-list-list3">Question 2 : list-&gt;list3</h3>
+<p><strong>Famille</strong> : la même que la question 1, avec trois copies.</p>
+<details class="fold hint"><summary>Indice</summary><div class="fold-body"><p>Reprends ta question 1. Qu'est-ce qui change ?</p>
+</div></details>
+<details class="fold ex"><summary>La solution du PDF, expliquée</summary><div class="fold-body"><p>Trois <code>cons</code> emboîtés, avec un <code>let</code> pour nommer la tête. La remarque du PDF propose <code>(append (list e e e) L)</code> à la place des trois <code>cons</code>, et des variantes avec <code>map</code> et <code>foldr</code>. Celle avec <code>foldr</code> :</p>
+<div class="code"><div class="code-bar"><span>Racket</span><button type="button" class="copy">Copier</button></div><pre><code><span class="par">(</span><span class="kw">define</span> <span class="par">(</span>list-&gt;list3 x<span class="par">)</span>
+  <span class="par">(</span>foldr <span class="par">(</span><span class="kw">lambda</span> <span class="par">(</span>h t<span class="par">)</span> <span class="par">(</span>cons h <span class="par">(</span>cons h <span class="par">(</span>cons h t<span class="par">)</span><span class="par">)</span><span class="par">)</span><span class="par">)</span> <span class="quo">'</span><span class="par">(</span><span class="par">)</span> x<span class="par">)</span><span class="par">)</span>
+<span class="par">(</span>list-&gt;list3 <span class="quo">'</span><span class="par">(</span><span class="cst">1</span> <span class="cst">2</span><span class="par">)</span><span class="par">)</span>   <span class="res">; → '(1 1 1 2 2 2)</span></code></pre></div>
+</div></details>
+<h3 id="question-3-list-listn">Question 3 : list-&gt;listN</h3>
+<p><strong>Famille</strong> : toujours la même idée, mais le nombre de copies est un paramètre. On ne peut plus écrire les <code>cons</code> à la main : il faut un <strong>compteur</strong> (cours, partie 6.7) qui dit combien de copies de la tête il reste à faire.</p>
+<details class="fold hint"><summary>Indice 1</summary><div class="fold-body"><p>Avec N = 2, on fait deux <code>cons</code> ; avec N = 4, quatre. Comme N n'est connu qu'à l'exécution, il faut une récursion qui fait <strong>un</strong> <code>cons</code> par appel.</p>
+</div></details>
+<details class="fold hint"><summary>Indice 2</summary><div class="fold-body"><p>Utilise une fonction auxiliaire <code>(f x i)</code>, où i est le nombre de copies de <code>(first x)</code> qu'il reste à faire. Quand i vaut 0, que faut-il faire de la tête, et quelle valeur redonner à i pour l'élément suivant ?</p>
+</div></details>
+<details class="fold hint"><summary>Indice 3</summary><div class="fold-body"><p>Il y a trois cas : la liste est vide ; i vaut 0 ; sinon. Dans le troisième cas, l'appel récursif porte sur la <strong>même</strong> liste x, avec i − 1.</p>
+</div></details>
+<details class="fold ex"><summary>La solution du PDF, expliquée</summary><div class="fold-body"><p>Le point nouveau est le troisième cas, <code>(cons (first x) (f x (- i 1)))</code> : l'appel récursif porte sur x, et non sur <code>(rest x)</code>. La fonction termine quand même, parce qu'à chaque appel, soit i diminue, soit la liste raccourcit : il faut que quelque chose progresse (chapitre 1, partie 9.4), pas forcément la liste. Dans le deuxième cas, <code>(f (rest x) n)</code> passe à l'élément suivant et remet le compteur à n.</p>
+<p>Remarque aussi que <code>f</code> utilise n, qu'elle ne reçoit pas en paramètre : elle le voit parce qu'elle est définie à l'intérieur de <code>list-&gt;listN</code> (chapitre 1, parties 8.3 et 8.4).</p>
+<div class="code txt"><pre><code>(list-&gt;listN '(1 2) 2), donc (f '(1 2) 2)
+(cons 1 (f '(1 2) 1))
+(cons 1 (cons 1 (f '(1 2) 0)))
+(cons 1 (cons 1 (f '(2) 2)))
+(cons 1 (cons 1 (cons 2 (f '(2) 1))))
+(cons 1 (cons 1 (cons 2 (cons 2 (f '(2) 0)))))
+(cons 1 (cons 1 (cons 2 (cons 2 (f '() 2)))))
+'(1 1 2 2)</code></pre></div>
+</div></details>
+<p><strong>Cas limite</strong> : <code>(list-&gt;listN '(1 2 3) 0)</code> donne <code>'()</code>. C'est logique : zéro copie de chaque élément.</p>
+<h2 id="p2"><span class="num">2</span>Accéder par position (questions 4 et 5)</h2>
+<h3 id="question-4-my-list-ref">Question 4 : my-list-ref</h3>
+<p><strong>Famille</strong> : avancer dans la liste avec un compteur qui diminue, et s'arrêter au bon endroit (cours, parties 6.3 et 6.7).</p>
+<details class="fold hint"><summary>Indice 1</summary><div class="fold-body"><p>Pour atteindre l'élément d'indice 2, combien de <code>rest</code> faut-il appliquer ? Que devient l'indice à chaque <code>rest</code> ?</p>
+</div></details>
+<details class="fold hint"><summary>Indice 2</summary><div class="fold-body"><p>Quand l'indice vaut 0, la réponse est la tête. Mais avant d'appeler <code>first</code>, que faut-il vérifier ?</p>
+</div></details>
+<details class="fold hint"><summary>Indice 3</summary><div class="fold-body"><p>Deux façons de traiter les indices impossibles : les tester tous au début, avec <code>length</code> ; ou tester à chaque appel si la liste est vide.</p>
+</div></details>
+<details class="fold ex"><summary>La solution du PDF, expliquée</summary><div class="fold-body"><p>Elle teste les indices impossibles une seule fois, au début : <code>(or (&gt;= i (length x)) (&lt; i 0))</code>. Ensuite, la fonction auxiliaire <code>f</code> n'a plus besoin de vérifier quoi que ce soit : elle enlève la tête et diminue i jusqu'à 0.</p>
+<p>Pourquoi l'énoncé précise-t-il « une liste d'entiers positifs » ? Parce que −1 sert de <strong>code d'erreur</strong>. Il ne doit pas pouvoir être un élément de la liste, sinon on ne saurait plus distinguer « l'élément vaut −1 » de « l'indice n'existe pas ».</p>
+<p>Une autre version, qui ne parcourt la liste qu'une fois (<code>length</code> la parcourt en entier avant même de commencer) :</p>
+<div class="code"><div class="code-bar"><span>Racket</span><button type="button" class="copy">Copier</button></div><pre><code><span class="par">(</span><span class="kw">define</span> <span class="par">(</span>my-list-ref x i<span class="par">)</span>
+  <span class="par">(</span><span class="kw">cond</span> <span class="par">[</span><span class="par">(</span><span class="kw">or</span> <span class="par">(</span>empty? x<span class="par">)</span> <span class="par">(</span>&lt; i <span class="cst">0</span><span class="par">)</span><span class="par">)</span> <span class="cst">-1</span><span class="par">]</span>
+        <span class="par">[</span><span class="par">(</span>= i <span class="cst">0</span><span class="par">)</span> <span class="par">(</span>first x<span class="par">)</span><span class="par">]</span>
+        <span class="par">[</span><span class="kw">else</span> <span class="par">(</span>my-list-ref <span class="par">(</span>rest x<span class="par">)</span> <span class="par">(</span>- i <span class="cst">1</span><span class="par">)</span><span class="par">)</span><span class="par">]</span><span class="par">)</span><span class="par">)</span>
+<span class="par">(</span>my-list-ref <span class="quo">'</span><span class="par">(</span><span class="cst">1</span> <span class="cst">2</span> <span class="cst">3</span> <span class="cst">4</span> <span class="cst">5</span><span class="par">)</span> <span class="cst">-1</span><span class="par">)</span>   <span class="res">; → -1</span>
+<span class="par">(</span>my-list-ref <span class="quo">'</span><span class="par">(</span><span class="cst">1</span> <span class="cst">2</span> <span class="cst">3</span> <span class="cst">4</span> <span class="cst">5</span><span class="par">)</span> <span class="cst">0</span><span class="par">)</span>    <span class="res">; → 1</span>
+<span class="par">(</span>my-list-ref <span class="quo">'</span><span class="par">(</span><span class="cst">1</span> <span class="cst">2</span> <span class="cst">3</span> <span class="cst">4</span> <span class="cst">5</span><span class="par">)</span> <span class="cst">2</span><span class="par">)</span>    <span class="res">; → 3</span>
+<span class="par">(</span>my-list-ref <span class="quo">'</span><span class="par">(</span><span class="cst">1</span> <span class="cst">2</span> <span class="cst">3</span> <span class="cst">4</span> <span class="cst">5</span><span class="par">)</span> <span class="cst">10</span><span class="par">)</span>   <span class="res">; → -1</span></code></pre></div>
+</div></details>
+<h3 id="question-5-my-index-of">Question 5 : my-index-of</h3>
+<p><strong>Famille</strong> : chercher (cours, partie 6.3), en comptant les positions (cours, partie 6.7).</p>
+<p><strong>Attention à l'énoncé</strong> : il annonce <code>#f</code> pour un élément absent, mais ses exemples et sa solution renvoient −1 (cours, partie 12.1). Suis les exemples, et pose la question à ton enseignant.</p>
+<details class="fold hint"><summary>Indice 1</summary><div class="fold-body"><p>Il faut transporter la position courante : une fonction auxiliaire <code>(f x p)</code>, où p part de 0 et augmente à chaque <code>rest</code>.</p>
+</div></details>
+<details class="fold hint"><summary>Indice 2</summary><div class="fold-body"><p>Deux façons de s'arrêter : la liste est vide (l'élément est absent), ou la tête est l'élément (trouvé : la réponse est p).</p>
+</div></details>
+<details class="fold ex"><summary>La solution du PDF, expliquée</summary><div class="fold-body"><p>C'est exactement ça, en récursivité terminale : l'appel récursif <code>(f (rest x) (+ p 1))</code> est le résultat. Elle compare avec <code>=</code>, donc elle ne marche qu'avec des nombres.</p>
+</div></details>
+<p><strong>Piège</strong> : la version enveloppée qui vient naturellement est fausse.</p>
+<div class="code"><div class="code-bar"><span>Racket</span><button type="button" class="copy">Copier</button></div><pre><code><span class="par">(</span><span class="kw">define</span> <span class="par">(</span>my-index-of x e<span class="par">)</span>
+  <span class="par">(</span><span class="kw">cond</span> <span class="par">[</span><span class="par">(</span>empty? x<span class="par">)</span> <span class="cst">-1</span><span class="par">]</span>
+        <span class="par">[</span><span class="par">(</span>= e <span class="par">(</span>first x<span class="par">)</span><span class="par">)</span> <span class="cst">0</span><span class="par">]</span>
+        <span class="par">[</span><span class="kw">else</span> <span class="par">(</span>+ <span class="cst">1</span> <span class="par">(</span>my-index-of <span class="par">(</span>rest x<span class="par">)</span> e<span class="par">)</span><span class="par">)</span><span class="par">]</span><span class="par">)</span><span class="par">)</span>
+<span class="par">(</span>my-index-of <span class="quo">'</span><span class="par">(</span><span class="cst">5</span> <span class="cst">4</span> <span class="cst">3</span> <span class="cst">2</span> <span class="cst">1</span><span class="par">)</span> <span class="cst">1</span><span class="par">)</span>   <span class="res">; → 4</span>
+<span class="par">(</span>my-index-of <span class="quo">'</span><span class="par">(</span><span class="cst">5</span> <span class="cst">4</span> <span class="cst">3</span> <span class="cst">2</span> <span class="cst">1</span><span class="par">)</span> <span class="cst">0</span><span class="par">)</span>   <span class="res">; → 4</span></code></pre></div>
+<p>La deuxième réponse devrait être −1 : 0 est absent, mais les cinq <code>(+ 1 ...)</code> en attente s'ajoutent au −1 final. Une version enveloppée doit regarder ce que renvoie l'appel sur le reste avant d'ajouter 1 :</p>
+<div class="code"><div class="code-bar"><span>Racket</span><button type="button" class="copy">Copier</button></div><pre><code><span class="par">(</span><span class="kw">define</span> <span class="par">(</span>my-index-of x e<span class="par">)</span>
+  <span class="par">(</span><span class="kw">cond</span> <span class="par">[</span><span class="par">(</span>empty? x<span class="par">)</span> <span class="cst">-1</span><span class="par">]</span>
+        <span class="par">[</span><span class="par">(</span>= e <span class="par">(</span>first x<span class="par">)</span><span class="par">)</span> <span class="cst">0</span><span class="par">]</span>
+        <span class="par">[</span><span class="kw">else</span> <span class="par">(</span><span class="kw">let</span> <span class="par">(</span><span class="par">[</span>p <span class="par">(</span>my-index-of <span class="par">(</span>rest x<span class="par">)</span> e<span class="par">)</span><span class="par">]</span><span class="par">)</span>
+                <span class="par">(</span><span class="kw">if</span> <span class="par">(</span>= p <span class="cst">-1</span><span class="par">)</span> <span class="cst">-1</span> <span class="par">(</span>+ <span class="cst">1</span> p<span class="par">)</span><span class="par">)</span><span class="par">)</span><span class="par">]</span><span class="par">)</span><span class="par">)</span>
+<span class="par">(</span>my-index-of <span class="quo">'</span><span class="par">(</span><span class="cst">5</span> <span class="cst">4</span> <span class="cst">3</span> <span class="cst">2</span> <span class="cst">1</span><span class="par">)</span> <span class="cst">1</span><span class="par">)</span>   <span class="res">; → 4</span>
+<span class="par">(</span>my-index-of <span class="quo">'</span><span class="par">(</span><span class="cst">5</span> <span class="cst">4</span> <span class="cst">3</span> <span class="cst">2</span> <span class="cst">1</span><span class="par">)</span> <span class="cst">0</span><span class="par">)</span>   <span class="res">; → -1</span></code></pre></div>
+<p>C'est pour ça que la version avec compteur est plus simple ici : le résultat n'a pas besoin d'être corrigé au retour.</p>
+<h2 id="p3"><span class="num">3</span>Les listes de listes (questions 6 et 7)</h2>
+<h3 id="question-6-my-flatten">Question 6 : my-flatten</h3>
+<p><strong>Famille</strong> : la récursion en profondeur (cours, partie 6.9), en construisant une liste.</p>
+<details class="fold hint"><summary>Indice 1</summary><div class="fold-body"><p>Trois cas, comme pour <code>compte-nombres</code> (cours, partie 6.9) : la liste est vide ; la tête est une liste ; la tête est un simple élément.</p>
+</div></details>
+<details class="fold hint"><summary>Indice 2</summary><div class="fold-body"><p>Quand la tête est une liste, aplatis-la, aplatis le reste, et mets les deux résultats bout à bout. Quelle fonction met deux listes bout à bout ?</p>
+</div></details>
+<details class="fold hint"><summary>Indice 3</summary><div class="fold-body"><p>Quand la tête est un simple élément, il suffit de la remettre devant le reste aplati.</p>
+</div></details>
+<details class="fold ex"><summary>Les trois solutions du PDF, expliquées</summary><div class="fold-body"><ol><li>C'est exactement les trois cas des indices : <code>append</code> quand la tête est une liste, <code>cons</code> sinon.</li><li>Elle retourne le problème : au lieu de regarder la tête, elle regarde x lui-même. Si x n'est pas une liste, c'est un élément, et la réponse est <code>(list x)</code>. Si x est vide, <code>empty</code>. Sinon, on aplatit la tête et le reste, et on les colle. Comme <code>(my-flatten (first x))</code> s'occupe lui-même de savoir si la tête est une liste, il n'y a plus de <code>cons</code> du tout.</li><li>Elle est fausse : voir la partie 12.1 du cours, qui donne la correction.</li></ol>
+<p>La trace de la première, en abrégé :</p>
+<div class="code txt"><pre><code>(my-flatten '(1 (2) 3))
+(cons 1 (my-flatten '((2) 3)))
+(cons 1 (append (my-flatten '(2)) (my-flatten '(3))))
+(cons 1 (append '(2) '(3)))
+'(1 2 3)</code></pre></div>
+</div></details>
+<p><strong>À remarquer</strong> : dans <code>'(3 (2 (1 ())))</code>, la liste vide intérieure disparaît, puisqu'aplatir <code>'()</code> donne <code>'()</code>.</p>
+<h3 id="question-7-isflat">Question 7 : isflat?</h3>
+<p><strong>Famille</strong> : chercher (cours, partie 6.3) : on s'arrête à la première sous-liste trouvée.</p>
+<details class="fold hint"><summary>Indice 1</summary><div class="fold-body"><p>Une liste vide est-elle plate ?</p>
+</div></details>
+<details class="fold hint"><summary>Indice 2</summary><div class="fold-body"><p>Dès que la tête est une liste, la réponse est connue. Sinon, la réponse est celle du reste.</p>
+</div></details>
+<details class="fold ex"><summary>Les deux solutions du PDF, expliquées</summary><div class="fold-body"><p>La première suit les indices, en récursivité terminale. La seconde, <code>(andmap number? x)</code>, répond à « tous les éléments sont-ils des nombres ? » (cours, partie 8.5), ce qui n'est pas tout à fait la même question, comme le PDF le signale : avec des symboles, elle se trompe. La bonne traduction de « aucun élément n'est une liste » :</p>
+<div class="code"><div class="code-bar"><span>Racket</span><button type="button" class="copy">Copier</button></div><pre><code><span class="par">(</span><span class="kw">define</span> <span class="par">(</span>isflat? x<span class="par">)</span> <span class="par">(</span>andmap number? x<span class="par">)</span><span class="par">)</span>
+<span class="par">(</span>isflat? <span class="quo">'</span><span class="par">(</span>a b c<span class="par">)</span><span class="par">)</span>   <span class="res">; → #f</span>
+<span class="par">(</span><span class="kw">define</span> <span class="par">(</span>isflat2? x<span class="par">)</span> <span class="par">(</span>andmap <span class="par">(</span><span class="kw">lambda</span> <span class="par">(</span>e<span class="par">)</span> <span class="par">(</span>not <span class="par">(</span>list? e<span class="par">)</span><span class="par">)</span><span class="par">)</span> x<span class="par">)</span><span class="par">)</span>
+<span class="par">(</span>isflat2? <span class="quo">'</span><span class="par">(</span>a b c<span class="par">)</span><span class="par">)</span>       <span class="res">; → #t</span>
+<span class="par">(</span>isflat2? <span class="quo">'</span><span class="par">(</span><span class="cst">1</span> <span class="par">(</span><span class="cst">2</span><span class="par">)</span> <span class="cst">3</span><span class="par">)</span><span class="par">)</span>     <span class="res">; → #f</span>
+<span class="par">(</span>isflat2? <span class="quo">'</span><span class="par">(</span><span class="par">)</span><span class="par">)</span>            <span class="res">; → #t</span></code></pre></div>
+</div></details>
+<h2 id="p4"><span class="num">4</span>Deux listes, et l'ordre des éléments (questions 8 à 10)</h2>
+<h3 id="question-8-merge">Question 8 : merge</h3>
+<p><strong>Famille</strong> : deux listes, mais on n'avance que dans la première (cours, partie 6.8), en construisant avec un accumulateur (cours, partie 7.2).</p>
+<details class="fold hint"><summary>Indice 1</summary><div class="fold-body"><p>L'énoncé autorise à changer l'ordre des éléments : profites-en. Quelle est la façon la plus simple, et la moins chère, d'ajouter un élément à une liste ?</p>
+</div></details>
+<details class="fold hint"><summary>Indice 2</summary><div class="fold-body"><p>Fais passer les éléments de x, un par un, sur y. Que renvoyer quand x est vide ?</p>
+</div></details>
+<details class="fold ex"><summary>La solution du PDF, expliquée</summary><div class="fold-body"><p><code>(merge (rest x) (cons (first x) y))</code> : à chaque appel, la tête de x passe en tête de y. C'est <code>copie-t</code> (cours, partie 7.2), avec y comme accumulateur de départ au lieu de <code>'()</code>. Les éléments de x arrivent donc à l'envers, devant y :</p>
+<div class="code"><div class="code-bar"><span>Racket</span><button type="button" class="copy">Copier</button></div><pre><code><span class="par">(</span><span class="kw">define</span> <span class="par">(</span>merge x y<span class="par">)</span>
+  <span class="par">(</span><span class="kw">if</span> <span class="par">(</span>empty? x<span class="par">)</span>
+      y
+      <span class="par">(</span>merge <span class="par">(</span>rest x<span class="par">)</span> <span class="par">(</span>cons <span class="par">(</span>first x<span class="par">)</span> y<span class="par">)</span><span class="par">)</span><span class="par">)</span><span class="par">)</span>
+<span class="par">(</span>merge <span class="quo">'</span><span class="par">(</span><span class="cst">1</span> <span class="cst">2</span><span class="par">)</span> <span class="quo">'</span><span class="par">(</span><span class="cst">3</span> <span class="cst">4</span><span class="par">)</span><span class="par">)</span>           <span class="res">; → '(2 1 3 4)</span>
+<span class="par">(</span>merge <span class="quo">'</span><span class="par">(</span><span class="cst">1</span> <span class="par">(</span><span class="cst">2</span> <span class="par">(</span><span class="cst">3</span><span class="par">)</span><span class="par">)</span><span class="par">)</span> <span class="quo">'</span><span class="par">(</span><span class="cst">1</span> <span class="cst">2</span> <span class="cst">3</span><span class="par">)</span><span class="par">)</span>   <span class="res">; → '((2 (3)) 1 1 2 3)</span></code></pre></div>
+<p>Le second exemple est celui du PDF : les sous-listes restent des éléments, <code>merge</code> n'aplatit rien.</p>
+<p>La remarque du PDF : on pourrait ajouter un test « si y est vide, renvoyer x », qui économise des appels quand y est vide. Mais ce test serait fait à <strong>chaque</strong> appel, et ralentirait tous les autres cas. Plus de tests par appel contre moins d'appels : un compromis.</p>
+</div></details>
+<h3 id="question-9-sublist">Question 9 : sublist</h3>
+<p><strong>Famille</strong> : un indicateur qui alterne entre deux valeurs (cours, partie 6.7), et un accumulateur retourné une seule fois à la fin (cours, partie 7.3).</p>
+<details class="fold hint"><summary>Indice 1</summary><div class="fold-body"><p>Garder les valeurs d'indices pairs, c'est garder un élément sur deux : le premier, pas le deuxième, le troisième, et ainsi de suite. Que faut-il transporter d'un appel à l'autre pour savoir si l'on garde la tête ?</p>
+</div></details>
+<details class="fold hint"><summary>Indice 2</summary><div class="fold-body"><p>Un indicateur qui vaut 0 (« je garde ») ou 1 (« je saute »), et qui change à chaque appel. Le deuxième argument de <code>sublist</code> est justement sa valeur de départ.</p>
+</div></details>
+<details class="fold hint"><summary>Indice 3</summary><div class="fold-body"><p>Si tu construis avec un accumulateur, pense au <code>reverse</code> final, une seule fois (cours, parties 7.2 et 7.3). C'est pour ça que l'énoncé le cite dans les fonctions utiles.</p>
+</div></details>
+<details class="fold ex"><summary>Les deux solutions du PDF, expliquées</summary><div class="fold-body"><p>La première fait exactement ce que disent les indices : <code>(f x y i)</code>, avec y l'accumulateur et i l'indicateur. Quand i vaut 0, la tête passe dans y et i devient 1 ; sinon, la tête est sautée et i redevient 0. À la fin, <code>(reverse y)</code>, une seule fois.</p>
+<div class="code txt"><pre><code>(sublist '(1 2 3) 0), donc (f '(1 2 3) '() 0)
+(f '(2 3) '(1) 1)
+(f '(3) '(1) 0)
+(f '() '(3 1) 1)
+(reverse '(3 1))
+'(1 3)</code></pre></div>
+<p>La seconde avance de deux éléments à la fois, avec <code>rest2</code>. Le cas délicat est la liste d'un seul élément, quand la longueur est impaire : <code>(rest (rest x))</code> échouerait. D'où le test <code>(empty? (rest x))</code>, qui garde ce dernier élément si l'on veut les indices pairs, et le laisse tomber sinon.</p>
+</div></details>
+<h3 id="question-10-rev-dup">Question 10 : rev-dup</h3>
+<p><strong>Famille</strong> : construire à l'envers (cours, partie 7.2). Pour une fois, l'envers est voulu.</p>
+<details class="fold hint"><summary>Indice 1</summary><div class="fold-body"><p>Qu'obtient-on quand on construit une liste avec un accumulateur et <code>cons</code> ?</p>
+</div></details>
+<details class="fold hint"><summary>Indice 2</summary><div class="fold-body"><p>Fais comme <code>copie-t</code> (cours, partie 7.2), mais en ajoutant chaque élément deux fois à l'accumulateur.</p>
+</div></details>
+<details class="fold ex"><summary>Les deux solutions du PDF, expliquées</summary><div class="fold-body"><p>La première, <code>(append (rev-dup (rest x)) (list i i))</code>, est enveloppée : elle retourne le reste, puis ajoute les deux copies de la tête à la fin. Elle est juste, mais chaque <code>append</code> recopie tout ce qui a déjà été construit : environ n² copies pour n éléments (cours, partie 7.3).</p>
+<p>La seconde utilise <code>foldl</code>, qui parcourt la liste de gauche à droite en accumulant : la liste sort à l'envers sans effort (cours, partie 8.4). La même chose à la main :</p>
+<div class="code"><div class="code-bar"><span>Racket</span><button type="button" class="copy">Copier</button></div><pre><code><span class="par">(</span><span class="kw">define</span> <span class="par">(</span>rev-dup x <span class="par">[</span>acc <span class="quo">'</span><span class="par">(</span><span class="par">)</span><span class="par">]</span><span class="par">)</span>
+  <span class="par">(</span><span class="kw">if</span> <span class="par">(</span>empty? x<span class="par">)</span>
+      acc
+      <span class="par">(</span>rev-dup <span class="par">(</span>rest x<span class="par">)</span> <span class="par">(</span>cons <span class="par">(</span>first x<span class="par">)</span> <span class="par">(</span>cons <span class="par">(</span>first x<span class="par">)</span> acc<span class="par">)</span><span class="par">)</span><span class="par">)</span><span class="par">)</span><span class="par">)</span>
+<span class="par">(</span>rev-dup <span class="quo">'</span><span class="par">(</span><span class="cst">1</span> <span class="cst">2</span> <span class="cst">3</span> <span class="cst">4</span><span class="par">)</span><span class="par">)</span>   <span class="res">; → '(4 4 3 3 2 2 1 1)</span></code></pre></div>
+</div></details>
+<h2 id="p5"><span class="num">5</span>Chercher et supprimer (questions 11 et 12)</h2>
+<h3 id="question-11-isin">Question 11 : isin?</h3>
+<p><strong>Famille</strong> : chercher (cours, partie 6.3). Attention à l'ordre des arguments : la liste d'abord, <code>(isin? x e)</code>, à l'inverse de la slide 15.</p>
+<details class="fold hint"><summary>Indice</summary><div class="fold-body"><p>Reprends la version du cours (partie 6.3), et échange les arguments.</p>
+</div></details>
+<details class="fold ex"><summary>Les deux solutions du PDF, expliquées</summary><div class="fold-body"><p>La première, avec deux <code>if</code>, est la version récursive de la slide 15. La seconde utilise <code>ormap</code> (cours, partie 8.5) : « il existe un élément i égal à e ». La fonction <code>f</code> utilise e, le paramètre de <code>isin?</code>, qu'elle voit parce qu'elle est définie à l'intérieur. Les deux comparent avec <code>=</code> : avec des symboles, il faudrait <code>equal?</code>.</p>
+</div></details>
+<h3 id="question-12-my-remove">Question 12 : my-remove</h3>
+<p><strong>Famille</strong> : garder certains éléments (cours, partie 6.5) : on garde tous ceux qui sont différents de e.</p>
+<p><strong>Attention à l'énoncé</strong> : ses exemples ont trois arguments, alors que la solution en prend deux, la liste d'abord : <code>(my-remove x e)</code> (cours, partie 12.1). Suis la solution.</p>
+<details class="fold hint"><summary>Indice 1</summary><div class="fold-body"><p>Trois cas : la liste est vide ; la tête est e ; la tête est un autre élément.</p>
+</div></details>
+<details class="fold hint"><summary>Indice 2</summary><div class="fold-body"><p>Quand la tête est e, on ne la garde pas. Mais faut-il continuer dans le reste ? Ça dépend de ce qu'on veut : supprimer <strong>toutes</strong> les occurrences de e, ou seulement la première.</p>
+</div></details>
+<details class="fold ex"><summary>La solution du PDF, expliquée</summary><div class="fold-body"><p>Elle continue dans le reste après avoir sauté e : elle supprime donc toutes les occurrences, comme <code>(remove* (list e) x)</code>, et pas seulement la première, comme <code>remove</code> (slide 12). La version qui s'arrête à la première occurrence est dans la partie 10 de ce guide (<code>my-remove-first</code>).</p>
+</div></details>
+<h2 id="p6"><span class="num">6</span>Le début et la fin d'une liste (questions 13 à 16)</h2>
+<h3 id="question-13-nfirst">Question 13 : nfirst</h3>
+<p><strong>Famille</strong> : un compteur qui diminue, en construisant une liste (cours, parties 6.4 et 6.7).</p>
+<details class="fold hint"><summary>Indice 1</summary><div class="fold-body"><p>Deux raisons de s'arrêter : n vaut 0, ou la liste est vide. Le premier exemple, avec 6, montre ce qu'on renvoie quand la liste est trop courte.</p>
+</div></details>
+<details class="fold hint"><summary>Indice 2</summary><div class="fold-body"><p>Sinon, garde la tête, et demande les n − 1 premiers éléments du reste.</p>
+</div></details>
+<details class="fold ex"><summary>La solution du PDF, expliquée</summary><div class="fold-body"><p>Elle est terminale, avec un accumulateur y. Pour garder le bon ordre, elle ajoute chaque élément <strong>à la fin</strong> de y, avec <code>(append y (list (first x)))</code> : c'est la deuxième façon de la partie 7.3 du cours, juste mais coûteuse, puisque chaque <code>append</code> recopie y. La version enveloppée est plus courte, et ne recopie rien :</p>
+<div class="code"><div class="code-bar"><span>Racket</span><button type="button" class="copy">Copier</button></div><pre><code><span class="par">(</span><span class="kw">define</span> <span class="par">(</span>nfirst x n<span class="par">)</span>
+  <span class="par">(</span><span class="kw">if</span> <span class="par">(</span><span class="kw">or</span> <span class="par">(</span>empty? x<span class="par">)</span> <span class="par">(</span>= n <span class="cst">0</span><span class="par">)</span><span class="par">)</span>
+      <span class="quo">'</span><span class="par">(</span><span class="par">)</span>
+      <span class="par">(</span>cons <span class="par">(</span>first x<span class="par">)</span> <span class="par">(</span>nfirst <span class="par">(</span>rest x<span class="par">)</span> <span class="par">(</span>- n <span class="cst">1</span><span class="par">)</span><span class="par">)</span><span class="par">)</span><span class="par">)</span><span class="par">)</span>
+<span class="par">(</span>nfirst <span class="quo">'</span><span class="par">(</span><span class="cst">1</span> <span class="cst">2</span> <span class="cst">3</span> <span class="cst">4</span> <span class="cst">5</span><span class="par">)</span> <span class="cst">6</span><span class="par">)</span>   <span class="res">; → '(1 2 3 4 5)</span>
+<span class="par">(</span>nfirst <span class="quo">'</span><span class="par">(</span><span class="cst">1</span> <span class="cst">2</span> <span class="cst">3</span> <span class="cst">4</span> <span class="cst">5</span><span class="par">)</span> <span class="cst">3</span><span class="par">)</span>   <span class="res">; → '(1 2 3)</span></code></pre></div>
+<p>Contrairement à <code>take</code> (cours, partie 9), <code>nfirst</code> accepte un n plus grand que la longueur.</p>
+</div></details>
+<h3 id="question-14-nlast">Question 14 : nlast</h3>
+<p><strong>Famille</strong> : enlever des éléments au début, jusqu'à ce qu'il en reste n.</p>
+<details class="fold hint"><summary>Indice 1</summary><div class="fold-body"><p>Les n derniers éléments, c'est ce qui reste quand on enlève tous les autres au début. Combien faut-il en enlever ?</p>
+</div></details>
+<details class="fold hint"><summary>Indice 2</summary><div class="fold-body"><p>Tant que la liste a plus de n éléments, enlève la tête.</p>
+</div></details>
+<details class="fold ex"><summary>La solution du PDF, expliquée</summary><div class="fold-body"><p><code>(if (&lt;= (length x) n) x (nlast (rest x) n))</code> : très courte et terminale, mais <code>length</code> reparcourt toute la liste à chaque appel. Pour une liste de 1 000 éléments et n = 1, cela fait environ 500 000 pas. En calculant la longueur une seule fois :</p>
+<div class="code"><div class="code-bar"><span>Racket</span><button type="button" class="copy">Copier</button></div><pre><code><span class="par">(</span><span class="kw">define</span> <span class="par">(</span>nlast x n<span class="par">)</span>
+  <span class="par">(</span><span class="kw">define</span> <span class="par">(</span>saute x k<span class="par">)</span>
+    <span class="par">(</span><span class="kw">if</span> <span class="par">(</span>&lt;= k <span class="cst">0</span><span class="par">)</span> x <span class="par">(</span>saute <span class="par">(</span>rest x<span class="par">)</span> <span class="par">(</span>- k <span class="cst">1</span><span class="par">)</span><span class="par">)</span><span class="par">)</span><span class="par">)</span>
+  <span class="par">(</span>saute x <span class="par">(</span>- <span class="par">(</span>length x<span class="par">)</span> n<span class="par">)</span><span class="par">)</span><span class="par">)</span>
+<span class="par">(</span>nlast <span class="quo">'</span><span class="par">(</span><span class="cst">1</span> <span class="cst">2</span> <span class="cst">3</span> <span class="cst">4</span> <span class="cst">5</span><span class="par">)</span> <span class="cst">6</span><span class="par">)</span>   <span class="res">; → '(1 2 3 4 5)</span>
+<span class="par">(</span>nlast <span class="quo">'</span><span class="par">(</span><span class="cst">1</span> <span class="cst">2</span> <span class="cst">3</span> <span class="cst">4</span> <span class="cst">5</span><span class="par">)</span> <span class="cst">3</span><span class="par">)</span>   <span class="res">; → '(3 4 5)</span></code></pre></div>
+<p><code>saute</code> enlève les k premiers éléments : c'est le <code>drop</code> de la slide 11, et presque la fonction <code>nrest</code> de la question 25. Le test <code>(&lt;= k 0)</code> couvre le cas où n dépasse la longueur, k est alors négatif.</p>
+</div></details>
+<h3 id="question-15-my-last">Question 15 : my-last</h3>
+<p><strong>Famille</strong> : la liste vide n'a pas de réponse (cours, partie 6.6).</p>
+<details class="fold hint"><summary>Indice 1</summary><div class="fold-body"><p>Que vaut le dernier élément d'une liste d'un seul élément ? Comment reconnaître une liste d'un seul élément sans <code>length</code> ?</p>
+</div></details>
+<details class="fold hint"><summary>Indice 2</summary><div class="fold-body"><p>Sinon, le dernier élément de x est le dernier élément de quoi ?</p>
+</div></details>
+<details class="fold ex"><summary>La solution du PDF, expliquée</summary><div class="fold-body"><p>Elle teste <code>(= (length x) 1)</code>, et elle s'appelle <code>last</code>, ce qui masque le <code>last</code> de Racket (cours, partie 12.2). Avec le test <code>(empty? (rest x))</code> du cours (partie 6.6), qui ne parcourt rien :</p>
+<div class="code"><div class="code-bar"><span>Racket</span><button type="button" class="copy">Copier</button></div><pre><code><span class="par">(</span><span class="kw">define</span> <span class="par">(</span>my-last x<span class="par">)</span>
+  <span class="par">(</span><span class="kw">if</span> <span class="par">(</span>empty? <span class="par">(</span>rest x<span class="par">)</span><span class="par">)</span>
+      <span class="par">(</span>first x<span class="par">)</span>
+      <span class="par">(</span>my-last <span class="par">(</span>rest x<span class="par">)</span><span class="par">)</span><span class="par">)</span><span class="par">)</span>
+<span class="par">(</span>my-last <span class="quo">'</span><span class="par">(</span><span class="cst">1</span> <span class="cst">2</span> <span class="cst">3</span> <span class="cst">4</span> <span class="cst">5</span><span class="par">)</span><span class="par">)</span>   <span class="res">; → 5</span>
+<span class="par">(</span>my-last <span class="quo">'</span><span class="par">(</span><span class="cst">5</span> <span class="cst">4</span> <span class="cst">3</span> <span class="cst">2</span> <span class="cst">1</span><span class="par">)</span><span class="par">)</span>   <span class="res">; → 1</span></code></pre></div>
+<p><code>(my-last '())</code> provoque une erreur dans les deux versions, et c'est normal : la liste vide n'a pas de dernier élément.</p>
+</div></details>
+<h3 id="question-16-firsts">Question 16 : firsts</h3>
+<p><strong>Famille</strong> : construire une liste (cours, partie 6.4), avec le même cas de base que la question 15.</p>
+<details class="fold hint"><summary>Indice</summary><div class="fold-body"><p>Pour une liste d'un seul élément, que reste-t-il quand on enlève le dernier ? Et pour une liste plus longue, la tête fait-elle partie du résultat ?</p>
+</div></details>
+<details class="fold ex"><summary>La solution du PDF, expliquée</summary><div class="fold-body"><p>Une construction enveloppée classique : <code>(cons (first x) (firsts (rest x)))</code>, et <code>empty</code> pour une liste d'un élément. La même remarque qu'à la question 15 : <code>(empty? (rest x))</code> remplace avantageusement <code>(= (length x) 1)</code>.</p>
+</div></details>
+<h2 id="p7"><span class="num">7</span>Réduire une liste (questions 17 à 19)</h2>
+<h3 id="question-17-max-list">Question 17 : max-list</h3>
+<p><strong>Famille</strong> : réduire une liste non vide (cours, partie 6.6). C'est <code>minimum</code>, avec <code>max</code>.</p>
+<details class="fold hint"><summary>Indice 1</summary><div class="fold-body"><p>Le maximum de la liste vide n'existe pas : quel cas de base prendre ?</p>
+</div></details>
+<details class="fold hint"><summary>Indice 2</summary><div class="fold-body"><p><code>max</code> compare deux nombres : la tête, et quoi d'autre ?</p>
+</div></details>
+<details class="fold ex"><summary>La solution du PDF, expliquée</summary><div class="fold-body"><p>La version enveloppée de <code>minimum</code> (cours, partie 6.6), avec <code>max</code> et le test <code>(= (length x) 1)</code>. Voici la version terminale, qui servira de modèle pour la question 18 :</p>
+<div class="code"><div class="code-bar"><span>Racket</span><button type="button" class="copy">Copier</button></div><pre><code><span class="par">(</span><span class="kw">define</span> <span class="par">(</span>max-list x<span class="par">)</span>
+  <span class="par">(</span><span class="kw">define</span> <span class="par">(</span>f x m<span class="par">)</span>
+    <span class="par">(</span><span class="kw">if</span> <span class="par">(</span>empty? x<span class="par">)</span>
+        m
+        <span class="par">(</span>f <span class="par">(</span>rest x<span class="par">)</span> <span class="par">(</span>max <span class="par">(</span>first x<span class="par">)</span> m<span class="par">)</span><span class="par">)</span><span class="par">)</span><span class="par">)</span>
+  <span class="par">(</span>f <span class="par">(</span>rest x<span class="par">)</span> <span class="par">(</span>first x<span class="par">)</span><span class="par">)</span><span class="par">)</span>
+<span class="par">(</span>max-list <span class="quo">'</span><span class="par">(</span><span class="cst">1</span> <span class="cst">3</span> <span class="cst">7</span> <span class="cst">5</span> <span class="cst">2</span><span class="par">)</span><span class="par">)</span>   <span class="res">; → 7</span>
+<span class="par">(</span>max-list <span class="quo">'</span><span class="par">(</span><span class="cst">-4</span> <span class="cst">-2</span> <span class="cst">-9</span><span class="par">)</span><span class="par">)</span>    <span class="res">; → -2</span></code></pre></div>
+<p>L'accumulateur m part de la tête, et non de 0 : avec 0, le maximum de <code>'(-4 -2 -9)</code> vaudrait 0, ce qui est faux (la remarque sur <code>(foldl max 0 ...)</code> à la fin de la partie 8 du cours).</p>
+</div></details>
+<h3 id="question-18-min-max">Question 18 : min-max</h3>
+<p><strong>Famille</strong> : réduire avec <strong>deux</strong> accumulateurs à la fois.</p>
+<details class="fold hint"><summary>Indice 1</summary><div class="fold-body"><p>Pars de la version terminale de la question 17, qui a un accumulateur pour le maximum. Il en faut un second pour le minimum.</p>
+</div></details>
+<details class="fold hint"><summary>Indice 2</summary><div class="fold-body"><p>Par quelles valeurs les deux accumulateurs commencent-ils ? Que renvoyer quand la liste est épuisée ?</p>
+</div></details>
+<details class="fold hint"><summary>Indice 3</summary><div class="fold-body"><p>La liste vide se traite à part, avant d'appeler la fonction auxiliaire.</p>
+</div></details>
+<details class="fold ex"><summary>La solution du PDF, expliquée</summary><div class="fold-body"><p><code>(f x mi ma)</code> met à jour les deux accumulateurs à chaque appel, avec <code>min</code> et <code>max</code>, et renvoie <code>(list mi ma)</code> à la fin : une liste de deux éléments, et non une paire. Les deux accumulateurs partent de la tête, et la récursion commence sur le reste.</p>
+<p>La deuxième ligne du <code>cond</code>, <code>[(f (rest x) (first x) (first x))]</code>, n'a pas de résultat : elle renvoie la valeur de sa condition, qui est une liste, donc vraie (cours, partie 12.3). Avec un <code>else</code>, plus lisible :</p>
+<div class="code"><div class="code-bar"><span>Racket</span><button type="button" class="copy">Copier</button></div><pre><code><span class="par">(</span><span class="kw">define</span> <span class="par">(</span>min-max x<span class="par">)</span>
+  <span class="par">(</span><span class="kw">define</span> <span class="par">(</span>f x mi ma<span class="par">)</span>
+    <span class="par">(</span><span class="kw">if</span> <span class="par">(</span>empty? x<span class="par">)</span>
+        <span class="par">(</span>list mi ma<span class="par">)</span>
+        <span class="par">(</span>f <span class="par">(</span>rest x<span class="par">)</span> <span class="par">(</span>min <span class="par">(</span>first x<span class="par">)</span> mi<span class="par">)</span> <span class="par">(</span>max <span class="par">(</span>first x<span class="par">)</span> ma<span class="par">)</span><span class="par">)</span><span class="par">)</span><span class="par">)</span>
+  <span class="par">(</span><span class="kw">cond</span> <span class="par">[</span><span class="par">(</span>empty? x<span class="par">)</span> <span class="cst">#f</span><span class="par">]</span>
+        <span class="par">[</span><span class="kw">else</span> <span class="par">(</span>f <span class="par">(</span>rest x<span class="par">)</span> <span class="par">(</span>first x<span class="par">)</span> <span class="par">(</span>first x<span class="par">)</span><span class="par">)</span><span class="par">]</span><span class="par">)</span><span class="par">)</span>
+<span class="par">(</span>min-max <span class="quo">'</span><span class="par">(</span><span class="cst">1</span> <span class="cst">2</span> <span class="cst">7</span> <span class="cst">4</span> <span class="cst">2</span><span class="par">)</span><span class="par">)</span>   <span class="res">; → '(1 7)</span>
+<span class="par">(</span>min-max <span class="quo">'</span><span class="par">(</span><span class="cst">1</span><span class="par">)</span><span class="par">)</span>           <span class="res">; → '(1 1)</span>
+<span class="par">(</span>min-max <span class="quo">'</span><span class="par">(</span><span class="par">)</span><span class="par">)</span>            <span class="res">; → #f</span></code></pre></div>
+</div></details>
+<h3 id="question-19-chk">Question 19 : chk?</h3>
+<p><strong>Famille</strong> : une fonction passée en argument (cours, partie 8.1), et un « pour tout » (cours, partie 8.5).</p>
+<details class="fold hint"><summary>Indice 1</summary><div class="fold-body"><p><code>ope</code> est une fonction de deux arguments, comme <code>&lt;</code> ou <code>&gt;=</code>. On l'appelle comme n'importe quelle fonction : <code>(ope a b)</code>.</p>
+</div></details>
+<details class="fold hint"><summary>Indice 2</summary><div class="fold-body"><p>Il faut tester « v ope e », donc dans cet ordre : v d'abord, puis l'élément. Pour <code>(chk? 0 &lt; '(1 2 3))</code>, on teste <code>(&lt; 0 1)</code>, <code>(&lt; 0 2)</code> et <code>(&lt; 0 3)</code>.</p>
+</div></details>
+<details class="fold hint"><summary>Indice 3</summary><div class="fold-body"><p>Pour une liste vide, faut-il répondre vrai ou faux ? Pense à la vérité par vacuité (cours, partie 8.5).</p>
+</div></details>
+<details class="fold ex"><summary>Les deux solutions du PDF, expliquées</summary><div class="fold-body"><p>La première s'arrête au premier élément qui ne vérifie pas le test, et renvoie <code>#t</code> pour la liste vide : elle est terminale. La seconde passe à <code>andmap</code> une fonction <code>f</code> qui fixe v et <code>ope</code>, et ne prend plus que l'élément : <code>(define (f e) (ope v e))</code>.</p>
+<div class="code"><div class="code-bar"><span>Racket</span><button type="button" class="copy">Copier</button></div><pre><code><span class="par">(</span><span class="kw">define</span> <span class="par">(</span>chk? v ope x<span class="par">)</span>
+  <span class="par">(</span><span class="kw">define</span> <span class="par">(</span>f e<span class="par">)</span> <span class="par">(</span>ope v e<span class="par">)</span><span class="par">)</span>
+  <span class="par">(</span>andmap f x<span class="par">)</span><span class="par">)</span>
+<span class="par">(</span>chk? <span class="cst">0</span> &lt; <span class="quo">'</span><span class="par">(</span><span class="cst">1</span> <span class="cst">2</span> <span class="cst">3</span> <span class="cst">4</span> <span class="cst">5</span><span class="par">)</span><span class="par">)</span>    <span class="res">; → #t</span>
+<span class="par">(</span>chk? <span class="cst">6</span> &gt;= <span class="quo">'</span><span class="par">(</span><span class="cst">1</span> <span class="cst">3</span> <span class="cst">7</span> <span class="cst">5</span> <span class="cst">2</span><span class="par">)</span><span class="par">)</span>   <span class="res">; → #f</span>
+<span class="par">(</span>chk? <span class="cst">6</span> &gt;= <span class="quo">'</span><span class="par">(</span><span class="par">)</span><span class="par">)</span>            <span class="res">; → #t</span></code></pre></div>
+</div></details>
+<h2 id="p8"><span class="num">8</span>Modifier une liste, moyenne et écart-type (questions 20 à 22)</h2>
+<h3 id="question-20-my-list-set">Question 20 : my-list-set</h3>
+<p><strong>Famille</strong> : reconstruire la liste en changeant un seul élément (cours, parties 4.5 et 6.7).</p>
+<details class="fold hint"><summary>Indice 1</summary><div class="fold-body"><p>Une liste ne se modifie jamais (cours, partie 4.5) : il faut en fabriquer une nouvelle, identique à l'ancienne sauf à la position pos.</p>
+</div></details>
+<details class="fold hint"><summary>Indice 2</summary><div class="fold-body"><p>Quand pos vaut 0, la nouvelle liste est val suivi du reste. Sinon, garde la tête, et continue dans le reste avec pos − 1.</p>
+</div></details>
+<details class="fold hint"><summary>Indice 3</summary><div class="fold-body"><p>Les indices invalides se testent au début, comme à la question 4.</p>
+</div></details>
+<details class="fold ex"><summary>La solution du PDF, expliquée</summary><div class="fold-body"><p>Elle élimine d'abord les indices impossibles (et la liste vide), puis la fonction auxiliaire <code>f</code> recopie les têtes jusqu'à la position voulue. Le cas <code>(= pos 0)</code> renvoie <code>(cons val (rest x))</code> : le reste n'est <strong>pas</strong> recopié, la nouvelle liste partage ses dernières cellules avec l'ancienne. C'est sans danger, puisque rien n'est jamais modifié (cours, partie 4.5).</p>
+<p>Détail : le test <code>(empty? x)</code> est en trop. Pour une liste vide, <code>(length x)</code> vaut 0, donc tout indice est soit négatif, soit supérieur ou égal à 0 : les deux autres tests suffisent.</p>
+</div></details>
+<h3 id="question-21-avg">Question 21 : avg</h3>
+<p><strong>Famille</strong> : réduire une liste (cours, parties 6.2 et 8.4), avec des flottants (chapitre 1, partie 4.1).</p>
+<details class="fold hint"><summary>Indice 1</summary><div class="fold-body"><p>La moyenne, c'est la somme divisée par le nombre d'éléments. Tu sais déjà calculer les deux.</p>
+</div></details>
+<details class="fold hint"><summary>Indice 2</summary><div class="fold-body"><p>Pour obtenir 3.3333333333333335 et non 10/3, il faut qu'un des nombres du calcul soit inexact. Où glisser un 0.0 ?</p>
+</div></details>
+<details class="fold hint"><summary>Indice 3</summary><div class="fold-body"><p>Que faire de la liste vide ? Essaie <code>(/ 0.0 0)</code> dans DrRacket.</p>
+</div></details>
+<details class="fold ex"><summary>Les deux solutions du PDF, expliquées</summary><div class="fold-body"><p>La première calcule la somme avec une fonction locale <code>sum-list</code> dont le cas de base vaut 0.0 : ce 0.0 rend toute la somme inexacte. La seconde fait la même chose avec <code>(foldl + 0.0 x)</code>. Les deux renvoient 0.0 pour la liste vide, par convention, parce que la division échouerait :</p>
+<div class="code"><div class="code-bar"><span>Racket</span><button type="button" class="copy">Copier</button></div><pre><code><span class="par">(</span>/ <span class="cst">0.0</span> <span class="cst">0</span><span class="par">)</span>   <span class="res err">; → erreur : /: division by zero</span></code></pre></div>
+<p>Même avec 0.0 au numérateur, diviser par l'entier <strong>exact</strong> 0 est une erreur. Et sans le 0.0, la moyenne reste exacte :</p>
+<div class="code"><div class="code-bar"><span>Racket</span><button type="button" class="copy">Copier</button></div><pre><code><span class="par">(</span><span class="kw">define</span> <span class="par">(</span>avg x<span class="par">)</span> <span class="par">(</span>/ <span class="par">(</span>foldl + <span class="cst">0</span> x<span class="par">)</span> <span class="par">(</span>length x<span class="par">)</span><span class="par">)</span><span class="par">)</span>
+<span class="par">(</span>avg <span class="quo">'</span><span class="par">(</span><span class="cst">3</span> <span class="cst">3</span> <span class="cst">4</span><span class="par">)</span><span class="par">)</span>   <span class="res">; → 10/3</span></code></pre></div>
+</div></details>
+<h3 id="question-22-stddev">Question 22 : stddev</h3>
+<p><strong>Famille</strong> : deux réductions et une transformation (cours, parties 8.2 et 8.4).</p>
+<details class="fold hint"><summary>Indice 1</summary><div class="fold-body"><p>Décompose : la moyenne m (question 21) ; puis la liste des carrés des écarts, (xᵢ − m)² ; puis la moyenne de ces carrés ; puis la racine carrée.</p>
+</div></details>
+<details class="fold hint"><summary>Indice 2</summary><div class="fold-body"><p><code>map</code> transforme chaque élément. La fonction que tu lui passes doit connaître m : définis-la avec <code>define</code> à l'intérieur du <code>let*</code>, une fois m calculé. Une fonction locale voit les noms qui l'entourent (chapitre 1, partie 8.4).</p>
+</div></details>
+<details class="fold hint"><summary>Indice 3</summary><div class="fold-body"><p><code>let*</code> permet de calculer n, puis m à partir de n (chapitre 1, partie 8.2).</p>
+</div></details>
+<details class="fold ex"><summary>La solution du PDF, expliquée</summary><div class="fold-body"><p>Elle n'utilise pas la formule de l'énoncé, mais une formule équivalente : la racine de « moyenne des carrés moins carré de la moyenne ». Elle calcule s, la somme, et s2, la somme des carrés (avec <code>map</code> et <code>square</code>), puis <code>(sqrt (- (/ s2 n) (square (/ s n))))</code>. Elle obtient 0.47140452079103085 au lieu du 0.4714045207910317 annoncé : un écart d'arrondi, et cette formule peut même produire un nombre complexe quand toutes les valeurs sont égales (cours, partie 12.2). La formule de l'énoncé donne exactement les valeurs attendues :</p>
+<div class="code"><div class="code-bar"><span>Racket</span><button type="button" class="copy">Copier</button></div><pre><code><span class="par">(</span><span class="kw">define</span> <span class="par">(</span>stddev x<span class="par">)</span>
+  <span class="par">(</span><span class="kw">if</span> <span class="par">(</span>empty? x<span class="par">)</span>
+      <span class="cst">0.0</span>
+      <span class="par">(</span><span class="kw">let*</span> <span class="par">(</span><span class="par">[</span>n <span class="par">(</span>length x<span class="par">)</span><span class="par">]</span>
+             <span class="par">[</span>m <span class="par">(</span>/ <span class="par">(</span>foldl + <span class="cst">0.0</span> x<span class="par">)</span> n<span class="par">)</span><span class="par">]</span><span class="par">)</span>
+        <span class="par">(</span><span class="kw">define</span> <span class="par">(</span>ecart2 v<span class="par">)</span> <span class="par">(</span>* <span class="par">(</span>- v m<span class="par">)</span> <span class="par">(</span>- v m<span class="par">)</span><span class="par">)</span><span class="par">)</span>
+        <span class="par">(</span>sqrt <span class="par">(</span>/ <span class="par">(</span>foldl + <span class="cst">0.0</span> <span class="par">(</span>map ecart2 x<span class="par">)</span><span class="par">)</span> n<span class="par">)</span><span class="par">)</span><span class="par">)</span><span class="par">)</span><span class="par">)</span>
+<span class="par">(</span>stddev <span class="quo">'</span><span class="par">(</span><span class="cst">1</span> <span class="cst">2</span> <span class="cst">3</span> <span class="cst">4</span> <span class="cst">5</span> <span class="cst">6</span><span class="par">)</span><span class="par">)</span>   <span class="res">; → 1.707825127659933</span>
+<span class="par">(</span>stddev <span class="quo">'</span><span class="par">(</span><span class="cst">3</span> <span class="cst">3</span> <span class="cst">4</span><span class="par">)</span><span class="par">)</span>         <span class="res">; → 0.4714045207910317</span>
+<span class="par">(</span>stddev <span class="quo">'</span><span class="par">(</span><span class="cst">0.1</span> <span class="cst">0.1</span> <span class="cst">0.1</span><span class="par">)</span><span class="par">)</span>   <span class="res">; → 1.3877787807814457e-17</span></code></pre></div>
+<p><code>ecart2</code> est définie dans le corps du <code>let*</code>, après le calcul de m : elle peut donc s'en servir. Le fichier d'autocorrection compare les flottants à 10⁻⁹ près : la version du PDF y passe aussi.</p>
+</div></details>
+<h2 id="p9"><span class="num">9</span>Les problèmes (questions 23 à 27)</h2>
+<p>Ces questions sont plus longues : chacune se découpe en petites fonctions, et chaque petite fonction appartient à une famille connue. Commence toujours par écrire, en français, les étapes du calcul.</p>
+<h3 id="question-23-dividers-et-pgcd">Question 23 : dividers et pgcd</h3>
+<p><strong>Familles</strong> : construire une liste à partir d'un nombre, avec un compteur qui monte (<code>dividers</code>) ; puis parcourir deux listes à la fois (<code>pgcd</code>, cours, partie 6.8).</p>
+<p><strong>Attention</strong> : la solution du PDF ne se lance pas, à cause d'une parenthèse de trop, et <code>(dividers 1)</code> ne s'arrête jamais (cours, partie 12.1).</p>
+<details class="fold hint"><summary>Indice 1 pour dividers</summary><div class="fold-body"><p>Essaie tous les diviseurs possibles, 1, 2, 3, et ainsi de suite jusqu'à la valeur elle-même. Il te faut donc un compteur div qui monte, et un accumulateur pour les diviseurs trouvés.</p>
+</div></details>
+<details class="fold hint"><summary>Indice 2 pour dividers</summary><div class="fold-body"><p>À chaque essai, si <code>(remainder val div)</code> vaut 0, ajoute div à l'accumulateur. Quand faut-il s'arrêter ? L'énoncé le dit.</p>
+</div></details>
+<details class="fold hint"><summary>Indice 3 pour dividers</summary><div class="fold-body"><p>Les diviseurs sont trouvés dans l'ordre croissant, et <code>cons</code> ajoute chacun en tête de l'accumulateur. Dans quel ordre sortent-ils ? C'est justement l'ordre de l'énoncé, <code>'(20 10 5 4 2 1)</code> : ici, pas besoin de <code>reverse</code>.</p>
+</div></details>
+<details class="fold hint"><summary>Indice 1 pour pgcd</summary><div class="fold-body"><p>Les deux listes de diviseurs sont rangées dans l'ordre décroissant. Le PGCD est le premier élément commun que l'on rencontre en les parcourant toutes les deux.</p>
+</div></details>
+<details class="fold hint"><summary>Indice 2 pour pgcd</summary><div class="fold-body"><p>Compare les deux têtes. Si elles sont égales, c'est fini. Sinon, la plus grande des deux ne peut pas diviser l'autre nombre, puisqu'elle n'est pas dans l'autre liste : laquelle enlever ?</p>
+</div></details>
+<details class="fold ex"><summary>La solution du PDF, expliquée</summary><div class="fold-body"><p><code>dividers</code> démarre avec div = 2 et l'accumulateur <code>'(1)</code>, puisque 1 divise tout. <code>prem-diviseur-commun</code> fait ce que disent les indices de <code>pgcd</code>, et renvoie 1 dès qu'une des listes est réduite à un élément : il ne reste alors que 1, qui est commun à toutes les listes.</p>
+<div class="code txt"><pre><code>(pgcd 52 20)
+(prem-diviseur-commun '(52 26 13 4 2 1) '(20 10 5 4 2 1))   ; 52 &gt; 20
+(prem-diviseur-commun '(26 13 4 2 1) '(20 10 5 4 2 1))      ; 26 &gt; 20
+(prem-diviseur-commun '(13 4 2 1) '(20 10 5 4 2 1))         ; 13 &lt; 20
+(prem-diviseur-commun '(13 4 2 1) '(10 5 4 2 1))            ; 13 &gt; 10
+(prem-diviseur-commun '(4 2 1) '(10 5 4 2 1))               ; 4 &lt; 10
+(prem-diviseur-commun '(4 2 1) '(5 4 2 1))                  ; 4 &lt; 5
+(prem-diviseur-commun '(4 2 1) '(4 2 1))                    ; égales
+4</code></pre></div>
+<p>La version de <code>dividers</code> corrigée, avec le test d'arrêt de l'énoncé :</p>
+<div class="code"><div class="code-bar"><span>Racket</span><button type="button" class="copy">Copier</button></div><pre><code><span class="par">(</span><span class="kw">define</span> <span class="par">(</span>dividers val<span class="par">)</span>
+  <span class="par">(</span><span class="kw">define</span> <span class="par">(</span>f val div x<span class="par">)</span>
+    <span class="par">(</span><span class="kw">cond</span> <span class="par">[</span><span class="par">(</span>&gt; div val<span class="par">)</span> x<span class="par">]</span>
+          <span class="par">[</span><span class="par">(</span>= <span class="par">(</span>remainder val div<span class="par">)</span> <span class="cst">0</span><span class="par">)</span>
+           <span class="par">(</span>f val <span class="par">(</span>+ div <span class="cst">1</span><span class="par">)</span> <span class="par">(</span>cons div x<span class="par">)</span><span class="par">)</span><span class="par">]</span>
+          <span class="par">[</span><span class="kw">else</span> <span class="par">(</span>f val <span class="par">(</span>+ div <span class="cst">1</span><span class="par">)</span> x<span class="par">)</span><span class="par">]</span><span class="par">)</span><span class="par">)</span>
+  <span class="par">(</span>f val <span class="cst">2</span> <span class="quo">'</span><span class="par">(</span><span class="cst">1</span><span class="par">)</span><span class="par">)</span><span class="par">)</span>
+<span class="par">(</span>dividers <span class="cst">20</span><span class="par">)</span>   <span class="res">; → '(20 10 5 4 2 1)</span>
+<span class="par">(</span>dividers <span class="cst">52</span><span class="par">)</span>   <span class="res">; → '(52 26 13 4 2 1)</span>
+<span class="par">(</span>dividers <span class="cst">1</span><span class="par">)</span>    <span class="res">; → '(1)</span></code></pre></div>
+<p>Pour la culture : l'algorithme d'Euclide (exercice F10 du chapitre 1) calcule le PGCD bien plus vite, sans fabriquer aucune liste.</p>
+</div></details>
+<h3 id="question-24-mk-cmd">Question 24 : mk-cmd</h3>
+<p><strong>Famille</strong> : parcourir une liste en fabriquant une chaîne de caractères (chapitre 1, partie 11).</p>
+<p>L'idée est amusante : la fonction <strong>écrit un programme</strong>. Pour la liste <code>'(1 3 5 7 11)</code> et l'élément 11, elle renvoie le texte du code qui irait chercher 11 avec <code>first</code> et <code>rest</code>.</p>
+<details class="fold hint"><summary>Indice 1</summary><div class="fold-body"><p>Commence par <code>list-&gt;str</code>, qui n'existe pas en Racket (cours, partie 12.2) : elle transforme <code>'(1 3 5)</code> en la chaîne <code>"'( 1 3 5)"</code>. <code>number-&gt;string</code> et <code>string-append</code> suffisent. D'où vient l'espace après la parenthèse ?</p>
+</div></details>
+<details class="fold hint"><summary>Indice 2</summary><div class="fold-body"><p>Pour <code>mk-cmd</code>, parcours la liste en transportant la chaîne déjà construite. À chaque élément qui n'est pas le bon, la chaîne s'enveloppe dans un <code>"(rest "</code> … <code>")"</code> de plus.</p>
+</div></details>
+<details class="fold hint"><summary>Indice 3</summary><div class="fold-body"><p>Quand la tête est l'élément cherché, enveloppe une dernière fois avec <code>"(first "</code> … <code>")"</code>. Si la liste est épuisée, renvoie <code>"(void)"</code>.</p>
+</div></details>
+<details class="fold ex"><summary>La solution du PDF, expliquée</summary><div class="fold-body"><p>La fonction auxiliaire <code>(f x e ret)</code> transporte dans ret le texte déjà construit, qui part de <code>(list-&gt;str x)</code>. L'espace après <code>'(</code> vient de <code>list-&gt;str</code>, qui ajoute <code>" "</code> devant chaque nombre. Retapée avec une apostrophe droite (cours, partie 12.1) :</p>
+<div class="code"><div class="code-bar"><span>Racket</span><button type="button" class="copy">Copier</button></div><pre><code><span class="par">(</span><span class="kw">define</span> <span class="par">(</span>mk-cmd x e<span class="par">)</span>
+  <span class="par">(</span><span class="kw">define</span> <span class="par">(</span>f x e ret<span class="par">)</span>
+    <span class="par">(</span><span class="kw">cond</span> <span class="par">[</span><span class="par">(</span>empty? x<span class="par">)</span> <span class="str">"(void)"</span><span class="par">]</span>
+          <span class="par">[</span><span class="par">(</span>= <span class="par">(</span>first x<span class="par">)</span> e<span class="par">)</span> <span class="par">(</span>string-append <span class="str">"(first "</span> ret <span class="str">")"</span><span class="par">)</span><span class="par">]</span>
+          <span class="par">[</span><span class="kw">else</span> <span class="par">(</span>f <span class="par">(</span>rest x<span class="par">)</span> e <span class="par">(</span>string-append <span class="str">"(rest "</span> ret <span class="str">")"</span><span class="par">)</span><span class="par">)</span><span class="par">]</span><span class="par">)</span><span class="par">)</span>
+  <span class="par">(</span>f x e <span class="par">(</span>list-&gt;str x<span class="par">)</span><span class="par">)</span><span class="par">)</span>
+<span class="par">(</span><span class="kw">define</span> <span class="par">(</span>list-&gt;str x<span class="par">)</span>
+  <span class="par">(</span><span class="kw">define</span> <span class="par">(</span>f x<span class="par">)</span>
+    <span class="par">(</span><span class="kw">if</span> <span class="par">(</span>empty? x<span class="par">)</span>
+        <span class="str">""</span>
+        <span class="par">(</span>string-append <span class="str">" "</span> <span class="par">(</span>number-&gt;string <span class="par">(</span>first x<span class="par">)</span><span class="par">)</span> <span class="par">(</span>f <span class="par">(</span>rest x<span class="par">)</span><span class="par">)</span><span class="par">)</span><span class="par">)</span><span class="par">)</span>
+  <span class="par">(</span>string-append <span class="str">"'("</span> <span class="par">(</span>f x<span class="par">)</span> <span class="str">")"</span><span class="par">)</span><span class="par">)</span>
+<span class="par">(</span>list-&gt;str <span class="quo">'</span><span class="par">(</span><span class="cst">1</span> <span class="cst">3</span> <span class="cst">5</span><span class="par">)</span><span class="par">)</span>           <span class="res">; → "'( 1 3 5)"</span>
+<span class="par">(</span>mk-cmd <span class="quo">'</span><span class="par">(</span><span class="cst">1</span> <span class="cst">3</span> <span class="cst">5</span> <span class="cst">7</span> <span class="cst">11</span><span class="par">)</span> <span class="cst">1</span><span class="par">)</span>       <span class="res">; → "(first '( 1 3 5 7 11))"</span>
+<span class="par">(</span>mk-cmd <span class="quo">'</span><span class="par">(</span><span class="cst">1</span> <span class="cst">3</span> <span class="cst">5</span><span class="par">)</span> <span class="cst">5</span><span class="par">)</span>            <span class="res">; → "(first (rest (rest '( 1 3 5))))"</span>
+<span class="par">(</span>mk-cmd <span class="quo">'</span><span class="par">(</span><span class="cst">1</span> <span class="cst">3</span> <span class="cst">5</span> <span class="cst">7</span> <span class="cst">11</span><span class="par">)</span> <span class="cst">111</span><span class="par">)</span>     <span class="res">; → "(void)"</span></code></pre></div>
+<p><code>mk-cmd</code> utilise <code>list-&gt;str</code> avant que celle-ci soit définie : c'est permis, parce que le corps de <code>mk-cmd</code> n'est exécuté qu'au moment de l'appel, quand toutes les définitions du fichier existent déjà.</p>
+</div></details>
+<h3 id="question-25-conway">Question 25 : conway</h3>
+<p><strong>Famille</strong> : un problème découpé en quatre petites fonctions.</p>
+<p>La suite se construit en lisant le terme précédent à voix haute : <code>'(1)</code> se lit « un 1 », d'où <code>'(1 1)</code> ; qui se lit « deux 1 », d'où <code>'(2 1)</code> ; qui se lit « un 2, un 1 », d'où <code>'(1 2 1 1)</code> ; qui se lit « un 1, un 2, deux 1 », d'où <code>'(1 1 1 2 2 1)</code>.</p>
+<details class="fold hint"><summary>Indice 1</summary><div class="fold-body"><p>Écris d'abord une fonction qui compte combien de fois la tête se répète <strong>au début</strong> de la liste. Pour <code>'(1 1 2 1)</code>, c'est 2 : le dernier 1 ne compte pas, il appartient à un autre groupe.</p>
+</div></details>
+<details class="fold hint"><summary>Indice 2</summary><div class="fold-body"><p>Puis une fonction qui enlève les n premiers éléments, pour passer au groupe suivant.</p>
+</div></details>
+<details class="fold hint"><summary>Indice 3</summary><div class="fold-body"><p>Avec ces deux fonctions, une troisième fabrique le terme suivant : le nombre de répétitions, l'élément, puis la suite pour le reste de la liste. Il ne reste qu'à l'appliquer n fois à partir de <code>'(1)</code>.</p>
+</div></details>
+<details class="fold ex"><summary>La solution du PDF, expliquée</summary><div class="fold-body"><p>C'est exactement le découpage des indices. <code>nb-first</code> renvoie 0 dès que la tête change : elle compte la répétition du début, pas toutes les occurrences. <code>audioactive</code> nomme ce nombre avec <code>let</code>, pour ne le calculer qu'une fois. <code>conway</code> applique <code>audioactive</code> n fois, en récursivité terminale.</p>
+<div class="code"><div class="code-bar"><span>Racket</span><button type="button" class="copy">Copier</button></div><pre><code><span class="par">(</span><span class="kw">define</span> <span class="par">(</span>nb-first x e<span class="par">)</span>
+  <span class="par">(</span><span class="kw">if</span> <span class="par">(</span>empty? x<span class="par">)</span>
+      <span class="cst">0</span>
+      <span class="par">(</span><span class="kw">if</span> <span class="par">(</span>= <span class="par">(</span>first x<span class="par">)</span> e<span class="par">)</span>
+          <span class="par">(</span>+ <span class="cst">1</span> <span class="par">(</span>nb-first <span class="par">(</span>rest x<span class="par">)</span> e<span class="par">)</span><span class="par">)</span>
+          <span class="cst">0</span><span class="par">)</span><span class="par">)</span><span class="par">)</span>
+<span class="par">(</span><span class="kw">define</span> <span class="par">(</span>nrest x n<span class="par">)</span>
+  <span class="par">(</span><span class="kw">if</span> <span class="par">(</span>= n <span class="cst">0</span><span class="par">)</span> x <span class="par">(</span>nrest <span class="par">(</span>rest x<span class="par">)</span> <span class="par">(</span>- n <span class="cst">1</span><span class="par">)</span><span class="par">)</span><span class="par">)</span><span class="par">)</span>
+<span class="par">(</span><span class="kw">define</span> <span class="par">(</span>audioactive x<span class="par">)</span>
+  <span class="par">(</span><span class="kw">if</span> <span class="par">(</span>empty? x<span class="par">)</span>
+      empty
+      <span class="par">(</span><span class="kw">let</span> <span class="par">(</span><span class="par">[</span>nb <span class="par">(</span>nb-first x <span class="par">(</span>first x<span class="par">)</span><span class="par">)</span><span class="par">]</span><span class="par">)</span>
+        <span class="par">(</span>cons nb <span class="par">(</span>cons <span class="par">(</span>first x<span class="par">)</span> <span class="par">(</span>audioactive <span class="par">(</span>nrest x nb<span class="par">)</span><span class="par">)</span><span class="par">)</span><span class="par">)</span><span class="par">)</span><span class="par">)</span><span class="par">)</span>
+<span class="par">(</span>nb-first <span class="quo">'</span><span class="par">(</span><span class="cst">1</span> <span class="cst">1</span> <span class="cst">2</span> <span class="cst">1</span><span class="par">)</span> <span class="cst">1</span><span class="par">)</span>     <span class="res">; → 2</span>
+<span class="par">(</span>audioactive <span class="quo">'</span><span class="par">(</span><span class="cst">1</span> <span class="cst">1</span> <span class="cst">2</span><span class="par">)</span><span class="par">)</span>      <span class="res">; → '(2 1 1 2)</span>
+<span class="par">(</span>audioactive <span class="quo">'</span><span class="par">(</span><span class="cst">1</span> <span class="cst">2</span> <span class="cst">1</span> <span class="cst">1</span><span class="par">)</span><span class="par">)</span>    <span class="res">; → '(1 1 1 2 2 1)</span></code></pre></div>
+</div></details>
+<h3 id="question-26-fibo-word">Question 26 : fibo-word</h3>
+<p><strong>Famille</strong> : une double récursion, comme <code>fibo</code> (chapitre 1, exercice F9), avec <code>append</code> à la place de <code>+</code>.</p>
+<details class="fold hint"><summary>Indice 1</summary><div class="fold-body"><p>Deux cas de base, n = 0 et n = 1, que l'énoncé donne directement.</p>
+</div></details>
+<details class="fold hint"><summary>Indice 2</summary><div class="fold-body"><p>Pour n &gt; 1, Sₙ est Sₙ₋₁ suivi de Sₙ₋₂. Quelle fonction met deux listes bout à bout ?</p>
+</div></details>
+<details class="fold ex"><summary>La solution du PDF, expliquée</summary><div class="fold-body"><p>La structure est la bonne, mais les cas de base ne sont pas ceux de l'énoncé, ce qui décale tous les termes d'un rang : la partie 12.1 du cours donne la version corrigée. Comme pour <code>fibo</code>, chaque appel en déclenche deux autres : le nombre d'appels explose quand n grandit.</p>
+</div></details>
+<h3 id="question-27-tribo-word">Question 27 : tribo-word</h3>
+<p><strong>Famille</strong> : une triple récursion.</p>
+<details class="fold hint"><summary>Indice</summary><div class="fold-body"><p>Trois cas de base cette fois (S₁, S₂ et S₃), et <code>append</code> accepte plus de deux listes (cours, partie 4.3). Que renvoyer pour n &lt; 1, qui n'a pas de terme ?</p>
+</div></details>
+<details class="fold ex"><summary>Les deux solutions du PDF, expliquées</summary><div class="fold-body"><p>La première suit les indices. La seconde donne aux trois premiers termes des <strong>valeurs par défaut</strong> (chapitre 1, partie 10.2) : on peut ainsi changer le début de la suite sans réécrire la fonction. Chaque appel récursif doit alors retransmettre x, y et z, sinon les valeurs par défaut reviendraient au milieu du calcul.</p>
+<div class="code"><div class="code-bar"><span>Racket</span><button type="button" class="copy">Copier</button></div><pre><code><span class="par">(</span><span class="kw">define</span> <span class="par">(</span>tribo-word n <span class="par">[</span>x <span class="quo">'</span><span class="par">(</span><span class="cst">1</span><span class="par">)</span><span class="par">]</span> <span class="par">[</span>y <span class="quo">'</span><span class="par">(</span><span class="cst">1</span> <span class="cst">2</span><span class="par">)</span><span class="par">]</span> <span class="par">[</span>z <span class="quo">'</span><span class="par">(</span><span class="cst">1</span> <span class="cst">2</span> <span class="cst">1</span> <span class="cst">3</span><span class="par">)</span><span class="par">]</span><span class="par">)</span>
+  <span class="par">(</span><span class="kw">cond</span> <span class="par">[</span><span class="par">(</span>&lt; n <span class="cst">1</span><span class="par">)</span> empty<span class="par">]</span>
+        <span class="par">[</span><span class="par">(</span>= n <span class="cst">1</span><span class="par">)</span> x<span class="par">]</span>
+        <span class="par">[</span><span class="par">(</span>= n <span class="cst">2</span><span class="par">)</span> y<span class="par">]</span>
+        <span class="par">[</span><span class="par">(</span>= n <span class="cst">3</span><span class="par">)</span> z<span class="par">]</span>
+        <span class="par">[</span><span class="kw">else</span> <span class="par">(</span>append <span class="par">(</span>tribo-word <span class="par">(</span>- n <span class="cst">1</span><span class="par">)</span> x y z<span class="par">)</span>
+                      <span class="par">(</span>tribo-word <span class="par">(</span>- n <span class="cst">2</span><span class="par">)</span> x y z<span class="par">)</span>
+                      <span class="par">(</span>tribo-word <span class="par">(</span>- n <span class="cst">3</span><span class="par">)</span> x y z<span class="par">)</span><span class="par">)</span><span class="par">]</span><span class="par">)</span><span class="par">)</span>
+<span class="par">(</span>tribo-word <span class="cst">4</span><span class="par">)</span>                     <span class="res">; → '(1 2 1 3 1 2 1)</span>
+<span class="par">(</span>tribo-word <span class="cst">4</span> <span class="quo">'</span><span class="par">(</span><span class="cst">1</span> <span class="cst">2</span><span class="par">)</span> <span class="quo">'</span><span class="par">(</span><span class="cst">1</span> <span class="cst">3</span><span class="par">)</span> <span class="quo">'</span><span class="par">(</span><span class="cst">1</span><span class="par">)</span><span class="par">)</span>  <span class="res">; → '(1 1 3 1 2)</span></code></pre></div>
+</div></details>
+<h2 id="p10"><span class="num">10</span>Les exercices de la slide 17</h2>
+<p>La slide 17 demande de réécrire les fonctions hors programme avec <code>empty?</code>, <code>cons</code>, <code>first</code> et <code>rest</code> (et <code>length</code> si nécessaire), en version enveloppée <strong>et</strong> en version terminale. C'est le meilleur entraînement du chapitre : chaque fonction est courte, et tu connais déjà le résultat attendu (cours, partie 9). Garde l'ordre des arguments de la vraie fonction : <code>(my-take x n)</code>, <code>(my-member v x)</code>, <code>(my-sort x less?)</code>, et ainsi de suite.</p>
+<div class="tw"><table><thead><tr><th>Fonction</th><th>Où la trouver</th></tr></thead><tbody><tr><td><code>my-flatten</code></td><td>question 6 du TD</td></tr><tr><td><code>my-last</code></td><td>question 15 du TD</td></tr><tr><td><code>my-index-of</code></td><td>question 5 du TD (le vrai <code>index-of</code> renvoie <code>#f</code>, pas −1)</td></tr><tr><td><code>my-remove</code></td><td>question 12 du TD, et <code>my-remove-first</code> ci-dessous</td></tr><tr><td><code>my-make-list</code>, <code>my-shuffle</code></td><td>questions 1 et 4 du TP2 : indices seulement, partie 11</td></tr><tr><td><code>my-append</code>, <code>my-build-list</code></td><td>indices seulement, ci-dessous : elles sont trop proches du TP2</td></tr><tr><td><code>my-reverse</code>, <code>my-list-update</code>, <code>my-take</code>, <code>my-remove-first</code>, <code>my-member</code>, <code>my-remove*</code>, <code>my-sort</code>, <code>my-indexes-of</code></td><td>solutions ci-dessous</td></tr></tbody></table></div>
+<p>Pour chacune, cherche d'abord seul : les solutions sont repliées.</p>
+<h3 id="my-append-et-my-build-list-des-indices">my-append et my-build-list, des indices</h3>
+<details class="fold hint"><summary>my-append, indice 1</summary><div class="fold-body"><p>Sur laquelle des deux listes fais-tu la récursion ? Que vaut <code>(my-append '() y)</code> ?</p>
+</div></details>
+<details class="fold hint"><summary>my-append, indice 2</summary><div class="fold-body"><p>Acte de confiance : si tu connais <code>(my-append (rest x) y)</code>, comment remettre <code>(first x)</code> à sa place ?</p>
+</div></details>
+<details class="fold hint"><summary>my-append, pour la version terminale</summary><div class="fold-body"><p>Relis la partie 7.3 du cours : une version terminale qui construit une liste doit retrouver le bon ordre. Quelle liste faut-il parcourir à l'envers ?</p>
+</div></details>
+<details class="fold hint"><summary>my-build-list, indice 1</summary><div class="fold-body"><p><code>(my-build-list 5 f)</code> doit renvoyer <code>(list (f 0) (f 1) (f 2) (f 3) (f 4))</code>. Il faut un compteur : dans quel sens doit-il varier ?</p>
+</div></details>
+<details class="fold hint"><summary>my-build-list, indice 2</summary><div class="fold-body"><p>Avec un compteur i qui monte de 0 à n − 1, il faut une fonction auxiliaire qui reçoit i (cours, partie 6.7). Quand s'arrête-t-elle ?</p>
+</div></details>
+<details class="fold hint"><summary>my-build-list, pour la version terminale</summary><div class="fold-body"><p>Si le compteur descend de n − 1 jusqu'à 0, et que tu ajoutes <code>(f i)</code> en tête d'un accumulateur à chaque appel, dans quel ordre sortent les éléments (cours, partie 7.2) ?</p>
+</div></details>
+<h3 id="my-reverse">my-reverse</h3>
+<p>Pour une fois, la version naturelle est terminale : c'est <code>copie-t</code> (cours, partie 7.2).</p>
+<details class="fold ok"><summary>Solution</summary><div class="fold-body"><div class="code"><div class="code-bar"><span>Racket</span><button type="button" class="copy">Copier</button></div><pre><code><span class="par">(</span><span class="kw">define</span> <span class="par">(</span>my-reverse x <span class="par">[</span>acc <span class="quo">'</span><span class="par">(</span><span class="par">)</span><span class="par">]</span><span class="par">)</span>
+  <span class="par">(</span><span class="kw">if</span> <span class="par">(</span>empty? x<span class="par">)</span>
+      acc
+      <span class="par">(</span>my-reverse <span class="par">(</span>rest x<span class="par">)</span> <span class="par">(</span>cons <span class="par">(</span>first x<span class="par">)</span> acc<span class="par">)</span><span class="par">)</span><span class="par">)</span><span class="par">)</span>
+<span class="par">(</span>my-reverse <span class="quo">'</span><span class="par">(</span><span class="cst">1</span> <span class="cst">2</span> <span class="cst">3</span><span class="par">)</span><span class="par">)</span>   <span class="res">; → '(3 2 1)</span>
+<span class="par">(</span>my-reverse <span class="quo">'</span><span class="par">(</span><span class="par">)</span><span class="par">)</span>        <span class="res">; → '()</span></code></pre></div>
+<p>Une version enveloppée devrait ajouter chaque tête <strong>à la fin</strong> du reste retourné : elle coûterait environ n²/2 copies (cours, partie 7.3).</p>
+</div></details>
+<h3 id="my-list-update">my-list-update</h3>
+<details class="fold ok"><summary>Solution</summary><div class="fold-body"><div class="code"><div class="code-bar"><span>Racket</span><button type="button" class="copy">Copier</button></div><pre><code><span class="par">(</span><span class="kw">define</span> <span class="par">(</span>my-list-update x i f<span class="par">)</span>
+  <span class="par">(</span><span class="kw">cond</span> <span class="par">[</span><span class="par">(</span>empty? x<span class="par">)</span> <span class="par">(</span>error <span class="quo">'</span>my-list-update <span class="str">"indice hors de la liste"</span><span class="par">)</span><span class="par">]</span>
+        <span class="par">[</span><span class="par">(</span>= i <span class="cst">0</span><span class="par">)</span> <span class="par">(</span>cons <span class="par">(</span>f <span class="par">(</span>first x<span class="par">)</span><span class="par">)</span> <span class="par">(</span>rest x<span class="par">)</span><span class="par">)</span><span class="par">]</span>
+        <span class="par">[</span><span class="kw">else</span> <span class="par">(</span>cons <span class="par">(</span>first x<span class="par">)</span> <span class="par">(</span>my-list-update <span class="par">(</span>rest x<span class="par">)</span> <span class="par">(</span>- i <span class="cst">1</span><span class="par">)</span> f<span class="par">)</span><span class="par">)</span><span class="par">]</span><span class="par">)</span><span class="par">)</span>
+<span class="par">(</span>my-list-update <span class="quo">'</span><span class="par">(</span><span class="cst">1</span> <span class="cst">2</span> <span class="cst">3</span><span class="par">)</span> <span class="cst">1</span> <span class="par">(</span><span class="kw">lambda</span> <span class="par">(</span>x<span class="par">)</span> <span class="par">(</span>+ <span class="cst">10</span> x<span class="par">)</span><span class="par">)</span><span class="par">)</span>   <span class="res">; → '(1 12 3)</span>
+<span class="par">(</span>my-list-update <span class="quo">'</span><span class="par">(</span><span class="cst">1</span> <span class="cst">2</span> <span class="cst">3</span><span class="par">)</span> <span class="cst">5</span> add1<span class="par">)</span>   <span class="res err">; → erreur : my-list-update: indice hors de la liste</span></code></pre></div>
+<p>C'est la question 20 du TD, avec <code>(f (first x))</code> à la place de val. <code>(error 'nom "message")</code> arrête le programme en affichant « nom: message » : c'est ce que font les fonctions encore à écrire du fichier d'autocorrection.</p>
+</div></details>
+<h3 id="my-take">my-take</h3>
+<details class="fold ok"><summary>Solution, enveloppée et terminale</summary><div class="fold-body"><div class="code"><div class="code-bar"><span>Racket</span><button type="button" class="copy">Copier</button></div><pre><code><span class="par">(</span><span class="kw">define</span> <span class="par">(</span>my-reverse x <span class="par">[</span>acc <span class="quo">'</span><span class="par">(</span><span class="par">)</span><span class="par">]</span><span class="par">)</span>
+  <span class="par">(</span><span class="kw">if</span> <span class="par">(</span>empty? x<span class="par">)</span> acc <span class="par">(</span>my-reverse <span class="par">(</span>rest x<span class="par">)</span> <span class="par">(</span>cons <span class="par">(</span>first x<span class="par">)</span> acc<span class="par">)</span><span class="par">)</span><span class="par">)</span><span class="par">)</span>
+<span class="par">(</span><span class="kw">define</span> <span class="par">(</span>my-take x n<span class="par">)</span>
+  <span class="par">(</span><span class="kw">cond</span> <span class="par">[</span><span class="par">(</span>= n <span class="cst">0</span><span class="par">)</span> <span class="quo">'</span><span class="par">(</span><span class="par">)</span><span class="par">]</span>
+        <span class="par">[</span><span class="par">(</span>empty? x<span class="par">)</span> <span class="par">(</span>error <span class="quo">'</span>my-take <span class="str">"liste trop courte"</span><span class="par">)</span><span class="par">]</span>
+        <span class="par">[</span><span class="kw">else</span> <span class="par">(</span>cons <span class="par">(</span>first x<span class="par">)</span> <span class="par">(</span>my-take <span class="par">(</span>rest x<span class="par">)</span> <span class="par">(</span>- n <span class="cst">1</span><span class="par">)</span><span class="par">)</span><span class="par">)</span><span class="par">]</span><span class="par">)</span><span class="par">)</span>
+<span class="par">(</span><span class="kw">define</span> <span class="par">(</span>my-take-t x n <span class="par">[</span>acc <span class="quo">'</span><span class="par">(</span><span class="par">)</span><span class="par">]</span><span class="par">)</span>
+  <span class="par">(</span><span class="kw">cond</span> <span class="par">[</span><span class="par">(</span>= n <span class="cst">0</span><span class="par">)</span> <span class="par">(</span>my-reverse acc<span class="par">)</span><span class="par">]</span>
+        <span class="par">[</span><span class="par">(</span>empty? x<span class="par">)</span> <span class="par">(</span>error <span class="quo">'</span>my-take-t <span class="str">"liste trop courte"</span><span class="par">)</span><span class="par">]</span>
+        <span class="par">[</span><span class="kw">else</span> <span class="par">(</span>my-take-t <span class="par">(</span>rest x<span class="par">)</span> <span class="par">(</span>- n <span class="cst">1</span><span class="par">)</span> <span class="par">(</span>cons <span class="par">(</span>first x<span class="par">)</span> acc<span class="par">)</span><span class="par">)</span><span class="par">]</span><span class="par">)</span><span class="par">)</span>
+<span class="par">(</span>my-take <span class="quo">'</span><span class="par">(</span><span class="cst">1</span> <span class="cst">2</span> <span class="cst">3</span> <span class="cst">4</span> <span class="cst">5</span><span class="par">)</span> <span class="cst">3</span><span class="par">)</span>     <span class="res">; → '(1 2 3)</span>
+<span class="par">(</span>my-take-t <span class="quo">'</span><span class="par">(</span><span class="cst">1</span> <span class="cst">2</span> <span class="cst">3</span> <span class="cst">4</span> <span class="cst">5</span><span class="par">)</span> <span class="cst">3</span><span class="par">)</span>   <span class="res">; → '(1 2 3)</span>
+<span class="par">(</span>my-take <span class="quo">'</span><span class="par">(</span><span class="cst">1</span> <span class="cst">2</span><span class="par">)</span> <span class="cst">5</span><span class="par">)</span>           <span class="res err">; → erreur : my-take: liste trop courte</span></code></pre></div>
+<p>L'ordre des deux premiers tests compte : avec n = 0, on renvoie <code>'()</code> même si la liste est vide. Comme le vrai <code>take</code>, ces versions refusent un n plus grand que la longueur ; <code>nfirst</code> (question 13 du TD), elle, renvoie alors toute la liste.</p>
+</div></details>
+<h3 id="my-remove-first">my-remove-first</h3>
+<p>Le vrai <code>remove</code> n'enlève que la <strong>première</strong> occurrence, et prend l'élément d'abord : <code>(remove v x)</code>. Comme la question 12 du TD a déjà pris le nom <code>my-remove</code>, avec l'autre ordre d'arguments, j'appelle cette version <code>my-remove-first</code>.</p>
+<details class="fold ok"><summary>Solution</summary><div class="fold-body"><div class="code"><div class="code-bar"><span>Racket</span><button type="button" class="copy">Copier</button></div><pre><code><span class="par">(</span><span class="kw">define</span> <span class="par">(</span>my-remove-first v x<span class="par">)</span>
+  <span class="par">(</span><span class="kw">cond</span> <span class="par">[</span><span class="par">(</span>empty? x<span class="par">)</span> <span class="quo">'</span><span class="par">(</span><span class="par">)</span><span class="par">]</span>
+        <span class="par">[</span><span class="par">(</span>equal? v <span class="par">(</span>first x<span class="par">)</span><span class="par">)</span> <span class="par">(</span>rest x<span class="par">)</span><span class="par">]</span>
+        <span class="par">[</span><span class="kw">else</span> <span class="par">(</span>cons <span class="par">(</span>first x<span class="par">)</span> <span class="par">(</span>my-remove-first v <span class="par">(</span>rest x<span class="par">)</span><span class="par">)</span><span class="par">)</span><span class="par">]</span><span class="par">)</span><span class="par">)</span>
+<span class="par">(</span>my-remove-first <span class="cst">2</span> <span class="quo">'</span><span class="par">(</span><span class="cst">1</span> <span class="cst">2</span> <span class="cst">3</span> <span class="cst">2</span><span class="par">)</span><span class="par">)</span>   <span class="res">; → '(1 3 2)</span>
+<span class="par">(</span>my-remove-first <span class="cst">5</span> <span class="quo">'</span><span class="par">(</span><span class="cst">1</span> <span class="cst">2</span> <span class="cst">3</span><span class="par">)</span><span class="par">)</span>     <span class="res">; → '(1 2 3)</span></code></pre></div>
+<p>Toute la différence avec la question 12 est dans la deuxième ligne du <code>cond</code> : une fois l'élément trouvé, on renvoie le reste tel quel, sans continuer à chercher.</p>
+</div></details>
+<h3 id="my-member">my-member</h3>
+<details class="fold ok"><summary>Solution</summary><div class="fold-body"><div class="code"><div class="code-bar"><span>Racket</span><button type="button" class="copy">Copier</button></div><pre><code><span class="par">(</span><span class="kw">define</span> <span class="par">(</span>my-member v x<span class="par">)</span>
+  <span class="par">(</span><span class="kw">cond</span> <span class="par">[</span><span class="par">(</span>empty? x<span class="par">)</span> <span class="cst">#f</span><span class="par">]</span>
+        <span class="par">[</span><span class="par">(</span>equal? v <span class="par">(</span>first x<span class="par">)</span><span class="par">)</span> x<span class="par">]</span>
+        <span class="par">[</span><span class="kw">else</span> <span class="par">(</span>my-member v <span class="par">(</span>rest x<span class="par">)</span><span class="par">)</span><span class="par">]</span><span class="par">)</span><span class="par">)</span>
+<span class="par">(</span>my-member <span class="cst">3</span> <span class="quo">'</span><span class="par">(</span><span class="cst">1</span> <span class="cst">2</span> <span class="cst">3</span> <span class="cst">4</span><span class="par">)</span><span class="par">)</span>   <span class="res">; → '(3 4)</span>
+<span class="par">(</span>my-member <span class="cst">5</span> <span class="quo">'</span><span class="par">(</span><span class="cst">1</span> <span class="cst">2</span> <span class="cst">3</span> <span class="cst">4</span><span class="par">)</span><span class="par">)</span>   <span class="res">; → #f</span></code></pre></div>
+<p>C'est <code>isin?</code> (cours, partie 6.3), qui renvoie x au lieu de <code>#t</code> : la liste à partir de l'élément trouvé.</p>
+</div></details>
+<h3 id="my-remove">my-remove*</h3>
+<details class="fold ok"><summary>Solution</summary><div class="fold-body"><div class="code"><div class="code-bar"><span>Racket</span><button type="button" class="copy">Copier</button></div><pre><code><span class="par">(</span><span class="kw">define</span> <span class="par">(</span>my-member v x<span class="par">)</span>
+  <span class="par">(</span><span class="kw">cond</span> <span class="par">[</span><span class="par">(</span>empty? x<span class="par">)</span> <span class="cst">#f</span><span class="par">]</span>
+        <span class="par">[</span><span class="par">(</span>equal? v <span class="par">(</span>first x<span class="par">)</span><span class="par">)</span> x<span class="par">]</span>
+        <span class="par">[</span><span class="kw">else</span> <span class="par">(</span>my-member v <span class="par">(</span>rest x<span class="par">)</span><span class="par">)</span><span class="par">]</span><span class="par">)</span><span class="par">)</span>
+<span class="par">(</span><span class="kw">define</span> <span class="par">(</span>my-remove* vs x<span class="par">)</span>
+  <span class="par">(</span><span class="kw">cond</span> <span class="par">[</span><span class="par">(</span>empty? x<span class="par">)</span> <span class="quo">'</span><span class="par">(</span><span class="par">)</span><span class="par">]</span>
+        <span class="par">[</span><span class="par">(</span>my-member <span class="par">(</span>first x<span class="par">)</span> vs<span class="par">)</span> <span class="par">(</span>my-remove* vs <span class="par">(</span>rest x<span class="par">)</span><span class="par">)</span><span class="par">]</span>
+        <span class="par">[</span><span class="kw">else</span> <span class="par">(</span>cons <span class="par">(</span>first x<span class="par">)</span> <span class="par">(</span>my-remove* vs <span class="par">(</span>rest x<span class="par">)</span><span class="par">)</span><span class="par">)</span><span class="par">]</span><span class="par">)</span><span class="par">)</span>
+<span class="par">(</span>my-remove* <span class="quo">'</span><span class="par">(</span><span class="cst">1</span> <span class="cst">3</span><span class="par">)</span> <span class="quo">'</span><span class="par">(</span><span class="cst">1</span> <span class="cst">2</span> <span class="cst">3</span> <span class="cst">1</span> <span class="cst">2</span> <span class="cst">3</span><span class="par">)</span><span class="par">)</span>   <span class="res">; → '(2 2)</span>
+<span class="par">(</span>my-remove* <span class="quo">'</span><span class="par">(</span><span class="cst">1</span> <span class="cst">5</span><span class="par">)</span> <span class="quo">'</span><span class="par">(</span><span class="cst">1</span> <span class="cst">2</span> <span class="cst">3</span> <span class="cst">1</span> <span class="cst">2</span> <span class="cst">3</span><span class="par">)</span><span class="par">)</span>   <span class="res">; → '(2 3 2 3)</span></code></pre></div>
+<p>C'est le schéma « garder » (cours, partie 6.5). Le test « la tête est-elle à supprimer ? » utilise <code>my-member</code>, qui renvoie une liste ou <code>#f</code> : toute valeur autre que <code>#f</code> compte comme vraie (chapitre 1, partie 5.4).</p>
+</div></details>
+<h3 id="my-sort">my-sort</h3>
+<p>Le <strong>tri par insertion</strong> (insertion sort) : on trie le reste, puis on insère la tête à sa place dans le reste trié, comme on range une carte dans une main déjà triée.</p>
+<details class="fold hint"><summary>Indice 1</summary><div class="fold-body"><p>Écris d'abord <code>(insere e x less?)</code>, qui insère e à sa place dans une liste x déjà triée.</p>
+</div></details>
+<details class="fold hint"><summary>Indice 2</summary><div class="fold-body"><p>Pour insérer e dans x : si x est vide, ou si e passe avant la tête, e se met devant. Sinon, la tête reste la première, et on insère e dans le reste.</p>
+</div></details>
+<details class="fold ok"><summary>Solution</summary><div class="fold-body"><div class="code"><div class="code-bar"><span>Racket</span><button type="button" class="copy">Copier</button></div><pre><code><span class="par">(</span><span class="kw">define</span> <span class="par">(</span>insere e x less?<span class="par">)</span>
+  <span class="par">(</span><span class="kw">if</span> <span class="par">(</span><span class="kw">or</span> <span class="par">(</span>empty? x<span class="par">)</span> <span class="par">(</span>less? e <span class="par">(</span>first x<span class="par">)</span><span class="par">)</span><span class="par">)</span>
+      <span class="par">(</span>cons e x<span class="par">)</span>
+      <span class="par">(</span>cons <span class="par">(</span>first x<span class="par">)</span> <span class="par">(</span>insere e <span class="par">(</span>rest x<span class="par">)</span> less?<span class="par">)</span><span class="par">)</span><span class="par">)</span><span class="par">)</span>
+<span class="par">(</span><span class="kw">define</span> <span class="par">(</span>my-sort x less?<span class="par">)</span>
+  <span class="par">(</span><span class="kw">if</span> <span class="par">(</span>empty? x<span class="par">)</span>
+      <span class="quo">'</span><span class="par">(</span><span class="par">)</span>
+      <span class="par">(</span>insere <span class="par">(</span>first x<span class="par">)</span> <span class="par">(</span>my-sort <span class="par">(</span>rest x<span class="par">)</span> less?<span class="par">)</span> less?<span class="par">)</span><span class="par">)</span><span class="par">)</span>
+<span class="par">(</span>insere <span class="cst">3</span> <span class="quo">'</span><span class="par">(</span><span class="cst">1</span> <span class="cst">2</span> <span class="cst">4</span> <span class="cst">5</span><span class="par">)</span> &lt;<span class="par">)</span>    <span class="res">; → '(1 2 3 4 5)</span>
+<span class="par">(</span>my-sort <span class="quo">'</span><span class="par">(</span><span class="cst">1</span> <span class="cst">3</span> <span class="cst">4</span> <span class="cst">2</span><span class="par">)</span> &lt;<span class="par">)</span>     <span class="res">; → '(1 2 3 4)</span>
+<span class="par">(</span>my-sort <span class="quo">'</span><span class="par">(</span><span class="cst">1</span> <span class="cst">3</span> <span class="cst">4</span> <span class="cst">2</span><span class="par">)</span> &gt;<span class="par">)</span>     <span class="res">; → '(4 3 2 1)</span>
+<span class="par">(</span>my-sort <span class="quo">'</span><span class="par">(</span><span class="cst">3</span> <span class="cst">1</span> <span class="cst">3</span> <span class="cst">2</span><span class="par">)</span> &lt;<span class="par">)</span>     <span class="res">; → '(1 2 3 3)</span></code></pre></div>
+<p><code>less?</code> est une fonction passée en argument (cours, partie 8.1) : c'est elle qui décide de l'ordre, <code>&lt;</code> pour croissant, <code>&gt;</code> pour décroissant.</p>
+</div></details>
+<h3 id="my-indexes-of">my-indexes-of</h3>
+<details class="fold ok"><summary>Solution</summary><div class="fold-body"><div class="code"><div class="code-bar"><span>Racket</span><button type="button" class="copy">Copier</button></div><pre><code><span class="par">(</span><span class="kw">define</span> <span class="par">(</span>my-indexes-of x v <span class="par">[</span>i <span class="cst">0</span><span class="par">]</span><span class="par">)</span>
+  <span class="par">(</span><span class="kw">cond</span> <span class="par">[</span><span class="par">(</span>empty? x<span class="par">)</span> <span class="quo">'</span><span class="par">(</span><span class="par">)</span><span class="par">]</span>
+        <span class="par">[</span><span class="par">(</span>equal? v <span class="par">(</span>first x<span class="par">)</span><span class="par">)</span> <span class="par">(</span>cons i <span class="par">(</span>my-indexes-of <span class="par">(</span>rest x<span class="par">)</span> v <span class="par">(</span>+ i <span class="cst">1</span><span class="par">)</span><span class="par">)</span><span class="par">)</span><span class="par">]</span>
+        <span class="par">[</span><span class="kw">else</span> <span class="par">(</span>my-indexes-of <span class="par">(</span>rest x<span class="par">)</span> v <span class="par">(</span>+ i <span class="cst">1</span><span class="par">)</span><span class="par">)</span><span class="par">]</span><span class="par">)</span><span class="par">)</span>
+<span class="par">(</span>my-indexes-of <span class="quo">'</span><span class="par">(</span><span class="cst">1</span> <span class="cst">2</span> <span class="cst">3</span> <span class="cst">1</span> <span class="cst">2</span> <span class="cst">3</span><span class="par">)</span> <span class="cst">3</span><span class="par">)</span>   <span class="res">; → '(2 5)</span>
+<span class="par">(</span>my-indexes-of <span class="quo">'</span><span class="par">(</span><span class="cst">1</span> <span class="cst">2</span><span class="par">)</span> <span class="cst">5</span><span class="par">)</span>           <span class="res">; → '()</span></code></pre></div>
+<p>Un compteur (cours, partie 6.7) et le schéma « garder » (cours, partie 6.5) : on garde la position, et non l'élément.</p>
+</div></details>
+<p><strong>Pour t'entraîner encore</strong> : écris les versions terminales de <code>my-indexes-of</code> et de <code>my-remove*</code>, avec un accumulateur et un seul <code>my-reverse</code> à la fin (cours, partie 7.3).</p>
+<h2 id="p11"><span class="num">11</span>Le TP2, des indices seulement</h2>
+<div class="box warn"><p class="lbl">Travail noté</p><p>Le TP2 demande ton numéro d'étudiant : il est sans doute à rendre. Ici, uniquement des indices, du plus léger au plus précis. Ouvre-les un par un, et seulement après avoir cherché.</p>
+</div>
+<p><strong>Avant de commencer</strong></p>
+<ul><li>« Afficher » : dans DrRacket, une expression écrite seule dans le fichier, comme <code>(my-make-list 3 'a)</code>, affiche sa valeur quand tu cliques sur Exécuter.</li><li>Teste-toi toi-même : écris un test par exemple de l'énoncé, avec <code>rackunit</code>, comme dans le fichier d'autocorrection. Par exemple :</li></ul>
+<div class="code txt"><pre><code>(require rackunit)
+(check-equal? (my-make-list 2 'a) '(a a))</code></pre></div>
+<ul><li>Tu peux comparer tes résultats à ceux d'une fonction toute faite dans tes tests, même quand l'énoncé interdit de l'utiliser dans ta fonction (<code>make-list</code>, à la question 1).</li></ul>
+<h3 id="question-1-my-make-list">Question 1 : my-make-list</h3>
+<details class="fold hint"><summary>Indice 1</summary><div class="fold-body"><p>Quel paramètre diminue à chaque appel ? Quand s'arrêter, et que renvoyer alors ?</p>
+</div></details>
+<details class="fold hint"><summary>Indice 2</summary><div class="fold-body"><p>Si tu sais construire une liste de n − 1 éléments x, comment en obtenir une de n éléments ? Regarde les fonctions utiles de l'énoncé.</p>
+</div></details>
+<details class="fold hint"><summary>Indice 3</summary><div class="fold-body"><p>Avant d'exécuter <code>(my-make-list 5 empty)</code>, prédis le résultat sur papier : combien d'éléments, et lesquels ? Compare ensuite avec <code>(make-list 5 empty)</code>.</p>
+</div></details>
+<details class="fold hint"><summary>Pour la version terminale (slide 17)</summary><div class="fold-body"><p>Avec un accumulateur, une liste construite par <code>cons</code> sort à l'envers (cours, partie 7.2). Ici, est-ce un problème ?</p>
+</div></details>
+<h3 id="question-2-add-at-end">Question 2 : add-at-end</h3>
+<details class="fold hint"><summary>Indice 1</summary><div class="fold-body"><p>Ajouter e à la fin de la liste vide : quelle liste obtient-on ?</p>
+</div></details>
+<details class="fold hint"><summary>Indice 2</summary><div class="fold-body"><p>Acte de confiance : si tu sais ajouter e à la fin de <code>(rest x)</code>, comment remettre <code>(first x)</code> à sa place ?</p>
+</div></details>
+<details class="fold hint"><summary>Indice 3</summary><div class="fold-body"><p>Dans <code>(add-at-end '(3 4) '((1 2)))</code>, e est une liste, et doit rester <strong>un seul</strong> élément du résultat. Combien d'éléments ton résultat doit-il contenir ? Si tu en comptes trois, e a été collé au lieu d'être ajouté.</p>
+</div></details>
+<p>Les fonctions utiles de l'énoncé (<code>cons</code>, <code>empty?</code>, <code>first</code>, <code>list</code>, <code>rest</code>) ne citent pas <code>append</code> : écris la version récursive. Dans le doute, demande à ton enseignant.</p>
+<h3 id="question-3-my-sum-prod">Question 3 : my-sum-prod</h3>
+<details class="fold hint"><summary>Indice 1</summary><div class="fold-body"><p>Le résultat est une paire (cours, partie 5), fabriquée par <code>cons</code>. Que valent la somme et le produit d'une liste vide ? Pense aux éléments neutres (cours, partie 6.1).</p>
+</div></details>
+<details class="fold hint"><summary>Indice 2</summary><div class="fold-body"><p>Les fonctions utiles de l'énoncé (<code>empty?</code>, <code>first</code>, <code>rest</code>, <code>cons</code>) ne citent ni <code>car</code> ni <code>cdr</code> : on ne lit donc jamais une paire déjà construite. Comment calculer la somme et le produit en même temps, et ne fabriquer la paire qu'à la toute fin ? Revois la question 18 du TD.</p>
+</div></details>
+<details class="fold hint"><summary>Indice 3, pour une autre méthode</summary><div class="fold-body"><p>Une version enveloppée est possible aussi, mais elle doit lire le couple obtenu pour le reste, avec <code>car</code> et <code>cdr</code>. Dans ce cas, n'appelle pas deux fois la fonction sur le reste (une fois pour la somme, une fois pour le produit) : nomme son résultat avec <code>let</code> (chapitre 1, partie 8.1). Si tu hésites sur la version attendue, demande à ton enseignant.</p>
+</div></details>
+<details class="fold hint"><summary>Pour ton numéro d'étudiant</summary><div class="fold-body"><p>Écris ses chiffres sous forme de liste, à la main. Si un des chiffres vaut 0, le produit vaut 0 : ce n'est pas un bug.</p>
+</div></details>
+<h3 id="question-4-my-shuffle">Question 4 : my-shuffle</h3>
+<details class="fold hint"><summary>Indice 1</summary><div class="fold-body"><p><code>(random 2)</code> renvoie 0 ou 1 au hasard (chapitre 1, partie 4.5) : c'est ta pièce de monnaie.</p>
+</div></details>
+<details class="fold hint"><summary>Indice 2</summary><div class="fold-body"><p>Parcours la liste comme d'habitude. Pour chaque élément, tire à pile ou face pour décider s'il va devant, ou à la fin, du reste déjà mélangé. L'énoncé te dit quelles fonctions font ces deux choses.</p>
+</div></details>
+<details class="fold hint"><summary>Indice 3</summary><div class="fold-body"><p>Le cas de base est celui de toute fonction qui construit une liste. Et le tirage doit avoir lieu à chaque appel, donc à l'intérieur de la récursion.</p>
+</div></details>
+<details class="fold hint"><summary>Pour vérifier</summary><div class="fold-body"><p>Le résultat change à chaque exécution, mais il doit toujours contenir les mêmes éléments : <code>(sort (my-shuffle L) &lt;)</code> doit redonner L trié.</p>
+</div></details>
+<div class="box ask"><p class="lbl">Pour aller plus loin (non demandé)</p><p>Avec cette méthode, le premier élément de la liste peut-il finir au milieu ? Toutes les permutations sont-elles possibles ?</p>
+</div>
+<p><strong>Pour finir</strong> : quand tout le TD passe dans le fichier d'autocorrection, refais quatre ou cinq questions au hasard, sur papier, sans indices et en te chronométrant. C'est le format du DST.</p>
+
+</main>
+<footer>
+<p>Page construite à partir de ta note Obsidian « PF1 - Chapitre 2 - Guide TD2 et TP2 », le 8 octobre 2026. En cas de doute, la note et DrRacket font foi.</p>
+</footer>

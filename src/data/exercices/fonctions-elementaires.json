@@ -1,0 +1,146 @@
+[
+ {
+  "id": "vt-outils-de-trigonometrie-001",
+  "t": "mcq",
+  "html": true,
+  "q": "Résoudre cos(3x) = cos(x) dans ℝ.",
+  "opts": [
+   "Formule d'addition",
+   "Type 1 : cos A = cos B",
+   "Inéquation avec le croquis"
+  ],
+  "fb": [
+   "Il n'y a rien à développer : les deux membres ont déjà la même forme, cos de quelque chose.",
+   "",
+   "Les deux membres sont des cosinus d'expressions en x : c'est une équation de la forme cos A = cos B."
+  ],
+  "a": 1,
+  "expl": "A = 3x, B = x : A = B + 2kπ ou A = −B + 2kπ.",
+  "th": "Vérifie-toi",
+  "ancre": "p12",
+  "cours": "outils-de-trigonometrie",
+  "section": "Outils de trigonométrie",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-outils-de-trigonometrie-002",
+  "t": "mcq",
+  "html": true,
+  "q": "Sachant que cos x = 3/5 et x ∈ [−π/2 ; 0], trouver sin x.",
+  "opts": [
+   "Les angles associés",
+   "Résoudre une équation avec le croquis",
+   "sin²x + cos²x = 1, puis le signe"
+  ],
+  "fb": [
+   "3/5 n'est pas une valeur de la table : aucun angle associé ne donnera sin x directement.",
+   "Il n'y a pas d'équation à résoudre : on connaît cos x et on cherche sin x.",
+   ""
+  ],
+  "a": 2,
+  "expl": "sin²x = 1 − 9/25 = 16/25, et sur [−π/2 ; 0] le sinus est négatif : sin x = −4/5.",
+  "th": "Vérifie-toi",
+  "ancre": "p12",
+  "cours": "outils-de-trigonometrie",
+  "section": "Outils de trigonométrie",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-outils-de-trigonometrie-003",
+  "t": "mcq",
+  "html": true,
+  "q": "Résoudre sin x ≥ 1/2 dans [0 ; 2π[.",
+  "opts": [
+   "Type 2 : sin A = sin B",
+   "Inéquation : croquis, droite, arc",
+   "sin²x + cos²x = 1"
+  ],
+  "fb": [
+   "Un signe ≥ : ce n'est pas une équation, la réponse sera un intervalle.",
+   "",
+   "Le sinus est déjà isolé, et 1/2 est dans la table : pas besoin de Pythagore."
+  ],
+  "a": 1,
+  "expl": "Droite horizontale y = 1/2, arc au-dessus, extrémités incluses : [π/6 ; 5π/6].",
+  "th": "Vérifie-toi",
+  "ancre": "p12",
+  "cours": "outils-de-trigonometrie",
+  "section": "Outils de trigonométrie",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-outils-de-trigonometrie-004",
+  "t": "mcq",
+  "html": true,
+  "q": "Simplifier sin(π − x) + cos(π/2 − x).",
+  "opts": [
+   "Les angles associés",
+   "Formules d'addition",
+   "Type 3 : cos a = sin b"
+  ],
+  "fb": [
+   "",
+   "On pourrait, mais c'est bien plus long : π − x et π/2 − x sont des angles associés, qui se lisent sur un croquis.",
+   "Il n'y a pas de signe = à résoudre : on simplifie une expression."
+  ],
+  "a": 0,
+  "expl": "sin(π − x) = sin x et cos(π/2 − x) = sin x : l'expression vaut 2 sin x.",
+  "th": "Vérifie-toi",
+  "ancre": "p12",
+  "cours": "outils-de-trigonometrie",
+  "section": "Outils de trigonométrie",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-outils-de-trigonometrie-005",
+  "t": "mcq",
+  "html": true,
+  "q": "Les mesures 7π/4 et −π/4 désignent-elles le même point ?",
+  "opts": [
+   "Calculer le cosinus des deux",
+   "Convertir en degrés",
+   "Calculer la différence et la diviser par 2π"
+  ],
+  "fb": [
+   "Deux angles peuvent avoir le même cosinus sans être au même point, comme x et −x. Il faudrait aussi comparer les sinus : la différence est plus rapide.",
+   "Pas besoin de degrés : la différence en radians suffit.",
+   ""
+  ],
+  "a": 2,
+  "expl": "7π/4 − (−π/4) = 8π/4 = 2π, un tour entier : même point.",
+  "th": "Vérifie-toi",
+  "ancre": "p12",
+  "cours": "outils-de-trigonometrie",
+  "section": "Outils de trigonométrie",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-outils-de-trigonometrie-006",
+  "t": "mcq",
+  "html": true,
+  "q": "Résoudre cos x = sin(2x) dans ℝ.",
+  "opts": [
+   "Tout mettre au carré",
+   "Type 1 : cos A = cos B",
+   "Type 3 : transformer le sinus en cosinus"
+  ],
+  "fb": [
+   "Le carré ajouterait de fausses solutions (outil 11). On préfère se ramener à cos A = cos B, où chaque étape est une équivalence.",
+   "Les deux membres ne sont pas de la même fonction : un cosinus d'un côté, un sinus de l'autre.",
+   ""
+  ],
+  "a": 2,
+  "expl": "sin(2x) = cos(π/2 − 2x), donc cos x = cos(π/2 − 2x) : type 1.",
+  "th": "Vérifie-toi",
+  "ancre": "p12",
+  "cours": "outils-de-trigonometrie",
+  "section": "Outils de trigonométrie",
+  "source": "genere",
+  "origine": "verifie-toi"
+ }
+]

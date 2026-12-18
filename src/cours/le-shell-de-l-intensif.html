@@ -1,0 +1,840 @@
+<div id="haut"></div>
+<header class="hero">
+<p class="kicker">Pratique des machines, révisions de l'intensif de rentrée</p>
+<h1>Le shell de l'intensif, en exercices<small>Chemins, fichiers, redirections, processus, permissions, scripts et traitement de fichiers texte : de quoi arriver prêt à l'évaluation du 7 janvier.</small></h1>
+<p class="lede">L'évaluation porte sur le contenu de l'intensif de rentrée. Cette page te fait tout repasser, dans l'ordre du cours, avec une règle simple : tu tapes avant de lire la réponse. Chaque section commence par quelques questions rapides, puis des exercices à faire dans un vrai terminal, sur un dossier d'entraînement que tu installes en une commande. Elle se termine par un sujet de synthèse chronométré et par des questions à me renvoyer.</p>
+<ul class="meta">
+<li>Durée : environ 6 h, en 4 ou 5 séances</li>
+<li>Prérequis : les supports de l'intensif</li>
+<li>Évaluation : jeudi 7 janvier 2027</li>
+<li>Version du 11 décembre 2026</li>
+</ul>
+</header>
+
+<main>
+
+<!-- ============ 0 ============ -->
+<section id="p0">
+<h2><span class="num">0</span>Mode d'emploi</h2>
+<div class="box">
+<p class="lbl">Comment travailler avec cette page</p>
+<ol>
+<li><b>Commence par la section 1</b> : six questions sur une feuille, sans rien lire d'autre. Les réponses sont à la section 10.</li>
+<li><b>Installe le terrain d'entraînement</b> (juste en dessous) : tous les exercices marqués «&#160;terminal&#160;» se font dessus.</li>
+<li><b>Dans chaque exercice, écris ta commande avant d'ouvrir les indices</b>, puis teste-la. Ouvre la correction seulement après. Une commande que tu as cherchée, même fausse, se retient mieux qu'une commande que tu as lue.</li>
+<li><b>Le sujet de la section 9 se fait en temps limité</b>, sans la page ouverte, quelques jours après le reste.</li>
+<li><b>Les questions de la section 11 sont à me renvoyer</b> deux ou trois jours avant l'évaluation, sans relire.</li>
+</ol>
+</div>
+
+<h3>Le terrain d'entraînement</h3>
+<p>Copie ce script dans un fichier <code>installer.sh</code> (avec nano, par exemple), puis lance <code>bash installer.sh</code>. Il crée un seul dossier, <code>~/pdm_revision</code>, et refuse de faire quoi que ce soit si ce dossier existe déjà : il ne peut rien écraser. Lis-le avant de le lancer, c'est un bon réflexe avec tout script copié d'ailleurs.</p>
+<pre><code>#!/bin/bash
+# Installe le terrain d'entraînement de révision PdM dans ~/pdm_revision
+set -eu
+
+DOSSIER="$HOME/pdm_revision"
+
+if [ -e "$DOSSIER" ]; then
+    echo "Le dossier $DOSSIER existe déjà : je ne touche à rien." &gt;&amp;2
+    echo "Pour repartir de zéro : rm -r $DOSSIER   puis relance ce script." &gt;&amp;2
+    exit 1
+fi
+
+mkdir -p "$DOSSIER/projets/web" "$DOSSIER/projets/scripts"
+cd "$DOSSIER"
+
+cat &gt; notes.csv &lt;&lt; 'EOF'
+nom,groupe,matiere,note
+Diallo,A,Racket,14
+Martin,B,Python,9
+Nguyen,A,Python,17
+Diallo,A,Python,12
+Bernard,C,Racket,
+Martin,B,Racket,11
+Nguyen,A,Racket,15
+Petit,C,Python,8
+Bernard,C,Python,13
+Petit,C,Racket,10
+Martin,B,Python,9
+Leroy,A,Racket,20
+EOF
+
+printf 'Bonjour\n' &gt; projets/lisez-moi.txt
+printf '&lt;p&gt;accueil&lt;/p&gt;\n' &gt; projets/web/index.html
+printf '&lt;p&gt;cv&lt;/p&gt;\n' &gt; projets/web/cv.html
+printf 'echo sauvegarde\n' &gt; projets/scripts/sauve.sh
+printf 'brouillon\n' &gt; projets/.brouillon
+
+cat &gt; projets/scripts/salut.sh &lt;&lt; 'EOF'
+#!/bin/bash
+NOM="Siaibou"
+echo "Salut $NOM"
+EOF
+chmod 644 projets/scripts/salut.sh
+
+echo "Terrain installé dans $DOSSIER"</code></pre>
+<p class="note">Tu y trouveras <code>notes.csv</code> (des notes fictives, une ligne par étudiant et par matière), et un dossier <code>projets</code> avec des sous-dossiers, un fichier caché et un script qui n'est pas encore exécutable. Pour recommencer à zéro : <code>rm -r ~/pdm_revision</code>, puis relance l'installation. Vérifie bien le chemin avant d'appuyer sur Entrée.</p>
+
+<h3>Le calendrier</h3>
+<div class="box warn">
+<p class="lbl">Tes priorités d'abord</p>
+<p>Tu as l'évaluation d'architecture le 14 décembre et celle de méthodologie de la programmation le 17. Ne commence pas cette page avant : elles passent en premier. Ensuite, une proposition, à ajuster :</p>
+<ul>
+<li><b>vers le 19 décembre</b> : sections 1 à 4 (prétest, chemins, fichiers, redirections) ;</li>
+<li><b>vers le 22 décembre</b> : sections 5 à 7 (processus, permissions, scripts) ;</li>
+<li><b>vers le 27 décembre</b> : section 8 (traitement de fichiers texte) ;</li>
+<li><b>vers le 2 janvier</b> : le sujet de synthèse de la section 9, chronométré ;</li>
+<li><b>vers le 4 janvier</b> : les questions de la section 11, sans relire, à m'envoyer ;</li>
+<li><b>le 6 janvier</b> : uniquement ce que la correction aura montré comme fragile.</li>
+</ul>
+<p>Espacer les séances fait mieux retenir que tout faire la veille : c'est le module A03 de ton parcours «&#160;Apprendre à apprendre&#160;». Le jeu de piste, à rendre le 15 janvier, est un travail noté : je t'aiderai par des indices quand tu t'y mettras, pas avec des solutions.</p>
+</div>
+
+<div class="box nts">
+<p class="lbl">Ce que couvre cette page, et ce qu'elle ne couvre pas</p>
+<p>Je me suis appuyé sur les supports que j'ai de l'intensif : le jour 1 (parties 1 et 2), le jour 2 (préambule et partie 1), le TP du jour 3 sur la base de données, et l'aide-mémoire Bash. Je n'ai pas de support pour d'éventuels jours 4 et 5, ni d'information sur la forme de l'évaluation (sur machine, sur papier, QCM, durée). Les TP sur les expressions régulières datent d'octobre et de novembre : ils ne sont donc pas «&#160;l'intensif&#160;», et je ne les ai pas inclus. Si tu apprends que l'évaluation les couvre, ou si tu as d'autres supports, envoie-les-moi et je complète.</p>
+</div>
+
+<h3>Les sections</h3>
+<ul class="blk">
+<li><a href="#p1"><b>1</b>Prétest</a></li>
+<li><a href="#p2"><b>2</b>Se repérer : les chemins</a></li>
+<li><a href="#p3"><b>3</b>Fichiers et dossiers</a></li>
+<li><a href="#p4"><b>4</b>Flux et redirections</a></li>
+<li><a href="#p5"><b>5</b>Le terminal et les processus</a></li>
+<li><a href="#p6"><b>6</b>Les permissions</a></li>
+<li><a href="#p7"><b>7</b>Les scripts bash</a></li>
+<li><a href="#p8"><b>8</b>Traiter un fichier de données</a></li>
+<li><a href="#p9"><b>9</b>Sujet de synthèse</a></li>
+<li><a href="#p10"><b>10</b>Retour sur le prétest</a></li>
+<li><a href="#p11"><b>11</b>Bilan et questions à me renvoyer</a></li>
+<li><a href="#p12"><b>12</b>À vérifier dans les supports</a></li>
+</ul>
+</section>
+
+<!-- ============ 1 ============ -->
+<section id="p1">
+<h2><span class="num">1</span>Avant tout : ton prétest</h2>
+<p>Sur une feuille, sans terminal et sans chercher. Si tu ne sais pas, devine : tu verras à la section 10 pourquoi une réponse fausse maintenant t'aide quand même.</p>
+<ol>
+<li>Tu es dans <code>/home/sicamara/Documents</code> et tu tapes <code>cd</code> tout seul. Où te retrouves-tu ?</li>
+<li>Un fichier contient trois lignes. Tu tapes <code>echo "fin" &gt; fichier.txt</code>. Combien de lignes contient-il maintenant ?</li>
+<li>Écris les droits <code>640</code> en lettres, sous la forme <code>rwxr-x---</code>.</li>
+<li>Ton script <code>essai.sh</code> fonctionne avec <code>bash essai.sh</code>, mais <code>./essai.sh</code> répond «&#160;Permission non accordée&#160;». Pourquoi ?</li>
+<li>Tu tries les nombres 9, 10 et 100 avec <code>sort</code>, sans option. Dans quel ordre sortent-ils ?</li>
+<li>Que fait <code>cat notes.csv | wc -l</code> ?</li>
+</ol>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="p2">
+<h2><span class="num">2</span>Se repérer : les chemins</h2>
+<h3>2.1 L'essentiel</h3>
+<ul>
+<li>Un <b>chemin absolu</b> (<i>absolute path</i>) part de la racine <code>/</code> : il désigne le même endroit où que tu sois.</li>
+<li>Un <b>chemin relatif</b> (<i>relative path</i>) part du <b>répertoire de travail</b> (<i>working directory</i>), celui qu'affiche <code>pwd</code> : il change de sens quand tu changes de dossier.</li>
+<li><code>.</code> est le répertoire courant, <code>..</code> le répertoire parent, <code>~</code> le dossier personnel <b>de l'utilisateur connecté</b>.</li>
+<li><code>cd</code> sans argument ramène dans ton dossier personnel. <code>cd -</code> ramène dans le dossier précédent.</li>
+</ul>
+<p>L'arborescence des exercices :</p>
+<pre><code>/
+├── etc
+├── home
+│   ├── elsa
+│   │   ├── documents
+│   │   │   └── boulot
+│   │   │       └── rapport.odt
+│   │   └── images
+│   └── max
+│       └── musique
+└── tmp</code></pre>
+
+<div class="drill">
+<p class="lbl">Vérifie-toi (section 2)</p>
+<div class="mq" data-a="2">
+<p class="mq-q">Tu es dans <code>/home/elsa/images</code>. Quel chemin désigne <code>rapport.odt</code> ?</p>
+<div class="mq-c"><button type="button" data-fb="Depuis images, il n'y a pas de dossier documents : documents est à côté d'images, pas dedans.">documents/boulot/rapport.odt</button><button type="button" data-fb="Un .. remonte d'un seul cran : de images à elsa. Le deuxième te ferait sortir dans home.">../../documents/boulot/rapport.odt</button><button type="button">../documents/boulot/rapport.odt</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Un <code>..</code> pour remonter de <code>images</code> à <code>elsa</code>, puis on redescend dans <code>documents/boulot</code>.</div>
+</div>
+<div class="mq" data-a="1">
+<p class="mq-q">Max est connecté et tape <code>ls ~/documents</code>. Que se passe-t-il ?</p>
+<div class="mq-c"><button type="button" data-fb="~ ne désigne pas « le dossier d'elsa » : il désigne le dossier personnel de celui qui tape la commande.">Il voit le contenu de /home/elsa/documents</button><button type="button">Erreur : /home/max/documents n'existe pas</button><button type="button" data-fb="~ est remplacé par le shell avant que ls ne démarre : ls reçoit un chemin complet.">ls ne comprend pas le symbole ~</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Pour Max, <code>~</code> vaut <code>/home/max</code>. Le shell remplace <code>~</code> par ce chemin, et <code>ls</code> reçoit <code>/home/max/documents</code>, qui n'existe pas : «&#160;No such file or directory&#160;».</div>
+</div>
+</div>
+
+<div class="box cry">
+<p class="lbl">Une erreur de ta copie du jour 1</p>
+<p>À la question «&#160;chemin relatif de <code>rapport.odt</code> depuis <code>grub</code>&#160;», tu avais donné deux réponses. La première, <code>../../home/elsa/documents/boulot/rapport.odt</code>, est juste. La seconde, <code>~/elsa/documents/boulot/rapport.odt</code>, est fausse deux fois : <code>~</code> vaut déjà <code>/home/sicamara</code> (on obtiendrait <code>/home/sicamara/elsa/...</code>), et un chemin qui commence par <code>~</code> n'est pas relatif. C'est exactement le piège de la question ci-dessus : corrige ta copie avant de la réviser.</p>
+</div>
+
+<div class="ex">
+<h3>Exercice 2.1 : sur papier</h3>
+<ol type="a">
+<li>Donne le chemin absolu de <code>musique</code>.</li>
+<li>Tu es dans <code>/home/max/musique</code>. Donne un chemin relatif vers <code>rapport.odt</code>.</li>
+<li>Tu es dans <code>/home/elsa/images</code>. Tu tapes <code>cd ../documents/boulot</code>, puis <code>cd ../..</code>. Où es-tu ? Que va afficher <code>pwd</code> ?</li>
+<li>Tu es dans <code>/tmp</code>. Combien de <code>..</code> faut-il pour atteindre la racine ? Et depuis <code>/</code>, que fait <code>cd ..</code> ?</li>
+</ol>
+<div class="hints">
+<p>Pour un chemin relatif, compte les crans à remonter jusqu'au premier dossier commun, puis redescends.</p>
+<p>Pour la question c, fais-le étape par étape : écris le dossier où tu te trouves après chaque <code>cd</code>.</p>
+<p>La racine n'a pas de parent. Que pourrait bien faire <code>cd ..</code> à cet endroit, sans erreur ?</p>
+</div>
+<details class="sol"><summary>Correction</summary><div>
+<ol type="a">
+<li><code>/home/max/musique</code></li>
+<li><code>../../elsa/documents/boulot/rapport.odt</code> : deux crans pour remonter dans <code>home</code>, puis on redescend chez elsa.</li>
+<li>Après le premier <code>cd</code> : <code>/home/elsa/documents/boulot</code>. Après <code>cd ../..</code> : <code>/home/elsa</code>. <code>pwd</code> affiche <code>/home/elsa</code>.</li>
+<li>Un seul. Depuis <code>/</code>, <code>cd ..</code> ne fait rien et ne donne pas d'erreur : le parent de la racine, c'est la racine elle-même.</li>
+</ol>
+</div></details>
+</div>
+
+<div class="ex">
+<h3>Exercice 2.2 : terminal</h3>
+<p>Dans le terrain d'entraînement, et en vérifiant chaque fois avec <code>pwd</code> :</p>
+<ol type="a">
+<li>Va dans <code>~/pdm_revision/projets/web</code> avec un chemin absolu qui utilise <code>~</code>.</li>
+<li>Depuis là, va dans <code>scripts</code> avec un chemin relatif, en une seule commande.</li>
+<li>Reviens dans ton dossier personnel avec la commande la plus courte possible.</li>
+<li>Liste le contenu de <code>projets</code>, puis liste-le avec les fichiers cachés. Quel fichier apparaît en plus, et pourquoi était-il caché ?</li>
+</ol>
+<details class="sol"><summary>Correction</summary><div>
+<pre><code>cd ~/pdm_revision/projets/web
+cd ../scripts
+cd
+ls ~/pdm_revision/projets
+ls -a ~/pdm_revision/projets</code></pre>
+<p>Avec <code>-a</code> (<i>all</i>), on voit en plus <code>.</code>, <code>..</code> et <code>.brouillon</code>. Un fichier est caché quand son nom commence par un point : ce n'est pas une protection, seulement une convention d'affichage.</p>
+</div></details>
+</div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="p3">
+<h2><span class="num">3</span>Fichiers et dossiers : créer, copier, déplacer, supprimer, archiver</h2>
+<h3>3.1 L'essentiel</h3>
+<div class="tw"><table>
+<thead><tr><th>commande</th><th>ce qu'elle fait</th><th>sur un dossier</th></tr></thead>
+<tbody>
+<tr><td><code>mkdir d</code></td><td>crée un dossier</td><td><code>-p</code> crée les parents manquants, sans erreur si le dossier existe</td></tr>
+<tr><td><code>touch f</code></td><td>crée un fichier vide, ou met à jour sa date s'il existe</td><td>—</td></tr>
+<tr><td><code>cp src dest</code></td><td>copie</td><td><b><code>-r</code> obligatoire</b> ; <code>-a</code> garde aussi droits et dates</td></tr>
+<tr><td><code>mv src dest</code></td><td>déplace ou renomme</td><td>pas d'option nécessaire</td></tr>
+<tr><td><code>rm f</code></td><td>supprime, <b>sans corbeille</b></td><td><code>-d</code> pour un dossier vide, <code>-r</code> pour un dossier et son contenu</td></tr>
+<tr><td><code>zip -r a.zip d</code></td><td>crée une archive</td><td><b><code>-r</code> obligatoire</b>, sinon l'archive ne contient que le dossier vide</td></tr>
+<tr><td><code>unzip -l a.zip</code></td><td>liste le contenu sans extraire</td><td>—</td></tr>
+</tbody>
+</table></div>
+<p>L'<b>expansion d'accolades</b> (<i>brace expansion</i>) fabrique plusieurs mots avant que la commande ne démarre : <code>mkdir TP{1..5}</code> devient <code>mkdir TP1 TP2 TP3 TP4 TP5</code>. Pour voir ce qu'elle produit sans rien créer, mets <code>echo</code> devant.</p>
+
+<div class="drill">
+<p class="lbl">Vérifie-toi (section 3)</p>
+<div class="mq" data-a="1">
+<p class="mq-q">Pourquoi <code>mv</code> déplace-t-il un dossier sans option, alors que <code>cp</code> exige <code>-r</code> ?</p>
+<div class="mq-c"><button type="button" data-fb="Rien n'est plus « sûr » dans mv : il peut aussi écraser une destination.">Parce que mv est plus sûr</button><button type="button">Parce que déplacer, c'est changer une entrée de répertoire, sans recopier le contenu</button><button type="button" data-fb="mv accepte bien -r ? Essaie : il ne connaît pas cette option. Il n'en a pas besoin.">Parce que mv applique -r par défaut</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Sur un même disque, <code>mv</code> ne touche pas au contenu : il change le nom ou l'emplacement de l'entrée. <code>cp</code> doit recopier chaque fichier, donc descendre dans tout le dossier : c'est ce que demande <code>-r</code> (récursif, <i>recursive</i>).</div>
+</div>
+<div class="mq" data-a="0">
+<p class="mq-q">Que produit <code>echo {pdm,algo}/TP{1,2}</code> ?</p>
+<div class="mq-c"><button type="button">pdm/TP1 pdm/TP2 algo/TP1 algo/TP2</button><button type="button" data-fb="Les deux paires d'accolades se combinent : chaque dossier reçoit chaque TP.">pdm/TP1 algo/TP2</button><button type="button" data-fb="Le shell développe les accolades avant d'exécuter echo : echo ne les voit jamais.">{pdm,algo}/TP{1,2}</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Toutes les combinaisons : c'est un produit cartésien. Avec <code>mkdir -p</code> à la place d'<code>echo</code>, tu crées quatre dossiers d'un coup.</div>
+</div>
+</div>
+
+<div class="ex">
+<h3>Exercice 3.1 : terminal, l'exercice du jour 2 refait proprement</h3>
+<p>Dans <code>~/pdm_revision</code> :</p>
+<ol type="a">
+<li>En une seule commande, crée <code>cours/pdm/TP1</code> à <code>cours/pdm/TP5</code>, ainsi que <code>cours/algo</code>.</li>
+<li>Copie le dossier <code>projets</code> dans un dossier <code>sauvegarde</code>. Vérifie que le fichier caché a bien été copié.</li>
+<li>Crée une archive <code>sauvegarde.zip</code> de ce dossier, puis liste son contenu sans l'extraire.</li>
+<li>Déplace l'archive sur ton Bureau, vérifie qu'elle y est, puis supprime-la.</li>
+</ol>
+<div class="hints">
+<p>Pour a : <code>mkdir</code> avec l'option qui crée les parents, et des accolades. Teste d'abord avec <code>echo</code> devant.</p>
+<p>Pour b : sans la bonne option, <code>cp</code> refuse les dossiers. Pour voir un fichier caché, il faut une option de <code>ls</code>.</p>
+<p>Pour d : sur une Ubuntu en français, le Bureau s'appelle <code>~/Bureau</code>. La commande <code>xdg-user-dir DESKTOP</code> donne le bon nom sur n'importe quelle machine.</p>
+</div>
+<details class="sol"><summary>Correction</summary><div>
+<pre><code>mkdir -p cours/pdm/TP{1..5} cours/algo
+cp -r projets sauvegarde
+ls -a sauvegarde
+zip -r sauvegarde.zip sauvegarde
+unzip -l sauvegarde.zip
+mv sauvegarde.zip ~/Bureau
+ls ~/Bureau
+rm ~/Bureau/sauvegarde.zip</code></pre>
+<p><code>cp -r</code> copie bien <code>.brouillon</code> : les fichiers cachés ne sont cachés qu'à l'affichage. Sans <code>-r</code>, tu obtiens <code>cp: -r not specified; omitting directory 'projets'</code> (en français : «&#160;-r non spécifié ; omission du répertoire&#160;»). Si <code>zip</code> n'affiche pas la liste des fichiers ajoutés, c'est que tu as oublié <code>-r</code> : c'est le conseil de l'aide-mémoire pour les rendus Moodle.</p>
+</div></details>
+</div>
+
+<div class="ex">
+<h3>Exercice 3.2 : prédire les messages d'erreur</h3>
+<p>Le récapitulatif du jour 1 donne quatre messages. Pour chaque commande, lancée depuis <code>~/pdm_revision</code> après l'installation, <b>écris d'abord le message que tu attends</b>, puis vérifie.</p>
+<ol type="a">
+<li><code>cd projets/lisez-moi.txt</code></li>
+<li><code>mkdir projets</code></li>
+<li><code>ls fantome</code></li>
+<li><code>cp projets copie</code></li>
+<li><code>./projets/scripts/salut.sh</code></li>
+</ol>
+<details class="sol"><summary>Correction</summary><div>
+<div class="tw"><table>
+<thead><tr><th></th><th>message (en anglais ; traduit sur un système en français)</th><th>ce qu'il veut dire</th></tr></thead>
+<tbody>
+<tr><td>a</td><td><code>Not a directory</code></td><td>l'élément existe, mais c'est un fichier</td></tr>
+<tr><td>b</td><td><code>File exists</code></td><td>un élément porte déjà ce nom ; <code>mkdir -p</code> ne dirait rien</td></tr>
+<tr><td>c</td><td><code>No such file or directory</code></td><td>le chemin ne mène à rien</td></tr>
+<tr><td>d</td><td><code>-r not specified; omitting directory</code></td><td>il manque l'option récursive</td></tr>
+<tr><td>e</td><td><code>Permission denied</code></td><td>le fichier existe, mais il n'a pas le droit d'exécution (section 7)</td></tr>
+</tbody>
+</table></div>
+</div></details>
+</div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="p4">
+<h2><span class="num">4</span>Flux et redirections</h2>
+<h3>4.1 L'essentiel</h3>
+<div class="tw"><table>
+<thead><tr><th>numéro</th><th>flux</th><th>par défaut</th><th>pour le rediriger</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>entrée standard (<i>stdin</i>)</td><td>le clavier</td><td><code>&lt; fichier</code></td></tr>
+<tr><td>1</td><td>sortie standard (<i>stdout</i>)</td><td>l'écran</td><td><code>&gt;</code> écrase, <code>&gt;&gt;</code> ajoute à la fin, <code>|</code> envoie à une autre commande</td></tr>
+<tr><td>2</td><td>sortie d'erreur (<i>stderr</i>)</td><td>l'écran</td><td><code>2&gt;</code>, <code>2&gt;&gt;</code>, <code>2&gt;/dev/null</code> pour jeter</td></tr>
+</tbody>
+</table></div>
+<p>Deux règles qui expliquent presque tous les pièges : <b><code>&gt;</code> vide le fichier avant que la commande ne démarre</b>, et <b><code>&gt;</code> ne redirige que le flux 1</b>, jamais les erreurs.</p>
+
+<div class="ex">
+<h3>Exercice 4.1 : sur papier, puis terminal</h3>
+<p>Quel est le contenu de <code>s.txt</code> après ces quatre commandes ? Écris-le, puis vérifie avec <code>cat s.txt</code>.</p>
+<pre><code>echo "ligne 1" &gt; s.txt
+echo "ligne 2" &gt;&gt; s.txt
+echo "ligne 3" &gt; s.txt
+echo "ligne 4" &gt;&gt; s.txt</code></pre>
+<details class="sol"><summary>Correction</summary><div>
+<pre><code>ligne 3
+ligne 4</code></pre>
+<p>La troisième commande vide le fichier avant d'y écrire : les deux premières lignes sont perdues, sans avertissement. La quatrième ajoute à la suite.</p>
+</div></details>
+</div>
+
+<div class="ex">
+<h3>Exercice 4.2 : terminal, séparer les deux sorties</h3>
+<ol type="a">
+<li>Dans <code>~/pdm_revision</code>, lance <code>ls projets fantome &gt; liste.txt</code>. Avant d'appuyer sur Entrée, prédis : qu'est-ce qui s'affiche à l'écran ? Que contient <code>liste.txt</code> ?</li>
+<li>Modifie la commande pour que le message d'erreur aille dans <code>erreurs.txt</code> et que rien ne s'affiche.</li>
+<li>Modifie-la encore pour que l'erreur disparaisse complètement.</li>
+</ol>
+<div class="hints">
+<p>Il y a deux résultats : le contenu de <code>projets</code>, et une plainte sur <code>fantome</code>. Lequel passe par le flux 1, lequel par le flux 2 ?</p>
+<p>Un numéro de flux se place juste devant le chevron, sans espace.</p>
+</div>
+<details class="sol"><summary>Correction</summary><div>
+<ol type="a">
+<li>À l'écran : <code>ls: cannot access 'fantome': No such file or directory</code>. Dans <code>liste.txt</code> : le contenu de <code>projets</code>. L'erreur passe par le flux 2, que <code>&gt;</code> ne touche pas.</li>
+<li><code>ls projets fantome &gt; liste.txt 2&gt; erreurs.txt</code></li>
+<li><code>ls projets fantome &gt; liste.txt 2&gt; /dev/null</code> : <code>/dev/null</code> est un fichier spécial qui jette tout ce qu'on y écrit.</li>
+</ol>
+</div></details>
+</div>
+
+<div class="ex">
+<h3>Exercice 4.3 : le piège classique</h3>
+<p>Fais une copie, <code>cp notes.csv t.csv</code>, puis lance <code>cat t.csv &gt; t.csv</code>. Que contient <code>t.csv</code> ? Explique pourquoi en une phrase, avec le mot «&#160;avant&#160;».</p>
+<details class="sol"><summary>Correction</summary><div>
+<p>Il est vide (<code>wc -l t.csv</code> affiche 0). Le shell prépare la redirection <b>avant</b> de lancer <code>cat</code> : il vide <code>t.csv</code>, puis <code>cat</code> lit un fichier déjà vide. Pour filtrer un fichier vers lui-même, on passe par un fichier temporaire : <code>commande t.csv &gt; tmp &amp;&amp; mv tmp t.csv</code>.</p>
+</div></details>
+</div>
+
+<div class="ex">
+<h3>Exercice 4.4 : terminal, enchaîner avec le pipe</h3>
+<ol type="a">
+<li>Compte le nombre de fichiers dans <code>projets/web</code>, sans les compter toi-même.</li>
+<li>Affiche seulement les lignes de <code>ls -l projets/scripts</code> qui concernent des fichiers <code>.sh</code>.</li>
+<li>Combien de lignes contient <code>notes.csv</code> ? Et combien de lignes de données, sans l'en-tête ?</li>
+</ol>
+<details class="sol"><summary>Correction</summary><div>
+<pre><code>ls projets/web | wc -l
+ls -l projets/scripts | grep sh
+wc -l notes.csv
+tail -n +2 notes.csv | wc -l</code></pre>
+<p>13 lignes, dont 12 de données. Dans b, <code>grep sh</code> garde toute ligne qui contient «&#160;sh&#160;», n'importe où : ici ça suffit, mais un fichier <code>bashrc.txt</code> passerait aussi le filtre. <code>ls -l projets/scripts/*.sh</code> serait plus juste.</p>
+</div></details>
+</div>
+
+<div class="drill">
+<p class="lbl">Vérifie-toi (section 4)</p>
+<div class="mq" data-a="2">
+<p class="mq-q">Dans <code>ls -l | grep txt</code>, qu'est-ce qui passe dans le tuyau ?</p>
+<div class="mq-c"><button type="button" data-fb="Le pipe ne transmet pas des fichiers, mais du texte : ce que ls aurait affiché.">Les fichiers .txt eux-mêmes</button><button type="button" data-fb="grep ne reçoit pas d'arguments par le tuyau : il reçoit du texte sur son entrée standard.">Le mot txt</button><button type="button">Le texte que ls -l aurait affiché, ligne par ligne</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Le pipe branche la sortie standard de <code>ls -l</code> sur l'entrée standard de <code>grep</code>. <code>grep</code> lit ce texte et ne laisse passer que les lignes qui contiennent <code>txt</code>.</div>
+</div>
+</div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="p5">
+<h2><span class="num">5</span>Le terminal et les processus</h2>
+<h3>5.1 L'essentiel</h3>
+<div class="tw"><table>
+<thead><tr><th>action</th><th>effet</th></tr></thead>
+<tbody>
+<tr><td><code>commande &amp;</code></td><td>lance la commande en arrière-plan : le prompt revient tout de suite</td></tr>
+<tr><td><code>Ctrl+C</code></td><td>interrompt la commande au premier plan</td></tr>
+<tr><td><code>Ctrl+Z</code></td><td>met la commande au premier plan en pause (elle n'est pas arrêtée)</td></tr>
+<tr><td><code>bg</code> / <code>fg</code></td><td>relance le travail en pause en arrière-plan / le ramène au premier plan</td></tr>
+<tr><td><code>jobs</code></td><td>liste les travaux (<i>jobs</i>) du terminal</td></tr>
+<tr><td><code>Ctrl+D</code></td><td>signale la fin de l'entrée standard (voir section 12)</td></tr>
+</tbody>
+</table></div>
+<p>L'aide-mémoire donne la recette quand tu as oublié le <code>&amp;</code> en lançant un éditeur graphique : <code>Ctrl+Z</code>, puis <code>bg</code>. Tu retrouves ton prompt, et l'éditeur continue de tourner.</p>
+
+<div class="ex">
+<h3>Exercice 5.1 : terminal</h3>
+<ol type="a">
+<li>Lance <code>sleep 300</code>. Pourquoi le prompt ne revient-il pas ? Récupère-le <b>sans</b> arrêter <code>sleep</code>, et vérifie avec <code>jobs</code>.</li>
+<li>Ramène <code>sleep</code> au premier plan, puis arrête-le pour de bon.</li>
+<li>Lance <code>cat</code> sans argument, tape deux lignes, puis termine avec <code>Ctrl+D</code>. Recommence en terminant avec <code>Ctrl+C</code>. Le résultat est le même ; le mécanisme, non. Quelle est la différence ?</li>
+</ol>
+<details class="sol"><summary>Correction</summary><div>
+<pre><code>sleep 300
+# Ctrl+Z  ->  [1]+  Arrêté   sleep 300
+bg
+jobs        # [1]+  En cours d'exécution   sleep 300 &amp;
+fg
+# Ctrl+C</code></pre>
+<p>c : <code>cat</code> sans argument lit le clavier et recopie chaque ligne. <code>Ctrl+D</code> ne tue rien : il dit à <code>cat</code> «&#160;il n'y a plus rien à lire&#160;», et <code>cat</code> se termine normalement. <code>Ctrl+C</code> interrompt <code>cat</code> de force.</p>
+</div></details>
+</div>
+
+<div class="drill">
+<p class="lbl">Vérifie-toi (section 5)</p>
+<div class="mq" data-a="1">
+<p class="mq-q">Tu as lancé <code>gedit notes.txt &amp;</code>. Tu tapes <code>Ctrl+C</code> dans le terminal. Que devient gedit ?</p>
+<div class="mq-c"><button type="button" data-fb="Ctrl+C ne s'adresse qu'à la commande au premier plan. Avec &amp;, gedit est en arrière-plan.">Il se ferme</button><button type="button">Rien : il est en arrière-plan, Ctrl+C ne le concerne pas</button><button type="button" data-fb="Ctrl+C n'agit pas sur un travail en arrière-plan, pas même pour le mettre en pause.">Il se met en pause</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Sans le <code>&amp;</code>, <code>Ctrl+C</code> aurait fermé gedit. C'est ce que montre l'expérience du jour 1, dans l'ordre inverse.</div>
+</div>
+<div class="mq" data-a="0">
+<p class="mq-q">Tu fermes la fenêtre du terminal où tu avais lancé <code>gedit notes.txt &amp;</code>. Que devient gedit, en général ?</p>
+<div class="mq-c"><button type="button">Il se ferme aussi</button><button type="button" data-fb="Le &amp; rend le prompt, mais gedit reste rattaché au terminal. Quand celui-ci disparaît, il reçoit un signal de fin.">Il continue : le &amp; l'a rendu indépendant</button><button type="button" data-fb="Rien ne le met en pause ici.">Il se met en pause</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Arrière-plan ne veut pas dire indépendant. En fermant le terminal, ses travaux reçoivent le signal <code>SIGHUP</code> (<i>hang up</i>) et se terminent. Pour qu'un programme survive : <code>nohup commande &amp;</code>.</div>
+</div>
+</div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="p6">
+<h2><span class="num">6</span>Les permissions</h2>
+<h3>6.1 Lire une ligne de <code>ls -l</code></h3>
+<pre><code>-rwxr-x--- 1 sicamara users 44 déc. 11 15:57 salut.sh</code></pre>
+<div class="tw"><table>
+<thead><tr><th>partie</th><th>ici</th><th>sens</th></tr></thead>
+<tbody>
+<tr><td>type</td><td><code>-</code></td><td><code>-</code> fichier, <code>d</code> dossier, <code>l</code> lien symbolique</td></tr>
+<tr><td>utilisateur (<code>u</code>)</td><td><code>rwx</code></td><td>le propriétaire peut lire, écrire, exécuter</td></tr>
+<tr><td>groupe (<code>g</code>)</td><td><code>r-x</code></td><td>les membres du groupe peuvent lire et exécuter</td></tr>
+<tr><td>autres (<code>o</code>)</td><td><code>---</code></td><td>aucun droit</td></tr>
+<tr><td>propriétaire, groupe</td><td><code>sicamara users</code></td><td>à qui s'appliquent <code>u</code> et <code>g</code></td></tr>
+</tbody>
+</table></div>
+
+<h3>6.2 Le code octal</h3>
+<p>Chaque droit vaut une puissance de deux : <b>r = 4, w = 2, x = 1</b>. On additionne pour chaque entité : <code>rwx</code> = 4 + 2 + 1 = 7, <code>r-x</code> = 4 + 1 = 5, <code>---</code> = 0. Donc <code>rwxr-x---</code> s'écrit <code>750</code>. Parce que ce sont des puissances de deux, chaque somme de 0 à 7 correspond à une seule combinaison.</p>
+<div class="box cry">
+<p class="lbl"><span class="lv sup">support à vérifier</span>Une erreur dans le support du jour 2</p>
+<p>Le support écrit : «&#160;le code 7 = 1 + 2 + 3 signifie lecture (3) + écriture (2) + exécution (1)&#160;». La lecture vaut <b>4</b>, et 1 + 2 + 3 fait 6. La bonne écriture est 7 = 4 + 2 + 1. Ne révise pas sur cette ligne.</p>
+</div>
+<p>En mode symbolique, on écrit <b>qui / opérateur / quoi</b> : <code>chmod u+x f</code> ajoute <code>x</code> au propriétaire, <code>chmod go-w f</code> retire <code>w</code> au groupe et aux autres, <code>chmod g=r f</code> fixe le groupe à exactement <code>r</code>, <code>chmod a+r f</code> ajoute <code>r</code> à tout le monde.</p>
+
+<div class="ex">
+<h3>Exercice 6.1 : conversions, sur papier</h3>
+<ol type="a">
+<li>En lettres : <code>754</code>, <code>640</code>, <code>700</code>, <code>421</code>.</li>
+<li>En octal : <code>rwxr-x--x</code>, <code>rw-rw-r--</code>, <code>r--------</code>, <code>rwxrwxrwx</code>.</li>
+</ol>
+<details class="sol"><summary>Correction</summary><div>
+<ol type="a">
+<li><code>754</code> = <code>rwxr-xr--</code> ; <code>640</code> = <code>rw-r-----</code> ; <code>700</code> = <code>rwx------</code> ; <code>421</code> = <code>r---w---x</code>.</li>
+<li><code>751</code> ; <code>664</code> ; <code>400</code> ; <code>777</code>.</li>
+</ol>
+<p><code>421</code> est l'exemple du cours : le propriétaire peut lire mais plus écrire dans son propre fichier. Il garde pourtant le droit de changer les permissions, qui vient de la propriété, pas des bits <code>rwx</code>.</p>
+</div></details>
+</div>
+
+<div class="ex">
+<h3>Exercice 6.2 : terminal</h3>
+<p>Sur <code>~/pdm_revision/projets/scripts/sauve.sh</code>, vérifie avec <code>ls -l</code> après chaque commande :</p>
+<ol type="a">
+<li>Ajoute le droit d'exécution au propriétaire seulement.</li>
+<li>Retire le droit de lecture aux autres.</li>
+<li>Fixe les droits du groupe à lecture seule, quels qu'ils soient avant.</li>
+<li>Fais la même chose qu'en a, b et c, mais en une seule commande octale.</li>
+<li>Affiche les droits de ton dossier personnel lui-même (pas de son contenu), puis retire l'écriture au groupe et aux autres.</li>
+</ol>
+<div class="hints">
+<p>Pour d : pars des droits obtenus après c, écris-les en lettres, puis convertis.</p>
+<p>Pour e : <code>ls -l ~</code> liste le contenu du dossier. Une option de <code>ls</code> décrit le dossier lui-même.</p>
+</div>
+<details class="sol"><summary>Correction</summary><div>
+<pre><code>chmod u+x sauve.sh      # rwxr--r--
+chmod o-r sauve.sh      # rwxr-----
+chmod g=r sauve.sh      # rwxr-----
+chmod 740 sauve.sh      # rwxr-----
+ls -ld ~
+chmod go-w ~</code></pre>
+<p>Partis de <code>rw-r--r--</code> (644, les droits par défaut d'un fichier créé), on arrive à <code>rwxr-----</code>, soit 740. Ici <code>g=r</code> ne change rien, puisque le groupe avait déjà <code>r--</code> : c'est normal, <code>=</code> fixe un état, il ne fait pas forcément un changement. Pour le dossier personnel, <code>chmod 700 ~</code> ferme tout aux autres.</p>
+</div></details>
+</div>
+
+<div class="drill">
+<p class="lbl">Vérifie-toi (section 6)</p>
+<div class="mq" data-a="1">
+<p class="mq-q">Sur un <b>dossier</b>, à quoi sert le droit <code>x</code> ?</p>
+<div class="mq-c"><button type="button" data-fb="On n'exécute pas un dossier. Sur un dossier, les trois lettres changent de sens.">À exécuter les programmes qu'il contient</button><button type="button">À le traverser : y entrer avec cd, accéder aux fichiers qu'il contient</button><button type="button" data-fb="Lister les noms, c'est le rôle de r sur un dossier.">À lister son contenu</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Sur un dossier : <code>r</code> liste les noms, <code>w</code> crée, renomme ou supprime des entrées, <code>x</code> traverse. Sans <code>x</code>, même un fichier lisible à l'intérieur reste inaccessible.</div>
+</div>
+<div class="mq" data-a="2">
+<p class="mq-q">Pourquoi <code>chmod 777</code> est-il presque toujours une mauvaise réponse dans la pratique ?</p>
+<div class="mq-c"><button type="button" data-fb="777 marche très bien, techniquement. Le problème est ailleurs.">Parce que la commande est refusée</button><button type="button" data-fb="Les fichiers cachés ne sont pas concernés.">Parce qu'il rend le fichier caché</button><button type="button">Parce que n'importe quel compte de la machine peut alors le modifier</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">C'est la réponse attendue à «&#160;donner le maximum de droits à tous&#160;», mais un script en 777 peut être réécrit par n'importe qui, puis exécuté par sa victime. On donne le minimum nécessaire : c'est le <b>principe de moindre privilège</b> (<i>least privilege</i>).</div>
+</div>
+</div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="p7">
+<h2><span class="num">7</span>Les scripts bash</h2>
+<h3>7.1 L'essentiel</h3>
+<ul>
+<li>Un script est un fichier texte de commandes. La première ligne, le <b>shebang</b> (<code>#!/bin/bash</code> ou <code>#!/usr/bin/bash</code>), dit quel interpréteur utiliser.</li>
+<li><code>bash script.sh</code> fait <b>lire</b> le fichier par bash : le droit <code>r</code> suffit. <code>./script.sh</code> demande au système de l'<b>exécuter</b> : il faut aussi <code>x</code>.</li>
+<li>Le <code>./</code> est nécessaire parce que le dossier courant n'est pas dans le <code>PATH</code>, la liste des dossiers où le shell cherche les commandes (<code>echo "$PATH"</code>).</li>
+<li>Une variable : <code>NOM="Siaibou"</code>, <b>sans espace</b> autour du <code>=</code>. On la lit avec <code>"$NOM"</code>, entre guillemets doubles.</li>
+<li><code>read VAR</code> lit une ligne au clavier. Pour poser la question sur la même ligne : <code>echo -n "Question ? "</code> avant, ou <code>read -p "Question ? " VAR</code>.</li>
+</ul>
+
+<div class="ex">
+<h3>Exercice 7.1 : terminal, réparer salut.sh</h3>
+<ol type="a">
+<li>Dans <code>projets/scripts</code>, lance <code>bash salut.sh</code>, puis <code>./salut.sh</code>. Note le message d'erreur exact, copié depuis le terminal.</li>
+<li>Rends le script exécutable pour toi seul, et relance-le.</li>
+<li>Modifie-le pour qu'il demande le nom au lieu de l'avoir écrit en dur, avec la question sur la même ligne que la réponse. Trouve les deux façons.</li>
+</ol>
+<details class="sol"><summary>Correction</summary><div>
+<p>a : <code>bash: ./salut.sh: Permission denied</code> (en français : «&#160;Permission non accordée&#160;»). Le fichier est en <code>rw-r--r--</code> : lisible, donc <code>bash salut.sh</code> marche, mais pas exécutable.</p>
+<pre><code>chmod u+x salut.sh
+./salut.sh          # Salut Siaibou</code></pre>
+<p>c, première façon :</p>
+<pre><code>#!/bin/bash
+echo -n "Quel est votre nom ? "
+read NOM
+echo "Salut $NOM"</code></pre>
+<p>Deuxième façon, plus courante :</p>
+<pre><code>#!/bin/bash
+read -p "Quel est votre nom ? " NOM
+echo "Salut $NOM"</code></pre>
+</div></details>
+</div>
+
+<div class="ex">
+<h3>Exercice 7.2 : écrire un script de rendu</h3>
+<p>L'aide-mémoire décrit un dépôt propre sur Moodle : un dossier <code>NOM_TP2</code>, les fichiers copiés dedans, puis une archive. Écris un script <code>rendu.sh</code>, dans <code>~/pdm_revision</code>, qui fait tout ça pour <code>notes.csv</code>, avec ton nom dans une variable. Rends-le exécutable, lance-le, et vérifie le contenu de l'archive sans l'extraire.</p>
+<div class="hints">
+<p>Deux variables suffisent : ton nom, puis le nom du dossier construit à partir de ton nom. Pour coller une variable et du texte : <code>"${NOM}_TP2"</code>.</p>
+<p>Quatre commandes après les variables : créer le dossier, copier, archiver avec la bonne option. Mets des guillemets autour de chaque variable.</p>
+</div>
+<details class="sol"><summary>Correction</summary><div>
+<pre><code>#!/bin/bash
+NOM="CAMARA"
+DOSSIER="${NOM}_TP2"
+mkdir -p "$DOSSIER"
+cp notes.csv "$DOSSIER"
+zip -r "$DOSSIER.zip" "$DOSSIER"</code></pre>
+<pre><code>chmod u+x rendu.sh
+./rendu.sh
+unzip -l CAMARA_TP2.zip</code></pre>
+<p>Les accolades de <code>${NOM}_TP2</code> sont nécessaires : sans elles, bash chercherait une variable nommée <code>NOM_TP2</code>, vide. Le script ne marche que lancé depuis <code>~/pdm_revision</code>, parce que <code>notes.csv</code> est un chemin relatif.</p>
+</div></details>
+</div>
+
+<div class="drill">
+<p class="lbl">Vérifie-toi (section 7)</p>
+<div class="mq" data-a="0">
+<p class="mq-q">Tu écris <code>NOM = "Siaibou"</code> dans un script. Que se passe-t-il ?</p>
+<div class="mq-c"><button type="button">Erreur : bash cherche une commande nommée NOM</button><button type="button" data-fb="Bash découpe la ligne sur les espaces avant de la comprendre.">Ça marche, les espaces sont ignorés</button><button type="button" data-fb="Aucune variable n'est créée : la ligne n'est pas lue comme une affectation.">NOM vaut " Siaibou" avec une espace</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Avec les espaces, bash lit «&#160;lancer la commande <code>NOM</code> avec les arguments <code>=</code> et <code>Siaibou</code>&#160;» : <code>NOM: command not found</code>.</div>
+</div>
+<div class="mq" data-a="1">
+<p class="mq-q">Pourquoi faut-il taper <code>./salut.sh</code> et pas seulement <code>salut.sh</code> ?</p>
+<div class="mq-c"><button type="button" data-fb="Le ./ ne change pas les droits : sans x, ./salut.sh échoue aussi.">Pour donner le droit d'exécution</button><button type="button">Parce que le shell ne cherche les commandes que dans les dossiers du PATH, et le dossier courant n'en fait pas partie</button><button type="button" data-fb="L'extension .sh n'a aucun rôle pour le système.">Parce que l'extension .sh l'exige</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Le <code>./</code> dit «&#160;ce fichier-ci, dans le dossier courant&#160;». Si le dossier courant était dans le <code>PATH</code>, un fichier piégé nommé <code>ls</code> déposé dans un dossier partagé serait exécuté à la place du vrai <code>ls</code>.</div>
+</div>
+</div>
+</section>
+
+<!-- ============ 8 ============ -->
+<section id="p8">
+<h2><span class="num">8</span>Traiter un fichier de données</h2>
+<h3>8.1 L'essentiel, d'après le TP du jour 3</h3>
+<div class="tw"><table>
+<thead><tr><th>commande</th><th>rôle</th><th>options à connaître</th></tr></thead>
+<tbody>
+<tr><td><code>head</code> / <code>tail</code></td><td>début / fin d'un fichier</td><td><code>head -n 1</code> : la première ligne ; <code>tail -n +2</code> : tout à partir de la ligne 2</td></tr>
+<tr><td><code>sort</code></td><td>trie les lignes</td><td><code>-t,</code> séparateur ; <code>-k4,4</code> trier sur la colonne 4 seule ; <code>-n</code> numérique ; <code>-r</code> inverse ; <code>-u</code> sans doublons</td></tr>
+<tr><td><code>cut</code></td><td>extrait des colonnes</td><td><code>-d,</code> séparateur ; <code>-f1</code> colonne 1</td></tr>
+<tr><td><code>tr</code></td><td>remplace des caractères</td><td><code>tr 'a-z' 'A-Z'</code> ; <code>tr ',' '\n'</code></td></tr>
+<tr><td><code>uniq</code></td><td>fusionne les lignes identiques <b>consécutives</b></td><td><code>-d</code> les doublons seulement ; <code>-c</code> compter</td></tr>
+<tr><td><code>wc</code></td><td>compte</td><td><code>-l</code> lignes</td></tr>
+<tr><td><code>grep</code></td><td>filtre les lignes</td><td><code>-c</code> compter les lignes trouvées ; <code>-v</code> inverser</td></tr>
+<tr><td><code>comm</code></td><td>compare deux fichiers <b>triés</b></td><td>colonnes : 1 = seulement dans le 1er, 2 = seulement dans le 2e, 3 = dans les deux ; <code>-1</code>, <code>-2</code>, <code>-3</code> les <b>suppriment</b></td></tr>
+<tr><td><code>paste</code></td><td>colle deux fichiers côte à côte</td><td>ligne 1 avec ligne 1, ligne 2 avec ligne 2…</td></tr>
+</tbody>
+</table></div>
+
+<div class="drill">
+<p class="lbl">Vérifie-toi (section 8)</p>
+<div class="mq" data-a="1">
+<p class="mq-q">Les notes 8, 9, 10, 11 sont triées avec <code>sort</code>, sans <code>-n</code>. Dans quel ordre sortent-elles ?</p>
+<div class="mq-c"><button type="button" data-fb="C'est l'ordre numérique, celui de sort -n.">8, 9, 10, 11</button><button type="button">10, 11, 8, 9</button><button type="button" data-fb="sort trie dans l'ordre croissant par défaut ; -r inverserait.">11, 10, 9, 8</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Sans <code>-n</code>, <code>sort</code> compare caractère par caractère, comme dans un dictionnaire : «&#160;1&#160;» vient avant «&#160;8&#160;», donc 10 et 11 passent devant 8.</div>
+</div>
+<div class="mq" data-a="2">
+<p class="mq-q"><code>comm -1 -3 a.txt b.txt</code> affiche…</p>
+<div class="mq-c"><button type="button" data-fb="Les options suppriment les colonnes nommées : -1 et -3 retirent les colonnes 1 et 3.">les lignes seulement dans a.txt</button><button type="button" data-fb="C'est la colonne 3, justement supprimée par -3.">les lignes communes</button><button type="button">les lignes seulement dans b.txt</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Il reste la colonne 2 : les lignes présentes seulement dans le second fichier. Pour «&#160;seulement dans le premier&#160;», c'est <code>comm -2 -3</code>, aussi écrit <code>comm -23</code>.</div>
+</div>
+<div class="mq" data-a="0">
+<p class="mq-q">Un fichier contient trois lignes : <code>ee</code>, <code>e</code>, <code>x</code>. Que donne <code>grep -c e</code> ?</p>
+<div class="mq-c"><button type="button">2</button><button type="button" data-fb="-c compte les lignes qui contiennent le motif, pas le nombre de fois où il apparaît.">3</button><button type="button" data-fb="Deux lignes contiennent au moins un e.">1</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok"><code>grep -c</code> compte les <b>lignes</b> trouvées. Une ligne qui contient le motif plusieurs fois ne compte qu'une fois.</div>
+</div>
+</div>
+
+<div class="ex">
+<h3>Exercice 8.1 : terminal, sur notes.csv</h3>
+<p>Dans <code>~/pdm_revision</code>. Une commande par question, avec pipes si besoin. Note tes commandes dans un fichier <code>revision.sh</code>, comme au TP du jour 3.</p>
+<ol type="a">
+<li>Mets l'en-tête dans <code>en_tete.csv</code> et les lignes de données dans <code>corps.csv</code>.</li>
+<li>Trie <code>corps.csv</code> par note décroissante.</li>
+<li>Affiche les trois meilleures notes (les lignes entières).</li>
+<li>Affiche la liste des noms d'étudiants, triée, sans doublons. Combien y a-t-il d'étudiants différents ?</li>
+<li>Une ligne apparaît deux fois à l'identique : trouve-la avec une commande.</li>
+<li>Trouve la ligne où la note est manquante.</li>
+<li>Affiche la liste des noms en majuscules.</li>
+</ol>
+<div class="hints">
+<p>a : <code>head</code> et <code>tail</code>, chacun avec la bonne option, et une redirection.</p>
+<p>b : quatre options pour <code>sort</code> : le séparateur, la colonne, le tri numérique, l'ordre inverse.</p>
+<p>d : <code>cut</code> pour isoler la colonne, puis <code>sort</code> avec l'option qui supprime les doublons. Ajoute <code>wc -l</code> pour compter.</p>
+<p>e : <code>uniq</code> ne voit que les doublons <b>consécutifs</b>. Que faut-il faire avant ?</p>
+<p>f : une note manquante, c'est une ligne qui se termine juste après la dernière virgule. Le symbole <code>$</code> désigne la fin de ligne pour <code>grep</code>.</p>
+</div>
+<details class="sol"><summary>Correction</summary><div>
+<pre><code>head -n 1 notes.csv &gt; en_tete.csv
+tail -n +2 notes.csv &gt; corps.csv
+sort -t, -k4,4 -nr corps.csv
+sort -t, -k4,4 -nr corps.csv | head -n 3
+cut -d, -f1 corps.csv | sort -u
+cut -d, -f1 corps.csv | sort -u | wc -l
+sort corps.csv | uniq -d
+grep ',$' corps.csv
+cut -d, -f1 corps.csv | sort -u | tr 'a-z' 'A-Z'</code></pre>
+<p>Résultats : c donne Leroy (20), Nguyen en Python (17), Nguyen en Racket (15) ; d donne 6 étudiants (Bernard, Diallo, Leroy, Martin, Nguyen, Petit) ; e donne <code>Martin,B,Python,9</code> ; f donne <code>Bernard,C,Racket,</code>. Au passage, dans b, la note vide se retrouve en dernier : pour <code>sort -n</code>, une case vide vaut 0.</p>
+<p>Le piège de <code>-k</code> : <code>-k4</code> veut dire «&#160;de la colonne 4 jusqu'à la fin de la ligne&#160;», <code>-k4,4</code> «&#160;la colonne 4 seule&#160;». Ici c'est la dernière colonne, donc ça ne change rien. Mais compare <code>sort -t, -k3 corps.csv</code> et <code>sort -t, -k3,3 corps.csv</code> : dans le premier, à matière égale, la note départage les lignes, parce qu'elle fait partie de la clé (et dans l'ordre des caractères : 12, 13, 17, 8, 9, puisqu'il n'y a pas de <code>-n</code>).</p>
+</div></details>
+</div>
+
+<div class="ex">
+<h3>Exercice 8.2 : terminal, comm et paste</h3>
+<ol type="a">
+<li>Crée <code>python.txt</code> et <code>racket.txt</code> : les noms des étudiants qui ont une note dans chaque matière, triés, sans doublons.</li>
+<li>Avec <code>comm</code>, trouve les étudiants qui ont une note en Racket mais pas en Python. Puis ceux qui ont les deux : combien sont-ils ?</li>
+<li>Crée <code>groupes.txt</code> qui contient A, B et C sur trois lignes, en une seule commande <code>echo</code>.</li>
+<li>Avec trois <code>grep</code> et les redirections <code>&gt;</code> puis <code>&gt;&gt;</code>, mets dans <code>compte.txt</code> le nombre de lignes de chaque groupe.</li>
+<li>Affiche les groupes et leurs comptes côte à côte.</li>
+</ol>
+<div class="hints">
+<p>a : pour Python, <code>grep</code> garde les lignes de la matière, <code>cut</code> garde les noms, <code>sort -u</code> trie sans doublons. Cherche <code>,Python,</code> avec les virgules, pour ne pas attraper un nom qui contiendrait le mot.</p>
+<p>b : quelle colonne de <code>comm</code> veux-tu garder ? Supprime les deux autres.</p>
+<p>c : <code>echo</code> doit interpréter <code>\n</code> comme un retour à la ligne. Une option le permet ; regarde <code>man echo</code>.</p>
+<p>d : pour le groupe A, cherche <code>,A,</code> : un A tout seul attraperait aussi des lettres dans les noms.</p>
+</div>
+<details class="sol"><summary>Correction</summary><div>
+<pre><code>grep ',Python,' corps.csv | cut -d, -f1 | sort -u &gt; python.txt
+grep ',Racket,' corps.csv | cut -d, -f1 | sort -u &gt; racket.txt
+comm -13 python.txt racket.txt          # Leroy
+comm -12 python.txt racket.txt | wc -l  # 5
+echo -e "A\nB\nC" &gt; groupes.txt
+grep -c ',A,' corps.csv &gt; compte.txt
+grep -c ',B,' corps.csv &gt;&gt; compte.txt
+grep -c ',C,' corps.csv &gt;&gt; compte.txt
+paste groupes.txt compte.txt</code></pre>
+<p>Le dernier affiche <code>A 5</code>, <code>B 3</code>, <code>C 4</code>, séparés par une tabulation. <code>join</code> ne convient pas ici : il rapproche deux fichiers sur une colonne commune, et <code>compte.txt</code> n'en a pas.</p>
+<p>Sans <code>-e</code>, <code>echo "A\nB\nC"</code> écrit littéralement <code>A\nB\nC</code> sur une seule ligne. <code>printf 'A\nB\nC\n'</code> marche aussi, sans option.</p>
+</div></details>
+</div>
+</section>
+
+<!-- ============ 9 ============ -->
+<section id="p9">
+<h2><span class="num">9</span>Sujet de synthèse</h2>
+<div class="box key">
+<p class="lbl">Les conditions</p>
+<p>Quelques jours après les sections 2 à 8. <b>45 minutes</b>, page fermée, avec seulement le terminal et <code>man</code>. Repars d'un terrain neuf : <code>rm -r ~/pdm_revision</code>, puis relance l'installation. Note tes commandes dans <code>reponses.sh</code>, au fur et à mesure.</p>
+</div>
+<ol>
+<li>Dans <code>~/pdm_revision</code>, crée un dossier <code>examen</code>.</li>
+<li>Mets dans <code>examen/python_tri.csv</code> les lignes de notes de Python, sans l'en-tête, triées par note décroissante.</li>
+<li>Mets dans <code>examen/absents.txt</code> le nom de chaque étudiant dont une note manque.</li>
+<li>Écris un script <code>examen/stats.sh</code>, exécutable par toi seul, qui affiche le nombre d'étudiants différents, puis chaque groupe avec son nombre de lignes, côte à côte.</li>
+<li>Lance-le depuis <code>~/pdm_revision</code>. Lance-le ensuite depuis <code>examen</code> : que se passe-t-il, et pourquoi ?</li>
+<li>Retire au dossier <code>examen</code> tous les droits du groupe et des autres, en mode symbolique. Vérifie.</li>
+<li>Crée <code>examen.zip</code> qui contient le dossier, et liste son contenu sans l'extraire.</li>
+<li>Pendant que tu y es : lance <code>sleep 600</code>, récupère ton prompt sans l'arrêter, puis termine-le proprement.</li>
+</ol>
+<details class="sol"><summary>Correction</summary><div>
+<pre><code>mkdir examen
+tail -n +2 notes.csv | grep ',Python,' | sort -t, -k4,4 -nr &gt; examen/python_tri.csv
+tail -n +2 notes.csv | grep ',$' | cut -d, -f1 &gt; examen/absents.txt
+nano examen/stats.sh
+chmod u+x examen/stats.sh
+./examen/stats.sh
+chmod go-rwx examen
+ls -ld examen          # drwx------
+zip -r examen.zip examen
+unzip -l examen.zip
+sleep 600              # puis Ctrl+Z, bg, et pour finir : fg puis Ctrl+C</code></pre>
+<p>Le script :</p>
+<pre><code>#!/bin/bash
+echo "Etudiants distincts :"
+tail -n +2 notes.csv | cut -d, -f1 | sort -u | wc -l
+echo -e "A\nB\nC" &gt; groupes.txt
+grep -c ',A,' notes.csv &gt; compte.txt
+grep -c ',B,' notes.csv &gt;&gt; compte.txt
+grep -c ',C,' notes.csv &gt;&gt; compte.txt
+paste groupes.txt compte.txt</code></pre>
+<p>Résultats attendus : 6 étudiants ; A 5, B 3, C 4 ; un seul absent, Bernard ; dans <code>python_tri.csv</code>, six lignes, de Nguyen (17) à Petit (8), avec le doublon de Martin. Question 5 : lancé depuis <code>examen</code>, le script ne trouve pas <code>notes.csv</code> (<code>No such file or directory</code>), parce que les chemins du script sont relatifs au dossier d'où on le lance, pas au dossier où il se trouve.</p>
+<p>Barème que je te propose pour t'auto-corriger : un point par question réussie du premier coup, un demi-point si tu as dû tester plusieurs fois. En dessous de 6 sur 8, refais les sections concernées avant les questions de la section 11.</p>
+</div></details>
+</section>
+
+<!-- ============ 10 ============ -->
+<section id="p10">
+<h2><span class="num">10</span>Retour sur le prétest</h2>
+<p>Compare avec ce que tu as écrit à la section 1.</p>
+<details class="sol"><summary>Voir les réponses</summary><div>
+<ol>
+<li>Dans ton dossier personnel, <code>/home/sicamara</code> : <code>cd</code> sans argument y ramène (section 2).</li>
+<li><b>Une seule</b> : <code>&gt;</code> vide le fichier avant d'écrire. Avec <code>&gt;&gt;</code>, il en aurait quatre (section 4).</li>
+<li><code>rw-r-----</code> : 6 = 4 + 2, 4 = 4, 0 = rien (section 6).</li>
+<li>Il manque le droit d'exécution. <code>bash essai.sh</code> ne fait que lire le fichier ; <code>./essai.sh</code> demande au système de l'exécuter (section 7).</li>
+<li><b>10, 100, 9</b> : sans <code>-n</code>, le tri compare caractère par caractère (section 8).</li>
+<li>Elle compte les lignes de <code>notes.csv</code> : 13 dans le terrain. <code>wc -l notes.csv</code> fait la même chose sans <code>cat</code> (section 4).</li>
+</ol>
+</div></details>
+<div class="box nts">
+<p class="lbl">Pourquoi répondre avant</p>
+<p>Essayer de répondre avant d'apprendre, même en se trompant, aide à retenir la bonne réponse quand on la découvre ensuite, à condition de la découvrir : c'est l'effet de prétest, vu dans le module A01 de ton parcours «&#160;Apprendre à apprendre&#160;».</p>
+</div>
+</section>
+
+<!-- ============ 11 ============ -->
+<section id="p11">
+<h2><span class="num">11</span>Bilan et questions à me renvoyer</h2>
+<div class="box key">
+<p class="lbl">Le jour de l'évaluation, tu dois pouvoir, sans tes notes…</p>
+<ul>
+<li>écrire un chemin absolu ou relatif vers n'importe quel point d'une arborescence donnée ;</li>
+<li>créer, copier, déplacer, supprimer et archiver des dossiers, avec les bonnes options ;</li>
+<li>dire quel message d'erreur donne une commande, et ce qu'il signifie ;</li>
+<li>prédire le contenu d'un fichier après une suite de <code>&gt;</code> et <code>&gt;&gt;</code>, et séparer sortie et erreurs ;</li>
+<li>reprendre la main sur un terminal bloqué sans fermer le programme ;</li>
+<li>passer des lettres à l'octal et inversement, et écrire un <code>chmod</code> symbolique précis ;</li>
+<li>écrire, rendre exécutable et lancer un script qui utilise des variables et <code>read</code> ;</li>
+<li>enchaîner <code>head</code>, <code>tail</code>, <code>sort</code>, <code>cut</code>, <code>tr</code>, <code>uniq</code>, <code>wc</code>, <code>grep</code>, <code>comm</code> et <code>paste</code> sur un fichier CSV.</li>
+</ul>
+</div>
+<p><b>Deux ou trois jours avant l'évaluation, sans relire cette page.</b> Écris tes réponses, puis envoie-les-moi dans notre conversation. Je les corrige, et on décide de ce qu'il faut revoir le 6 janvier.</p>
+
+<div class="ex">
+<h3>Question 1 : la page blanche</h3>
+<p>Sur une page blanche, écris toutes les commandes de l'intensif dont tu te souviens, chacune avec son rôle et ses options importantes. Compare ensuite avec les tableaux des sections 3 à 8. Envoie-moi ta liste, puis ce que tu avais oublié.</p>
+</div>
+
+<div class="ex">
+<h3>Question 2 : les pièges</h3>
+<p>Explique en une ou deux phrases chacun, sans tester :</p>
+<ol type="a">
+<li>pourquoi <code>cat f.txt &gt; f.txt</code> vide le fichier ;</li>
+<li>pourquoi <code>ls dossier fantome &gt; liste.txt</code> affiche quand même un message ;</li>
+<li>pourquoi <code>sort corps.csv | uniq -d</code> trouve un doublon que <code>uniq -d corps.csv</code> peut rater ;</li>
+<li>pourquoi <code>comm</code> donne des résultats faux si un fichier n'est pas trié.</li>
+</ol>
+</div>
+
+<div class="ex">
+<h3>Question 3 : les permissions</h3>
+<ol type="a">
+<li>Convertis <code>rwxr-x--x</code> en octal, et <code>604</code> en lettres.</li>
+<li>Un dossier est en <code>rw-------</code>. Peux-tu y entrer avec <code>cd</code> ? Justifie.</li>
+<li>Écris, en mode symbolique, la commande qui donne au groupe exactement le droit de lecture sur <code>f</code>, sans toucher aux autres droits.</li>
+</ol>
+</div>
+
+<div class="ex">
+<h3>Question 4 : une commande à écrire</h3>
+<p>Sur <code>notes.csv</code>, écris la commande qui affiche le nom de l'étudiant qui a la plus faible note en Racket, en ignorant la ligne où la note manque.</p>
+<div class="hints">
+<p>Quatre étapes : garder les lignes de Racket qui ont une note, trier par note, garder la bonne ligne, puis la bonne colonne.</p>
+<p>Pour ignorer la ligne sans note, <code>grep</code> a une option qui inverse le filtre.</p>
+</div>
+</div>
+
+<div class="ex">
+<h3>Question 5, facultative : ta question</h3>
+<p>Un point qui te paraît encore flou, ou une commande dont tu ne comprends pas le comportement.</p>
+</div>
+</section>
+
+<!-- ============ 12 ============ -->
+<section id="p12">
+<h2><span class="num">12</span>À vérifier dans les supports</h2>
+<p>Voici des passages des supports qui me paraissent faux ou trompeurs. Vérifie-les avec l'enseignante : pour l'évaluation, c'est son support qui fait foi, sauf erreur qu'elle confirme.</p>
+<div class="tw"><table>
+<thead><tr><th>support</th><th>ce qui est écrit</th><th>ce que je pense</th></tr></thead>
+<tbody>
+<tr><td>Jour 2, partie 1, section 1.2</td><td>«&#160;le code 7 = 1 + 2 + 3 signifie lecture (3) + écriture (2) + exécution (1)&#160;»</td><td>La lecture vaut 4 : 7 = 4 + 2 + 1.</td></tr>
+<tr><td>Jour 2, partie 1, section 3.1</td><td><code>echo "$PATH$</code></td><td>Il manque le guillemet fermant : la commande attend la suite indéfiniment. Il faut <code>echo "$PATH"</code>.</td></tr>
+<tr><td>Jour 1, partie 2</td><td>«&#160;Exécutez Ctrl-C dans le terminal. La fenêtre s'est fermée&#160;», juste avant l'exemple avec <code>&amp;</code></td><td>Vrai pour un programme lancé sans <code>&amp;</code>. Avec <code>&amp;</code>, <code>Ctrl+C</code> ne le ferme pas (section 5).</td></tr>
+<tr><td>Jour 1, partie 2</td><td><code>&amp;</code> lance la commande «&#160;dans un autre shell&#160;»</td><td>Elle est lancée en arrière-plan par le même shell, et reste rattachée au terminal.</td></tr>
+<tr><td>Aide-mémoire, raccourcis</td><td>«&#160;Ctrl + d : arrêter le processus en cours&#160;»</td><td>Imprécis : <code>Ctrl+D</code> signale la fin de l'entrée. Le programme qui lit le clavier se termine de lui-même ; pour arrêter un programme, c'est <code>Ctrl+C</code>.</td></tr>
+<tr><td>TP Regex 1, exemple multiligne</td><td><code>echo "un\ndeux\ntrois" | grep -E --color "^u"</code></td><td>Dans bash, <code>echo</code> sans <code>-e</code> écrit <code>\n</code> tel quel : il n'y a qu'une ligne. Testé : <code>grep -c '^'</code> en compte une. Il faut <code>echo -e</code>.</td></tr>
+<tr><td>TP Regex 1, méta-caractères</td><td><code>\d</code> pour n'importe quel chiffre</td><td>Vrai sur regex101 en mode Python, mais <code>grep -E</code> ne le connaît pas : testé avec grep 3.11, la version d'Ubuntu 24.04, <code>\d</code> trouve la lettre d. Utilise <code>[0-9]</code>, ou <code>grep -P</code>.</td></tr>
+<tr><td>TP Regex 2, réponses de la partie 1.2</td><td><code>grep "e" -r . -c</code> «&#160;compte le nombre de e&#160;»</td><td><code>-c</code> compte les lignes qui contiennent un e, pas le nombre de e. Et <code>ls -ap | grep -v "/"</code> liste le dossier courant, pas forcément le dossier personnel.</td></tr>
+</tbody>
+</table></div>
+</section>
+
+</main>
+
+<footer>Pratique des machines, révisions de l'intensif de rentrée, version du 11 décembre 2026. Commandes testées avec bash 5.2 et grep 3.11. Paris 8, 2026-2027.</footer>

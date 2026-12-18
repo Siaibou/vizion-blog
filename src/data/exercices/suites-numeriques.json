@@ -1,0 +1,4644 @@
+[
+ {
+  "id": "vt-feuille-1-de-logique-001",
+  "t": "mcq",
+  "html": true,
+  "q": "Laquelle de ces phrases peut remplacer une lettre ?",
+  "opts": [
+   "« si tu révises »",
+   "« tu révises »",
+   "« alors tu réussis »"
+  ],
+  "fb": [
+   "Il manque la suite : « si tu révises… » n'est ni vrai ni faux.",
+   "",
+   "C'est la seconde moitié d'une implication, pas une phrase complète."
+  ],
+  "a": 1,
+  "expl": "« Tu révises » est une phrase complète, vraie ou fausse selon le scénario.",
+  "th": "Section 1",
+  "ancre": "p1",
+  "cours": "feuille-1-de-logique",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-002",
+  "t": "mcq",
+  "html": true,
+  "q": "Avec le kit, que dit ¬P ∨ R ?",
+  "opts": [
+   "« tu ne travailles pas, ou tu réussis »",
+   "« tu ne travailles pas et tu ne réussis pas »"
+  ],
+  "fb": [
+   "",
+   "Le symbole du milieu est ∨, donc « ou », pas « et ». Et le ¬ ne porte que sur P."
+  ],
+  "a": 0,
+  "expl": "Exact. Garde cette phrase en tête : d'après la règle de la flèche (section 5), elle dit la même chose que P ⇒ R, « si tu travailles, tu réussis ».",
+  "th": "Section 1",
+  "ancre": "p1",
+  "cours": "feuille-1-de-logique",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-003",
+  "t": "mcq",
+  "html": true,
+  "q": "Traduis en symboles : « si tu ne comprends pas, alors tu ne réussis pas ».",
+  "opts": [
+   "¬Q ⇒ ¬R",
+   "¬(Q ⇒ R)",
+   "¬R ⇒ ¬Q"
+  ],
+  "fb": [
+   "",
+   "¬(Q ⇒ R) dit « il est faux que si tu comprends, tu réussis » : le ¬ porte sur toute la flèche.",
+   "Attention au sens : ce qui suit « si » (l'hypothèse) se met à gauche de la flèche."
+  ],
+  "a": 0,
+  "expl": "Exact : l'hypothèse « tu ne comprends pas » à gauche, la conclusion « tu ne réussis pas » à droite.",
+  "th": "Section 1",
+  "ancre": "p1",
+  "cours": "feuille-1-de-logique",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-004",
+  "t": "mcq",
+  "html": true,
+  "q": "(P ∨ Q) ⇒ R",
+  "opts": [
+   "∨",
+   "⇒"
+  ],
+  "fb": [
+   "Le ∨ est à l'intérieur d'une parenthèse.",
+   ""
+  ],
+  "a": 1,
+  "expl": "Le ⇒ est le seul symbole hors de toute parenthèse. La formule est une implication.",
+  "th": "Entraîne-toi : trouve le connecteur principal",
+  "ancre": "p2",
+  "cours": "feuille-1-de-logique",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-005",
+  "t": "mcq",
+  "html": true,
+  "q": "¬(P ∧ Q) ∨ R",
+  "opts": [
+   "¬",
+   "∧",
+   "∨"
+  ],
+  "fb": [
+   "Ce ¬ ne porte que sur la parenthèse (P ∧ Q), pas sur toute la formule.",
+   "Le ∧ est à l'intérieur d'une parenthèse.",
+   ""
+  ],
+  "a": 2,
+  "expl": "C'est un « ou » entre deux morceaux : ¬(P ∧ Q) et R. Piège classique : le ¬ du début ne concerne que la parenthèse qui le suit.",
+  "th": "Entraîne-toi : trouve le connecteur principal",
+  "ancre": "p2",
+  "cours": "feuille-1-de-logique",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-006",
+  "t": "mcq",
+  "html": true,
+  "q": "P ⇒ (Q ⇒ (P ∧ Q))",
+  "opts": [
+   "le premier ⇒",
+   "le second ⇒",
+   "∧"
+  ],
+  "fb": [
+   "",
+   "Le second ⇒ est dans une parenthèse.",
+   "Le ∧ est dans deux parenthèses."
+  ],
+  "a": 0,
+  "expl": "L'hypothèse est P, et la conclusion est tout le bloc Q ⇒ (P ∧ Q).",
+  "th": "Entraîne-toi : trouve le connecteur principal",
+  "ancre": "p2",
+  "cours": "feuille-1-de-logique",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-007",
+  "t": "mcq",
+  "html": true,
+  "q": "F ⇒ F vaut…",
+  "opts": [
+   "V",
+   "F"
+  ],
+  "fb": [
+   "",
+   "La seule ligne fausse d'une implication est V ⇒ F."
+  ],
+  "a": 0,
+  "expl": "Hypothèse fausse : l'implication n'est pas démentie.",
+  "th": "Vérifie-toi : calcul express",
+  "ancre": "p3",
+  "cours": "feuille-1-de-logique",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-008",
+  "t": "mcq",
+  "html": true,
+  "q": "V ⇒ F vaut…",
+  "opts": [
+   "V",
+   "F"
+  ],
+  "fb": [
+   "C'est justement la ligne spéciale de ⇒.",
+   ""
+  ],
+  "a": 1,
+  "expl": "C'est la seule ligne fausse d'une implication.",
+  "th": "Vérifie-toi : calcul express",
+  "ancre": "p3",
+  "cours": "feuille-1-de-logique",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-009",
+  "t": "mcq",
+  "html": true,
+  "q": "F ∨ V vaut…",
+  "opts": [
+   "V",
+   "F"
+  ],
+  "fb": [
+   "",
+   "Un « ou » n'est faux que si ses deux côtés sont faux."
+  ],
+  "a": 0,
+  "expl": "Un seul côté vrai suffit.",
+  "th": "Vérifie-toi : calcul express",
+  "ancre": "p3",
+  "cours": "feuille-1-de-logique",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-010",
+  "t": "mcq",
+  "html": true,
+  "q": "V ∧ F vaut…",
+  "opts": [
+   "V",
+   "F"
+  ],
+  "fb": [
+   "Un « et » n'est vrai que si ses deux côtés sont vrais.",
+   ""
+  ],
+  "a": 1,
+  "expl": "Il faut les deux côtés vrais.",
+  "th": "Vérifie-toi : calcul express",
+  "ancre": "p3",
+  "cours": "feuille-1-de-logique",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-011",
+  "t": "mcq",
+  "html": true,
+  "q": "F ⇔ F vaut…",
+  "opts": [
+   "V",
+   "F"
+  ],
+  "fb": [
+   "",
+   "⇔ est vrai quand les deux côtés ont la même valeur, même si c'est F."
+  ],
+  "a": 0,
+  "expl": "Les deux côtés ont la même valeur.",
+  "th": "Vérifie-toi : calcul express",
+  "ancre": "p3",
+  "cours": "feuille-1-de-logique",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-012",
+  "t": "mcq",
+  "html": true,
+  "q": "Quelle règle s'applique d'abord à Q ⇒ ¬P ?",
+  "opts": [
+   "De Morgan",
+   "la règle de la flèche",
+   "la double négation"
+  ],
+  "fb": [
+   "Il n'y a pas de ¬ devant une parenthèse.",
+   "",
+   "Il n'y a pas deux ¬ collés."
+  ],
+  "a": 1,
+  "expl": "Q ⇒ ¬P devient ¬Q ∨ ¬P. Ici, A = Q et B = ¬P : un morceau peut contenir un ¬.",
+  "th": "Entraîne-toi : reconnaître la forme",
+  "ancre": "p5",
+  "cours": "feuille-1-de-logique",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-013",
+  "t": "mcq",
+  "html": true,
+  "q": "À quoi ¬(P ∨ ¬R) est-elle équivalente ?",
+  "opts": [
+   "¬P ∧ R",
+   "¬P ∨ R",
+   "P ∧ ¬R"
+  ],
+  "fb": [
+   "",
+   "Le ∨ doit se retourner en ∧ quand le ¬ entre.",
+   "Le ¬ entre sur chaque morceau : P devient ¬P, et ¬R devient ¬¬R, c'est-à-dire R."
+  ],
+  "a": 0,
+  "expl": "De Morgan donne ¬P ∧ ¬¬R, puis la double négation donne ¬P ∧ R.",
+  "th": "Entraîne-toi : reconnaître la forme",
+  "ancre": "p5",
+  "cours": "feuille-1-de-logique",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-014",
+  "t": "mcq",
+  "html": true,
+  "q": "Tu as ¬P ∨ ¬Q, et ta cible contient P ∧ Q. Que fais-tu ?",
+  "opts": [
+   "la règle de la flèche",
+   "la distributivité",
+   "De Morgan à l'envers"
+  ],
+  "fb": [
+   "Il n'y a pas de flèche ici, et la cible n'en demande pas à cet endroit.",
+   "Il n'y a qu'un ∨ : rien à distribuer.",
+   ""
+  ],
+  "a": 2,
+  "expl": "¬P ∨ ¬Q ⇔ ¬(P ∧ Q) : tu fabriques le morceau P ∧ Q de la cible.",
+  "th": "Entraîne-toi : reconnaître la forme",
+  "ancre": "p5",
+  "cours": "feuille-1-de-logique",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-015",
+  "t": "mcq",
+  "html": true,
+  "q": "1. Le connecteur principal est le premier ⇒. Une implication est fausse seulement quand…",
+  "opts": [
+   "son hypothèse est V et sa conclusion est F",
+   "son hypothèse est F",
+   "sa conclusion est V"
+  ],
+  "fb": [
+   "",
+   "Si l'hypothèse est fausse, l'implication est vraie : F ⇒ n'importe quoi est vrai.",
+   "Si la conclusion est vraie, l'implication est vraie : n'importe quoi ⇒ V est vrai."
+  ],
+  "a": 0,
+  "expl": "C'est la ligne spéciale de ⇒ : V ⇒ F.",
+  "th": "Vérifie-toi",
+  "ancre": "p6",
+  "cours": "feuille-1-de-logique",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-016",
+  "t": "mcq",
+  "html": true,
+  "q": "2. Supposons donc la formule fausse. L'hypothèse de la grande flèche, P, vaut alors…",
+  "opts": [
+   "V",
+   "F"
+  ],
+  "fb": [
+   "",
+   "Pour que l'implication soit fausse, son hypothèse doit être vraie."
+  ],
+  "a": 0,
+  "expl": "P = V.",
+  "th": "Vérifie-toi",
+  "ancre": "p6",
+  "cours": "feuille-1-de-logique",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-017",
+  "t": "mcq",
+  "html": true,
+  "q": "3. Et sa conclusion, Q ⇒ (P ∧ Q), vaut…",
+  "opts": [
+   "V",
+   "F"
+  ],
+  "fb": [
+   "Pour que l'implication soit fausse, sa conclusion doit être fausse.",
+   ""
+  ],
+  "a": 1,
+  "expl": "Q ⇒ (P ∧ Q) = F.",
+  "th": "Vérifie-toi",
+  "ancre": "p6",
+  "cours": "feuille-1-de-logique",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-018",
+  "t": "mcq",
+  "html": true,
+  "q": "4. Q ⇒ (P ∧ Q) est fausse. C'est encore une implication, donc…",
+  "opts": [
+   "Q = V et P ∧ Q = F",
+   "Q = F et P ∧ Q = V"
+  ],
+  "fb": [
+   "",
+   "C'est le cas F ⇒ V, qui est vrai. Il faut le cas V ⇒ F."
+  ],
+  "a": 0,
+  "expl": "Même règle, un étage plus bas : Q = V, et P ∧ Q = F.",
+  "th": "Vérifie-toi",
+  "ancre": "p6",
+  "cours": "feuille-1-de-logique",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-019",
+  "t": "mcq",
+  "html": true,
+  "q": "5. On a trouvé P = V (question 2) et Q = V (question 4). Combien vaut alors P ∧ Q ?",
+  "opts": [
+   "V",
+   "F"
+  ],
+  "fb": [
+   "",
+   "Un « et » dont les deux côtés sont vrais est vrai."
+  ],
+  "a": 0,
+  "expl": "P ∧ Q = V, puisque P et Q sont vrais.",
+  "th": "Vérifie-toi",
+  "ancre": "p6",
+  "cours": "feuille-1-de-logique",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-020",
+  "t": "mcq",
+  "html": true,
+  "q": "1. Pour que A = P ⇒ (Q ⇒ R) soit fausse, il faut…",
+  "opts": [
+   "P = F et Q ⇒ R = V",
+   "P = V et Q ⇒ R = V",
+   "P = V et Q ⇒ R = F"
+  ],
+  "fb": [
+   "Avec P = F, l'implication serait vraie.",
+   "V ⇒ V est vrai. Il faut le cas V ⇒ F.",
+   ""
+  ],
+  "a": 2,
+  "expl": "Hypothèse vraie, conclusion fausse.",
+  "th": "Vérifie-toi",
+  "ancre": "p6",
+  "cours": "feuille-1-de-logique",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-021",
+  "t": "mcq",
+  "html": true,
+  "q": "2. Q ⇒ R = F, donc…",
+  "opts": [
+   "Q = F et R = V",
+   "Q = V et R = F"
+  ],
+  "fb": [
+   "F ⇒ V est vrai.",
+   ""
+  ],
+  "a": 1,
+  "expl": "A n'est donc fausse que dans un seul scénario : P = V, Q = V, R = F.",
+  "th": "Vérifie-toi",
+  "ancre": "p6",
+  "cours": "feuille-1-de-logique",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-022",
+  "t": "mcq",
+  "html": true,
+  "q": "3. Pour que B = (P ∧ Q) ⇒ R soit fausse, il faut…",
+  "opts": [
+   "P ∧ Q = F et R = V",
+   "P ∧ Q = V et R = F"
+  ],
+  "fb": [
+   "F ⇒ V est vrai.",
+   ""
+  ],
+  "a": 1,
+  "expl": "Hypothèse vraie, conclusion fausse.",
+  "th": "Vérifie-toi",
+  "ancre": "p6",
+  "cours": "feuille-1-de-logique",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-023",
+  "t": "mcq",
+  "html": true,
+  "q": "4. P ∧ Q = V, donc…",
+  "opts": [
+   "P = V et Q = V",
+   "P = V ou Q = V"
+  ],
+  "fb": [
+   "",
+   "Un « et » n'est vrai que si ses deux côtés sont vrais : un seul ne suffit pas."
+  ],
+  "a": 0,
+  "expl": "B n'est donc fausse que dans un seul scénario : P = V, Q = V, R = F. Le même que pour A.",
+  "th": "Vérifie-toi",
+  "ancre": "p6",
+  "cours": "feuille-1-de-logique",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-024",
+  "t": "mcq",
+  "html": true,
+  "q": "1. Le connecteur principal est un « ou ». Un « ou » est faux seulement quand…",
+  "opts": [
+   "au moins un de ses côtés est F",
+   "ses deux côtés sont F"
+  ],
+  "fb": [
+   "Un seul côté faux ne suffit pas : si l'autre est vrai, le « ou » est vrai.",
+   ""
+  ],
+  "a": 1,
+  "expl": "Il faut donc que P ⇒ Q soit F, et que ¬R ∧ P soit F.",
+  "th": "Vérifie-toi",
+  "ancre": "p6",
+  "cours": "feuille-1-de-logique",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-025",
+  "t": "mcq",
+  "html": true,
+  "q": "2. Premier côté : P ⇒ Q est fausse seulement quand…",
+  "opts": [
+   "P = F et Q = V",
+   "P = V et Q = F"
+  ],
+  "fb": [
+   "F ⇒ V est vrai.",
+   ""
+  ],
+  "a": 1,
+  "expl": "On a donc P = V et Q = F.",
+  "th": "Vérifie-toi",
+  "ancre": "p6",
+  "cours": "feuille-1-de-logique",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-026",
+  "t": "mcq",
+  "html": true,
+  "q": "3. Deuxième côté : ¬R ∧ P doit être faux aussi. Comme P = V, il faut…",
+  "opts": [
+   "¬R = F, donc R = V",
+   "¬R = V, donc R = F"
+  ],
+  "fb": [
+   "",
+   "Avec P = V, ¬R ∧ P a la même valeur que ¬R. Pour que ce soit F, il faut ¬R = F."
+  ],
+  "a": 0,
+  "expl": "R = V.",
+  "th": "Vérifie-toi",
+  "ancre": "p6",
+  "cours": "feuille-1-de-logique",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-027",
+  "t": "mcq",
+  "html": true,
+  "q": "1. Le connecteur principal est…",
+  "opts": [
+   "le ∧",
+   "le ⇒ du milieu, qui n'est dans aucune parenthèse"
+  ],
+  "fb": [
+   "Le ∧ est à l'intérieur de la grande parenthèse de gauche.",
+   ""
+  ],
+  "a": 1,
+  "expl": "L'hypothèse est (P ⇒ Q) ∧ (Q ⇒ R), la conclusion est P ⇒ R.",
+  "th": "Vérifie-toi",
+  "ancre": "p6",
+  "cours": "feuille-1-de-logique",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-028",
+  "t": "mcq",
+  "html": true,
+  "q": "2. Supposons la formule fausse. La conclusion P ⇒ R est alors fausse, donc…",
+  "opts": [
+   "P = F et R = V",
+   "P = V et R = F"
+  ],
+  "fb": [
+   "F ⇒ V est vrai.",
+   ""
+  ],
+  "a": 1,
+  "expl": "P = V et R = F.",
+  "th": "Vérifie-toi",
+  "ancre": "p6",
+  "cours": "feuille-1-de-logique",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-029",
+  "t": "mcq",
+  "html": true,
+  "q": "3. L'hypothèse est vraie : P ⇒ Q et Q ⇒ R sont vraies toutes les deux. P ⇒ Q est vraie avec P = V. Donc Q vaut…",
+  "opts": [
+   "V",
+   "F"
+  ],
+  "fb": [
+   "",
+   "Si Q valait F, on aurait V ⇒ F, qui est faux. Or P ⇒ Q est vraie."
+  ],
+  "a": 0,
+  "expl": "Q = V.",
+  "th": "Vérifie-toi",
+  "ancre": "p6",
+  "cours": "feuille-1-de-logique",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-030",
+  "t": "mcq",
+  "html": true,
+  "q": "4. Q ⇒ R est vraie avec Q = V. Donc R vaut…",
+  "opts": [
+   "V",
+   "F"
+  ],
+  "fb": [
+   "",
+   "Même raisonnement : V ⇒ F serait faux, alors que Q ⇒ R est vraie."
+  ],
+  "a": 0,
+  "expl": "R = V.",
+  "th": "Vérifie-toi",
+  "ancre": "p6",
+  "cours": "feuille-1-de-logique",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-031",
+  "t": "mcq",
+  "html": true,
+  "q": "1. Dans « p a les yeux bleus ⇒ tout le monde a les yeux bleus », le connecteur principal est…",
+  "opts": [
+   "∨",
+   "∧",
+   "⇒"
+  ],
+  "fb": [
+   "Il n'y a pas de « ou » dans cette phrase.",
+   "Il n'y a pas de « et » dans cette phrase.",
+   ""
+  ],
+  "a": 2,
+  "expl": "Hypothèse : « p a les yeux bleus ». Conclusion : « tout le monde a les yeux bleus ».",
+  "th": "Vérifie-toi",
+  "ancre": "p7",
+  "cours": "feuille-1-de-logique",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-032",
+  "t": "mcq",
+  "html": true,
+  "q": "2. L'énoncé commence par « il existe une personne p telle que… ». Le but du jeu est donc de…",
+  "opts": [
+   "montrer que tout le monde a les yeux bleus",
+   "montrer que l'implication est vraie pour toutes les personnes",
+   "trouver une seule personne p pour laquelle l'implication est vraie"
+  ],
+  "fb": [
+   "On ne sait pas si tout le monde a les yeux bleus, et on n'a pas à le démontrer.",
+   "L'énoncé dit « il existe », pas « pour tout ». Une seule personne suffit.",
+   ""
+  ],
+  "a": 2,
+  "expl": "Un « il existe » se démontre en exhibant un exemple qui convient.",
+  "th": "Vérifie-toi",
+  "ancre": "p7",
+  "cours": "feuille-1-de-logique",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-033",
+  "t": "mcq",
+  "html": true,
+  "q": "3. Chasse au cas faux : l'implication « p a les yeux bleus ⇒ tout le monde a les yeux bleus » est fausse seulement quand…",
+  "opts": [
+   "p n'a pas les yeux bleus",
+   "tout le monde a les yeux bleus",
+   "p a les yeux bleus, et quelqu'un n'a pas les yeux bleus"
+  ],
+  "fb": [
+   "Si p n'a pas les yeux bleus, l'hypothèse est fausse, donc l'implication est vraie.",
+   "Si tout le monde a les yeux bleus, la conclusion est vraie, donc l'implication est vraie.",
+   ""
+  ],
+  "a": 2,
+  "expl": "Ton travail est donc de choisir p pour éviter ce cas. Comme on ne sait pas si tout le monde a les yeux bleus, on distingue deux cas : c'est la disjonction de cas (<i>proof by cases</i>) demandée par l'énoncé.",
+  "th": "Vérifie-toi",
+  "ancre": "p7",
+  "cours": "feuille-1-de-logique",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-034",
+  "t": "mcq",
+  "html": true,
+  "q": "4. Cas 1 : tout le monde a les yeux bleus. Quelle personne choisir ?",
+  "opts": [
+   "aucune ne convient",
+   "une personne qui n'a pas les yeux bleus",
+   "n'importe laquelle"
+  ],
+  "fb": [
+   "Regarde la conclusion : dans ce cas, elle est vraie.",
+   "Dans ce cas, une telle personne n'existe pas : tout le monde a les yeux bleus.",
+   ""
+  ],
+  "a": 2,
+  "expl": "La conclusion est vraie, donc l'implication est vraie quelle que soit p (n'importe quoi ⇒ V est vrai). Il faut juste qu'il existe au moins une personne à choisir : c'est pour ça que l'énoncé précise « non vide ».",
+  "th": "Vérifie-toi",
+  "ancre": "p7",
+  "cours": "feuille-1-de-logique",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-035",
+  "t": "mcq",
+  "html": true,
+  "q": "5. Cas 2 : il est faux que tout le monde a les yeux bleus. D'après la négation que tu as écrite dans tes notes, cela veut dire que…",
+  "opts": [
+   "personne n'a les yeux bleus",
+   "il existe au moins une personne qui n'a pas les yeux bleus"
+  ],
+  "fb": [
+   "Nier « tout le monde » ne donne pas « personne » : une seule exception suffit à contredire « tout le monde ».",
+   ""
+  ],
+  "a": 1,
+  "expl": "C'est exactement la négation que tu avais écrite.",
+  "th": "Vérifie-toi",
+  "ancre": "p7",
+  "cours": "feuille-1-de-logique",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-036",
+  "t": "mcq",
+  "html": true,
+  "q": "6. Choisissons cette personne comme p. L'hypothèse « p a les yeux bleus » vaut alors…",
+  "opts": [
+   "V",
+   "F"
+  ],
+  "fb": [
+   "On a justement choisi une personne qui n'a pas les yeux bleus.",
+   ""
+  ],
+  "a": 1,
+  "expl": "F. Et F ⇒ n'importe quoi est vrai : l'implication est vraie, cette personne convient.",
+  "th": "Vérifie-toi",
+  "ancre": "p7",
+  "cours": "feuille-1-de-logique",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-037",
+  "t": "mcq",
+  "html": true,
+  "q": "1. « Tout étudiant de l'université Paris 8… » se traduit par…",
+  "opts": [
+   "∃x ∈ ℰ",
+   "∀x ∈ ℰ"
+  ],
+  "fb": [
+   "« Tout » se traduit par « pour tout ».",
+   ""
+  ],
+  "a": 1,
+  "expl": "∀x ∈ ℰ.",
+  "th": "Vérifie-toi",
+  "ancre": "p8",
+  "cours": "feuille-1-de-logique",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-038",
+  "t": "mcq",
+  "html": true,
+  "q": "2. « … se réveille au moins un jour de la semaine… »",
+  "opts": [
+   "∃j ∈ 𝒮",
+   "∀j ∈ 𝒮"
+  ],
+  "fb": [
+   "",
+   "« Au moins un », c'est « il existe »."
+  ],
+  "a": 0,
+  "expl": "∃j ∈ 𝒮.",
+  "th": "Vérifie-toi",
+  "ancre": "p8",
+  "cours": "feuille-1-de-logique",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-039",
+  "t": "mcq",
+  "html": true,
+  "q": "3. « … avant 8 h » s'écrit…",
+  "opts": [
+   "h<sub>j</sub>(x) > 8",
+   "h<sub>j</sub>(x) ≤ 8",
+   "h<sub>j</sub>(x) < 8"
+  ],
+  "fb": [
+   "Avant 8 h, c'est plus tôt, donc un nombre plus petit que 8.",
+   "« Avant 8 h » exclut 8 h pile : l'inégalité est stricte.",
+   ""
+  ],
+  "a": 2,
+  "expl": "h<sub>j</sub>(x) < 8.",
+  "th": "Vérifie-toi",
+  "ancre": "p8",
+  "cours": "feuille-1-de-logique",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-040",
+  "t": "mcq",
+  "html": true,
+  "q": "1. Le ¬ traverse la phrase de gauche à droite. ∀x ∈ ℰ devient…",
+  "opts": [
+   "∀x ∈ ℰ",
+   "∃x ∉ ℰ",
+   "∃x ∈ ℰ"
+  ],
+  "fb": [
+   "Un ∀ nié devient ∃.",
+   "L'ensemble ne change jamais : on parle toujours des étudiants de Paris 8.",
+   ""
+  ],
+  "a": 2,
+  "expl": "∃x ∈ ℰ.",
+  "th": "Vérifie-toi",
+  "ancre": "p8",
+  "cours": "feuille-1-de-logique",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-041",
+  "t": "mcq",
+  "html": true,
+  "q": "2. ∃j ∈ 𝒮 devient…",
+  "opts": [
+   "∃j ∈ 𝒮",
+   "∀j ∈ 𝒮"
+  ],
+  "fb": [
+   "Un ∃ nié devient ∀.",
+   ""
+  ],
+  "a": 1,
+  "expl": "∀j ∈ 𝒮.",
+  "th": "Vérifie-toi",
+  "ancre": "p8",
+  "cours": "feuille-1-de-logique",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-042",
+  "t": "mcq",
+  "html": true,
+  "q": "3. La négation de h<sub>j</sub>(x) < 8 est…",
+  "opts": [
+   "h<sub>j</sub>(x) ≥ 8",
+   "h<sub>j</sub>(x) > 8"
+  ],
+  "fb": [
+   "",
+   "Pense à l'étudiant réveillé à 8 h pile : il ne s'est pas réveillé avant 8 h. La négation doit l'inclure."
+  ],
+  "a": 0,
+  "expl": "h<sub>j</sub>(x) ≥ 8.",
+  "th": "Vérifie-toi",
+  "ancre": "p8",
+  "cours": "feuille-1-de-logique",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-043",
+  "t": "mcq",
+  "html": true,
+  "q": "1. A ∩ B ≠ ∅ veut dire…",
+  "opts": [
+   "tout élément de A est dans B",
+   "A et B sont vides",
+   "A et B ont au moins un élément en commun"
+  ],
+  "fb": [
+   "Ça, c'est A ⊂ B.",
+   "« ≠ ∅ » veut dire « non vide ».",
+   ""
+  ],
+  "a": 2,
+  "expl": "L'intersection n'est pas vide : elle contient au moins un élément.",
+  "th": "Vérifie-toi",
+  "ancre": "p9",
+  "cours": "feuille-1-de-logique",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-044",
+  "t": "mcq",
+  "html": true,
+  "q": "2. « Au moins un élément » : quel quantificateur ?",
+  "opts": [
+   "∃x ∈ E",
+   "∀x ∈ E"
+  ],
+  "fb": [
+   "",
+   "« Au moins un », c'est « il existe »."
+  ],
+  "a": 0,
+  "expl": "∃x ∈ E.",
+  "th": "Vérifie-toi",
+  "ancre": "p9",
+  "cours": "feuille-1-de-logique",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-045",
+  "t": "mcq",
+  "html": true,
+  "q": "3. Cet élément est dans A ∩ B, c'est-à-dire…",
+  "opts": [
+   "x ∈ A ⇒ x ∈ B",
+   "x ∈ A ∨ x ∈ B",
+   "x ∈ A ∧ x ∈ B"
+  ],
+  "fb": [
+   "Avec ∃, on n'utilise pas de flèche : lis l'encadré à la fin de l'exercice.",
+   "x ∈ A ∨ x ∈ B, c'est être dans la réunion A ∪ B.",
+   ""
+  ],
+  "a": 2,
+  "expl": "L'intersection, c'est le « et » des ensembles.",
+  "th": "Vérifie-toi",
+  "ancre": "p9",
+  "cours": "feuille-1-de-logique",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-046",
+  "t": "mcq",
+  "html": true,
+  "q": "1. A ⊂ B veut dire…",
+  "opts": [
+   "A et B ont un élément en commun",
+   "tout élément de A est aussi un élément de B"
+  ],
+  "fb": [
+   "Ça, c'est A ∩ B ≠ ∅.",
+   ""
+  ],
+  "a": 1,
+  "expl": "C'est la définition de l'inclusion.",
+  "th": "Vérifie-toi",
+  "ancre": "p9",
+  "cours": "feuille-1-de-logique",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-047",
+  "t": "mcq",
+  "html": true,
+  "q": "2. Quel quantificateur ?",
+  "opts": [
+   "∀x ∈ E",
+   "∃x ∈ E"
+  ],
+  "fb": [
+   "",
+   "« Tout élément », c'est « pour tout »."
+  ],
+  "a": 0,
+  "expl": "∀x ∈ E.",
+  "th": "Vérifie-toi",
+  "ancre": "p9",
+  "cours": "feuille-1-de-logique",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-048",
+  "t": "mcq",
+  "html": true,
+  "q": "3. Et que vérifie x ?",
+  "opts": [
+   "x ∈ A ⇒ x ∈ B",
+   "x ∈ A ∧ x ∈ B"
+  ],
+  "fb": [
+   "",
+   "∀x ∈ E, (x ∈ A ∧ x ∈ B) dirait que tous les éléments de E sont à la fois dans A et dans B : ce serait A = B = E."
+  ],
+  "a": 0,
+  "expl": "Si x est dans A, alors x est dans B.",
+  "th": "Vérifie-toi",
+  "ancre": "p9",
+  "cours": "feuille-1-de-logique",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-049",
+  "t": "mcq",
+  "html": true,
+  "q": "A ⊄ B est la négation de A ⊂ B. Quelle est la négation de ∀x ∈ E, (x ∈ A ⇒ x ∈ B) ?",
+  "opts": [
+   "∃x ∈ E, (x ∈ A ⇒ x ∉ B)",
+   "∀x ∈ E, (x ∉ A ⇒ x ∉ B)",
+   "∃x ∈ E, (x ∈ A ∧ x ∉ B)"
+  ],
+  "fb": [
+   "La négation d'une implication n'est pas une implication : ¬(P ⇒ Q) ⇔ P ∧ ¬Q. C'est l'exercice 1 !",
+   "Le ∀ doit devenir ∃.",
+   ""
+  ],
+  "a": 2,
+  "expl": "Le ∀ devient ∃, et ¬(P ⇒ Q) devient P ∧ ¬Q.",
+  "th": "Vérifie-toi",
+  "ancre": "p9",
+  "cours": "feuille-1-de-logique",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-050",
+  "t": "mcq",
+  "html": true,
+  "q": "1. A = ∅ veut dire…",
+  "opts": [
+   "au moins un élément de E n'appartient pas à A",
+   "aucun élément de E n'appartient à A"
+  ],
+  "fb": [
+   "Ça dit seulement que A n'est pas égal à E tout entier.",
+   ""
+  ],
+  "a": 1,
+  "expl": "A ne contient rien.",
+  "th": "Vérifie-toi",
+  "ancre": "p9",
+  "cours": "feuille-1-de-logique",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-051",
+  "t": "mcq",
+  "html": true,
+  "q": "2. En symboles…",
+  "opts": [
+   "∀x ∈ E, x ∉ A",
+   "∃x ∈ E, x ∉ A"
+  ],
+  "fb": [
+   "",
+   "« Aucun » veut dire « pour tout x, x n'est pas dans A »."
+  ],
+  "a": 0,
+  "expl": "∀x ∈ E, x ∉ A.",
+  "th": "Vérifie-toi",
+  "ancre": "p9",
+  "cours": "feuille-1-de-logique",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-052",
+  "t": "mcq",
+  "html": true,
+  "q": "1. Pour qu'un x de [0, 1] soit dans E, il faut et il suffit qu'il passe sous…",
+  "opts": [
+   "tous les seuils",
+   "au moins un seuil"
+  ],
+  "fb": [
+   "Ça, c'est le test de F. Celui de E commence par « il existe ».",
+   ""
+  ],
+  "a": 1,
+  "expl": "Un seul n suffit.",
+  "th": "Vérifie-toi",
+  "ancre": "p10",
+  "cours": "feuille-1-de-logique",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-053",
+  "t": "mcq",
+  "html": true,
+  "q": "2. Quel est le seuil le plus facile à passer ?",
+  "opts": [
+   "celui de n = 0, qui vaut 1",
+   "celui de n = 1, qui vaut 1/2"
+  ],
+  "fb": [
+   "",
+   "Plus le seuil est grand, plus il est facile de passer dessous."
+  ],
+  "a": 0,
+  "expl": "C'est le plus grand des seuils.",
+  "th": "Vérifie-toi",
+  "ancre": "p10",
+  "cours": "feuille-1-de-logique",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-054",
+  "t": "mcq",
+  "html": true,
+  "q": "3. Quels x de [0, 1] passent sous le seuil 1 ?",
+  "opts": [
+   "seulement 0",
+   "tous ceux de [0, 1["
+  ],
+  "fb": [
+   "0,7 < 1 : 0,7 passe aussi.",
+   ""
+  ],
+  "a": 1,
+  "expl": "Tous les x < 1 : ils sont donc tous dans E.",
+  "th": "Vérifie-toi",
+  "ancre": "p10",
+  "cours": "feuille-1-de-logique",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-055",
+  "t": "mcq",
+  "html": true,
+  "q": "4. Et x = 1 ? Existe-t-il un n tel que 1 < 1/(n + 1) ?",
+  "opts": [
+   "non, car 1/(n + 1) ≤ 1 pour tout n",
+   "oui, n = 0 convient"
+  ],
+  "fb": [
+   "",
+   "Pour n = 0, on obtient 1 < 1, qui est faux. Et les autres seuils sont encore plus petits."
+  ],
+  "a": 0,
+  "expl": "Aucun n ne convient : 1 n'est pas dans E.",
+  "th": "Vérifie-toi",
+  "ancre": "p10",
+  "cours": "feuille-1-de-logique",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-056",
+  "t": "mcq",
+  "html": true,
+  "q": "1. Pour qu'un x de [0, 1] soit dans F, il faut et il suffit qu'il passe sous…",
+  "opts": [
+   "au moins un seuil",
+   "tous les seuils"
+  ],
+  "fb": [
+   "Le test de F commence par « pour tout n ».",
+   ""
+  ],
+  "a": 1,
+  "expl": "Tous, sans exception.",
+  "th": "Vérifie-toi",
+  "ancre": "p10",
+  "cours": "feuille-1-de-logique",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-057",
+  "t": "mcq",
+  "html": true,
+  "q": "2. x = 0 est-il dans F ?",
+  "opts": [
+   "oui, car 0 < 1/(n + 1) pour tout n",
+   "non"
+  ],
+  "fb": [
+   "",
+   "Tous les seuils sont strictement positifs."
+  ],
+  "a": 0,
+  "expl": "0 passe sous tous les seuils.",
+  "th": "Vérifie-toi",
+  "ancre": "p10",
+  "cours": "feuille-1-de-logique",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-058",
+  "t": "mcq",
+  "html": true,
+  "q": "3. Prends x = 0,3. Trouve un seuil qu'il ne passe pas.",
+  "opts": [
+   "n = 3 : le seuil vaut 1/4 = 0,25, et 0,3 < 0,25 est faux",
+   "n = 1 : le seuil vaut 1/2 = 0,5"
+  ],
+  "fb": [
+   "",
+   "0,3 < 0,5 est vrai : 0,3 passe ce seuil-là."
+  ],
+  "a": 0,
+  "expl": "Un seul seuil raté suffit : 0,3 n'est pas dans F.",
+  "th": "Vérifie-toi",
+  "ancre": "p10",
+  "cours": "feuille-1-de-logique",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-059",
+  "t": "mcq",
+  "html": true,
+  "q": "4. Pour un x > 0 quelconque, quel n choisir pour le faire échouer ?",
+  "opts": [
+   "n = 0",
+   "n = ⌊1/x⌋, la partie entière de 1/x"
+  ],
+  "fb": [
+   "Le seuil de n = 0 vaut 1 : tout x < 1 le passe.",
+   ""
+  ],
+  "a": 1,
+  "expl": "Avec n = ⌊1/x⌋, on a n ≤ 1/x < n + 1, donc 1/(n + 1) < x : x ne passe pas le seuil n. Un seul contre-exemple suffit à faire tomber un « pour tout ».",
+  "th": "Vérifie-toi",
+  "ancre": "p10",
+  "cours": "feuille-1-de-logique",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-060",
+  "t": "mcq",
+  "html": true,
+  "q": "1. Que dit « f est bornée » ?",
+  "opts": [
+   "pour chaque x, on peut trouver un nombre M plus grand que |f(x)|",
+   "il existe un nombre M tel que toutes les valeurs f(x) restent entre −M et M"
+  ],
+  "fb": [
+   "Ça, ce serait ∀x ∃M, qui est toujours vrai : il suffit de prendre M = |f(x)| + 1. Dans la définition, ∃M vient en premier : un même M pour tous les x.",
+   ""
+  ],
+  "a": 1,
+  "expl": "Un seul M, choisi avant x, qui convient pour tous les x.",
+  "th": "Vérifie-toi",
+  "ancre": "p11",
+  "cours": "feuille-1-de-logique",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-061",
+  "t": "mcq",
+  "html": true,
+  "q": "2. Quelle est la négation de ∃M ∈ ℝ, ∀x ∈ ℝ, |f(x)| ≤ M ?",
+  "opts": [
+   "∃M ∈ ℝ, ∀x ∈ ℝ, |f(x)| > M",
+   "∀M ∈ ℝ, ∀x ∈ ℝ, |f(x)| > M",
+   "∀M ∈ ℝ, ∃x ∈ ℝ, |f(x)| > M"
+  ],
+  "fb": [
+   "Les quantificateurs doivent s'inverser : ∃ devient ∀, et ∀ devient ∃.",
+   "Seul le premier quantificateur a été retourné : ∀x doit aussi devenir ∃x. Telle quelle, cette phrase est fausse pour toutes les fonctions (prends M = |f(0)| et x = 0).",
+   ""
+  ],
+  "a": 2,
+  "expl": "C'est ta réponse de TD.",
+  "th": "Vérifie-toi",
+  "ancre": "p11",
+  "cours": "feuille-1-de-logique",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-062",
+  "t": "mcq",
+  "html": true,
+  "q": "1. « f est croissante » veut dire…",
+  "opts": [
+   "quand x augmente, f(x) augmente ou reste égal",
+   "f(x) est toujours positif"
+  ],
+  "fb": [
+   "",
+   "Le signe de f(x) n'a rien à voir : croissante parle de l'évolution de f."
+  ],
+  "a": 0,
+  "expl": "Si x ≤ y, alors f(x) ≤ f(y).",
+  "th": "Vérifie-toi",
+  "ancre": "p11",
+  "cours": "feuille-1-de-logique",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-063",
+  "t": "mcq",
+  "html": true,
+  "q": "2. En symboles, f est croissante :",
+  "opts": [
+   "∃(x, y) ∈ ℝ², (x ≤ y ⇒ f(x) ≤ f(y))",
+   "∀(x, y) ∈ ℝ², (x ≤ y ∧ f(x) ≤ f(y))",
+   "∀(x, y) ∈ ℝ², (x ≤ y ⇒ f(x) ≤ f(y))"
+  ],
+  "fb": [
+   "Il faut que ça marche pour tous les couples, pas pour un seul.",
+   "Avec ∀, on restreint avec une flèche (exercice 7). Ici, le « et » obligerait tous les couples à vérifier x ≤ y : c'est faux pour (2, 1).",
+   ""
+  ],
+  "a": 2,
+  "expl": "∀ avec une flèche, comme dans l'exercice 7.",
+  "th": "Vérifie-toi",
+  "ancre": "p11",
+  "cours": "feuille-1-de-logique",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-064",
+  "t": "mcq",
+  "html": true,
+  "q": "3. « f n'est pas croissante » :",
+  "opts": [
+   "∃(x, y) ∈ ℝ², (x ≤ y ⇒ f(x) > f(y))",
+   "∀(x, y) ∈ ℝ², (x ≤ y ⇒ f(x) > f(y))",
+   "∃(x, y) ∈ ℝ², (x ≤ y ∧ f(x) > f(y))"
+  ],
+  "fb": [
+   "La négation d'une implication contient un « et » : ¬(P ⇒ Q) ⇔ P ∧ ¬Q.",
+   "Le ∀ doit devenir ∃ : un seul couple qui descend suffit pour que f ne soit pas croissante.",
+   ""
+  ],
+  "a": 2,
+  "expl": "Il suffit d'un couple qui « descend ».",
+  "th": "Vérifie-toi",
+  "ancre": "p11",
+  "cours": "feuille-1-de-logique",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-065",
+  "t": "mcq",
+  "html": true,
+  "q": "4. « f est décroissante » :",
+  "opts": [
+   "∃(x, y) ∈ ℝ², (x ≤ y ∧ f(x) > f(y))",
+   "∀(x, y) ∈ ℝ², (x ≤ y ⇒ f(x) ≥ f(y))"
+  ],
+  "fb": [
+   "Ça, c'est « f n'est pas croissante » : un seul couple qui descend ne suffit pas à rendre f décroissante.",
+   ""
+  ],
+  "a": 1,
+  "expl": "Tous les couples doivent descendre (ou rester à égalité).",
+  "th": "Vérifie-toi",
+  "ancre": "p11",
+  "cours": "feuille-1-de-logique",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-066",
+  "t": "mcq",
+  "html": true,
+  "q": "5. Une fonction qui n'est pas croissante est-elle forcément décroissante ?",
+  "opts": [
+   "oui",
+   "non"
+  ],
+  "fb": [
+   "Cherche une fonction qui descend d'un côté et monte de l'autre.",
+   ""
+  ],
+  "a": 1,
+  "expl": "Contre-exemple : f(x) = x². Elle n'est pas croissante, car −1 ≤ 0 mais f(−1) = 1 > 0 = f(0). Elle n'est pas décroissante non plus, car 0 ≤ 1 mais f(0) = 0 < 1 = f(1).",
+  "th": "Vérifie-toi",
+  "ancre": "p11",
+  "cours": "feuille-1-de-logique",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-001",
+  "t": "mcq",
+  "html": true,
+  "q": "Laquelle de ces phrases peut remplacer une lettre ?",
+  "opts": [
+   "« si tu révises »",
+   "« tu révises »",
+   "« alors tu réussis »"
+  ],
+  "fb": [
+   "Il manque la suite : « si tu révises… » n'est ni vrai ni faux.",
+   "",
+   "C'est la seconde moitié d'une implication, pas une phrase complète."
+  ],
+  "a": 1,
+  "expl": "« Tu révises » est une phrase complète, vraie ou fausse selon le scénario.",
+  "th": "Section 1",
+  "ancre": "p1",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-002",
+  "t": "mcq",
+  "html": true,
+  "q": "Avec le kit, que dit ¬P ∨ R ?",
+  "opts": [
+   "« tu ne travailles pas, ou tu réussis »",
+   "« tu ne travailles pas et tu ne réussis pas »"
+  ],
+  "fb": [
+   "",
+   "Le symbole du milieu est ∨, donc « ou », pas « et ». Et le ¬ ne porte que sur P."
+  ],
+  "a": 0,
+  "expl": "Exact. Garde cette phrase en tête : d'après la règle de la flèche (section 5), elle dit la même chose que P ⇒ R, « si tu travailles, tu réussis ».",
+  "th": "Section 1",
+  "ancre": "p1",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-003",
+  "t": "mcq",
+  "html": true,
+  "q": "Traduis en symboles : « si tu ne comprends pas, alors tu ne réussis pas ».",
+  "opts": [
+   "¬Q ⇒ ¬R",
+   "¬(Q ⇒ R)",
+   "¬R ⇒ ¬Q"
+  ],
+  "fb": [
+   "",
+   "¬(Q ⇒ R) dit « il est faux que si tu comprends, tu réussis » : le ¬ porte sur toute la flèche.",
+   "Attention au sens : ce qui suit « si » (l'hypothèse) se met à gauche de la flèche."
+  ],
+  "a": 0,
+  "expl": "Exact : l'hypothèse « tu ne comprends pas » à gauche, la conclusion « tu ne réussis pas » à droite.",
+  "th": "Section 1",
+  "ancre": "p1",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-004",
+  "t": "mcq",
+  "html": true,
+  "q": "(P ∨ Q) ⇒ R",
+  "opts": [
+   "∨",
+   "⇒"
+  ],
+  "fb": [
+   "Le ∨ est à l'intérieur d'une parenthèse.",
+   ""
+  ],
+  "a": 1,
+  "expl": "Le ⇒ est le seul symbole hors de toute parenthèse. La formule est une implication.",
+  "th": "Entraîne-toi : trouve le connecteur principal",
+  "ancre": "p2",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-005",
+  "t": "mcq",
+  "html": true,
+  "q": "¬(P ∧ Q) ∨ R",
+  "opts": [
+   "¬",
+   "∧",
+   "∨"
+  ],
+  "fb": [
+   "Ce ¬ ne porte que sur la parenthèse (P ∧ Q), pas sur toute la formule.",
+   "Le ∧ est à l'intérieur d'une parenthèse.",
+   ""
+  ],
+  "a": 2,
+  "expl": "C'est un « ou » entre deux morceaux : ¬(P ∧ Q) et R. Piège classique : le ¬ du début ne concerne que la parenthèse qui le suit.",
+  "th": "Entraîne-toi : trouve le connecteur principal",
+  "ancre": "p2",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-006",
+  "t": "mcq",
+  "html": true,
+  "q": "P ⇒ (Q ⇒ (P ∧ Q))",
+  "opts": [
+   "le premier ⇒",
+   "le second ⇒",
+   "∧"
+  ],
+  "fb": [
+   "",
+   "Le second ⇒ est dans une parenthèse.",
+   "Le ∧ est dans deux parenthèses."
+  ],
+  "a": 0,
+  "expl": "L'hypothèse est P, et la conclusion est tout le bloc Q ⇒ (P ∧ Q).",
+  "th": "Entraîne-toi : trouve le connecteur principal",
+  "ancre": "p2",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-007",
+  "t": "mcq",
+  "html": true,
+  "q": "F ⇒ F vaut…",
+  "opts": [
+   "V",
+   "F"
+  ],
+  "fb": [
+   "",
+   "La seule ligne fausse d'une implication est V ⇒ F."
+  ],
+  "a": 0,
+  "expl": "Hypothèse fausse : l'implication n'est pas démentie.",
+  "th": "Vérifie-toi : calcul express",
+  "ancre": "p3",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-008",
+  "t": "mcq",
+  "html": true,
+  "q": "V ⇒ F vaut…",
+  "opts": [
+   "V",
+   "F"
+  ],
+  "fb": [
+   "C'est justement la ligne spéciale de ⇒.",
+   ""
+  ],
+  "a": 1,
+  "expl": "C'est la seule ligne fausse d'une implication.",
+  "th": "Vérifie-toi : calcul express",
+  "ancre": "p3",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-009",
+  "t": "mcq",
+  "html": true,
+  "q": "F ∨ V vaut…",
+  "opts": [
+   "V",
+   "F"
+  ],
+  "fb": [
+   "",
+   "Un « ou » n'est faux que si ses deux côtés sont faux."
+  ],
+  "a": 0,
+  "expl": "Un seul côté vrai suffit.",
+  "th": "Vérifie-toi : calcul express",
+  "ancre": "p3",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-010",
+  "t": "mcq",
+  "html": true,
+  "q": "V ∧ F vaut…",
+  "opts": [
+   "V",
+   "F"
+  ],
+  "fb": [
+   "Un « et » n'est vrai que si ses deux côtés sont vrais.",
+   ""
+  ],
+  "a": 1,
+  "expl": "Il faut les deux côtés vrais.",
+  "th": "Vérifie-toi : calcul express",
+  "ancre": "p3",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-011",
+  "t": "mcq",
+  "html": true,
+  "q": "F ⇔ F vaut…",
+  "opts": [
+   "V",
+   "F"
+  ],
+  "fb": [
+   "",
+   "⇔ est vrai quand les deux côtés ont la même valeur, même si c'est F."
+  ],
+  "a": 0,
+  "expl": "Les deux côtés ont la même valeur.",
+  "th": "Vérifie-toi : calcul express",
+  "ancre": "p3",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-012",
+  "t": "mcq",
+  "html": true,
+  "q": "Quelle règle s'applique d'abord à Q ⇒ ¬P ?",
+  "opts": [
+   "De Morgan",
+   "la règle de la flèche",
+   "la double négation"
+  ],
+  "fb": [
+   "Il n'y a pas de ¬ devant une parenthèse.",
+   "",
+   "Il n'y a pas deux ¬ collés."
+  ],
+  "a": 1,
+  "expl": "Q ⇒ ¬P devient ¬Q ∨ ¬P. Ici, A = Q et B = ¬P : un morceau peut contenir un ¬.",
+  "th": "Entraîne-toi : reconnaître la forme",
+  "ancre": "p5",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-013",
+  "t": "mcq",
+  "html": true,
+  "q": "À quoi ¬(P ∨ ¬R) est-elle équivalente ?",
+  "opts": [
+   "¬P ∧ R",
+   "¬P ∨ R",
+   "P ∧ ¬R"
+  ],
+  "fb": [
+   "",
+   "Le ∨ doit se retourner en ∧ quand le ¬ entre.",
+   "Le ¬ entre sur chaque morceau : P devient ¬P, et ¬R devient ¬¬R, c'est-à-dire R."
+  ],
+  "a": 0,
+  "expl": "De Morgan donne ¬P ∧ ¬¬R, puis la double négation donne ¬P ∧ R.",
+  "th": "Entraîne-toi : reconnaître la forme",
+  "ancre": "p5",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-014",
+  "t": "mcq",
+  "html": true,
+  "q": "Tu as ¬P ∨ ¬Q, et ta cible contient P ∧ Q. Que fais-tu ?",
+  "opts": [
+   "la règle de la flèche",
+   "la distributivité",
+   "De Morgan à l'envers"
+  ],
+  "fb": [
+   "Il n'y a pas de flèche ici, et la cible n'en demande pas à cet endroit.",
+   "Il n'y a qu'un ∨ : rien à distribuer.",
+   ""
+  ],
+  "a": 2,
+  "expl": "¬P ∨ ¬Q ⇔ ¬(P ∧ Q) : tu fabriques le morceau P ∧ Q de la cible.",
+  "th": "Entraîne-toi : reconnaître la forme",
+  "ancre": "p5",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-015",
+  "t": "mcq",
+  "html": true,
+  "q": "1. Le connecteur principal est le premier ⇒. Une implication est fausse seulement quand…",
+  "opts": [
+   "son hypothèse est V et sa conclusion est F",
+   "son hypothèse est F",
+   "sa conclusion est V"
+  ],
+  "fb": [
+   "",
+   "Si l'hypothèse est fausse, l'implication est vraie : F ⇒ n'importe quoi est vrai.",
+   "Si la conclusion est vraie, l'implication est vraie : n'importe quoi ⇒ V est vrai."
+  ],
+  "a": 0,
+  "expl": "C'est la ligne spéciale de ⇒ : V ⇒ F.",
+  "th": "Vérifie-toi",
+  "ancre": "p6",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-016",
+  "t": "mcq",
+  "html": true,
+  "q": "2. Supposons donc la formule fausse. L'hypothèse de la grande flèche, P, vaut alors…",
+  "opts": [
+   "V",
+   "F"
+  ],
+  "fb": [
+   "",
+   "Pour que l'implication soit fausse, son hypothèse doit être vraie."
+  ],
+  "a": 0,
+  "expl": "P = V.",
+  "th": "Vérifie-toi",
+  "ancre": "p6",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-017",
+  "t": "mcq",
+  "html": true,
+  "q": "3. Et sa conclusion, Q ⇒ (P ∧ Q), vaut…",
+  "opts": [
+   "V",
+   "F"
+  ],
+  "fb": [
+   "Pour que l'implication soit fausse, sa conclusion doit être fausse.",
+   ""
+  ],
+  "a": 1,
+  "expl": "Q ⇒ (P ∧ Q) = F.",
+  "th": "Vérifie-toi",
+  "ancre": "p6",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-018",
+  "t": "mcq",
+  "html": true,
+  "q": "4. Q ⇒ (P ∧ Q) est fausse. C'est encore une implication, donc…",
+  "opts": [
+   "Q = V et P ∧ Q = F",
+   "Q = F et P ∧ Q = V"
+  ],
+  "fb": [
+   "",
+   "C'est le cas F ⇒ V, qui est vrai. Il faut le cas V ⇒ F."
+  ],
+  "a": 0,
+  "expl": "Même règle, un étage plus bas : Q = V, et P ∧ Q = F.",
+  "th": "Vérifie-toi",
+  "ancre": "p6",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-019",
+  "t": "mcq",
+  "html": true,
+  "q": "5. On a trouvé P = V (question 2) et Q = V (question 4). Combien vaut alors P ∧ Q ?",
+  "opts": [
+   "V",
+   "F"
+  ],
+  "fb": [
+   "",
+   "Un « et » dont les deux côtés sont vrais est vrai."
+  ],
+  "a": 0,
+  "expl": "P ∧ Q = V, puisque P et Q sont vrais.",
+  "th": "Vérifie-toi",
+  "ancre": "p6",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-020",
+  "t": "mcq",
+  "html": true,
+  "q": "1. Pour que A = P ⇒ (Q ⇒ R) soit fausse, il faut…",
+  "opts": [
+   "P = F et Q ⇒ R = V",
+   "P = V et Q ⇒ R = V",
+   "P = V et Q ⇒ R = F"
+  ],
+  "fb": [
+   "Avec P = F, l'implication serait vraie.",
+   "V ⇒ V est vrai. Il faut le cas V ⇒ F.",
+   ""
+  ],
+  "a": 2,
+  "expl": "Hypothèse vraie, conclusion fausse.",
+  "th": "Vérifie-toi",
+  "ancre": "p6",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-021",
+  "t": "mcq",
+  "html": true,
+  "q": "2. Q ⇒ R = F, donc…",
+  "opts": [
+   "Q = F et R = V",
+   "Q = V et R = F"
+  ],
+  "fb": [
+   "F ⇒ V est vrai.",
+   ""
+  ],
+  "a": 1,
+  "expl": "A n'est donc fausse que dans un seul scénario : P = V, Q = V, R = F.",
+  "th": "Vérifie-toi",
+  "ancre": "p6",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-022",
+  "t": "mcq",
+  "html": true,
+  "q": "3. Pour que B = (P ∧ Q) ⇒ R soit fausse, il faut…",
+  "opts": [
+   "P ∧ Q = F et R = V",
+   "P ∧ Q = V et R = F"
+  ],
+  "fb": [
+   "F ⇒ V est vrai.",
+   ""
+  ],
+  "a": 1,
+  "expl": "Hypothèse vraie, conclusion fausse.",
+  "th": "Vérifie-toi",
+  "ancre": "p6",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-023",
+  "t": "mcq",
+  "html": true,
+  "q": "4. P ∧ Q = V, donc…",
+  "opts": [
+   "P = V et Q = V",
+   "P = V ou Q = V"
+  ],
+  "fb": [
+   "",
+   "Un « et » n'est vrai que si ses deux côtés sont vrais : un seul ne suffit pas."
+  ],
+  "a": 0,
+  "expl": "B n'est donc fausse que dans un seul scénario : P = V, Q = V, R = F. Le même que pour A.",
+  "th": "Vérifie-toi",
+  "ancre": "p6",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-024",
+  "t": "mcq",
+  "html": true,
+  "q": "1. Le connecteur principal est un « ou ». Un « ou » est faux seulement quand…",
+  "opts": [
+   "au moins un de ses côtés est F",
+   "ses deux côtés sont F"
+  ],
+  "fb": [
+   "Un seul côté faux ne suffit pas : si l'autre est vrai, le « ou » est vrai.",
+   ""
+  ],
+  "a": 1,
+  "expl": "Il faut donc que P ⇒ Q soit F, et que ¬R ∧ P soit F.",
+  "th": "Vérifie-toi",
+  "ancre": "p6",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-025",
+  "t": "mcq",
+  "html": true,
+  "q": "2. Premier côté : P ⇒ Q est fausse seulement quand…",
+  "opts": [
+   "P = F et Q = V",
+   "P = V et Q = F"
+  ],
+  "fb": [
+   "F ⇒ V est vrai.",
+   ""
+  ],
+  "a": 1,
+  "expl": "On a donc P = V et Q = F.",
+  "th": "Vérifie-toi",
+  "ancre": "p6",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-026",
+  "t": "mcq",
+  "html": true,
+  "q": "3. Deuxième côté : ¬R ∧ P doit être faux aussi. Comme P = V, il faut…",
+  "opts": [
+   "¬R = F, donc R = V",
+   "¬R = V, donc R = F"
+  ],
+  "fb": [
+   "",
+   "Avec P = V, ¬R ∧ P a la même valeur que ¬R. Pour que ce soit F, il faut ¬R = F."
+  ],
+  "a": 0,
+  "expl": "R = V.",
+  "th": "Vérifie-toi",
+  "ancre": "p6",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-027",
+  "t": "mcq",
+  "html": true,
+  "q": "1. Le connecteur principal est…",
+  "opts": [
+   "le ∧",
+   "le ⇒ du milieu, qui n'est dans aucune parenthèse"
+  ],
+  "fb": [
+   "Le ∧ est à l'intérieur de la grande parenthèse de gauche.",
+   ""
+  ],
+  "a": 1,
+  "expl": "L'hypothèse est (P ⇒ Q) ∧ (Q ⇒ R), la conclusion est P ⇒ R.",
+  "th": "Vérifie-toi",
+  "ancre": "p6",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-028",
+  "t": "mcq",
+  "html": true,
+  "q": "2. Supposons la formule fausse. La conclusion P ⇒ R est alors fausse, donc…",
+  "opts": [
+   "P = F et R = V",
+   "P = V et R = F"
+  ],
+  "fb": [
+   "F ⇒ V est vrai.",
+   ""
+  ],
+  "a": 1,
+  "expl": "P = V et R = F.",
+  "th": "Vérifie-toi",
+  "ancre": "p6",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-029",
+  "t": "mcq",
+  "html": true,
+  "q": "3. L'hypothèse est vraie : P ⇒ Q et Q ⇒ R sont vraies toutes les deux. P ⇒ Q est vraie avec P = V. Donc Q vaut…",
+  "opts": [
+   "V",
+   "F"
+  ],
+  "fb": [
+   "",
+   "Si Q valait F, on aurait V ⇒ F, qui est faux. Or P ⇒ Q est vraie."
+  ],
+  "a": 0,
+  "expl": "Q = V.",
+  "th": "Vérifie-toi",
+  "ancre": "p6",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-030",
+  "t": "mcq",
+  "html": true,
+  "q": "4. Q ⇒ R est vraie avec Q = V. Donc R vaut…",
+  "opts": [
+   "V",
+   "F"
+  ],
+  "fb": [
+   "",
+   "Même raisonnement : V ⇒ F serait faux, alors que Q ⇒ R est vraie."
+  ],
+  "a": 0,
+  "expl": "R = V.",
+  "th": "Vérifie-toi",
+  "ancre": "p6",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-031",
+  "t": "mcq",
+  "html": true,
+  "q": "1. Dans « p a les yeux bleus ⇒ tout le monde a les yeux bleus », le connecteur principal est…",
+  "opts": [
+   "∨",
+   "∧",
+   "⇒"
+  ],
+  "fb": [
+   "Il n'y a pas de « ou » dans cette phrase.",
+   "Il n'y a pas de « et » dans cette phrase.",
+   ""
+  ],
+  "a": 2,
+  "expl": "Hypothèse : « p a les yeux bleus ». Conclusion : « tout le monde a les yeux bleus ».",
+  "th": "Vérifie-toi",
+  "ancre": "p7",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-032",
+  "t": "mcq",
+  "html": true,
+  "q": "2. L'énoncé commence par « il existe une personne p telle que… ». Le but du jeu est donc de…",
+  "opts": [
+   "montrer que tout le monde a les yeux bleus",
+   "montrer que l'implication est vraie pour toutes les personnes",
+   "trouver une seule personne p pour laquelle l'implication est vraie"
+  ],
+  "fb": [
+   "On ne sait pas si tout le monde a les yeux bleus, et on n'a pas à le démontrer.",
+   "L'énoncé dit « il existe », pas « pour tout ». Une seule personne suffit.",
+   ""
+  ],
+  "a": 2,
+  "expl": "Un « il existe » se démontre en exhibant un exemple qui convient.",
+  "th": "Vérifie-toi",
+  "ancre": "p7",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-033",
+  "t": "mcq",
+  "html": true,
+  "q": "3. Chasse au cas faux : l'implication « p a les yeux bleus ⇒ tout le monde a les yeux bleus » est fausse seulement quand…",
+  "opts": [
+   "p n'a pas les yeux bleus",
+   "tout le monde a les yeux bleus",
+   "p a les yeux bleus, et quelqu'un n'a pas les yeux bleus"
+  ],
+  "fb": [
+   "Si p n'a pas les yeux bleus, l'hypothèse est fausse, donc l'implication est vraie.",
+   "Si tout le monde a les yeux bleus, la conclusion est vraie, donc l'implication est vraie.",
+   ""
+  ],
+  "a": 2,
+  "expl": "Ton travail est donc de choisir p pour éviter ce cas. Comme on ne sait pas si tout le monde a les yeux bleus, on distingue deux cas : c'est la disjonction de cas (<i>proof by cases</i>) demandée par l'énoncé.",
+  "th": "Vérifie-toi",
+  "ancre": "p7",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-034",
+  "t": "mcq",
+  "html": true,
+  "q": "4. Cas 1 : tout le monde a les yeux bleus. Quelle personne choisir ?",
+  "opts": [
+   "aucune ne convient",
+   "une personne qui n'a pas les yeux bleus",
+   "n'importe laquelle"
+  ],
+  "fb": [
+   "Regarde la conclusion : dans ce cas, elle est vraie.",
+   "Dans ce cas, une telle personne n'existe pas : tout le monde a les yeux bleus.",
+   ""
+  ],
+  "a": 2,
+  "expl": "La conclusion est vraie, donc l'implication est vraie quelle que soit p (n'importe quoi ⇒ V est vrai). Il faut juste qu'il existe au moins une personne à choisir : c'est pour ça que l'énoncé précise « non vide ».",
+  "th": "Vérifie-toi",
+  "ancre": "p7",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-035",
+  "t": "mcq",
+  "html": true,
+  "q": "5. Cas 2 : il est faux que tout le monde a les yeux bleus. D'après la négation que tu as écrite dans tes notes, cela veut dire que…",
+  "opts": [
+   "personne n'a les yeux bleus",
+   "il existe au moins une personne qui n'a pas les yeux bleus"
+  ],
+  "fb": [
+   "Nier « tout le monde » ne donne pas « personne » : une seule exception suffit à contredire « tout le monde ».",
+   ""
+  ],
+  "a": 1,
+  "expl": "C'est exactement la négation que tu avais écrite.",
+  "th": "Vérifie-toi",
+  "ancre": "p7",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-036",
+  "t": "mcq",
+  "html": true,
+  "q": "6. Choisissons cette personne comme p. L'hypothèse « p a les yeux bleus » vaut alors…",
+  "opts": [
+   "V",
+   "F"
+  ],
+  "fb": [
+   "On a justement choisi une personne qui n'a pas les yeux bleus.",
+   ""
+  ],
+  "a": 1,
+  "expl": "F. Et F ⇒ n'importe quoi est vrai : l'implication est vraie, cette personne convient.",
+  "th": "Vérifie-toi",
+  "ancre": "p7",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-037",
+  "t": "mcq",
+  "html": true,
+  "q": "1. « Tout étudiant de l'université Paris 8… » se traduit par…",
+  "opts": [
+   "∃x ∈ ℰ",
+   "∀x ∈ ℰ"
+  ],
+  "fb": [
+   "« Tout » se traduit par « pour tout ».",
+   ""
+  ],
+  "a": 1,
+  "expl": "∀x ∈ ℰ.",
+  "th": "Vérifie-toi",
+  "ancre": "p8",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-038",
+  "t": "mcq",
+  "html": true,
+  "q": "2. « … se réveille au moins un jour de la semaine… »",
+  "opts": [
+   "∃j ∈ 𝒮",
+   "∀j ∈ 𝒮"
+  ],
+  "fb": [
+   "",
+   "« Au moins un », c'est « il existe »."
+  ],
+  "a": 0,
+  "expl": "∃j ∈ 𝒮.",
+  "th": "Vérifie-toi",
+  "ancre": "p8",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-039",
+  "t": "mcq",
+  "html": true,
+  "q": "3. « … avant 8 h » s'écrit…",
+  "opts": [
+   "h<sub>j</sub>(x) > 8",
+   "h<sub>j</sub>(x) ≤ 8",
+   "h<sub>j</sub>(x) < 8"
+  ],
+  "fb": [
+   "Avant 8 h, c'est plus tôt, donc un nombre plus petit que 8.",
+   "« Avant 8 h » exclut 8 h pile : l'inégalité est stricte.",
+   ""
+  ],
+  "a": 2,
+  "expl": "h<sub>j</sub>(x) < 8.",
+  "th": "Vérifie-toi",
+  "ancre": "p8",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-040",
+  "t": "mcq",
+  "html": true,
+  "q": "1. Le ¬ traverse la phrase de gauche à droite. ∀x ∈ ℰ devient…",
+  "opts": [
+   "∀x ∈ ℰ",
+   "∃x ∉ ℰ",
+   "∃x ∈ ℰ"
+  ],
+  "fb": [
+   "Un ∀ nié devient ∃.",
+   "L'ensemble ne change jamais : on parle toujours des étudiants de Paris 8.",
+   ""
+  ],
+  "a": 2,
+  "expl": "∃x ∈ ℰ.",
+  "th": "Vérifie-toi",
+  "ancre": "p8",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-041",
+  "t": "mcq",
+  "html": true,
+  "q": "2. ∃j ∈ 𝒮 devient…",
+  "opts": [
+   "∃j ∈ 𝒮",
+   "∀j ∈ 𝒮"
+  ],
+  "fb": [
+   "Un ∃ nié devient ∀.",
+   ""
+  ],
+  "a": 1,
+  "expl": "∀j ∈ 𝒮.",
+  "th": "Vérifie-toi",
+  "ancre": "p8",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-042",
+  "t": "mcq",
+  "html": true,
+  "q": "3. La négation de h<sub>j</sub>(x) < 8 est…",
+  "opts": [
+   "h<sub>j</sub>(x) ≥ 8",
+   "h<sub>j</sub>(x) > 8"
+  ],
+  "fb": [
+   "",
+   "Pense à l'étudiant réveillé à 8 h pile : il ne s'est pas réveillé avant 8 h. La négation doit l'inclure."
+  ],
+  "a": 0,
+  "expl": "h<sub>j</sub>(x) ≥ 8.",
+  "th": "Vérifie-toi",
+  "ancre": "p8",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-043",
+  "t": "mcq",
+  "html": true,
+  "q": "1. A ∩ B ≠ ∅ veut dire…",
+  "opts": [
+   "tout élément de A est dans B",
+   "A et B sont vides",
+   "A et B ont au moins un élément en commun"
+  ],
+  "fb": [
+   "Ça, c'est A ⊂ B.",
+   "« ≠ ∅ » veut dire « non vide ».",
+   ""
+  ],
+  "a": 2,
+  "expl": "L'intersection n'est pas vide : elle contient au moins un élément.",
+  "th": "Vérifie-toi",
+  "ancre": "p9",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-044",
+  "t": "mcq",
+  "html": true,
+  "q": "2. « Au moins un élément » : quel quantificateur ?",
+  "opts": [
+   "∃x ∈ E",
+   "∀x ∈ E"
+  ],
+  "fb": [
+   "",
+   "« Au moins un », c'est « il existe »."
+  ],
+  "a": 0,
+  "expl": "∃x ∈ E.",
+  "th": "Vérifie-toi",
+  "ancre": "p9",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-045",
+  "t": "mcq",
+  "html": true,
+  "q": "3. Cet élément est dans A ∩ B, c'est-à-dire…",
+  "opts": [
+   "x ∈ A ⇒ x ∈ B",
+   "x ∈ A ∨ x ∈ B",
+   "x ∈ A ∧ x ∈ B"
+  ],
+  "fb": [
+   "Avec ∃, on n'utilise pas de flèche : lis l'encadré à la fin de l'exercice.",
+   "x ∈ A ∨ x ∈ B, c'est être dans la réunion A ∪ B.",
+   ""
+  ],
+  "a": 2,
+  "expl": "L'intersection, c'est le « et » des ensembles.",
+  "th": "Vérifie-toi",
+  "ancre": "p9",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-046",
+  "t": "mcq",
+  "html": true,
+  "q": "1. A ⊂ B veut dire…",
+  "opts": [
+   "A et B ont un élément en commun",
+   "tout élément de A est aussi un élément de B"
+  ],
+  "fb": [
+   "Ça, c'est A ∩ B ≠ ∅.",
+   ""
+  ],
+  "a": 1,
+  "expl": "C'est la définition de l'inclusion.",
+  "th": "Vérifie-toi",
+  "ancre": "p9",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-047",
+  "t": "mcq",
+  "html": true,
+  "q": "2. Quel quantificateur ?",
+  "opts": [
+   "∀x ∈ E",
+   "∃x ∈ E"
+  ],
+  "fb": [
+   "",
+   "« Tout élément », c'est « pour tout »."
+  ],
+  "a": 0,
+  "expl": "∀x ∈ E.",
+  "th": "Vérifie-toi",
+  "ancre": "p9",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-048",
+  "t": "mcq",
+  "html": true,
+  "q": "3. Et que vérifie x ?",
+  "opts": [
+   "x ∈ A ⇒ x ∈ B",
+   "x ∈ A ∧ x ∈ B"
+  ],
+  "fb": [
+   "",
+   "∀x ∈ E, (x ∈ A ∧ x ∈ B) dirait que tous les éléments de E sont à la fois dans A et dans B : ce serait A = B = E."
+  ],
+  "a": 0,
+  "expl": "Si x est dans A, alors x est dans B.",
+  "th": "Vérifie-toi",
+  "ancre": "p9",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-049",
+  "t": "mcq",
+  "html": true,
+  "q": "A ⊄ B est la négation de A ⊂ B. Quelle est la négation de ∀x ∈ E, (x ∈ A ⇒ x ∈ B) ?",
+  "opts": [
+   "∃x ∈ E, (x ∈ A ⇒ x ∉ B)",
+   "∀x ∈ E, (x ∉ A ⇒ x ∉ B)",
+   "∃x ∈ E, (x ∈ A ∧ x ∉ B)"
+  ],
+  "fb": [
+   "La négation d'une implication n'est pas une implication : ¬(P ⇒ Q) ⇔ P ∧ ¬Q. C'est l'exercice 1 !",
+   "Le ∀ doit devenir ∃.",
+   ""
+  ],
+  "a": 2,
+  "expl": "Le ∀ devient ∃, et ¬(P ⇒ Q) devient P ∧ ¬Q.",
+  "th": "Vérifie-toi",
+  "ancre": "p9",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-050",
+  "t": "mcq",
+  "html": true,
+  "q": "1. A = ∅ veut dire…",
+  "opts": [
+   "au moins un élément de E n'appartient pas à A",
+   "aucun élément de E n'appartient à A"
+  ],
+  "fb": [
+   "Ça dit seulement que A n'est pas égal à E tout entier.",
+   ""
+  ],
+  "a": 1,
+  "expl": "A ne contient rien.",
+  "th": "Vérifie-toi",
+  "ancre": "p9",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-051",
+  "t": "mcq",
+  "html": true,
+  "q": "2. En symboles…",
+  "opts": [
+   "∀x ∈ E, x ∉ A",
+   "∃x ∈ E, x ∉ A"
+  ],
+  "fb": [
+   "",
+   "« Aucun » veut dire « pour tout x, x n'est pas dans A »."
+  ],
+  "a": 0,
+  "expl": "∀x ∈ E, x ∉ A.",
+  "th": "Vérifie-toi",
+  "ancre": "p9",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-052",
+  "t": "mcq",
+  "html": true,
+  "q": "1. Pour qu'un x de [0, 1] soit dans E, il faut et il suffit qu'il passe sous…",
+  "opts": [
+   "tous les seuils",
+   "au moins un seuil"
+  ],
+  "fb": [
+   "Ça, c'est le test de F. Celui de E commence par « il existe ».",
+   ""
+  ],
+  "a": 1,
+  "expl": "Un seul n suffit.",
+  "th": "Vérifie-toi",
+  "ancre": "p10",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-053",
+  "t": "mcq",
+  "html": true,
+  "q": "2. Quel est le seuil le plus facile à passer ?",
+  "opts": [
+   "celui de n = 0, qui vaut 1",
+   "celui de n = 1, qui vaut 1/2"
+  ],
+  "fb": [
+   "",
+   "Plus le seuil est grand, plus il est facile de passer dessous."
+  ],
+  "a": 0,
+  "expl": "C'est le plus grand des seuils.",
+  "th": "Vérifie-toi",
+  "ancre": "p10",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-054",
+  "t": "mcq",
+  "html": true,
+  "q": "3. Quels x de [0, 1] passent sous le seuil 1 ?",
+  "opts": [
+   "seulement 0",
+   "tous ceux de [0, 1["
+  ],
+  "fb": [
+   "0,7 < 1 : 0,7 passe aussi.",
+   ""
+  ],
+  "a": 1,
+  "expl": "Tous les x < 1 : ils sont donc tous dans E.",
+  "th": "Vérifie-toi",
+  "ancre": "p10",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-055",
+  "t": "mcq",
+  "html": true,
+  "q": "4. Et x = 1 ? Existe-t-il un n tel que 1 < 1/(n + 1) ?",
+  "opts": [
+   "non, car 1/(n + 1) ≤ 1 pour tout n",
+   "oui, n = 0 convient"
+  ],
+  "fb": [
+   "",
+   "Pour n = 0, on obtient 1 < 1, qui est faux. Et les autres seuils sont encore plus petits."
+  ],
+  "a": 0,
+  "expl": "Aucun n ne convient : 1 n'est pas dans E.",
+  "th": "Vérifie-toi",
+  "ancre": "p10",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-056",
+  "t": "mcq",
+  "html": true,
+  "q": "1. Pour qu'un x de [0, 1] soit dans F, il faut et il suffit qu'il passe sous…",
+  "opts": [
+   "au moins un seuil",
+   "tous les seuils"
+  ],
+  "fb": [
+   "Le test de F commence par « pour tout n ».",
+   ""
+  ],
+  "a": 1,
+  "expl": "Tous, sans exception.",
+  "th": "Vérifie-toi",
+  "ancre": "p10",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-057",
+  "t": "mcq",
+  "html": true,
+  "q": "2. x = 0 est-il dans F ?",
+  "opts": [
+   "oui, car 0 < 1/(n + 1) pour tout n",
+   "non"
+  ],
+  "fb": [
+   "",
+   "Tous les seuils sont strictement positifs."
+  ],
+  "a": 0,
+  "expl": "0 passe sous tous les seuils.",
+  "th": "Vérifie-toi",
+  "ancre": "p10",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-058",
+  "t": "mcq",
+  "html": true,
+  "q": "3. Prends x = 0,3. Trouve un seuil qu'il ne passe pas.",
+  "opts": [
+   "n = 3 : le seuil vaut 1/4 = 0,25, et 0,3 < 0,25 est faux",
+   "n = 1 : le seuil vaut 1/2 = 0,5"
+  ],
+  "fb": [
+   "",
+   "0,3 < 0,5 est vrai : 0,3 passe ce seuil-là."
+  ],
+  "a": 0,
+  "expl": "Un seul seuil raté suffit : 0,3 n'est pas dans F.",
+  "th": "Vérifie-toi",
+  "ancre": "p10",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-059",
+  "t": "mcq",
+  "html": true,
+  "q": "4. Pour un x > 0 quelconque, quel n choisir pour le faire échouer ?",
+  "opts": [
+   "n = 0",
+   "n = ⌊1/x⌋, la partie entière de 1/x"
+  ],
+  "fb": [
+   "Le seuil de n = 0 vaut 1 : tout x < 1 le passe.",
+   ""
+  ],
+  "a": 1,
+  "expl": "Avec n = ⌊1/x⌋, on a n ≤ 1/x < n + 1, donc 1/(n + 1) < x : x ne passe pas le seuil n. Un seul contre-exemple suffit à faire tomber un « pour tout ».",
+  "th": "Vérifie-toi",
+  "ancre": "p10",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-060",
+  "t": "mcq",
+  "html": true,
+  "q": "1. Que dit « f est bornée » ?",
+  "opts": [
+   "pour chaque x, on peut trouver un nombre M plus grand que |f(x)|",
+   "il existe un nombre M tel que toutes les valeurs f(x) restent entre −M et M"
+  ],
+  "fb": [
+   "Ça, ce serait ∀x ∃M, qui est toujours vrai : il suffit de prendre M = |f(x)| + 1. Dans la définition, ∃M vient en premier : un même M pour tous les x.",
+   ""
+  ],
+  "a": 1,
+  "expl": "Un seul M, choisi avant x, qui convient pour tous les x.",
+  "th": "Vérifie-toi",
+  "ancre": "p11",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-061",
+  "t": "mcq",
+  "html": true,
+  "q": "2. Quelle est la négation de ∃M ∈ ℝ, ∀x ∈ ℝ, |f(x)| ≤ M ?",
+  "opts": [
+   "∃M ∈ ℝ, ∀x ∈ ℝ, |f(x)| > M",
+   "∀M ∈ ℝ, ∀x ∈ ℝ, |f(x)| > M",
+   "∀M ∈ ℝ, ∃x ∈ ℝ, |f(x)| > M"
+  ],
+  "fb": [
+   "Les quantificateurs doivent s'inverser : ∃ devient ∀, et ∀ devient ∃.",
+   "Seul le premier quantificateur a été retourné : ∀x doit aussi devenir ∃x. Telle quelle, cette phrase est fausse pour toutes les fonctions (prends M = |f(0)| et x = 0).",
+   ""
+  ],
+  "a": 2,
+  "expl": "C'est ta réponse de TD.",
+  "th": "Vérifie-toi",
+  "ancre": "p11",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-062",
+  "t": "mcq",
+  "html": true,
+  "q": "1. « f est croissante » veut dire…",
+  "opts": [
+   "quand x augmente, f(x) augmente ou reste égal",
+   "f(x) est toujours positif"
+  ],
+  "fb": [
+   "",
+   "Le signe de f(x) n'a rien à voir : croissante parle de l'évolution de f."
+  ],
+  "a": 0,
+  "expl": "Si x ≤ y, alors f(x) ≤ f(y).",
+  "th": "Vérifie-toi",
+  "ancre": "p11",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-063",
+  "t": "mcq",
+  "html": true,
+  "q": "2. En symboles, f est croissante :",
+  "opts": [
+   "∃(x, y) ∈ ℝ², (x ≤ y ⇒ f(x) ≤ f(y))",
+   "∀(x, y) ∈ ℝ², (x ≤ y ∧ f(x) ≤ f(y))",
+   "∀(x, y) ∈ ℝ², (x ≤ y ⇒ f(x) ≤ f(y))"
+  ],
+  "fb": [
+   "Il faut que ça marche pour tous les couples, pas pour un seul.",
+   "Avec ∀, on restreint avec une flèche (exercice 7). Ici, le « et » obligerait tous les couples à vérifier x ≤ y : c'est faux pour (2, 1).",
+   ""
+  ],
+  "a": 2,
+  "expl": "∀ avec une flèche, comme dans l'exercice 7.",
+  "th": "Vérifie-toi",
+  "ancre": "p11",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-064",
+  "t": "mcq",
+  "html": true,
+  "q": "3. « f n'est pas croissante » :",
+  "opts": [
+   "∃(x, y) ∈ ℝ², (x ≤ y ⇒ f(x) > f(y))",
+   "∀(x, y) ∈ ℝ², (x ≤ y ⇒ f(x) > f(y))",
+   "∃(x, y) ∈ ℝ², (x ≤ y ∧ f(x) > f(y))"
+  ],
+  "fb": [
+   "La négation d'une implication contient un « et » : ¬(P ⇒ Q) ⇔ P ∧ ¬Q.",
+   "Le ∀ doit devenir ∃ : un seul couple qui descend suffit pour que f ne soit pas croissante.",
+   ""
+  ],
+  "a": 2,
+  "expl": "Il suffit d'un couple qui « descend ».",
+  "th": "Vérifie-toi",
+  "ancre": "p11",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-065",
+  "t": "mcq",
+  "html": true,
+  "q": "4. « f est décroissante » :",
+  "opts": [
+   "∃(x, y) ∈ ℝ², (x ≤ y ∧ f(x) > f(y))",
+   "∀(x, y) ∈ ℝ², (x ≤ y ⇒ f(x) ≥ f(y))"
+  ],
+  "fb": [
+   "Ça, c'est « f n'est pas croissante » : un seul couple qui descend ne suffit pas à rendre f décroissante.",
+   ""
+  ],
+  "a": 1,
+  "expl": "Tous les couples doivent descendre (ou rester à égalité).",
+  "th": "Vérifie-toi",
+  "ancre": "p11",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-066",
+  "t": "mcq",
+  "html": true,
+  "q": "5. Une fonction qui n'est pas croissante est-elle forcément décroissante ?",
+  "opts": [
+   "oui",
+   "non"
+  ],
+  "fb": [
+   "Cherche une fonction qui descend d'un côté et monte de l'autre.",
+   ""
+  ],
+  "a": 1,
+  "expl": "Contre-exemple : f(x) = x². Elle n'est pas croissante, car −1 ≤ 0 mais f(−1) = 1 > 0 = f(0). Elle n'est pas décroissante non plus, car 0 ≤ 1 mais f(0) = 0 < 1 = f(1).",
+  "th": "Vérifie-toi",
+  "ancre": "p11",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-067",
+  "t": "mcq",
+  "html": true,
+  "q": "Une suite est définie par u<sub>n+2</sub> = 4u<sub>n</sub> + u<sub>n+1</sub>. Quelle variante de récurrence ?",
+  "opts": [
+   "double",
+   "forte",
+   "simple"
+  ],
+  "fb": [
+   "",
+   "Seuls les deux rangs précédents servent, pas tous : la variante double suffit.",
+   "Pour calculer uₙ₊₂, il faut uₙ et uₙ₊₁ : deux rangs, pas un seul."
+  ],
+  "a": 0,
+  "expl": "Deux rangs précédents : récurrence double. C'est l'exercice 10.",
+  "th": "Section 12",
+  "ancre": "p12",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-068",
+  "t": "mcq",
+  "html": true,
+  "q": "Dans une récurrence double, combien de rangs faut-il initialiser ?",
+  "opts": [
+   "deux",
+   "un"
+  ],
+  "fb": [
+   "",
+   "Pense à fibo : avec un seul cas de base, l'appel sur n − 2 finit par sortir des cas connus."
+  ],
+  "a": 0,
+  "expl": "Deux : P(n<sub>0</sub>) et P(n<sub>0</sub> + 1). Avec un seul domino poussé, l'hérédité « les dominos n et n + 1 font tomber n + 2 » ne démarre jamais.",
+  "th": "Section 12",
+  "ancre": "p12",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-069",
+  "t": "mcq",
+  "html": true,
+  "q": "Dans l'hérédité, on écrit « supposons P(n) vraie ». Qu'est-ce qu'on démontre exactement ?",
+  "opts": [
+   "que P(n) est vraie",
+   "que P(n + 1) est vraie, sans condition",
+   "l'implication P(n) ⇒ P(n + 1)"
+  ],
+  "fb": [
+   "On ne démontre pas P(n) : on la suppose. C'est l'initialisation qui fournit une première vérité.",
+   "Si P(n + 1) était démontrée seule, on n'aurait pas besoin de supposer P(n).",
+   ""
+  ],
+  "a": 2,
+  "expl": "Une promesse : si P(n) est vraie, alors P(n + 1) l'est aussi.",
+  "th": "Section 12",
+  "ancre": "p12",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-070",
+  "t": "mcq",
+  "html": true,
+  "q": "1. Pour démontrer « P(n) ⇒ P(n + 1) », la première ligne de la rédaction est…",
+  "opts": [
+   "Calculons P(3), P(4) et P(5).",
+   "Soit n ≥ 3. Supposons que 2<sup>n</sup> > n². Montrons que 2<sup>n+1</sup> > (n + 1)².",
+   "Vérifions que 2³ > 3²."
+  ],
+  "fb": [
+   "Des exemples ne démontrent pas un « pour tout n ≥ 3 ». Il faut un n quelconque.",
+   "",
+   "On ne vérifie pas P(n) : on la suppose. Et l'hérédité doit marcher pour tout n ≥ 3, pas seulement pour n = 3."
+  ],
+  "a": 1,
+  "expl": "On fixe un n quelconque avec n ≥ 3, on suppose la partie gauche de l'implication, et on annonce la partie droite qu'il faut atteindre.",
+  "th": "Vérifie-toi",
+  "ancre": "p13",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-071",
+  "t": "mcq",
+  "html": true,
+  "q": "2. Pour faire apparaître l'hypothèse, on écrit 2<sup>n+1</sup> en fonction de 2<sup>n</sup>. Ça donne…",
+  "opts": [
+   "2<sup>n+1</sup> = 2<sup>n</sup> + 1",
+   "2<sup>n+1</sup> = 2<sup>n</sup> + 2",
+   "2<sup>n+1</sup> = 2 × 2<sup>n</sup>"
+  ],
+  "fb": [
+   "2ⁿ⁺¹ est le produit de n + 1 facteurs égaux à 2 : un facteur 2 de plus que 2ⁿ, pas un « + 1 ».",
+   "Teste avec n = 3 : 2⁴ = 16, alors que 2³ + 2 = 10.",
+   ""
+  ],
+  "a": 2,
+  "expl": "Règle des puissances : 2<sup>n+1</sup> = 2<sup>n</sup> × 2<sup>1</sup>. Vérification avec n = 3 : 2⁴ = 16 = 2 × 8.",
+  "th": "Vérifie-toi",
+  "ancre": "p13",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-072",
+  "t": "mcq",
+  "html": true,
+  "q": "3. L'hypothèse dit 2<sup>n</sup> > n². Que peut-on en déduire pour 2 × 2<sup>n</sup> ?",
+  "opts": [
+   "2 × 2<sup>n</sup> > 2n²",
+   "2 × 2<sup>n</sup> > n² + 2",
+   "2 × 2<sup>n</sup> < 2n²"
+  ],
+  "fb": [
+   "",
+   "On multiplie les deux côtés par 2 : le côté droit devient 2n², pas n² + 2.",
+   "On multiplie par 2, qui est positif : le sens de l'inégalité ne change pas."
+  ],
+  "a": 0,
+  "expl": "On multiplie les deux côtés par 2, positif : le sens est conservé. Donc 2<sup>n+1</sup> > 2n².",
+  "th": "Vérifie-toi",
+  "ancre": "p13",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-073",
+  "t": "mcq",
+  "html": true,
+  "q": "4. On a 2<sup>n+1</sup> > 2n², et on veut 2<sup>n+1</sup> > (n + 1)². Que suffit-il de montrer ?",
+  "opts": [
+   "2<sup>n+1</sup> ≥ 2n²",
+   "2n² ≥ (n + 1)²",
+   "2n² ≤ (n + 1)²"
+  ],
+  "fb": [
+   "C'est le but final, pas l'étape qui manque. Il faut un maillon entre 2n² et (n + 1)².",
+   "",
+   "Avec 2n² ≤ (n + 1)², la chaîne ne se referme pas : 2ⁿ⁺¹ > 2n² et 2n² ≤ (n + 1)² ne permettent pas de comparer 2ⁿ⁺¹ et (n + 1)²."
+  ],
+  "a": 1,
+  "expl": "Une chaîne d'inégalités : 2<sup>n+1</sup> > 2n² ≥ (n + 1)², donc 2<sup>n+1</sup> > (n + 1)². C'est la transitivité : si a > b et b ≥ c, alors a > c.",
+  "th": "Vérifie-toi",
+  "ancre": "p13",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-074",
+  "t": "mcq",
+  "html": true,
+  "q": "5. Pour comparer, on calcule la différence 2n² − (n + 1)². Elle vaut…",
+  "opts": [
+   "n² − 1",
+   "n² − 2n − 1",
+   "n² + 2n + 1"
+  ],
+  "fb": [
+   "(n + 1)² n'est pas n² + 1 : c'est l'identité remarquable n² + 2n + 1.",
+   "",
+   "Le signe moins s'applique à tout (n + 1)² = n² + 2n + 1 : les trois termes changent de signe."
+  ],
+  "a": 1,
+  "expl": "2n² − (n² + 2n + 1) = n² − 2n − 1.",
+  "th": "Vérifie-toi",
+  "ancre": "p13",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-075",
+  "t": "mcq",
+  "html": true,
+  "q": "6. Pourquoi n² − 2n − 1 > 0 quand n ≥ 3 ?",
+  "opts": [
+   "car c'est vrai pour n = 3, 4 et 5",
+   "car n² − 2n − 1 = n(n − 2) − 1, et n(n − 2) ≥ 3 × 1 = 3",
+   "car n² est toujours plus grand que 2n"
+  ],
+  "fb": [
+   "Des exemples ne démontrent pas une propriété pour tout n ≥ 3 : il en faudrait une infinité.",
+   "",
+   "Faux pour n = 2 : 2² = 4 = 2 × 2. Et de toute façon, n² > 2n ne suffirait pas à cause du − 1."
+  ],
+  "a": 1,
+  "expl": "On factorise n² − 2n par n. Si n ≥ 3, alors n ≥ 3 et n − 2 ≥ 1, donc n(n − 2) ≥ 3, et n(n − 2) − 1 ≥ 2 > 0. <b>C'est la seule ligne où sert l'hypothèse n ≥ 3.</b> Pour n = 2, elle est fausse : 2 × 2² = 8, alors que (2 + 1)² = 9.",
+  "th": "Vérifie-toi",
+  "ancre": "p13",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-076",
+  "t": "mcq",
+  "html": true,
+  "q": "1. D'après le tableau, P(3) et P(4) sont…",
+  "opts": [
+   "vraies toutes les deux",
+   "fausses toutes les deux"
+  ],
+  "fb": [
+   "2³ = 8 et 3² = 9 : 8 > 9 est faux. Et 2⁴ = 16 = 4² : 16 > 16 est faux, l'inégalité est stricte.",
+   ""
+  ],
+  "a": 1,
+  "expl": "8 > 9 est faux, et 16 > 16 aussi.",
+  "th": "Vérifie-toi",
+  "ancre": "p13",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-077",
+  "t": "mcq",
+  "html": true,
+  "q": "2. Pourtant, la question 1 dit que P(3) ⇒ P(4) est vraie. Est-ce une contradiction ?",
+  "opts": [
+   "non : F ⇒ F est vrai",
+   "oui : une implication entre deux propositions fausses est fausse"
+  ],
+  "fb": [
+   "",
+   "Relis la table de l'implication : elle n'est fausse que dans le cas V ⇒ F."
+  ],
+  "a": 0,
+  "expl": "Une implication n'est fausse que dans le cas V ⇒ F. Ici, la promesse « si le domino 3 tombe, le 4 tombe » est tenue… mais personne n'a poussé le domino 3.",
+  "th": "Vérifie-toi",
+  "ancre": "p13",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-078",
+  "t": "mcq",
+  "html": true,
+  "q": "3. À partir de quel rang peut-on lancer la récurrence ?",
+  "opts": [
+   "n = 3",
+   "n = 0",
+   "n = 5, le premier rang ≥ 3 où P est vraie"
+  ],
+  "fb": [
+   "P(3) est fausse : on ne peut pas initialiser sur une proposition fausse.",
+   "P(0) est vraie, mais l'hérédité n'est démontrée qu'à partir de n = 3 (et elle est même fausse pour n = 1 : regarde le tableau).",
+   ""
+  ],
+  "a": 2,
+  "expl": "P(5) est vraie (32 > 25), et l'hérédité marche pour tout n ≥ 5, puisque 5 ≥ 3. Donc P(n) est vraie pour tout n ≥ 5.",
+  "th": "Vérifie-toi",
+  "ancre": "p13",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-079",
+  "t": "mcq",
+  "html": true,
+  "q": "4. Et pour n = 0, 1, 2, 3, 4, que faire ?",
+  "opts": [
+   "la récurrence les couvre aussi",
+   "les vérifier un par un : ils sont en nombre fini"
+  ],
+  "fb": [
+   "La récurrence ne dit rien sur les rangs avant son initialisation. Mais ils ne sont que cinq : on les calcule.",
+   ""
+  ],
+  "a": 1,
+  "expl": "Le tableau suffit : P(0) et P(1) sont vraies (1 > 0, 2 > 1), P(2), P(3) et P(4) sont fausses.",
+  "th": "Vérifie-toi",
+  "ancre": "p13",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-080",
+  "t": "mcq",
+  "html": true,
+  "q": "1. Quelle propriété P(n) pose-t-on ?",
+  "opts": [
+   "P(n) : « u<sub>n</sub> = 3<sup>n</sup> »",
+   "P(n) : « ∀n ∈ ℕ, u<sub>n</sub> ≤ 3<sup>n</sup> »",
+   "P(n) : « u<sub>n</sub> ≤ 3<sup>n</sup> »"
+  ],
+  "fb": [
+   "Cette égalité est fausse dès n = 2 : u₂ = 7 et 3² = 9.",
+   "Le « pour tout n » ne fait pas partie de P(n) : c'est la conclusion qu'on veut obtenir à la fin.",
+   ""
+  ],
+  "a": 2,
+  "expl": "P(n) parle d'un seul n. Le « pour tout n » viendra à la conclusion.",
+  "th": "Vérifie-toi",
+  "ancre": "p14",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-081",
+  "t": "mcq",
+  "html": true,
+  "q": "2. Initialisation : que faut-il vérifier ?",
+  "opts": [
+   "P(0) et P(1) : 1 ≤ 3⁰ et 3 ≤ 3¹",
+   "P(1) et P(2)",
+   "P(0) seulement"
+  ],
+  "fb": [
+   "",
+   "P(2) se déduira de P(0) et P(1) par l'hérédité : ce sont les deux premiers rangs qu'on initialise.",
+   "C'est l'erreur E-08 : avec u₀ seul, on ne peut pas calculer u₂, qui a besoin de u₀ et u₁."
+  ],
+  "a": 0,
+  "expl": "3⁰ = 1, donc u<sub>0</sub> = 1 ≤ 1 ; et u<sub>1</sub> = 3 ≤ 3 = 3¹. Les deux sont vraies (avec égalité, ce qui est permis par ≤).",
+  "th": "Vérifie-toi",
+  "ancre": "p14",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-082",
+  "t": "mcq",
+  "html": true,
+  "q": "3. Hérédité : soit n ∈ ℕ. On suppose…",
+  "opts": [
+   "P(n) et P(n + 1), et on montre P(n + 2)",
+   "P(n + 1) seulement, et on montre P(n + 2)",
+   "P(n + 2), et on montre P(n)"
+  ],
+  "fb": [
+   "",
+   "Avec P(n + 1) seule, on ne sait rien de uₙ, qui apparaît pourtant dans uₙ₊₂ = 4uₙ + uₙ₊₁.",
+   "L'hérédité ne suppose jamais ce qu'elle veut montrer."
+  ],
+  "a": 0,
+  "expl": "On dispose donc de deux hypothèses : u<sub>n</sub> ≤ 3<sup>n</sup> et u<sub>n+1</sub> ≤ 3<sup>n+1</sup>. Le but : u<sub>n+2</sub> ≤ 3<sup>n+2</sup>.",
+  "th": "Vérifie-toi",
+  "ancre": "p14",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-083",
+  "t": "mcq",
+  "html": true,
+  "q": "4. En remplaçant dans u<sub>n+2</sub> = 4u<sub>n</sub> + u<sub>n+1</sub>, on obtient…",
+  "opts": [
+   "u<sub>n+2</sub> ≤ 4u<sub>n</sub> + 3<sup>n+1</sup>",
+   "u<sub>n+2</sub> ≥ 4 × 3<sup>n</sup> + 3<sup>n+1</sup>",
+   "u<sub>n+2</sub> ≤ 4 × 3<sup>n</sup> + 3<sup>n+1</sup>"
+  ],
+  "fb": [
+   "Il faut utiliser les deux hypothèses : 4uₙ ≤ 4 × 3ⁿ et uₙ₊₁ ≤ 3ⁿ⁺¹.",
+   "On multiplie par 4, positif : le sens de l'inégalité reste le même.",
+   ""
+  ],
+  "a": 2,
+  "expl": "On multiplie la première hypothèse par 4 (positif, donc le sens est conservé), puis on additionne les deux inégalités : si a ≤ b et c ≤ d, alors a + c ≤ b + d.",
+  "th": "Vérifie-toi",
+  "ancre": "p14",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-084",
+  "t": "mcq",
+  "html": true,
+  "q": "5. Combien vaut 4 × 3<sup>n</sup> + 3<sup>n+1</sup> ?",
+  "opts": [
+   "7 × 3<sup>n</sup>",
+   "5 × 3<sup>n</sup>",
+   "7 × 3<sup>2n+1</sup>"
+  ],
+  "fb": [
+   "",
+   "3ⁿ⁺¹ = 3 × 3ⁿ, pas 3ⁿ + 1.",
+   "Dans une somme, on n'additionne pas les exposants. Écris 3ⁿ⁺¹ = 3 × 3ⁿ, puis regroupe les « paquets » de 3ⁿ."
+  ],
+  "a": 0,
+  "expl": "3<sup>n+1</sup> = 3 × 3<sup>n</sup>, donc 4 × 3<sup>n</sup> + 3 × 3<sup>n</sup> = 7 × 3<sup>n</sup> : 4 pommes plus 3 pommes, où la pomme est 3<sup>n</sup>.",
+  "th": "Vérifie-toi",
+  "ancre": "p14",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-085",
+  "t": "mcq",
+  "html": true,
+  "q": "6. Pourquoi 7 × 3<sup>n</sup> ≤ 3<sup>n+2</sup> ?",
+  "opts": [
+   "car 3<sup>n+2</sup> = 3<sup>n</sup> + 2",
+   "car 3<sup>n+2</sup> = 9 × 3<sup>n</sup>, et 7 ≤ 9"
+  ],
+  "fb": [
+   "3ⁿ⁺² = 3² × 3ⁿ = 9 × 3ⁿ, pas 3ⁿ + 2.",
+   ""
+  ],
+  "a": 1,
+  "expl": "7 × 3<sup>n</sup> ≤ 9 × 3<sup>n</sup>, puisque 3<sup>n</sup> > 0. Donc u<sub>n+2</sub> ≤ 7 × 3<sup>n</sup> ≤ 3<sup>n+2</sup> : P(n + 2) est vraie.",
+  "th": "Vérifie-toi",
+  "ancre": "p14",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-086",
+  "t": "mcq",
+  "html": true,
+  "q": "1. Initialisation : pour n = 0, la formule 3<sup>n</sup> − 2<sup>n+1</sup> donne…",
+  "opts": [
+   "3⁰ − 2¹ = 0 − 2 = −2",
+   "3⁰ − 2⁰ = 0",
+   "3⁰ − 2¹ = 1 − 2 = −1, comme u<sub>0</sub>"
+  ],
+  "fb": [
+   "3⁰ vaut 1, pas 0 : tout nombre non nul à la puissance 0 vaut 1.",
+   "L'exposant de 2 est n + 1 : pour n = 0, c'est 2¹ = 2.",
+   ""
+  ],
+  "a": 2,
+  "expl": "Et pour n = 1 : 3¹ − 2² = 3 − 4 = −1, comme u<sub>1</sub>. P(0) et P(1) sont vraies.",
+  "th": "Vérifie-toi",
+  "ancre": "p15",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-087",
+  "t": "mcq",
+  "html": true,
+  "q": "2. Hérédité : on suppose u<sub>n</sub> = 3<sup>n</sup> − 2<sup>n+1</sup> et u<sub>n+1</sub> = 3<sup>n+1</sup> − 2<sup>n+2</sup>. Que faut-il montrer ?",
+  "opts": [
+   "u<sub>n+2</sub> = 3<sup>n+2</sup> − 2<sup>n+3</sup>",
+   "u<sub>n+2</sub> = 5u<sub>n+1</sub> − 6u<sub>n</sub>",
+   "u<sub>n+2</sub> = 3<sup>n+2</sup> − 2<sup>n+1</sup>"
+  ],
+  "fb": [
+   "",
+   "C'est la définition de la suite, pas la formule à démontrer.",
+   "On remplace chaque n par n + 2 : l'exposant n + 1 devient (n + 2) + 1 = n + 3."
+  ],
+  "a": 0,
+  "expl": "P(n + 2) : u<sub>n+2</sub> = 3<sup>n+2</sup> − 2<sup>(n+2)+1</sup> = 3<sup>n+2</sup> − 2<sup>n+3</sup>.",
+  "th": "Vérifie-toi",
+  "ancre": "p15",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-088",
+  "t": "mcq",
+  "html": true,
+  "q": "3. On remplace u<sub>n+1</sub> et u<sub>n</sub> dans la définition. Ça donne…",
+  "opts": [
+   "u<sub>n+2</sub> = 5(3<sup>n+1</sup> − 2<sup>n+2</sup>) − 6(3<sup>n</sup> − 2<sup>n+1</sup>)",
+   "u<sub>n+2</sub> = 5(3<sup>n</sup> − 2<sup>n+1</sup>) − 6(3<sup>n+1</sup> − 2<sup>n+2</sup>)"
+  ],
+  "fb": [
+   "",
+   "Le coefficient 5 multiplie uₙ₊₁, et 6 multiplie uₙ : ne les inverse pas."
+  ],
+  "a": 0,
+  "expl": "Les parenthèses sont indispensables : le 5 et le 6 multiplient chaque terme.",
+  "th": "Vérifie-toi",
+  "ancre": "p15",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-089",
+  "t": "mcq",
+  "html": true,
+  "q": "4. Pour regrouper, on écrit tout avec 3<sup>n</sup> et 2<sup>n</sup> : 3<sup>n+1</sup> = 3 × 3<sup>n</sup>, 2<sup>n+2</sup> = 4 × 2<sup>n</sup>, 2<sup>n+1</sup> = 2 × 2<sup>n</sup>. Le terme −6 × (−2<sup>n+1</sup>) devient…",
+  "opts": [
+   "+6 × 2<sup>n</sup>",
+   "+12 × 2<sup>n</sup>",
+   "−12 × 2<sup>n</sup>"
+  ],
+  "fb": [
+   "2ⁿ⁺¹ = 2 × 2ⁿ, donc −6 × (−2 × 2ⁿ) = +12 × 2ⁿ.",
+   "",
+   "Moins par moins donne plus : −6 × (−2 × 2ⁿ) = +12 × 2ⁿ."
+  ],
+  "a": 1,
+  "expl": "En développant tout : 15 × 3<sup>n</sup> − 20 × 2<sup>n</sup> − 6 × 3<sup>n</sup> + 12 × 2<sup>n</sup> = 9 × 3<sup>n</sup> − 8 × 2<sup>n</sup>. Les 3<sup>n</sup> et les 2<sup>n</sup> sont des pommes et des poires : on les regroupe séparément.",
+  "th": "Vérifie-toi",
+  "ancre": "p15",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-090",
+  "t": "mcq",
+  "html": true,
+  "q": "5. Pourquoi 9 × 3<sup>n</sup> − 8 × 2<sup>n</sup> = 3<sup>n+2</sup> − 2<sup>n+3</sup> ?",
+  "opts": [
+   "car 9 = 3² et 8 = 2³",
+   "car 9 × 3<sup>n</sup> = 3<sup>n+9</sup>"
+  ],
+  "fb": [
+   "",
+   "Calcule 9 × 3ⁿ en écrivant 9 comme une puissance de 3."
+  ],
+  "a": 0,
+  "expl": "9 × 3<sup>n</sup> = 3² × 3<sup>n</sup> = 3<sup>n+2</sup>, et 8 × 2<sup>n</sup> = 2³ × 2<sup>n</sup> = 2<sup>n+3</sup>. C'est exactement P(n + 2).",
+  "th": "Vérifie-toi",
+  "ancre": "p15",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-091",
+  "t": "mcq",
+  "html": true,
+  "q": "1. Pourquoi la formule u<sub>n</sub> = 2<sup>n−1</sup> n'est-elle annoncée qu'à partir de n = 1 ?",
+  "opts": [
+   "car 2<sup>−1</sup> n'existe pas",
+   "pour n = 0, elle donnerait 2<sup>−1</sup> = 1/2, alors que u<sub>0</sub> = 1"
+  ],
+  "fb": [
+   "2⁰⁻¹ = 2⁻¹ existe, c'est 1/2. Le problème est ailleurs : compare avec u₀.",
+   ""
+  ],
+  "a": 1,
+  "expl": "u<sub>0</sub> fait exception. Il faudra le traiter à part dans la somme.",
+  "th": "Vérifie-toi",
+  "ancre": "p16",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-092",
+  "t": "mcq",
+  "html": true,
+  "q": "2. Initialisation (n = 1) :",
+  "opts": [
+   "u<sub>1</sub> = <span class=\"mr\">∑<sub>k=0</sub><sup>0</sup> u<sub>k</sub></span> = u<sub>0</sub> = 1 = 2⁰",
+   "u<sub>1</sub> = u<sub>0</sub> + u<sub>1</sub>"
+  ],
+  "fb": [
+   "",
+   "La somme de k = 0 à 0 ne contient qu'un terme : u₀."
+  ],
+  "a": 0,
+  "expl": "P(1) est vraie.",
+  "th": "Vérifie-toi",
+  "ancre": "p16",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-093",
+  "t": "mcq",
+  "html": true,
+  "q": "3. Hérédité : soit n ≥ 1, et supposons u<sub>k</sub> = 2<sup>k−1</sup> pour tout k ∈ {1, …, n}. On découpe u<sub>n+1</sub> ainsi :",
+  "opts": [
+   "u<sub>n+1</sub> = 2<sup>−1</sup> + 2⁰ + … + 2<sup>n−1</sup>",
+   "u<sub>n+1</sub> = u<sub>n</sub> = 2<sup>n−1</sup>",
+   "u<sub>n+1</sub> = u<sub>0</sub> + (u<sub>1</sub> + … + u<sub>n</sub>) = 1 + (2⁰ + 2¹ + … + 2<sup>n−1</sup>)"
+  ],
+  "fb": [
+   "u₀ = 1 n'est pas couvert par l'hypothèse (qui commence à k = 1) : on le met à part.",
+   "En récurrence forte, on a le droit d'utiliser tous les rangs de 1 à n, et la somme en a besoin.",
+   ""
+  ],
+  "a": 2,
+  "expl": "Le terme u<sub>0</sub> est traité à part, et l'hypothèse forte remplace chacun des autres termes par la puissance de 2 correspondante.",
+  "th": "Vérifie-toi",
+  "ancre": "p16",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-094",
+  "t": "mcq",
+  "html": true,
+  "q": "4. Combien vaut 2⁰ + 2¹ + … + 2<sup>n−1</sup> ?",
+  "opts": [
+   "2<sup>n</sup>",
+   "2<sup>n−1</sup>",
+   "2<sup>n</sup> − 1"
+  ],
+  "fb": [
+   "Teste avec n = 3 : 1 + 2 + 4 = 7, et 2³ = 8.",
+   "Teste avec n = 3 : 1 + 2 + 4 = 7, alors que 2ⁿ⁻¹ = 4.",
+   ""
+  ],
+  "a": 2,
+  "expl": "Tu le sais grâce au binaire : 1 + 2 + 4 + … + 2<sup>n−1</sup> s'écrit 111…1 (n chiffres 1) en base 2. En ajoutant 1, toutes les retenues se propagent : on obtient 1000…0, c'est-à-dire 2<sup>n</sup>. Donc la somme vaut 2<sup>n</sup> − 1. Par exemple 111<sub>2</sub> = 7 = 8 − 1.",
+  "th": "Vérifie-toi",
+  "ancre": "p16",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-095",
+  "t": "mcq",
+  "html": true,
+  "q": "5. Donc u<sub>n+1</sub> vaut…",
+  "opts": [
+   "2<sup>n</sup> − 1",
+   "1 + (2<sup>n</sup> − 1) = 2<sup>n</sup> = 2<sup>(n+1)−1</sup>"
+  ],
+  "fb": [
+   "N'oublie pas u₀ = 1, mis à part à l'étape 3.",
+   ""
+  ],
+  "a": 1,
+  "expl": "C'est exactement P(n + 1).",
+  "th": "Vérifie-toi",
+  "ancre": "p16",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-096",
+  "t": "mcq",
+  "html": true,
+  "q": "1. Initialisation : n = 2 est-il un produit de nombres premiers ?",
+  "opts": [
+   "non : un produit demande au moins deux facteurs",
+   "oui : 2 est premier, c'est un produit à un seul facteur"
+  ],
+  "fb": [
+   "2 n'a que deux diviseurs, 1 et 2 : il est premier. Et un premier est un produit d'un seul facteur premier.",
+   ""
+  ],
+  "a": 1,
+  "expl": "P(2) est vraie.",
+  "th": "Vérifie-toi",
+  "ancre": "p17",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-097",
+  "t": "mcq",
+  "html": true,
+  "q": "2. Hérédité : soit n ≥ 2, et supposons que tout entier k entre 2 et n est un produit de premiers. Si n + 1 est premier…",
+  "opts": [
+   "c'est fini : n + 1 est un produit d'un seul facteur premier",
+   "il faut le décomposer en deux facteurs plus petits"
+  ],
+  "fb": [
+   "",
+   "Un premier ne se décompose pas plus : il est lui-même son propre produit."
+  ],
+  "a": 0,
+  "expl": "C'est la ligne <code>return [n]</code> du programme.",
+  "th": "Vérifie-toi",
+  "ancre": "p17",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-098",
+  "t": "mcq",
+  "html": true,
+  "q": "3. Si n + 1 n'est pas premier…",
+  "opts": [
+   "n + 1 = n × 1",
+   "il est pair",
+   "il a un diviseur a avec 2 ≤ a ≤ n, et n + 1 = a × b avec 2 ≤ b ≤ n"
+  ],
+  "fb": [
+   "n + 1 = n × 1 ne marche presque jamais : n ne divise pas n + 1 dès que n ≥ 2.",
+   "« Pas premier » veut dire : il a un diviseur autre que 1 et lui-même. Il n'est pas forcément pair (pense à 9 = 3 × 3).",
+   ""
+  ],
+  "a": 2,
+  "expl": "Le diviseur a n'est ni 1 ni n + 1, donc 2 ≤ a ≤ n. On pose b = (n + 1)/a. Comme a ≤ n < n + 1, on a b > 1, donc b ≥ 2. Et comme a ≥ 2, on a b ≤ (n + 1)/2 ≤ n.",
+  "th": "Vérifie-toi",
+  "ancre": "p17",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-099",
+  "t": "mcq",
+  "html": true,
+  "q": "4. Que dit l'hypothèse de récurrence forte sur a et b ?",
+  "opts": [
+   "a et b sont entre 2 et n : ce sont des produits de premiers",
+   "rien, elle ne parle que de n"
+  ],
+  "fb": [
+   "",
+   "Avec la récurrence simple, on ne saurait rien de a et b : on ne connaîtrait que le rang n."
+  ],
+  "a": 0,
+  "expl": "C'est là que la récurrence forte est indispensable : a et b peuvent être n'importe où entre 2 et n.",
+  "th": "Vérifie-toi",
+  "ancre": "p17",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-100",
+  "t": "mcq",
+  "html": true,
+  "q": "5. Donc n + 1 = a × b est…",
+  "opts": [
+   "premier",
+   "un produit de premiers : on met bout à bout les deux produits"
+  ],
+  "fb": [
+   "Le produit de deux produits de premiers est encore un produit de premiers : on concatène les deux listes de facteurs.",
+   ""
+  ],
+  "a": 1,
+  "expl": "C'est le <code>facteurs(a) + facteurs(n // a)</code> du programme : on concatène les deux listes.",
+  "th": "Vérifie-toi",
+  "ancre": "p17",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-101",
+  "t": "mcq",
+  "html": true,
+  "q": "1. On veut démontrer : « au moins un tiroir contient au moins deux paires ». Sa négation est…",
+  "opts": [
+   "au moins un tiroir contient au plus une paire",
+   "tous les tiroirs sont vides",
+   "tous les tiroirs contiennent au plus une paire"
+  ],
+  "fb": [
+   "« Au moins un tiroir » est un ∃ : sa négation est un ∀, « tous les tiroirs ».",
+   "La négation de « au moins deux » est « au plus une » (zéro ou une), pas « aucune ».",
+   ""
+  ],
+  "a": 2,
+  "expl": "En symboles, si a<sub>i</sub> est le nombre de paires du tiroir i : l'énoncé est ∃i, a<sub>i</sub> ≥ 2 ; sa négation est ∀i, a<sub>i</sub> ≤ 1. Le ∃ devient ∀, et « ≥ 2 » devient « < 2 », c'est-à-dire « ≤ 1 » pour des nombres entiers.",
+  "th": "Vérifie-toi",
+  "ancre": "p18",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-102",
+  "t": "mcq",
+  "html": true,
+  "q": "2. Si chaque tiroir contient au plus une paire, le nombre total de paires est…",
+  "opts": [
+   "au plus n + 1",
+   "exactement n",
+   "au plus n"
+  ],
+  "fb": [
+   "n tiroirs, au plus une paire chacun : le total ne peut pas dépasser n.",
+   "Chaque tiroir contient 0 ou 1 paire : on additionne n nombres qui valent au plus 1.",
+   ""
+  ],
+  "a": 2,
+  "expl": "a<sub>1</sub> + a<sub>2</sub> + … + a<sub>n</sub> ≤ 1 + 1 + … + 1 = n.",
+  "th": "Vérifie-toi",
+  "ancre": "p18",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-103",
+  "t": "mcq",
+  "html": true,
+  "q": "3. Où est la contradiction ?",
+  "opts": [
+   "un tiroir serait vide",
+   "on a rangé n + 1 paires, et n + 1 > n"
+  ],
+  "fb": [
+   "Rien n'interdit un tiroir vide. La contradiction porte sur le nombre total de paires.",
+   ""
+  ],
+  "a": 1,
+  "expl": "Le total vaut n + 1, et on vient de montrer qu'il vaut au plus n : impossible. L'hypothèse était donc fausse.",
+  "th": "Vérifie-toi",
+  "ancre": "p18",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-104",
+  "t": "mcq",
+  "html": true,
+  "q": "1. Combien de mots différents de exactement 2 lettres peut-on écrire avec 26 lettres ?",
+  "opts": [
+   "26 + 26 = 52",
+   "26 × 25 / 2 = 325",
+   "26 × 26 = 676"
+  ],
+  "fb": [
+   "Pour chaque première lettre (26 choix), la deuxième peut être n'importe laquelle des 26 : on multiplie.",
+   "Les mots « ab » et « ba » sont différents, et « aa » est permis : chaque position a 26 choix.",
+   ""
+  ],
+  "a": 2,
+  "expl": "Chaque position a 26 choix indépendants, donc 26² mots de 2 lettres. De même, 26³ = 17 576 mots de 3 lettres et 26⁴ = 456 976 mots de 4 lettres. C'est le même calcul que la taille de l'espace d'une attaque par force brute sur un mot de passe.",
+  "th": "Vérifie-toi",
+  "ancre": "p18",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-105",
+  "t": "mcq",
+  "html": true,
+  "q": "2. Le nombre de mots d'au plus quatre lettres est donc…",
+  "opts": [
+   "26⁴ = 456 976",
+   "26 + 676 + 17 576 + 456 976 = 475 254"
+  ],
+  "fb": [
+   "« Au plus quatre lettres » inclut aussi les mots de 1, 2 et 3 lettres.",
+   ""
+  ],
+  "a": 1,
+  "expl": "475 254 mots possibles, en ne comptant que les 26 lettres sans accents et sans majuscules. Même en ajoutant le mot vide, on n'en a que 475 255.",
+  "th": "Vérifie-toi",
+  "ancre": "p18",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-106",
+  "t": "mcq",
+  "html": true,
+  "q": "3. Ici, les chaussettes et les tiroirs sont…",
+  "opts": [
+   "les 26 lettres, rangées dans les 500 000 mots",
+   "les 500 000 mots du fichier, rangés dans les 475 254 mots possibles"
+  ],
+  "fb": [
+   "Les tiroirs sont les cases où l'on range : chaque mot du fichier « tombe » sur l'un des mots possibles.",
+   ""
+  ],
+  "a": 1,
+  "expl": "500 000 chaussettes dans 475 254 tiroirs : il y a plus de chaussettes que de tiroirs, donc deux mots du fichier tombent dans le même tiroir, c'est-à-dire sont identiques.",
+  "th": "Vérifie-toi",
+  "ancre": "p18",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-107",
+  "t": "mcq",
+  "html": true,
+  "q": "1. Qui sont les chaussettes, et qui sont les tiroirs ?",
+  "opts": [
+   "les N pays sont les chaussettes ; les valeurs possibles de v sont les tiroirs",
+   "les frontières sont les chaussettes ; les pays sont les tiroirs"
+  ],
+  "fb": [
+   "",
+   "On range chaque pays dans le tiroir qui porte son nombre de voisins : ce sont les pays qu'on range."
+  ],
+  "a": 0,
+  "expl": "Le tiroir numéro 3 reçoit tous les pays qui ont exactement 3 voisins. Deux pays dans le même tiroir ont le même nombre de voisins : c'est ce qu'on veut montrer.",
+  "th": "Vérifie-toi",
+  "ancre": "p19",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-108",
+  "t": "mcq",
+  "html": true,
+  "q": "2. Combien de voisins un pays peut-il avoir, au plus ?",
+  "opts": [
+   "2",
+   "N",
+   "N − 1"
+  ],
+  "fb": [
+   "Rien ne limite un pays à deux voisins : au plus, il touche tous les autres pays.",
+   "Un pays n'est pas son propre voisin.",
+   ""
+  ],
+  "a": 2,
+  "expl": "Au plus tous les autres, soit N − 1.",
+  "th": "Vérifie-toi",
+  "ancre": "p19",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-109",
+  "t": "mcq",
+  "html": true,
+  "q": "3. Et au moins ?",
+  "opts": [
+   "0",
+   "1, d'après l'hypothèse"
+  ],
+  "fb": [
+   "L'énoncé dit que chaque pays a au moins un voisin : 0 est exclu.",
+   ""
+  ],
+  "a": 1,
+  "expl": "Donc v prend ses valeurs dans {1, 2, …, N − 1}.",
+  "th": "Vérifie-toi",
+  "ancre": "p19",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-110",
+  "t": "mcq",
+  "html": true,
+  "q": "4. Conclusion : combien de tiroirs pour combien de pays ?",
+  "opts": [
+   "N − 1 tiroirs pour N pays : deux pays partagent un tiroir",
+   "N tiroirs pour N pays : on ne peut rien conclure"
+  ],
+  "fb": [
+   "",
+   "Compte les éléments de {1, …, N − 1} : il y en a N − 1, un de moins que de pays."
+  ],
+  "a": 0,
+  "expl": "N − 1 < N : d'après le principe des tiroirs, deux pays ont la même valeur de v.",
+  "th": "Vérifie-toi",
+  "ancre": "p19",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-111",
+  "t": "mcq",
+  "html": true,
+  "q": "1. (P) s'écrit…",
+  "opts": [
+   "∃i ∈ {0, …, n}, x<sub>i</sub> − x<sub>i−1</sub> ≤ 1/n",
+   "∀i ∈ {1, …, n}, x<sub>i</sub> − x<sub>i−1</sub> ≤ 1/n",
+   "∃i ∈ {1, …, n}, x<sub>i</sub> − x<sub>i−1</sub> ≤ 1/n"
+  ],
+  "fb": [
+   "Pour i = 0, x₋₁ n'existe pas : les écarts entre voisins vont de i = 1 à i = n.",
+   "(P) dit « il existe deux nombres », pas « tous les écarts » : c'est un ∃.",
+   ""
+  ],
+  "a": 2,
+  "expl": "Il existe deux voisins x<sub>i−1</sub> et x<sub>i</sub> à distance au plus 1/n. Comme les nombres sont rangés, x<sub>i</sub> − x<sub>i−1</sub> ≥ 0 : c'est bien leur distance, sans valeur absolue.",
+  "th": "Vérifie-toi",
+  "ancre": "p20",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-112",
+  "t": "mcq",
+  "html": true,
+  "q": "2. Pourquoi est-ce équivalent à (P), qui parle de deux nombres quelconques ?",
+  "opts": [
+   "parce que les nombres sont tous égaux",
+   "si x<sub>i</sub> ≤ x<sub>j</sub> sont proches, l'écart x<sub>i+1</sub> − x<sub>i</sub> est encore plus petit"
+  ],
+  "fb": [
+   "Pas besoin de cela : l'argument vient de l'ordre des nombres.",
+   ""
+  ],
+  "a": 1,
+  "expl": "Si i < j et x<sub>j</sub> − x<sub>i</sub> ≤ 1/n, alors x<sub>i+1</sub> − x<sub>i</sub> ≤ x<sub>j</sub> − x<sub>i</sub> ≤ 1/n, puisque x<sub>i+1</sub> ≤ x<sub>j</sub>. Inversement, deux voisins proches sont deux nombres proches.",
+  "th": "Vérifie-toi",
+  "ancre": "p20",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-113",
+  "t": "mcq",
+  "html": true,
+  "q": "3. La négation de ∃i ∈ {1, …, n}, x<sub>i</sub> − x<sub>i−1</sub> ≤ 1/n est…",
+  "opts": [
+   "∀i ∈ {1, …, n}, x<sub>i</sub> − x<sub>i−1</sub> ≥ 1/n",
+   "∃i ∈ {1, …, n}, x<sub>i</sub> − x<sub>i−1</sub> > 1/n",
+   "∀i ∈ {1, …, n}, x<sub>i</sub> − x<sub>i−1</sub> > 1/n"
+  ],
+  "fb": [
+   "Le ∃ devient ∀, et ≤ devient > (strict).",
+   "Le quantificateur doit se retourner : ∃ devient ∀.",
+   ""
+  ],
+  "a": 2,
+  "expl": "Tous les écarts entre voisins sont strictement plus grands que 1/n. Le ¬ traverse la phrase de gauche à droite, comme à l'exercice 6.",
+  "th": "Vérifie-toi",
+  "ancre": "p20",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-114",
+  "t": "mcq",
+  "html": true,
+  "q": "1. On suppose la négation. Comment relier x<sub>n</sub> − x<sub>0</sub> aux écarts ?",
+  "opts": [
+   "x<sub>n</sub> − x<sub>0</sub> = (x<sub>1</sub> − x<sub>0</sub>) + (x<sub>2</sub> − x<sub>1</sub>) + … + (x<sub>n</sub> − x<sub>n−1</sub>)",
+   "x<sub>n</sub> − x<sub>0</sub> = n × (x<sub>1</sub> − x<sub>0</sub>)"
+  ],
+  "fb": [
+   "",
+   "Développe la somme des écarts : presque tout s'annule, et il reste xₙ − x₀, pas un produit."
+  ],
+  "a": 0,
+  "expl": "C'est une somme <b>télescopique</b> (<i>telescoping sum</i>) : chaque x<sub>i</sub> intermédiaire apparaît une fois avec + et une fois avec −, et s'annule. Comme un escalier : la hauteur totale est la somme des hauteurs des marches.",
+  "th": "Vérifie-toi",
+  "ancre": "p20",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-115",
+  "t": "mcq",
+  "html": true,
+  "q": "2. Chacun des n écarts dépasse 1/n. Donc x<sub>n</sub> − x<sub>0</sub>…",
+  "opts": [
+   "> 1/n",
+   "≤ 1",
+   "> n × 1/n = 1"
+  ],
+  "fb": [
+   "On additionne n inégalités strictes : la somme est strictement plus grande que n × 1/n.",
+   "Chaque écart est strictement plus grand que 1/n : la somme est strictement plus grande que 1, pas plus petite.",
+   ""
+  ],
+  "a": 2,
+  "expl": "n écarts, chacun > 1/n : leur somme est > 1.",
+  "th": "Vérifie-toi",
+  "ancre": "p20",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-116",
+  "t": "mcq",
+  "html": true,
+  "q": "3. Pourquoi est-ce impossible ?",
+  "opts": [
+   "car x<sub>0</sub> ne peut pas valoir 0",
+   "x<sub>0</sub> ≥ 0 et x<sub>n</sub> ≤ 1, donc x<sub>n</sub> − x<sub>0</sub> ≤ 1"
+  ],
+  "fb": [
+   "Rien n'interdit x₀ = 0. La contradiction vient de l'intervalle [0, 1] tout entier.",
+   ""
+  ],
+  "a": 1,
+  "expl": "Le plus grand écart possible entre deux nombres de [0, 1] est 1 − 0 = 1. On a obtenu x<sub>n</sub> − x<sub>0</sub> > 1 et x<sub>n</sub> − x<sub>0</sub> ≤ 1 : contradiction.",
+  "th": "Vérifie-toi",
+  "ancre": "p20",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-117",
+  "t": "mcq",
+  "html": true,
+  "q": "1. Quels tiroirs choisir ?",
+  "opts": [
+   "les n intervalles [0, 1/n], [1/n, 2/n], …, [(n − 1)/n, 1]",
+   "n + 1 intervalles de longueur 1/(n + 1)"
+  ],
+  "fb": [
+   "",
+   "Avec n + 1 tiroirs pour n + 1 nombres, le principe ne donne rien : il faut moins de tiroirs que de nombres."
+  ],
+  "a": 0,
+  "expl": "n tiroirs de longueur 1/n, qui recouvrent tout [0, 1].",
+  "th": "Vérifie-toi",
+  "ancre": "p20",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-118",
+  "t": "mcq",
+  "html": true,
+  "q": "2. On range les n + 1 nombres dans ces n tiroirs. Que garantit le principe des tiroirs ?",
+  "opts": [
+   "deux nombres tombent dans le même intervalle, donc sont distants d'au plus 1/n",
+   "un intervalle reste vide"
+  ],
+  "fb": [
+   "",
+   "Le principe garantit un tiroir avec au moins deux objets, pas un tiroir vide."
+  ],
+  "a": 0,
+  "expl": "Deux nombres dans un même intervalle de longueur 1/n sont à distance au plus 1/n. Si un nombre tombe sur une frontière, comme 1/n, on le range dans l'un des deux intervalles, au choix : l'argument reste valable.",
+  "th": "Vérifie-toi",
+  "ancre": "p20",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-119",
+  "t": "mcq",
+  "html": true,
+  "q": "1. À partir de √2 = p/q, comment obtient-on p² = 2q² ?",
+  "opts": [
+   "on divise par 2",
+   "on élève au carré : 2 = p²/q², puis on multiplie par q²"
+  ],
+  "fb": [
+   "Diviser par 2 ne fait pas disparaître la racine. Élève plutôt les deux côtés au carré.",
+   ""
+  ],
+  "a": 1,
+  "expl": "(√2)² = 2 et (p/q)² = p²/q². Donc 2 = p²/q², et en multipliant par q² ≠ 0 : p² = 2q².",
+  "th": "Vérifie-toi",
+  "ancre": "p21",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-120",
+  "t": "mcq",
+  "html": true,
+  "q": "2. Pourquoi peut-on supposer p et q premiers entre eux ?",
+  "opts": [
+   "toute fraction se simplifie en une fraction irréductible, égale à la même valeur",
+   "parce que p et q sont premiers"
+  ],
+  "fb": [
+   "",
+   "On ne le sait pas d'avance : 6/4 = 3/2, et 6 et 4 ne sont pas premiers entre eux. C'est la simplification qui le permet."
+  ],
+  "a": 0,
+  "expl": "Si p et q ont un diviseur commun d > 1, on divise les deux par leur plus grand diviseur commun : p' = p/d et q' = q/d vérifient encore √2 = p'/q', et p', q' sont premiers entre eux. On peut donc partir directement d'une fraction irréductible, comme quand on simplifie 6/4 en 3/2.",
+  "th": "Vérifie-toi",
+  "ancre": "p21",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-121",
+  "t": "mcq",
+  "html": true,
+  "q": "3. Pourquoi p est-il pair ?",
+  "opts": [
+   "parce que p = 2q",
+   "parce que q est pair",
+   "p² = 2q² est pair, et si p était impair, p² serait impair"
+  ],
+  "fb": [
+   "p² pair ne se « divise » pas directement : il faut un argument sur p lui-même.",
+   "On ne sait encore rien de q. Pars de p² = 2q² : que dit cette égalité sur la parité de p² ?",
+   ""
+  ],
+  "a": 2,
+  "expl": "p² = 2 × q², donc p² est pair. On montre « p² pair ⇒ p pair » par contraposition (partie 9.5 de ton cours) : si p est impair, p = 2k + 1, alors p² = 4k² + 4k + 1 = 2(2k² + 2k) + 1 est impair. Donc p est pair.",
+  "th": "Vérifie-toi",
+  "ancre": "p21",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-122",
+  "t": "mcq",
+  "html": true,
+  "q": "4. p est pair : p = 2k. Qu'en déduit-on pour q ?",
+  "opts": [
+   "4k² = 2q², donc q² = 2k² est pair, donc q est pair",
+   "rien : q peut être impair"
+  ],
+  "fb": [
+   "",
+   "Remplace p par 2k dans p² = 2q², puis simplifie par 2."
+  ],
+  "a": 0,
+  "expl": "(2k)² = 4k² = 2q², donc q² = 2k². Le même argument qu'à la question 3 montre que q est pair.",
+  "th": "Vérifie-toi",
+  "ancre": "p21",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-feuille-1-de-logique-version-2-123",
+  "t": "mcq",
+  "html": true,
+  "q": "5. Où est la contradiction ?",
+  "opts": [
+   "un entier ne peut pas être pair",
+   "p et q sont pairs, donc 2 les divise tous les deux, alors qu'ils sont premiers entre eux"
+  ],
+  "fb": [
+   "Rien n'interdit à p et q d'être pairs en général. C'est la question 2 qui l'interdit ici.",
+   ""
+  ],
+  "a": 1,
+  "expl": "2 est un diviseur commun de p et q, alors que leur seul diviseur commun positif devait être 1. L'hypothèse de départ est fausse : p et q n'existent pas.",
+  "th": "Vérifie-toi",
+  "ancre": "p21",
+  "cours": "feuille-1-de-logique-version-2",
+  "section": "Feuille 1 de logique, pas à pas",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-majorants-et-bornes-001",
+  "t": "mcq",
+  "html": true,
+  "q": "Le nombre 1/3 appartient-il à {1/n ; n ∈ ℕ*} ?",
+  "opts": [
+   "Oui",
+   "Non"
+  ],
+  "fb": [
+   "",
+   "Cherche un n qui donne 1/n = 1/3."
+  ],
+  "a": 0,
+  "expl": "Oui, il est fabriqué par n = 3.",
+  "th": "Section 1",
+  "ancre": "p1",
+  "cours": "majorants-et-bornes",
+  "section": "Majorants et bornes, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-majorants-et-bornes-002",
+  "t": "mcq",
+  "html": true,
+  "q": "Le nombre 0 appartient-il à {1/n ; n ∈ ℕ*} ?",
+  "opts": [
+   "Oui",
+   "Non"
+  ],
+  "fb": [
+   "Il faudrait un n tel que 1/n = 0. Il n'en existe aucun.",
+   ""
+  ],
+  "a": 1,
+  "expl": "Aucun n ne donne 1/n = 0. Les points se rapprochent de 0 sans jamais l'atteindre.",
+  "th": "Section 1",
+  "ancre": "p1",
+  "cours": "majorants-et-bornes",
+  "section": "Majorants et bornes, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-majorants-et-bornes-003",
+  "t": "mcq",
+  "html": true,
+  "q": "Et le nombre 2/3 ?",
+  "opts": [
+   "Oui",
+   "Non"
+  ],
+  "fb": [
+   "1/n = 2/3 donnerait n = 3/2, qui n'est pas un entier.",
+   ""
+  ],
+  "a": 1,
+  "expl": "Non : 1/n = 2/3 donnerait n = 3/2, qui n'est pas un entier.",
+  "th": "Section 1",
+  "ancre": "p1",
+  "cours": "majorants-et-bornes",
+  "section": "Majorants et bornes, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-majorants-et-bornes-004",
+  "t": "mcq",
+  "html": true,
+  "q": "5 est-il un majorant de [1 ; 2] ?",
+  "opts": [
+   "Oui",
+   "Non"
+  ],
+  "fb": [
+   "",
+   "Un majorant n'a pas besoin d'être dans A : il suffit que tous les éléments de A soient ≤ 5."
+  ],
+  "a": 0,
+  "expl": "Oui : tous les éléments de [1 ; 2] sont ≤ 5. Peu importe que 5 ne soit pas dans A.",
+  "th": "Section 2",
+  "ancre": "p2",
+  "cours": "majorants-et-bornes",
+  "section": "Majorants et bornes, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-majorants-et-bornes-005",
+  "t": "mcq",
+  "html": true,
+  "q": "1,9 est-il un majorant de [1 ; 2[ ?",
+  "opts": [
+   "Oui",
+   "Non"
+  ],
+  "fb": [
+   "Cherche un élément de [1 ; 2[ plus grand que 1,9.",
+   ""
+  ],
+  "a": 1,
+  "expl": "Non : 1,95 est dans [1 ; 2[ et dépasse 1,9.",
+  "th": "Section 2",
+  "ancre": "p2",
+  "cours": "majorants-et-bornes",
+  "section": "Majorants et bornes, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-majorants-et-bornes-006",
+  "t": "mcq",
+  "html": true,
+  "q": "−3 est-il un minorant de ℕ ?",
+  "opts": [
+   "Oui",
+   "Non"
+  ],
+  "fb": [
+   "",
+   "Un minorant n'a pas besoin d'être dans l'ensemble."
+  ],
+  "a": 0,
+  "expl": "Oui : tout entier naturel est ≥ 0, donc ≥ −3.",
+  "th": "Section 2",
+  "ancre": "p2",
+  "cours": "majorants-et-bornes",
+  "section": "Majorants et bornes, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-majorants-et-bornes-007",
+  "t": "mcq",
+  "html": true,
+  "q": "Pour montrer que 2 n'est pas un majorant de A, il suffit de…",
+  "opts": [
+   "montrer que tous les x de A sont > 2",
+   "trouver un x ∈ A avec x < 2",
+   "trouver un x ∈ A avec x > 2"
+  ],
+  "fb": [
+   "C'est beaucoup trop : un seul élément suffit à faire tomber un « pour tout ».",
+   "Un élément plus petit que 2 ne gêne pas 2 : il passe sous la porte.",
+   ""
+  ],
+  "a": 2,
+  "expl": "Un seul témoin suffit : c'est la négation ∃x ∈ A, x > 2.",
+  "th": "Section 2",
+  "ancre": "p2",
+  "cours": "majorants-et-bornes",
+  "section": "Majorants et bornes, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-majorants-et-bornes-008",
+  "t": "mcq",
+  "html": true,
+  "q": "{1/n ; n ∈ ℕ*} est-il borné ?",
+  "opts": [
+   "Oui",
+   "Non"
+  ],
+  "fb": [
+   "",
+   "Cherche un minorant et un majorant."
+  ],
+  "a": 0,
+  "expl": "Oui : 0 ≤ 1/n ≤ 1 pour tout n de ℕ*. Il est minoré par 0 et majoré par 1.",
+  "th": "Section 2",
+  "ancre": "p2",
+  "cours": "majorants-et-bornes",
+  "section": "Majorants et bornes, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-majorants-et-bornes-009",
+  "t": "mcq",
+  "html": true,
+  "q": "Quel est le maximum de [0 ; 5[ ?",
+  "opts": [
+   "5",
+   "4,999",
+   "il n'y en a pas"
+  ],
+  "fb": [
+   "5 n'appartient pas à [0 ; 5[.",
+   "4,9995 est dans [0 ; 5[ et plus grand. Pour tout candidat, on en trouve un plus grand.",
+   ""
+  ],
+  "a": 2,
+  "expl": "5 est un majorant, mais 5 ∉ [0 ; 5[. Et aucun élément de l'ensemble n'est un majorant.",
+  "th": "Section 3",
+  "ancre": "p3",
+  "cours": "majorants-et-bornes",
+  "section": "Majorants et bornes, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-majorants-et-bornes-010",
+  "t": "mcq",
+  "html": true,
+  "q": "Quel est le minimum de ]−1 ; 3] ?",
+  "opts": [
+   "−1",
+   "il n'y en a pas"
+  ],
+  "fb": [
+   "−1 n'appartient pas à ]−1 ; 3] : le crochet est tourné vers l'extérieur.",
+   ""
+  ],
+  "a": 1,
+  "expl": "−1 est un minorant mais n'appartient pas à l'ensemble. Le maximum, lui, existe : c'est 3.",
+  "th": "Section 3",
+  "ancre": "p3",
+  "cours": "majorants-et-bornes",
+  "section": "Majorants et bornes, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-majorants-et-bornes-011",
+  "t": "mcq",
+  "html": true,
+  "q": "Quel est le minimum de {1 − 1/n ; n ∈ ℕ*} = {0 ; 1/2 ; 2/3 ; 3/4 ; …} ?",
+  "opts": [
+   "1",
+   "il n'y en a pas",
+   "0"
+  ],
+  "fb": [
+   "1 est un majorant, pas un minorant.",
+   "Regarde le premier élément, obtenu pour n = 1.",
+   ""
+  ],
+  "a": 2,
+  "expl": "0, obtenu pour n = 1. Il est dans l'ensemble, et tous les autres éléments sont plus grands.",
+  "th": "Section 3",
+  "ancre": "p3",
+  "cours": "majorants-et-bornes",
+  "section": "Majorants et bornes, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-majorants-et-bornes-012",
+  "t": "mcq",
+  "html": true,
+  "q": "Que vaut sup [1 ; 2[ ?",
+  "opts": [
+   "1,999",
+   "elle n'existe pas",
+   "2"
+  ],
+  "fb": [
+   "1,9995 est dans [1 ; 2[ et dépasse 1,999 : ce n'est même pas un majorant.",
+   "[1 ; 2[ est non vide et majoré : sa borne supérieure existe (section 5). C'est le maximum qui n'existe pas.",
+   ""
+  ],
+  "a": 2,
+  "expl": "2 est le plus petit majorant. Comme 2 ∉ A, il n'y a pas de maximum.",
+  "th": "Section 4",
+  "ancre": "p4",
+  "cours": "majorants-et-bornes",
+  "section": "Majorants et bornes, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-majorants-et-bornes-013",
+  "t": "mcq",
+  "html": true,
+  "q": "Si sup A ∈ A, alors…",
+  "opts": [
+   "sup A = max A",
+   "A est vide",
+   "A n'a pas de maximum"
+  ],
+  "fb": [
+   "",
+   "Si sup A appartient à A, A contient au moins un élément.",
+   "C'est l'inverse : un majorant qui appartient à A, c'est la définition du maximum."
+  ],
+  "a": 0,
+  "expl": "sup A est un majorant qui appartient à A : c'est le maximum.",
+  "th": "Section 4",
+  "ancre": "p4",
+  "cours": "majorants-et-bornes",
+  "section": "Majorants et bornes, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-majorants-et-bornes-014",
+  "t": "mcq",
+  "html": true,
+  "q": "Pour montrer que s = sup A avec la caractérisation, il faut montrer…",
+  "opts": [
+   "que s ∈ A",
+   "que s majore A, et que ∀ε > 0, ∃x ∈ A, x > s − ε",
+   "seulement que ∀ε > 0, ∃x ∈ A, x > s − ε"
+  ],
+  "fb": [
+   "La borne supérieure peut ne pas appartenir à A, comme pour ]0 ; 1[.",
+   "",
+   "Il manque la première moitié : s doit être un majorant. Pour A = [1 ; 2], s = 1 vérifie la propriété avec ε (x = 1 convient toujours), mais 1 n'est pas la borne supérieure."
+  ],
+  "a": 1,
+  "expl": "Les deux moitiés : s est un majorant, et rien en dessous de s n'en est un.",
+  "th": "Section 4",
+  "ancre": "p4",
+  "cours": "majorants-et-bornes",
+  "section": "Majorants et bornes, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-majorants-et-bornes-015",
+  "t": "mcq",
+  "html": true,
+  "q": "Que vaut inf {1/n ; n ∈ ℕ*} ?",
+  "opts": [
+   "1",
+   "elle n'existe pas",
+   "0"
+  ],
+  "fb": [
+   "1 est le maximum, donc la borne supérieure.",
+   "L'ensemble est non vide et minoré par 0 : sa borne inférieure existe. C'est le minimum qui n'existe pas.",
+   ""
+  ],
+  "a": 2,
+  "expl": "0 est le plus grand minorant. Il n'appartient pas à l'ensemble, donc pas de minimum.",
+  "th": "Section 4",
+  "ancre": "p4",
+  "cours": "majorants-et-bornes",
+  "section": "Majorants et bornes, depuis le tout début",
+  "source": "genere",
+  "origine": "verifie-toi"
+ }
+]

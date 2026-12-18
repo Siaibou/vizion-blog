@@ -1,0 +1,79 @@
+# Les évaluations et rendus. Statut : à préparer, en cours, prêt, passé.
+- id: archi-finale
+  titre: "Évaluation finale d'architecture"
+  date: 2026-12-14
+  matiere: Architecture des ordinateurs
+  evaluation: Évaluation finale
+  statut: en cours
+  preparation: Devoir blanc d'architecture
+  cours: devoir-blanc
+- id: mdlp-17-12
+  titre: "Évaluation sur table de MDLP"
+  date: 2026-12-17
+  matiere: Méthodologie de la programmation
+  evaluation: "Si les bâtiments sont accessibles : 2 h de cours (point sur ce qui a été vu) puis 1 h d'évaluation sur table, commune aux 3 groupes. Compréhension de code, correction de code (indentation, variables non définies…), écriture de courtes fonctions. Sert à choisir qui suit l'intensif de remise à niveau (semaine du 04/01). Sinon : test d'auto-positionnement sur Moodle."
+  statut: à préparer
+  preparation: Cours 1 à 4 et cartes Anki MDLP (93 cartes). Série d'exercices sur papier.
+- id: chinois-examen
+  titre: "Examen de chinois"
+  date: 2026-12-18
+  matiere: Chinois (EC libre)
+  evaluation: Examen de fin de semestre, rendu le 18/12
+  statut: passé
+  preparation: "Note à venir : à saisir dans les notes"
+- id: gil-portfolio
+  titre: "Rendu du portfolio"
+  date: 2026-12-27
+  matiere: Gestion d'identité en ligne
+  evaluation: "Rendu du portfolio (le site construit par tes scripts) : date limite"
+  statut: en cours
+  preparation: Le générateur de site, ligne par ligne ; rendu prévu le 24/12 dans le planning
+  cours: le-generateur-de-site
+- id: pdm-07-01
+  titre: "Évaluation de Pratique des machines"
+  date: 2027-01-07
+  matiere: Pratique des machines
+  evaluation: Évaluation après la pause pédagogique, sur le contenu de l'intensif de rentrée
+  statut: à préparer
+  preparation: Le shell de l'intensif, exercices de révision + aide-mémoire Bash. Commencer après le 17/12
+  cours: le-shell-de-l-intensif
+- id: mdlp-08-01
+  titre: "Évaluation de MDLP, si report"
+  date: 2027-01-08
+  matiere: Méthodologie de la programmation
+  evaluation: "Seulement si les bâtiments sont fermés la semaine du 14/12 : évaluation sur table après la pause, pour tout le monde (date possible, selon les salles)."
+  statut: à préparer
+  preparation: Même préparation que pour le 17/12
+  conditionnelle: true
+- id: suites-controle
+  titre: "Contrôle de suites numériques"
+  date: 2027-01-11
+  semaine: true
+  matiere: Suites numériques
+  evaluation: "Contrôle de 1 h à 1 h 30, semaine du 11/01 (jour à confirmer). Surtout les démonstrations, un peu d'applications : convergence, limites, suites extraites et adjacentes, suites monotones, un peu de logique."
+  statut: à préparer
+  preparation: Planning vacances ; fiche « Démos à savoir » ; examen blanc le 02/01
+- id: fe-controle
+  titre: "Contrôle de fonctions élémentaires"
+  date: 2027-01-11
+  semaine: true
+  matiere: Fonctions élémentaires
+  evaluation: "Contrôle de 1 h, semaine du 11/01 (jour à confirmer) : trigonométrie et nombres complexes."
+  statut: à préparer
+  preparation: Planning vacances ; examen blanc le 03/01
+- id: pf-controle
+  titre: "Contrôle de Racket"
+  date: 2027-01-11
+  semaine: true
+  matiere: Programmation fonctionnelle (Racket)
+  evaluation: Contrôle sur tout le programme, arbres compris, semaine du 11/01 (jour à confirmer).
+  statut: à préparer
+  preparation: Planning vacances ; examen blanc le 03/01
+- id: pdm-escape-game
+  titre: "Escape game en bash"
+  date: 2027-01-15
+  matiere: Pratique des machines
+  evaluation: "Jeu de piste en bash (escape game) à rendre. Obligatoire ; ne compte que s'il améliore la note de l'évaluation du 07/01"
+  statut: à préparer
+  preparation: "Travail noté : indices progressifs seulement"
+  note: true

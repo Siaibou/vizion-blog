@@ -1,25 +1,20 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
-
-import tailwindcss from '@tailwindcss/vite';
 import mdx from '@astrojs/mdx';
 import react from '@astrojs/react';
-
-// Importation des outils de maths (C'est ça qu'on ajoute)
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 
-// https://astro.build/config
+// Le site Vizion : cours, exercices et suivi de la licence, en un seul endroit.
 export default defineConfig({
-  vite: {
-    plugins: [tailwindcss()]
-  },
-
   integrations: [mdx(), react()],
-
-  // Configuration pour activer les formules mathématiques
   markdown: {
     remarkPlugins: [remarkMath],
-    rehypePlugins: [rehypeKatex],
-  }
+    // MathML seul : les navigateurs l'affichent sans feuille de style à charger.
+    rehypePlugins: [[rehypeKatex, { output: 'mathml' }]],
+  },
+  build: {
+    // Les feuilles de style des pages restent dans des fichiers : la politique de sécurité du site n'a pas à autoriser de style en ligne.
+    inlineStylesheets: 'never',
+  },
 });

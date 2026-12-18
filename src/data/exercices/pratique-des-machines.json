@@ -1,0 +1,338 @@
+[
+ {
+  "id": "vt-le-shell-de-l-intensif-001",
+  "t": "mcq",
+  "html": true,
+  "q": "Tu es dans <code>/home/elsa/images</code>. Quel chemin désigne <code>rapport.odt</code> ?",
+  "opts": [
+   "documents/boulot/rapport.odt",
+   "../../documents/boulot/rapport.odt",
+   "../documents/boulot/rapport.odt"
+  ],
+  "fb": [
+   "Depuis images, il n'y a pas de dossier documents : documents est à côté d'images, pas dedans.",
+   "Un .. remonte d'un seul cran : de images à elsa. Le deuxième te ferait sortir dans home.",
+   ""
+  ],
+  "a": 2,
+  "expl": "Un <code>..</code> pour remonter de <code>images</code> à <code>elsa</code>, puis on redescend dans <code>documents/boulot</code>.",
+  "th": "Section 2",
+  "ancre": "p2",
+  "cours": "le-shell-de-l-intensif",
+  "section": "Le shell de l'intensif, en exercices",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-le-shell-de-l-intensif-002",
+  "t": "mcq",
+  "html": true,
+  "q": "Max est connecté et tape <code>ls ~/documents</code>. Que se passe-t-il ?",
+  "opts": [
+   "Il voit le contenu de /home/elsa/documents",
+   "Erreur : /home/max/documents n'existe pas",
+   "ls ne comprend pas le symbole ~"
+  ],
+  "fb": [
+   "~ ne désigne pas « le dossier d'elsa » : il désigne le dossier personnel de celui qui tape la commande.",
+   "",
+   "~ est remplacé par le shell avant que ls ne démarre : ls reçoit un chemin complet."
+  ],
+  "a": 1,
+  "expl": "Pour Max, <code>~</code> vaut <code>/home/max</code>. Le shell remplace <code>~</code> par ce chemin, et <code>ls</code> reçoit <code>/home/max/documents</code>, qui n'existe pas : « No such file or directory ».",
+  "th": "Section 2",
+  "ancre": "p2",
+  "cours": "le-shell-de-l-intensif",
+  "section": "Le shell de l'intensif, en exercices",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-le-shell-de-l-intensif-003",
+  "t": "mcq",
+  "html": true,
+  "q": "Pourquoi <code>mv</code> déplace-t-il un dossier sans option, alors que <code>cp</code> exige <code>-r</code> ?",
+  "opts": [
+   "Parce que mv est plus sûr",
+   "Parce que déplacer, c'est changer une entrée de répertoire, sans recopier le contenu",
+   "Parce que mv applique -r par défaut"
+  ],
+  "fb": [
+   "Rien n'est plus « sûr » dans mv : il peut aussi écraser une destination.",
+   "",
+   "mv accepte bien -r ? Essaie : il ne connaît pas cette option. Il n'en a pas besoin."
+  ],
+  "a": 1,
+  "expl": "Sur un même disque, <code>mv</code> ne touche pas au contenu : il change le nom ou l'emplacement de l'entrée. <code>cp</code> doit recopier chaque fichier, donc descendre dans tout le dossier : c'est ce que demande <code>-r</code> (récursif, <i>recursive</i>).",
+  "th": "Section 3",
+  "ancre": "p3",
+  "cours": "le-shell-de-l-intensif",
+  "section": "Le shell de l'intensif, en exercices",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-le-shell-de-l-intensif-004",
+  "t": "mcq",
+  "html": true,
+  "q": "Que produit <code>echo {pdm,algo}/TP{1,2}</code> ?",
+  "opts": [
+   "pdm/TP1 pdm/TP2 algo/TP1 algo/TP2",
+   "pdm/TP1 algo/TP2",
+   "{pdm,algo}/TP{1,2}"
+  ],
+  "fb": [
+   "",
+   "Les deux paires d'accolades se combinent : chaque dossier reçoit chaque TP.",
+   "Le shell développe les accolades avant d'exécuter echo : echo ne les voit jamais."
+  ],
+  "a": 0,
+  "expl": "Toutes les combinaisons : c'est un produit cartésien. Avec <code>mkdir -p</code> à la place d'<code>echo</code>, tu crées quatre dossiers d'un coup.",
+  "th": "Section 3",
+  "ancre": "p3",
+  "cours": "le-shell-de-l-intensif",
+  "section": "Le shell de l'intensif, en exercices",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-le-shell-de-l-intensif-005",
+  "t": "mcq",
+  "html": true,
+  "q": "Dans <code>ls -l | grep txt</code>, qu'est-ce qui passe dans le tuyau ?",
+  "opts": [
+   "Les fichiers .txt eux-mêmes",
+   "Le mot txt",
+   "Le texte que ls -l aurait affiché, ligne par ligne"
+  ],
+  "fb": [
+   "Le pipe ne transmet pas des fichiers, mais du texte : ce que ls aurait affiché.",
+   "grep ne reçoit pas d'arguments par le tuyau : il reçoit du texte sur son entrée standard.",
+   ""
+  ],
+  "a": 2,
+  "expl": "Le pipe branche la sortie standard de <code>ls -l</code> sur l'entrée standard de <code>grep</code>. <code>grep</code> lit ce texte et ne laisse passer que les lignes qui contiennent <code>txt</code>.",
+  "th": "Section 4",
+  "ancre": "p4",
+  "cours": "le-shell-de-l-intensif",
+  "section": "Le shell de l'intensif, en exercices",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-le-shell-de-l-intensif-006",
+  "t": "mcq",
+  "html": true,
+  "q": "Tu as lancé <code>gedit notes.txt &amp;</code>. Tu tapes <code>Ctrl+C</code> dans le terminal. Que devient gedit ?",
+  "opts": [
+   "Il se ferme",
+   "Rien : il est en arrière-plan, Ctrl+C ne le concerne pas",
+   "Il se met en pause"
+  ],
+  "fb": [
+   "Ctrl+C ne s'adresse qu'à la commande au premier plan. Avec &, gedit est en arrière-plan.",
+   "",
+   "Ctrl+C n'agit pas sur un travail en arrière-plan, pas même pour le mettre en pause."
+  ],
+  "a": 1,
+  "expl": "Sans le <code>&amp;</code>, <code>Ctrl+C</code> aurait fermé gedit. C'est ce que montre l'expérience du jour 1, dans l'ordre inverse.",
+  "th": "Section 5",
+  "ancre": "p5",
+  "cours": "le-shell-de-l-intensif",
+  "section": "Le shell de l'intensif, en exercices",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-le-shell-de-l-intensif-007",
+  "t": "mcq",
+  "html": true,
+  "q": "Tu fermes la fenêtre du terminal où tu avais lancé <code>gedit notes.txt &amp;</code>. Que devient gedit, en général ?",
+  "opts": [
+   "Il se ferme aussi",
+   "Il continue : le & l'a rendu indépendant",
+   "Il se met en pause"
+  ],
+  "fb": [
+   "",
+   "Le & rend le prompt, mais gedit reste rattaché au terminal. Quand celui-ci disparaît, il reçoit un signal de fin.",
+   "Rien ne le met en pause ici."
+  ],
+  "a": 0,
+  "expl": "Arrière-plan ne veut pas dire indépendant. En fermant le terminal, ses travaux reçoivent le signal <code>SIGHUP</code> (<i>hang up</i>) et se terminent. Pour qu'un programme survive : <code>nohup commande &amp;</code>.",
+  "th": "Section 5",
+  "ancre": "p5",
+  "cours": "le-shell-de-l-intensif",
+  "section": "Le shell de l'intensif, en exercices",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-le-shell-de-l-intensif-008",
+  "t": "mcq",
+  "html": true,
+  "q": "Sur un <b>dossier</b>, à quoi sert le droit <code>x</code> ?",
+  "opts": [
+   "À exécuter les programmes qu'il contient",
+   "À le traverser : y entrer avec cd, accéder aux fichiers qu'il contient",
+   "À lister son contenu"
+  ],
+  "fb": [
+   "On n'exécute pas un dossier. Sur un dossier, les trois lettres changent de sens.",
+   "",
+   "Lister les noms, c'est le rôle de r sur un dossier."
+  ],
+  "a": 1,
+  "expl": "Sur un dossier : <code>r</code> liste les noms, <code>w</code> crée, renomme ou supprime des entrées, <code>x</code> traverse. Sans <code>x</code>, même un fichier lisible à l'intérieur reste inaccessible.",
+  "th": "Section 6",
+  "ancre": "p6",
+  "cours": "le-shell-de-l-intensif",
+  "section": "Le shell de l'intensif, en exercices",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-le-shell-de-l-intensif-009",
+  "t": "mcq",
+  "html": true,
+  "q": "Pourquoi <code>chmod 777</code> est-il presque toujours une mauvaise réponse dans la pratique ?",
+  "opts": [
+   "Parce que la commande est refusée",
+   "Parce qu'il rend le fichier caché",
+   "Parce que n'importe quel compte de la machine peut alors le modifier"
+  ],
+  "fb": [
+   "777 marche très bien, techniquement. Le problème est ailleurs.",
+   "Les fichiers cachés ne sont pas concernés.",
+   ""
+  ],
+  "a": 2,
+  "expl": "C'est la réponse attendue à « donner le maximum de droits à tous », mais un script en 777 peut être réécrit par n'importe qui, puis exécuté par sa victime. On donne le minimum nécessaire : c'est le <b>principe de moindre privilège</b> (<i>least privilege</i>).",
+  "th": "Section 6",
+  "ancre": "p6",
+  "cours": "le-shell-de-l-intensif",
+  "section": "Le shell de l'intensif, en exercices",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-le-shell-de-l-intensif-010",
+  "t": "mcq",
+  "html": true,
+  "q": "Tu écris <code>NOM = \"Siaibou\"</code> dans un script. Que se passe-t-il ?",
+  "opts": [
+   "Erreur : bash cherche une commande nommée NOM",
+   "Ça marche, les espaces sont ignorés",
+   "NOM vaut \" Siaibou\" avec une espace"
+  ],
+  "fb": [
+   "",
+   "Bash découpe la ligne sur les espaces avant de la comprendre.",
+   "Aucune variable n'est créée : la ligne n'est pas lue comme une affectation."
+  ],
+  "a": 0,
+  "expl": "Avec les espaces, bash lit « lancer la commande <code>NOM</code> avec les arguments <code>=</code> et <code>Siaibou</code> » : <code>NOM: command not found</code>.",
+  "th": "Section 7",
+  "ancre": "p7",
+  "cours": "le-shell-de-l-intensif",
+  "section": "Le shell de l'intensif, en exercices",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-le-shell-de-l-intensif-011",
+  "t": "mcq",
+  "html": true,
+  "q": "Pourquoi faut-il taper <code>./salut.sh</code> et pas seulement <code>salut.sh</code> ?",
+  "opts": [
+   "Pour donner le droit d'exécution",
+   "Parce que le shell ne cherche les commandes que dans les dossiers du PATH, et le dossier courant n'en fait pas partie",
+   "Parce que l'extension .sh l'exige"
+  ],
+  "fb": [
+   "Le ./ ne change pas les droits : sans x, ./salut.sh échoue aussi.",
+   "",
+   "L'extension .sh n'a aucun rôle pour le système."
+  ],
+  "a": 1,
+  "expl": "Le <code>./</code> dit « ce fichier-ci, dans le dossier courant ». Si le dossier courant était dans le <code>PATH</code>, un fichier piégé nommé <code>ls</code> déposé dans un dossier partagé serait exécuté à la place du vrai <code>ls</code>.",
+  "th": "Section 7",
+  "ancre": "p7",
+  "cours": "le-shell-de-l-intensif",
+  "section": "Le shell de l'intensif, en exercices",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-le-shell-de-l-intensif-012",
+  "t": "mcq",
+  "html": true,
+  "q": "Les notes 8, 9, 10, 11 sont triées avec <code>sort</code>, sans <code>-n</code>. Dans quel ordre sortent-elles ?",
+  "opts": [
+   "8, 9, 10, 11",
+   "10, 11, 8, 9",
+   "11, 10, 9, 8"
+  ],
+  "fb": [
+   "C'est l'ordre numérique, celui de sort -n.",
+   "",
+   "sort trie dans l'ordre croissant par défaut ; -r inverserait."
+  ],
+  "a": 1,
+  "expl": "Sans <code>-n</code>, <code>sort</code> compare caractère par caractère, comme dans un dictionnaire : « 1 » vient avant « 8 », donc 10 et 11 passent devant 8.",
+  "th": "Section 8",
+  "ancre": "p8",
+  "cours": "le-shell-de-l-intensif",
+  "section": "Le shell de l'intensif, en exercices",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-le-shell-de-l-intensif-013",
+  "t": "mcq",
+  "html": true,
+  "q": "<code>comm -1 -3 a.txt b.txt</code> affiche…",
+  "opts": [
+   "les lignes seulement dans a.txt",
+   "les lignes communes",
+   "les lignes seulement dans b.txt"
+  ],
+  "fb": [
+   "Les options suppriment les colonnes nommées : -1 et -3 retirent les colonnes 1 et 3.",
+   "C'est la colonne 3, justement supprimée par -3.",
+   ""
+  ],
+  "a": 2,
+  "expl": "Il reste la colonne 2 : les lignes présentes seulement dans le second fichier. Pour « seulement dans le premier », c'est <code>comm -2 -3</code>, aussi écrit <code>comm -23</code>.",
+  "th": "Section 8",
+  "ancre": "p8",
+  "cours": "le-shell-de-l-intensif",
+  "section": "Le shell de l'intensif, en exercices",
+  "source": "genere",
+  "origine": "verifie-toi"
+ },
+ {
+  "id": "vt-le-shell-de-l-intensif-014",
+  "t": "mcq",
+  "html": true,
+  "q": "Un fichier contient trois lignes : <code>ee</code>, <code>e</code>, <code>x</code>. Que donne <code>grep -c e</code> ?",
+  "opts": [
+   "2",
+   "3",
+   "1"
+  ],
+  "fb": [
+   "",
+   "-c compte les lignes qui contiennent le motif, pas le nombre de fois où il apparaît.",
+   "Deux lignes contiennent au moins un e."
+  ],
+  "a": 0,
+  "expl": "<code>grep -c</code> compte les <b>lignes</b> trouvées. Une ligne qui contient le motif plusieurs fois ne compte qu'une fois.",
+  "th": "Section 8",
+  "ancre": "p8",
+  "cours": "le-shell-de-l-intensif",
+  "section": "Le shell de l'intensif, en exercices",
+  "source": "genere",
+  "origine": "verifie-toi"
+ }
+]

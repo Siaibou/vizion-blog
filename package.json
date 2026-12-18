@@ -4,21 +4,26 @@
   "version": "0.0.1",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && pagefind --site dist",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "importer": "node scripts/importer-cours.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^5.0.6",
     "@astrojs/react": "^5.0.5",
-    "@tailwindcss/vite": "^4.1.18",
+    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource-variable/geist-mono": "^5.3.1",
     "@types/react": "^19.2.7",
     "@types/react-dom": "^19.2.3",
     "astro": "^6.3.7",
+    "node-html-parser": "^7.1.0",
+    "pagefind": "^1.6.0",
+    "postcss": "^8.5.35",
+    "postcss-selector-parser": "^7.2.1",
     "react": "^19.2.3",
     "react-dom": "^19.2.3",
     "rehype-katex": "^7.0.1",
-    "remark-math": "^6.0.0",
-    "tailwindcss": "^4.1.18"
+    "remark-math": "^6.0.0"
   }
 }

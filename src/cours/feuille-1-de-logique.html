@@ -1,0 +1,1059 @@
+<div id="haut"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<marker id="ah-i" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fi"/></marker>
+</defs></svg>
+
+<header class="hero">
+<p class="kicker">Suites numériques, feuille 1 : bases de logique</p>
+<h1>Feuille 1 de logique, pas à pas<small>Les exercices 1 à 9, refaits avec la méthode, pas avec la correction.</small></h1>
+<p class="lede">Tu as les bonnes réponses sur ta feuille, mais pas le chemin pour y arriver. On reprend donc tout depuis le début. Ici, c'est toi qui remplis les tables et qui choisis les règles, et la page vérifie ce que tu fais.</p>
+</header>
+
+<main>
+
+<!-- ============ 0 ============ -->
+<section id="p0">
+<h2><span class="num">0</span>Mode d'emploi</h2>
+<p>Recopier la correction au tableau, c'est normal en TD. Mais au partiel, tu seras seul devant l'énoncé, et c'est là qu'il faut savoir par où commencer. Bonne nouvelle : les exercices 1 à 4 ne posent que <b>trois sortes de questions</b>, et chacune a sa recette. Avec les recettes en main, tu sauras toujours quelle est la première ligne à écrire.</p>
+<div class="box">
+<p class="lbl">Comment travailler</p>
+<ul>
+<li><b>Fais les sections dans l'ordre.</b> Chacune prépare la suivante.</li>
+<li><b>Dans les ateliers, c'est toi qui joues.</b> Une case de table se remplit en la touchant (V, puis F, puis vide), ou avec les touches V et F du clavier. Le bouton « Un indice » donne des coups de pouce de plus en plus précis. Ne touche à « Voir la correction » qu'après avoir vraiment cherché.</li>
+<li><b>Garde une feuille à côté.</b> Quand une table est juste, recopie-la à la main : c'est ce que tu feras au partiel.</li>
+<li><b>Rythme conseillé :</b> sections 1 à 4 à la première séance, section 5 à la deuxième, sections 6 et 7 à la troisième, sections 8 à 12 (les exercices avec ∀ et ∃) à la quatrième.</li>
+<li>Si un mot te manque (implication, De Morgan…), la théorie est dans ton cours <a href="https://claude.ai/artifact/8rbBRGhSPXVDngfF5HKouW">La logique, depuis le tout début</a>.</li>
+</ul>
+</div>
+<h3>Le plan</h3>
+<ol class="toc">
+<li><a href="#p1">Ta phrase à apprendre</a></li>
+<li><a href="#p2">Par où commencer</a></li>
+<li><a href="#p3">Les règles du jeu : cinq connecteurs</a></li>
+<li><a href="#p4">Méthode 1 : la table de vérité</a></li>
+<li><a href="#p5">Méthode 2 : le calcul</a></li>
+<li><a href="#p6">Méthode 3 : la chasse au cas faux</a></li>
+<li><a href="#p7">Exercice 5 : décoder l'énoncé</a></li>
+<li><a href="#p8">Exercice 6 : traduire, puis nier</a></li>
+<li><a href="#p9">Exercice 7 : parler d'ensembles avec ∀ et ∃</a></li>
+<li><a href="#p10">Exercice 8 : un ∃ contre un ∀</a></li>
+<li><a href="#p11">Exercice 9 : nier des définitions</a></li>
+<li><a href="#p12">Bilan</a></li>
+</ol>
+</section>
+
+<!-- ============ 1 ============ -->
+<section id="p1">
+<h2><span class="num">1</span>Ta phrase à apprendre</h2>
+<p>Ta question : existe-t-il une phrase à apprendre, qui remplacerait les lettres P, Q et R et permettrait de répondre à tout ? <b>Oui, et c'est une très bonne idée.</b> Les mathématiciens font pareil : ils traduisent une formule en phrase pour la « sentir » avant de la manipuler. Il faut seulement deux réglages pour que ça marche.</p>
+
+<h3>1.1 Premier réglage : pas de « si » dans une lettre</h3>
+<p>Tu proposais « P = si tu travailles ». Le problème, c'est que « si tu travailles » n'est ni vrai ni faux. C'est une moitié de phrase, qui attend son « alors ». Or une lettre remplace une <b>proposition</b> (<i>statement</i>) : une phrase complète, qui est soit vraie, soit fausse. Le « si… alors », lui, c'est le symbole ⇒.</p>
+<p>Pense à un jeu de construction : les lettres sont les <b>briques</b> (des phrases complètes), et les symboles sont le <b>ciment</b> (les mots de liaison).</p>
+<div class="tw"><table class="tight">
+<tr><th>Symbole</th><th>Mot de liaison</th></tr>
+<tr><td class="mr">¬</td><td>ne… pas</td></tr>
+<tr><td class="mr">∧</td><td>et</td></tr>
+<tr><td class="mr">∨</td><td>ou</td></tr>
+<tr><td class="mr">⇒</td><td>si… alors…</td></tr>
+<tr><td class="mr">⇔</td><td>… si et seulement si…</td></tr>
+</table></div>
+
+<div class="box key">
+<p class="lbl">Ton kit, à apprendre par cœur</p>
+<div class="kit">
+<p><b class="mr">P</b> = « tu travailles »</p>
+<p><b class="mr">Q</b> = « tu comprends »</p>
+<p><b class="mr">R</b> = « tu réussis »</p>
+</div>
+<p>Avec ce kit, P ⇒ Q se lit « si tu travailles, alors tu comprends », et (P ∧ Q) ⇒ R se lit « si tu travailles et que tu comprends, alors tu réussis ». Dans l'exercice 3, R est toujours à droite de la flèche : c'est bien le « résultat ». Le kit colle donc aux exercices de la feuille.</p>
+</div>
+
+<h3>1.2 Deuxième réglage : tous les scénarios comptent, même les bizarres</h3>
+<p>Dans la vraie vie, travailler aide à comprendre. <b>La logique ne le sait pas.</b> Pour elle, P, Q et R sont trois interrupteurs indépendants : chacun peut être sur V ou sur F, sans lien avec les autres. Le scénario « tu ne travailles pas, tu ne comprends pas, et tu réussis » (un coup de chance) est une ligne de la table comme les autres, et il faut l'examiner.</p>
+<div class="box warn">
+<p class="lbl">Le piège du kit</p>
+<p>Si une phrase te paraît « évidemment vraie » parce que c'est un conseil de vie (« si tu travailles, tu comprends »), méfie-toi : c'est ta connaissance du monde qui parle, pas la logique. En logique, P ⇒ Q peut être vraie ou fausse selon le scénario. Le kit sert à traduire, jamais à décider à ta place.</p>
+</div>
+
+<h3>1.3 Ce que le kit peut faire, et ce qu'il ne peut pas faire</h3>
+<p>Quand l'énoncé dit « Soient P, Q, R des propositions », il parle de <b>n'importe quelles</b> propositions, pas seulement de ton kit. C'est comme en algèbre : tester (a + b)² = a² + 2ab + b² avec a = 1 et b = 2 (on trouve 9 = 9) donne confiance, mais ne démontre rien pour les autres nombres. L'exercice 3 appelle P, Q et R des « prédicats » : pour ces exercices, ça ne change rien, on les traite comme des propositions.</p>
+<p>Mais en logique, il y a une bonne nouvelle. Chaque lettre ne peut valoir que V ou F. Avec trois lettres, il n'y a donc que 2 × 2 × 2 = 8 scénarios possibles. <b>Les tester tous, c'est une démonstration</b>, puisque aucun cas n'est oublié. C'est exactement ce qu'est une table de vérité (<i>truth table</i>) : ta phrase testée dans tous les scénarios possibles. <b>Une ligne de la table, c'est un scénario.</b></p>
+<div class="tw"><table>
+<tr><th>Le kit sert à…</th><th>La démonstration, c'est…</th></tr>
+<tr><td>comprendre ce que dit une formule, vérifier un résultat dans un scénario précis, deviner si deux formules disent la même chose</td><td>examiner <b>tous</b> les scénarios (la table), ou transformer la formule avec des règles valables pour toutes les propositions (le calcul)</td></tr>
+</table></div>
+
+<h3>1.4 Le simulateur de scénarios</h3>
+<p>Choisis un scénario en touchant P, Q et R. Pour chaque formule de la feuille, la page affiche sa traduction avec le kit, et sa valeur dans ce scénario.</p>
+<div class="box widget" id="sim">
+<div class="toggles">
+<button type="button" class="tog" id="sP" aria-pressed="true"><b>P : tu travailles</b><span class="val">VRAI</span></button>
+<button type="button" class="tog" id="sQ" aria-pressed="true"><b>Q : tu comprends</b><span class="val">VRAI</span></button>
+<button type="button" class="tog" id="sR" aria-pressed="true"><b>R : tu réussis</b><span class="val">VRAI</span></button>
+</div>
+<p class="center"><button type="button" class="btn ghost" id="sPrev">Scénario précédent</button> <button type="button" class="btn ghost" id="sNext">Scénario suivant</button></p>
+<p class="sim-line" id="sLine" aria-live="polite"></p>
+<div class="sim-list" id="sList"></div>
+<div class="sim-cmp" id="sCmp"></div>
+</div>
+<p><b>Défi.</b> Trouve un scénario où les deux phrases de l'exercice 1 ne sont pas d'accord. Puis essaie d'en trouver un où les deux phrases de l'exercice 3.1 ne sont pas d'accord. Si tu n'y arrives pas après avoir essayé les 8 scénarios, c'est normal : c'est exactement ce que veut dire « équivalentes ».</p>
+
+<div class="drill">
+<p class="lbl">Vérifie-toi (section 1)</p>
+<div class="mq" data-a="1">
+<p class="mq-q">Laquelle de ces phrases peut remplacer une lettre ?</p>
+<div class="mq-c"><button type="button" data-fb="Il manque la suite : « si tu révises… » n'est ni vrai ni faux.">« si tu révises »</button><button type="button">« tu révises »</button><button type="button" data-fb="C'est la seconde moitié d'une implication, pas une phrase complète.">« alors tu réussis »</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">« Tu révises » est une phrase complète, vraie ou fausse selon le scénario.</div>
+</div>
+<div class="mq" data-a="0">
+<p class="mq-q">Avec le kit, que dit ¬P ∨ R ?</p>
+<div class="mq-c"><button type="button">« tu ne travailles pas, ou tu réussis »</button><button type="button" data-fb="Le symbole du milieu est ∨, donc « ou », pas « et ». Et le ¬ ne porte que sur P.">« tu ne travailles pas et tu ne réussis pas »</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Exact. Garde cette phrase en tête : d'après la règle de la flèche (section 5), elle dit la même chose que P ⇒ R, « si tu travailles, tu réussis ».</div>
+</div>
+<div class="mq" data-a="0">
+<p class="mq-q">Traduis en symboles : « si tu ne comprends pas, alors tu ne réussis pas ».</p>
+<div class="mq-c"><button type="button">¬Q ⇒ ¬R</button><button type="button" data-fb="¬(Q ⇒ R) dit « il est faux que si tu comprends, tu réussis » : le ¬ porte sur toute la flèche.">¬(Q ⇒ R)</button><button type="button" data-fb="Attention au sens : ce qui suit « si » (l'hypothèse) se met à gauche de la flèche.">¬R ⇒ ¬Q</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Exact : l'hypothèse « tu ne comprends pas » à gauche, la conclusion « tu ne réussis pas » à droite.</div>
+</div>
+</div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="p2">
+<h2><span class="num">2</span>Par où commencer</h2>
+<p>Devant un exercice, pose-toi quatre questions, toujours dans cet ordre. Les deux premières portent sur la formule, les deux dernières sur la consigne.</p>
+<ol class="four">
+<li><b>Combien de lettres ?</b> Avec n lettres, il y a 2ⁿ scénarios : 4 avec deux lettres, 8 avec trois.</li>
+<li><b>Quel est le connecteur principal ?</b> C'est lui qui commande tout le reste (2.1).</li>
+<li><b>Que demande la consigne ?</b> Calculer, comparer, ou prouver « toujours vrai » (2.2).</li>
+<li><b>Quelle méthode ?</b> Table, calcul ou chasse au cas faux (2.3).</li>
+</ol>
+
+<h3>2.1 Lire une formule comme un arbre</h3>
+<p>Une formule ne se lit pas de gauche à droite comme une phrase : c'est un <b>arbre</b>, comme l'arbre syntaxique (<i>syntax tree</i>) qu'un interpréteur construit à partir de ton code. Voici celui de la formule de l'exercice 2.</p>
+<figure>
+<svg viewBox="0 0 440 300" role="img" aria-label="Arbre de la formule (P ⇒ Q) ∨ (¬R ∧ P) : la racine ∨ a deux enfants, ⇒ (avec P et Q) et ∧ (avec ¬R et P)">
+<line x1="206" y1="58" x2="133" y2="111" class="sm"/>
+<line x1="234" y1="58" x2="307" y2="111" class="sm"/>
+<line x1="106" y1="140" x2="76" y2="186" class="sm"/>
+<line x1="124" y1="140" x2="154" y2="186" class="sm"/>
+<line x1="310" y1="140" x2="286" y2="186" class="sm"/>
+<line x1="330" y1="140" x2="356" y2="186" class="sm"/>
+<line x1="276" y1="222" x2="276" y2="252" class="sm"/>
+<circle cx="220" cy="44" r="20" class="sb thick" style="fill:var(--soft-b)"/>
+<text x="220" y="50" text-anchor="middle" class="mt" style="font-style:normal;font-size:19px">∨</text>
+<circle cx="115" cy="124" r="19" class="sb" style="fill:var(--soft-b)"/>
+<text x="115" y="130" text-anchor="middle" class="mt" style="font-style:normal;font-size:18px">⇒</text>
+<circle cx="320" cy="124" r="19" class="sb" style="fill:var(--soft-b)"/>
+<text x="320" y="130" text-anchor="middle" class="mt" style="font-style:normal;font-size:18px">∧</text>
+<circle cx="276" cy="204" r="18" class="sb" style="fill:var(--soft-b)"/>
+<text x="276" y="210" text-anchor="middle" class="mt" style="font-style:normal;font-size:18px">¬</text>
+<rect x="52" y="188" width="32" height="32" rx="6" class="st" style="fill:var(--card)"/>
+<text x="68" y="210" text-anchor="middle" class="mt">P</text>
+<rect x="146" y="188" width="32" height="32" rx="6" class="st" style="fill:var(--card)"/>
+<text x="162" y="210" text-anchor="middle" class="mt">Q</text>
+<rect x="348" y="188" width="32" height="32" rx="6" class="st" style="fill:var(--card)"/>
+<text x="364" y="210" text-anchor="middle" class="mt">P</text>
+<rect x="260" y="254" width="32" height="32" rx="6" class="st" style="fill:var(--card)"/>
+<text x="276" y="276" text-anchor="middle" class="mt">R</text>
+<text x="250" y="38" class="s tm" style="font-size:13.5px">colonne 4, la dernière</text>
+<text x="250" y="56" class="mt tb" style="font-size:17.5px">(P ⇒ Q) ∨ (¬R ∧ P)</text>
+<text x="86" y="118" text-anchor="end" class="s tm" style="font-size:13.5px">colonne 1</text>
+<text x="86" y="136" text-anchor="end" class="mt tb" style="font-size:17.5px">P ⇒ Q</text>
+<text x="348" y="118" class="s tm" style="font-size:13.5px">colonne 3</text>
+<text x="348" y="136" class="mt tb" style="font-size:17.5px">¬R ∧ P</text>
+<text x="252" y="200" text-anchor="end" class="s tm" style="font-size:13.5px">colonne 2</text>
+<text x="252" y="218" text-anchor="end" class="mt tb" style="font-size:17.5px">¬R</text>
+</svg>
+<figcaption>Les feuilles (carrés) sont les lettres : leurs colonnes se remplissent en premier. Chaque rond est une colonne à calculer, dès que ses enfants sont connus. La racine, ∨, est le connecteur principal : c'est la dernière colonne. (P apparaît deux fois dans l'arbre, mais c'est la même colonne de la table.)</figcaption>
+</figure>
+<p>Tu fais du Racket en ce moment : écrite en Racket (avec <code>#lang racket</code>), la même formule donne</p>
+<pre class="code"><code>(or (implies P Q)
+    (and (not R) P))</code></pre>
+<p>En notation préfixe, la structure saute aux yeux : le premier mot après la première parenthèse, <code>or</code>, est le <b>connecteur principal</b> (<i>main connective</i>), la racine de l'arbre. Et pour évaluer l'expression à la main, tu pars des parenthèses les plus intérieures : <code>(implies P Q)</code> et <code>(not R)</code> d'abord, puis <code>(and …)</code>, puis <code>(or …)</code>. <b>L'ordre des colonnes de ta table, c'est cet ordre d'évaluation.</b></p>
+<div class="box key">
+<p class="lbl">Trouver le connecteur principal</p>
+<p>Cherche les symboles qui ne sont à l'intérieur d'<b>aucune</b> parenthèse. Le connecteur principal est le symbole binaire (∧, ∨, ⇒ ou ⇔) parmi eux. Un ¬ n'est principal que s'il porte sur toute la formule, comme dans ¬(P ⇒ Q).</p>
+<p>Le connecteur principal te donne trois informations : la <b>dernière colonne</b> de la table, la <b>première règle à appliquer</b> dans un calcul, et le <b>point de départ</b> de la chasse au cas faux.</p>
+</div>
+<div class="box nts">
+<p class="lbl">Dans tes notes</p>
+<p>À l'exercice 1, la colonne P ⇒ Q est tout à droite, après ¬(P ⇒ Q) : la négation a été calculée avant ce qu'elle nie. Les colonnes suivent l'ordre de calcul, de l'intérieur vers l'extérieur : d'abord P ⇒ Q, ensuite ¬(P ⇒ Q).</p>
+</div>
+
+<div class="drill">
+<p class="lbl">Entraîne-toi : trouve le connecteur principal</p>
+<div class="mq" data-a="1">
+<p class="mq-q">(P ∨ Q) ⇒ R</p>
+<div class="mq-c"><button type="button" data-fb="Le ∨ est à l'intérieur d'une parenthèse.">∨</button><button type="button">⇒</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Le ⇒ est le seul symbole hors de toute parenthèse. La formule est une implication.</div>
+</div>
+<div class="mq" data-a="2">
+<p class="mq-q">¬(P ∧ Q) ∨ R</p>
+<div class="mq-c"><button type="button" data-fb="Ce ¬ ne porte que sur la parenthèse (P ∧ Q), pas sur toute la formule.">¬</button><button type="button" data-fb="Le ∧ est à l'intérieur d'une parenthèse.">∧</button><button type="button">∨</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">C'est un « ou » entre deux morceaux : ¬(P ∧ Q) et R. Piège classique : le ¬ du début ne concerne que la parenthèse qui le suit.</div>
+</div>
+<div class="mq" data-a="0">
+<p class="mq-q">P ⇒ (Q ⇒ (P ∧ Q))</p>
+<div class="mq-c"><button type="button">le premier ⇒</button><button type="button" data-fb="Le second ⇒ est dans une parenthèse.">le second ⇒</button><button type="button" data-fb="Le ∧ est dans deux parenthèses.">∧</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">L'hypothèse est P, et la conclusion est tout le bloc Q ⇒ (P ∧ Q).</div>
+</div>
+</div>
+
+<h3>2.2 Décoder la consigne : le but du jeu</h3>
+<p>La consigne te dit ce qu'il faut obtenir. Dans cette feuille, il n'y a que trois sortes de consignes, plus une quatrième que tu m'as demandée (montrer une implication).</p>
+<div class="tw"><table>
+<tr><th>Tu lis…</th><th>Le but du jeu</th><th>C'est gagné quand…</th></tr>
+<tr><td>« Écrire la table de vérité de F » (exercices 1 et 2)</td><td>calculer la valeur de F dans chaque scénario</td><td>la colonne de F est remplie, et juste</td></tr>
+<tr><td>« Montrer que A équivaut à B » (exercice 3)</td><td>prouver que A et B ont la même valeur dans <b>tous</b> les scénarios</td><td>les colonnes de A et B sont identiques, ou une chaîne de ⇔ relie A à B, ou A et B ont les mêmes cas faux</td></tr>
+<tr><td>« Montrer que F est une tautologie » (exercice 4)</td><td>prouver que F est vraie dans <b>tous</b> les scénarios</td><td>la colonne de F ne contient que des V, ou F se transforme en S ∨ ¬S, ou le cas faux est impossible</td></tr>
+<tr><td>« Montrer que A implique B »</td><td>prouver que dans chaque scénario où A est vraie, B l'est aussi (autrement dit, A ⇒ B est une tautologie)</td><td>B vaut V sur toutes les lignes où A vaut V, ou le cas « A vraie et B fausse » est impossible</td></tr>
+</table></div>
+<div class="box warn">
+<p class="lbl">Le mot « montrer »</p>
+<p>« Montrer » (ou « démontrer ») veut dire convaincre un lecteur exigeant que c'est vrai <b>dans tous les cas</b>. Un scénario qui marche ne suffit jamais. Les 2ⁿ scénarios, oui ; une chaîne de règles valables pour toutes les propositions, aussi.</p>
+</div>
+
+<h3>2.3 Trois méthodes, et quand les utiliser</h3>
+<div class="tw"><table>
+<tr><th>Méthode</th><th>Principe</th><th>Quand la choisir</th></tr>
+<tr><td><a href="#p4">La table</a></td><td>tester les 2ⁿ scénarios, un par un</td><td>quand la consigne l'impose, ou quand tu bloques : elle marche toujours, sans astuce</td></tr>
+<tr><td><a href="#p5">Le calcul</a></td><td>transformer la formule avec des règles, par une chaîne de ⇔</td><td>quand tu reconnais des formes connues (une flèche, un ¬ devant une parenthèse…)</td></tr>
+<tr><td><a href="#p6">La chasse au cas faux</a></td><td>chercher le seul scénario qui pourrait rendre la formule fausse</td><td>quand le connecteur principal est ⇒ ou ∨, qui n'ont qu'un seul cas faux : c'est souvent la plus rapide</td></tr>
+</table></div>
+<p>Un même exercice peut se faire par les trois méthodes. Dans la suite, tu vas refaire les exercices 3 et 4 de plusieurs façons : c'est le meilleur moyen de voir qu'elles disent toutes la même chose.</p>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="p3">
+<h2><span class="num">3</span>Les règles du jeu : cinq connecteurs</h2>
+<p>Pour remplir une case, tu n'as besoin que d'une chose : la règle du connecteur de la colonne. Il n'y en a que cinq. Les voici côte à côte.</p>
+<div class="tw"><table class="c tight">
+<tr><th>P</th><th>Q</th><th>¬P</th><th>P ∧ Q</th><th>P ∨ Q</th><th>P ⇒ Q</th><th>P ⇔ Q</th></tr>
+<tr><td class="v">V</td><td class="v">V</td><td class="f">F</td><td class="v">V</td><td class="v">V</td><td class="v">V</td><td class="v">V</td></tr>
+<tr><td class="v">V</td><td class="f">F</td><td class="f">F</td><td class="f">F</td><td class="v">V</td><td class="f">F</td><td class="f">F</td></tr>
+<tr><td class="f">F</td><td class="v">V</td><td class="v">V</td><td class="f">F</td><td class="v">V</td><td class="v">V</td><td class="f">F</td></tr>
+<tr><td class="f">F</td><td class="f">F</td><td class="v">V</td><td class="f">F</td><td class="f">F</td><td class="v">V</td><td class="v">V</td></tr>
+</table></div>
+<div class="box key">
+<p class="lbl">L'astuce : chaque connecteur a une ligne spéciale</p>
+<ul>
+<li><b class="mr">¬</b> inverse : V devient F, F devient V.</li>
+<li><b class="mr">∧</b> n'a qu'<b>une seule ligne V</b>, V et V. Avec le kit, « tu travailles et tu comprends » n'est vraie que si les deux arrivent.</li>
+<li><b class="mr">∨</b> n'a qu'<b>une seule ligne F</b>, F ou F. « Tu travailles ou tu comprends » n'est fausse que si ni l'un ni l'autre n'arrive.</li>
+<li><b class="mr">⇒</b> n'a qu'<b>une seule ligne F</b>, V ⇒ F. « Si tu travailles, tu comprends » n'est démentie que par un seul scénario : tu as travaillé, et tu n'as pas compris.</li>
+<li><b class="mr">⇔</b> est V quand les deux côtés ont <b>la même valeur</b>.</li>
+</ul>
+<p>Pour remplir une colonne, cherche donc la ligne spéciale, et mets l'autre valeur partout ailleurs.</p>
+</div>
+<div class="box nts">
+<p class="lbl">Pourquoi « F ⇒ n'importe quoi » est vrai</p>
+<p>C'est la ligne qui déroute le plus. Une implication affirme ce qui se passe <i>si</i> son hypothèse est vraie. Quand l'hypothèse est fausse, l'affirmation n'est pas mise à l'épreuve, donc elle n'est pas démentie, donc elle est vraie (il n'y a que deux valeurs possibles). La justification complète, avec l'exemple « si x &gt; 2, alors x² &gt; 4 », est dans la partie 4.2 de ton cours.</p>
+</div>
+<div class="drill">
+<p class="lbl">Vérifie-toi : calcul express</p>
+<div class="mq" data-a="0">
+<p class="mq-q">F ⇒ F vaut…</p>
+<div class="mq-c"><button type="button">V</button><button type="button" data-fb="La seule ligne fausse d'une implication est V ⇒ F.">F</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Hypothèse fausse : l'implication n'est pas démentie.</div>
+</div>
+<div class="mq" data-a="1">
+<p class="mq-q">V ⇒ F vaut…</p>
+<div class="mq-c"><button type="button" data-fb="C'est justement la ligne spéciale de ⇒.">V</button><button type="button">F</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">C'est la seule ligne fausse d'une implication.</div>
+</div>
+<div class="mq" data-a="0">
+<p class="mq-q">F ∨ V vaut…</p>
+<div class="mq-c"><button type="button">V</button><button type="button" data-fb="Un « ou » n'est faux que si ses deux côtés sont faux.">F</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Un seul côté vrai suffit.</div>
+</div>
+<div class="mq" data-a="1">
+<p class="mq-q">V ∧ F vaut…</p>
+<div class="mq-c"><button type="button" data-fb="Un « et » n'est vrai que si ses deux côtés sont vrais.">V</button><button type="button">F</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Il faut les deux côtés vrais.</div>
+</div>
+<div class="mq" data-a="0">
+<p class="mq-q">F ⇔ F vaut…</p>
+<div class="mq-c"><button type="button">V</button><button type="button" data-fb="⇔ est vrai quand les deux côtés ont la même valeur, même si c'est F.">F</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Les deux côtés ont la même valeur.</div>
+</div>
+</div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="p4">
+<h2><span class="num">4</span>Méthode 1 : la table de vérité</h2>
+
+<h3>4.1 La recette en cinq étapes</h3>
+<ol class="recipe">
+<li><b>Compte les lettres</b> : 2ⁿ lignes.</li>
+<li><b>Remplis les colonnes des lettres.</b> La première par moitiés (moitié V, moitié F), la suivante par blocs deux fois plus petits, la dernière en alternant V, F. C'est compter en binaire.</li>
+<li><b>Découpe la formule</b> de l'intérieur vers l'extérieur : une colonne par rond de l'arbre, la formule entière en dernier.</li>
+<li><b>Remplis colonne par colonne</b>, de haut en bas. Pour chaque case : repère les colonnes « parents » (les enfants du rond dans l'arbre), lis leurs valeurs sur la ligne, applique la règle du connecteur.</li>
+<li><b>Conclus</b> selon la consigne : lire la dernière colonne, comparer deux colonnes, ou vérifier qu'il n'y a que des V.</li>
+</ol>
+<p class="note">Remplis une colonne entière avant de passer à la suivante : tu n'appliques ainsi qu'une seule règle à la fois. Au clavier, après avoir tapé V ou F, le curseur descend tout seul à la case du dessous.</p>
+
+<h3 id="ex1">4.2 Exercice 1</h3>
+<p class="enonce"><b>Énoncé.</b> Soient P, Q deux propositions. Écrire la table de vérité de non(P ⇒ Q) et celle de P ou (non Q).</p>
+<p><b>Les quatre questions.</b> Deux lettres, donc 4 lignes. Connecteurs principaux : le ¬ de ¬(P ⇒ Q), qui porte sur toute la formule, et le ∨ de P ∨ ¬Q. Consigne : calculer. Méthode : la table, imposée.</p>
+<p>Les colonnes des lettres sont déjà remplies. À toi pour les quatre autres. Les colonnes encadrées en bleu sont celles des deux formules demandées.</p>
+<div class="tt" data-tt="ex1"></div>
+<details class="check"><summary>Le but caché de l'exercice 1 (ouvre-le quand ta table est juste)</summary>
+<p>Pourquoi comparer ces deux formules-là ? Parce que P ∨ ¬Q est la négation que beaucoup d'étudiants écrivent par erreur. Ils partent de P ⇒ Q ⇔ ¬P ∨ Q, nient chaque morceau, et oublient de retourner le ∨ en ∧. Ta table montre que c'est faux : les deux colonnes diffèrent aux lignes 1 et 4. La vraie négation est P ∧ ¬Q, et tu la démontreras toi-même en section 5.4.</p>
+<p>Avec le kit : le contraire de « si tu travailles, tu comprends » n'est pas « tu travailles ou tu ne comprends pas », c'est « tu travailles <b>et</b> tu ne comprends pas ».</p>
+</details>
+
+<h3 id="ex2">4.3 Exercice 2</h3>
+<p class="enonce"><b>Énoncé.</b> Soient P, Q, R des propositions. Écrire la table de vérité de (P ⇒ Q) ou ((non R) et P).</p>
+<p><b>Les quatre questions.</b> Trois lettres, donc 8 lignes. Connecteur principal : le ∨ du milieu, c'est l'arbre de la section 2.1. Consigne : calculer. Méthode : la table, imposée.</p>
+<p>Cette fois, <b>tu remplis aussi les colonnes des lettres</b>. P : 4 V puis 4 F. Q : 2 V, 2 F, 2 V, 2 F. R : V, F, V, F… Chaque lettre coupe en deux les blocs de la précédente, comme quand on compte en binaire de 000 à 111.</p>
+<div class="tt" data-tt="ex2"></div>
+
+<h3 id="ex31">4.4 Exercice 3.1, par la table</h3>
+<p class="enonce"><b>Énoncé.</b> Soient P, Q, R des prédicats. Montrer que P ⇒ (Q ⇒ R) équivaut à (P ∧ Q) ⇒ R.</p>
+<p><b>Les quatre questions.</b> Trois lettres, 8 lignes. Deux formules, qu'on appelle A = P ⇒ (Q ⇒ R) et B = (P ∧ Q) ⇒ R ; toutes deux ont une flèche comme connecteur principal. Consigne : <b>montrer une équivalence</b>, donc prouver que A et B ont la même valeur dans les 8 scénarios. Méthode ici : la table. Tu referas le même exercice par le calcul en section 5, puis par la chasse au cas faux en section 6.</p>
+<p>Le but du jeu avec la table : calculer la colonne de A et celle de B (encadrées), puis les comparer ligne par ligne.</p>
+<div class="tt" data-tt="ex31"></div>
+<div class="redac">
+<p><b>Rédaction sur ta copie.</b></p>
+<p>Dressons la table de vérité de A = P ⇒ (Q ⇒ R) et de B = (P ∧ Q) ⇒ R.</p>
+<p class="note">[la table complète, avec toutes ses colonnes]</p>
+<p>Les colonnes de A et de B sont identiques : A et B ont la même valeur de vérité dans tous les cas. Donc A ⇔ B.</p>
+<p class="note">La table fait partie de la démonstration, puisque c'est elle qui couvre tous les cas. La phrase de conclusion est indispensable : c'est elle qui dit ce que la table prouve.</p>
+</div>
+
+<h3 id="ex32">4.5 Exercice 3.2, par la table (entraînement)</h3>
+<p class="enonce"><b>Énoncé.</b> Montrer que (P ∨ Q) ⇒ R équivaut à (P ⇒ R) ∧ (Q ⇒ R).</p>
+<p>Même méthode, cinq colonnes à calculer. Si tu es déjà à l'aise après 3.1, tu peux passer directement à la section 5, qui fait cet exercice par le calcul.</p>
+<div class="tt" data-tt="ex32"></div>
+
+<h3 id="ex4">4.6 Exercice 4, par la table</h3>
+<p class="enonce"><b>Énoncé.</b> Soient P, Q des propositions. Montrer que P ⇒ (Q ⇒ (P et Q)) est une tautologie.</p>
+<p><b>Les quatre questions.</b> Deux lettres, 4 lignes. Connecteur principal : le premier ⇒. Consigne : <b>tautologie</b> (<i>tautology</i>), donc prouver que la formule est vraie dans les 4 scénarios. Méthode ici : la table.</p>
+<div class="tt" data-tt="ex4"></div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="p5">
+<h2><span class="num">5</span>Méthode 2 : le calcul</h2>
+<p>La table marche toujours, mais elle s'allonge vite : 8 lignes avec trois lettres, 16 avec quatre. Le calcul fait comme en algèbre : on transforme la formule pas à pas, avec des règles dont on sait qu'elles sont toujours vraies. Chaque étape est une équivalence, notée ⇔. Si une chaîne de ⇔ relie A à B, alors A ⇔ B.</p>
+
+<h3>5.1 La boîte à outils : sept règles</h3>
+<p>Pour les exercices 3 et 4, tu n'as besoin que de ces sept règles. Chacune a été vérifiée une fois pour toutes par une table de vérité : tu peux le refaire dans le labo de ton cours.</p>
+<div class="tw"><table>
+<tr><th>Règle</th><th>Forme</th><th>Avec le kit</th></tr>
+<tr><td><b>1. Règle de la flèche</b></td><td class="mr">A ⇒ B ⇔ ¬A ∨ B</td><td>« si tu travailles, tu comprends » = « tu ne travailles pas, ou tu comprends »</td></tr>
+<tr><td><b>2. De Morgan</b> (<i>De Morgan's laws</i>)</td><td class="mr">¬(A ∧ B) ⇔ ¬A ∨ ¬B<br>¬(A ∨ B) ⇔ ¬A ∧ ¬B</td><td>« il est faux que tu travailles et comprennes » = « tu ne travailles pas, ou tu ne comprends pas »</td></tr>
+<tr><td><b>3. Double négation</b></td><td class="mr">¬¬A ⇔ A</td><td>« il est faux que tu ne travailles pas » = « tu travailles »</td></tr>
+<tr><td><b>4. Associativité</b> (<i>associativity</i>)</td><td class="mr">(A ∨ B) ∨ C ⇔ A ∨ (B ∨ C)<br>même chose avec ∧</td><td>avec seulement des ∨ (ou seulement des ∧), les parenthèses peuvent bouger</td></tr>
+<tr><td><b>5. Commutativité</b> (<i>commutativity</i>)</td><td class="mr">A ∨ B ⇔ B ∨ A<br>même chose avec ∧</td><td>l'ordre ne compte pas pour ∨ et ∧… mais il compte pour ⇒</td></tr>
+<tr><td><b>6. Distributivité</b> (<i>distributivity</i>)</td><td class="mr">(A ∧ B) ∨ C ⇔ (A ∨ C) ∧ (B ∨ C)<br>(A ∨ B) ∧ C ⇔ (A ∧ C) ∨ (B ∧ C)</td><td>comme a × (b + c) = ab + ac au collège, mais dans les deux sens</td></tr>
+<tr><td><b>7. Tiers exclu</b> (<i>law of excluded middle</i>)</td><td class="mr">S ∨ ¬S est toujours vrai</td><td>« tu réussis, ou tu ne réussis pas »</td></tr>
+</table></div>
+<p>Dans ces règles, A, B, C et S ne sont pas forcément des lettres seules : ce sont des <b>morceaux</b> de formule, aussi gros que tu veux. Dans ¬(P ∨ Q) ∨ R, la règle de De Morgan s'applique au morceau ¬(P ∨ Q), avec A = P et B = Q. C'est ce qui rend les règles puissantes.</p>
+
+<h3>5.2 Quelle règle utiliser ? Regarde la forme</h3>
+<p>Appliquer une règle, c'est du filtrage par motif (<i>pattern matching</i>), comme avec <code>match</code> en Racket : tu cherches dans ta formule un morceau qui a la forme d'un côté de la règle, et tu le remplaces par l'autre côté. C'est la réponse à « quelle formule utiliser » : <b>celle dont la forme correspond à ce que tu vois</b>.</p>
+<div class="tw"><table>
+<tr><th>Si tu vois…</th><th>pense à…</th></tr>
+<tr><td>une flèche A ⇒ B</td><td>la règle de la flèche : ¬A ∨ B</td></tr>
+<tr><td>un ¬ devant une parenthèse : ¬(… ∧ …) ou ¬(… ∨ …)</td><td>De Morgan</td></tr>
+<tr><td>deux ¬ collés : ¬¬A</td><td>la double négation</td></tr>
+<tr><td>seulement des ∨ (ou seulement des ∧), avec des parenthèses mal placées</td><td>l'associativité</td></tr>
+<tr><td>(A ∧ B) ∨ C, alors que la cible a la forme (… ∨ …) ∧ (… ∨ …)</td><td>la distributivité</td></tr>
+<tr><td>¬A ∨ ¬B, alors que la cible contient A ∧ B</td><td>De Morgan, lu à l'envers</td></tr>
+<tr><td>¬A ∨ B, alors que la cible contient une flèche</td><td>la règle de la flèche, lue à l'envers</td></tr>
+<tr><td>S ∨ ¬S</td><td>c'est toujours vrai (tiers exclu)</td></tr>
+</table></div>
+<div class="box warn">
+<p class="lbl">Les trois erreurs classiques</p>
+<ul>
+<li>Nier un « ou » sans le retourner : ¬(A ∨ B) n'est <b>pas</b> ¬A ∨ ¬B. Quand le ¬ entre dans la parenthèse, le signe se retourne toujours.</li>
+<li>Échanger les deux côtés d'une flèche : A ⇒ B n'est <b>pas</b> B ⇒ A (c'est la réciproque).</li>
+<li>Déplacer des parenthèses quand ∧ et ∨ sont mélangés : (A ∧ B) ∨ C n'est <b>pas</b> A ∧ (B ∨ C).</li>
+</ul>
+</div>
+<div class="drill">
+<p class="lbl">Entraîne-toi : reconnaître la forme</p>
+<div class="mq" data-a="1">
+<p class="mq-q">Quelle règle s'applique d'abord à Q ⇒ ¬P ?</p>
+<div class="mq-c"><button type="button" data-fb="Il n'y a pas de ¬ devant une parenthèse.">De Morgan</button><button type="button">la règle de la flèche</button><button type="button" data-fb="Il n'y a pas deux ¬ collés.">la double négation</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Q ⇒ ¬P devient ¬Q ∨ ¬P. Ici, A = Q et B = ¬P : un morceau peut contenir un ¬.</div>
+</div>
+<div class="mq" data-a="0">
+<p class="mq-q">À quoi ¬(P ∨ ¬R) est-elle équivalente ?</p>
+<div class="mq-c"><button type="button">¬P ∧ R</button><button type="button" data-fb="Le ∨ doit se retourner en ∧ quand le ¬ entre.">¬P ∨ R</button><button type="button" data-fb="Le ¬ entre sur chaque morceau : P devient ¬P, et ¬R devient ¬¬R, c'est-à-dire R.">P ∧ ¬R</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">De Morgan donne ¬P ∧ ¬¬R, puis la double négation donne ¬P ∧ R.</div>
+</div>
+<div class="mq" data-a="2">
+<p class="mq-q">Tu as ¬P ∨ ¬Q, et ta cible contient P ∧ Q. Que fais-tu ?</p>
+<div class="mq-c"><button type="button" data-fb="Il n'y a pas de flèche ici, et la cible n'en demande pas à cet endroit.">la règle de la flèche</button><button type="button" data-fb="Il n'y a qu'un ∨ : rien à distribuer.">la distributivité</button><button type="button">De Morgan à l'envers</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">¬P ∨ ¬Q ⇔ ¬(P ∧ Q) : tu fabriques le morceau P ∧ Q de la cible.</div>
+</div>
+</div>
+
+<h3>5.3 La recette en quatre mouvements</h3>
+<ol class="recipe">
+<li><b>Enlève toutes les flèches</b> (règle de la flèche). Tant qu'il reste une flèche, les autres règles s'appliquent mal.</li>
+<li><b>Fais entrer les ¬</b> jusqu'aux lettres (De Morgan, double négation).</li>
+<li><b>Réorganise</b> pour ressembler à la cible (associativité, commutativité, distributivité).</li>
+<li><b>Remets des flèches</b> si la cible en a (règle de la flèche, à l'envers).</li>
+</ol>
+<p>Et garde toujours la cible sous les yeux : à chaque étape, demande-toi quel morceau de la cible tu es en train de fabriquer.</p>
+
+<h3>5.4 Échauffement : la négation d'une implication</h3>
+<p>Un calcul court pour commencer, qui explique le but caché de l'exercice 1. À chaque étape, choisis la règle. Une erreur ne coûte rien : la page t'explique pourquoi ça ne marche pas, et tu réessaies.</p>
+<div class="calc" data-calc="w"></div>
+
+<h3>5.5 Exercice 3.1, par le calcul</h3>
+<p class="enonce"><b>Énoncé.</b> Montrer que P ⇒ (Q ⇒ R) équivaut à (P ∧ Q) ⇒ R.</p>
+<div class="calc" data-calc="c31"></div>
+
+<h3>5.6 Exercice 3.2, par le calcul</h3>
+<p class="enonce"><b>Énoncé.</b> Montrer que (P ∨ Q) ⇒ R équivaut à (P ⇒ R) ∧ (Q ⇒ R).</p>
+<div class="calc" data-calc="c32"></div>
+<div class="box img">
+<p class="lbl">L'astuce quand tu bloques : rejoindre la cible au milieu</p>
+<p>Si tu ne vois pas comment arriver à la cible, applique aussi les mouvements 1 et 2 à la cible. Pour l'exercice 3.2 :</p>
+<div class="steps">
+<span class="op"></span><span>(P ⇒ R) ∧ (Q ⇒ R)</span>
+<span class="op">⇔</span><span>(¬P ∨ R) ∧ (¬Q ∨ R)</span><span class="why">règle de la flèche, deux fois</span>
+</div>
+<p>Tu connais maintenant le point de rencontre : c'est lui qu'il faut atteindre en partant de la formule de départ. Sur ta copie, tu écris la chaîne de la formule de départ jusqu'au point de rencontre, puis celle de la cible, lue à l'envers.</p>
+</div>
+
+<h3>5.7 Exercice 4, par le calcul</h3>
+<p class="enonce"><b>Énoncé.</b> Montrer que P ⇒ (Q ⇒ (P ∧ Q)) est une tautologie.</p>
+<p>Ici, pas de cible écrite : il faut arriver à une formule dont on sait qu'elle est toujours vraie. La plus simple est de la forme S ∨ ¬S.</p>
+<div class="calc" data-calc="c4"></div>
+<div class="box nts">
+<p class="lbl">Dans tes notes</p>
+<p>L'avant-dernière ligne est écrite ¬(P ∧ Q) ∨ P ∧ Q, sans parenthèses autour du second P ∧ Q. Dès que ∧ et ∨ sont mélangés, écris toujours les parenthèses : ¬(P ∧ Q) ∨ (P ∧ Q). Sans elles, un correcteur peut lire autre chose.</p>
+</div>
+
+<h3>5.8 Rédiger un calcul sur ta copie</h3>
+<div class="redac">
+<p><b>Montrons que</b> P ⇒ (Q ⇒ R) équivaut à (P ∧ Q) ⇒ R.</p>
+<div class="steps" style="border:0;padding:0;background:transparent">
+<span class="op"></span><span>P ⇒ (Q ⇒ R)</span>
+<span class="op">⇔</span><span>¬P ∨ (Q ⇒ R)</span><span class="why">règle de la flèche</span>
+<span class="op">⇔</span><span>¬P ∨ (¬Q ∨ R)</span><span class="why">règle de la flèche</span>
+<span class="op">⇔</span><span>(¬P ∨ ¬Q) ∨ R</span><span class="why">associativité de ∨</span>
+<span class="op">⇔</span><span>¬(P ∧ Q) ∨ R</span><span class="why">loi de De Morgan</span>
+<span class="op">⇔</span><span>(P ∧ Q) ⇒ R</span><span class="why">règle de la flèche</span>
+</div>
+<p><b>Donc</b> P ⇒ (Q ⇒ R) ⇔ (P ∧ Q) ⇒ R.</p>
+<p class="note">Une ligne par étape, le symbole ⇔ en début de ligne, et le nom de la règle à côté. C'est la justification de chaque ligne qui rapporte les points, pas seulement le résultat.</p>
+</div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="p6">
+<h2><span class="num">6</span>Méthode 3 : la chasse au cas faux</h2>
+<p>Une implication n'a qu'une seule façon d'être fausse : hypothèse vraie, conclusion fausse. Alors, au lieu de calculer toutes les lignes, on pose une seule question : <b>le cas faux peut-il arriver ?</b></p>
+<ul>
+<li>Pour montrer qu'une formule est <b>toujours vraie</b> : on suppose qu'elle est fausse, et on déroule ce que ça impose, lettre par lettre. Si on tombe sur une contradiction, le cas faux est impossible : la formule est une tautologie. C'est un raisonnement par l'absurde (<i>proof by contradiction</i>), l'une des méthodes de ton polycopié.</li>
+<li>Pour montrer que A <b>équivaut</b> à B : on cherche les scénarios qui rendent A fausse, puis ceux qui rendent B fausse. Si ce sont les mêmes, A et B ont toujours la même valeur.</li>
+</ul>
+<p>La méthode est d'autant plus rapide que le connecteur principal n'a qu'un seul cas faux, comme ⇒ et ∨. Réponds aux questions dans l'ordre : la suivante apparaît quand tu as trouvé la bonne réponse.</p>
+
+<h3>6.1 Exercice 4, en cinq questions</h3>
+<p class="enonce">Montrer que P ⇒ (Q ⇒ (P ∧ Q)) est une tautologie.</p>
+<div class="seq">
+<div class="mq" data-a="0">
+<p class="mq-q">1. Le connecteur principal est le premier ⇒. Une implication est fausse seulement quand…</p>
+<div class="mq-c"><button type="button">son hypothèse est V et sa conclusion est F</button><button type="button" data-fb="Si l'hypothèse est fausse, l'implication est vraie : F ⇒ n'importe quoi est vrai.">son hypothèse est F</button><button type="button" data-fb="Si la conclusion est vraie, l'implication est vraie : n'importe quoi ⇒ V est vrai.">sa conclusion est V</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">C'est la ligne spéciale de ⇒ : V ⇒ F.</div>
+</div>
+<div class="mq" data-a="0">
+<p class="mq-q">2. Supposons donc la formule fausse. L'hypothèse de la grande flèche, P, vaut alors…</p>
+<div class="mq-c"><button type="button">V</button><button type="button" data-fb="Pour que l'implication soit fausse, son hypothèse doit être vraie.">F</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">P = V.</div>
+</div>
+<div class="mq" data-a="1">
+<p class="mq-q">3. Et sa conclusion, Q ⇒ (P ∧ Q), vaut…</p>
+<div class="mq-c"><button type="button" data-fb="Pour que l'implication soit fausse, sa conclusion doit être fausse.">V</button><button type="button">F</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Q ⇒ (P ∧ Q) = F.</div>
+</div>
+<div class="mq" data-a="0">
+<p class="mq-q">4. Q ⇒ (P ∧ Q) est fausse. C'est encore une implication, donc…</p>
+<div class="mq-c"><button type="button">Q = V et P ∧ Q = F</button><button type="button" data-fb="C'est le cas F ⇒ V, qui est vrai. Il faut le cas V ⇒ F.">Q = F et P ∧ Q = V</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Même règle, un étage plus bas : Q = V, et P ∧ Q = F.</div>
+</div>
+<div class="mq" data-a="0">
+<p class="mq-q">5. On a trouvé P = V (question 2) et Q = V (question 4). Combien vaut alors P ∧ Q ?</p>
+<div class="mq-c"><button type="button">V</button><button type="button" data-fb="Un « et » dont les deux côtés sont vrais est vrai.">F</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">P ∧ Q = V, puisque P et Q sont vrais.</div>
+</div>
+<div class="seq-end">
+<p><b>Contradiction.</b> La question 4 impose P ∧ Q = F, et la question 5 donne P ∧ Q = V. Le seul cas qui pourrait rendre la formule fausse est donc impossible : elle est toujours vraie, c'est une tautologie.</p>
+<div class="redac">
+<p><b>Rédaction.</b> Supposons que P ⇒ (Q ⇒ (P ∧ Q)) soit fausse. Une implication n'est fausse que si son hypothèse est vraie et sa conclusion fausse : donc P est vraie et Q ⇒ (P ∧ Q) est fausse. Pour la même raison, Q est vraie et P ∧ Q est fausse. Or P et Q sont vraies, donc P ∧ Q est vraie : c'est une contradiction. La formule n'est donc jamais fausse : c'est une tautologie.</p>
+</div>
+<p>Compare avec la table (4 lignes, 3 colonnes) et le calcul (5 lignes) : ici, trois phrases suffisent.</p>
+</div>
+</div>
+
+<h3>6.2 Exercice 3.1, en quatre questions</h3>
+<p class="enonce">Montrer que A = P ⇒ (Q ⇒ R) équivaut à B = (P ∧ Q) ⇒ R.</p>
+<div class="seq">
+<div class="mq" data-a="2">
+<p class="mq-q">1. Pour que A = P ⇒ (Q ⇒ R) soit fausse, il faut…</p>
+<div class="mq-c"><button type="button" data-fb="Avec P = F, l'implication serait vraie.">P = F et Q ⇒ R = V</button><button type="button" data-fb="V ⇒ V est vrai. Il faut le cas V ⇒ F.">P = V et Q ⇒ R = V</button><button type="button">P = V et Q ⇒ R = F</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Hypothèse vraie, conclusion fausse.</div>
+</div>
+<div class="mq" data-a="1">
+<p class="mq-q">2. Q ⇒ R = F, donc…</p>
+<div class="mq-c"><button type="button" data-fb="F ⇒ V est vrai.">Q = F et R = V</button><button type="button">Q = V et R = F</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">A n'est donc fausse que dans un seul scénario : P = V, Q = V, R = F.</div>
+</div>
+<div class="mq" data-a="1">
+<p class="mq-q">3. Pour que B = (P ∧ Q) ⇒ R soit fausse, il faut…</p>
+<div class="mq-c"><button type="button" data-fb="F ⇒ V est vrai.">P ∧ Q = F et R = V</button><button type="button">P ∧ Q = V et R = F</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Hypothèse vraie, conclusion fausse.</div>
+</div>
+<div class="mq" data-a="0">
+<p class="mq-q">4. P ∧ Q = V, donc…</p>
+<div class="mq-c"><button type="button">P = V et Q = V</button><button type="button" data-fb="Un « et » n'est vrai que si ses deux côtés sont vrais : un seul ne suffit pas.">P = V ou Q = V</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">B n'est donc fausse que dans un seul scénario : P = V, Q = V, R = F. Le même que pour A.</div>
+</div>
+<div class="seq-end">
+<p><b>Conclusion.</b> A et B sont fausses dans exactement le même scénario, et vraies dans tous les autres. Elles ont donc toujours la même valeur : A ⇔ B.</p>
+<p>Avec le kit, les deux phrases ne peuvent être démenties que par un seul scénario : « tu as travaillé, tu as compris, et tu n'as pas réussi ». C'est la ligne 2 de ta table de la section 4.4.</p>
+</div>
+</div>
+
+<h3>6.3 Exercice 2 : trouver la ligne fausse sans remplir la table</h3>
+<p class="enonce">Dans quels scénarios (P ⇒ Q) ∨ (¬R ∧ P) est-elle fausse ?</p>
+<div class="seq">
+<div class="mq" data-a="1">
+<p class="mq-q">1. Le connecteur principal est un « ou ». Un « ou » est faux seulement quand…</p>
+<div class="mq-c"><button type="button" data-fb="Un seul côté faux ne suffit pas : si l'autre est vrai, le « ou » est vrai.">au moins un de ses côtés est F</button><button type="button">ses deux côtés sont F</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Il faut donc que P ⇒ Q soit F, et que ¬R ∧ P soit F.</div>
+</div>
+<div class="mq" data-a="1">
+<p class="mq-q">2. Premier côté : P ⇒ Q est fausse seulement quand…</p>
+<div class="mq-c"><button type="button" data-fb="F ⇒ V est vrai.">P = F et Q = V</button><button type="button">P = V et Q = F</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">On a donc P = V et Q = F.</div>
+</div>
+<div class="mq" data-a="0">
+<p class="mq-q">3. Deuxième côté : ¬R ∧ P doit être faux aussi. Comme P = V, il faut…</p>
+<div class="mq-c"><button type="button">¬R = F, donc R = V</button><button type="button" data-fb="Avec P = V, ¬R ∧ P a la même valeur que ¬R. Pour que ce soit F, il faut ¬R = F.">¬R = V, donc R = F</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">R = V.</div>
+</div>
+<div class="seq-end">
+<p><b>Un seul scénario rend la formule fausse :</b> P = V, Q = F, R = V. C'est la ligne 3. Toutes les autres cases de la dernière colonne valent donc V. Vérifie sur ta table de la section 4.3 : tu viens de trouver sa dernière colonne en trois questions.</p>
+</div>
+</div>
+
+<h3>6.4 Montrer qu'une formule en implique une autre</h3>
+<p>Tu demandais aussi comment prouver une implication. Montrer que A implique B, c'est montrer que A ⇒ B est une tautologie : dans chaque scénario où A est vraie, B l'est aussi. Avec une table, tu ne regardes que les lignes où A vaut V, et tu vérifies que B y vaut V. Avec la chasse, tu supposes A vraie et B fausse, et tu cherches une contradiction.</p>
+<p>Exemple : la transitivité de ton polycopié (page 2).</p>
+<p class="enonce">Montrer que ((P ⇒ Q) ∧ (Q ⇒ R)) ⇒ (P ⇒ R) est une tautologie. Avec le kit : « si (si tu travailles, tu comprends) et (si tu comprends, tu réussis), alors (si tu travailles, tu réussis) ».</p>
+<div class="seq">
+<div class="mq" data-a="1">
+<p class="mq-q">1. Le connecteur principal est…</p>
+<div class="mq-c"><button type="button" data-fb="Le ∧ est à l'intérieur de la grande parenthèse de gauche.">le ∧</button><button type="button">le ⇒ du milieu, qui n'est dans aucune parenthèse</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">L'hypothèse est (P ⇒ Q) ∧ (Q ⇒ R), la conclusion est P ⇒ R.</div>
+</div>
+<div class="mq" data-a="1">
+<p class="mq-q">2. Supposons la formule fausse. La conclusion P ⇒ R est alors fausse, donc…</p>
+<div class="mq-c"><button type="button" data-fb="F ⇒ V est vrai.">P = F et R = V</button><button type="button">P = V et R = F</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">P = V et R = F.</div>
+</div>
+<div class="mq" data-a="0">
+<p class="mq-q">3. L'hypothèse est vraie : P ⇒ Q et Q ⇒ R sont vraies toutes les deux. P ⇒ Q est vraie avec P = V. Donc Q vaut…</p>
+<div class="mq-c"><button type="button">V</button><button type="button" data-fb="Si Q valait F, on aurait V ⇒ F, qui est faux. Or P ⇒ Q est vraie.">F</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Q = V.</div>
+</div>
+<div class="mq" data-a="0">
+<p class="mq-q">4. Q ⇒ R est vraie avec Q = V. Donc R vaut…</p>
+<div class="mq-c"><button type="button">V</button><button type="button" data-fb="Même raisonnement : V ⇒ F serait faux, alors que Q ⇒ R est vraie.">F</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">R = V.</div>
+</div>
+<div class="seq-end">
+<p><b>Contradiction :</b> on trouve R = V, alors que la question 2 imposait R = F. La formule n'est jamais fausse : c'est une tautologie. Toute la chasse tient en une chaîne, P = V force Q = V, qui force R = V : c'est l'effet domino de la transitivité.</p>
+</div>
+</div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="p7">
+<h2><span class="num">7</span>Exercice 5 : décoder l'énoncé</h2>
+<p class="enonce"><b>Énoncé.</b> Montrer par disjonction de cas que dans un groupe de personnes non vide, il existe toujours une personne P telle que : P a les yeux bleus ⇒ tout le monde a les yeux bleus.</p>
+<p>L'énoncé a l'air absurde : comment une seule personne pourrait-elle décider des yeux de tout le monde ? C'est justement le piège. Il n'y a aucun lien de cause ici, seulement une implication, avec sa règle habituelle. Pour ne pas confondre avec la proposition P des exercices précédents, on appelle la personne p.</p>
+<div class="seq">
+<div class="mq" data-a="2">
+<p class="mq-q">1. Dans « p a les yeux bleus ⇒ tout le monde a les yeux bleus », le connecteur principal est…</p>
+<div class="mq-c"><button type="button" data-fb="Il n'y a pas de « ou » dans cette phrase.">∨</button><button type="button" data-fb="Il n'y a pas de « et » dans cette phrase.">∧</button><button type="button">⇒</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Hypothèse : « p a les yeux bleus ». Conclusion : « tout le monde a les yeux bleus ».</div>
+</div>
+<div class="mq" data-a="2">
+<p class="mq-q">2. L'énoncé commence par « il existe une personne p telle que… ». Le but du jeu est donc de…</p>
+<div class="mq-c"><button type="button" data-fb="On ne sait pas si tout le monde a les yeux bleus, et on n'a pas à le démontrer.">montrer que tout le monde a les yeux bleus</button><button type="button" data-fb="L'énoncé dit « il existe », pas « pour tout ». Une seule personne suffit.">montrer que l'implication est vraie pour toutes les personnes</button><button type="button">trouver une seule personne p pour laquelle l'implication est vraie</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Un « il existe » se démontre en exhibant un exemple qui convient.</div>
+</div>
+<div class="mq" data-a="2">
+<p class="mq-q">3. Chasse au cas faux : l'implication « p a les yeux bleus ⇒ tout le monde a les yeux bleus » est fausse seulement quand…</p>
+<div class="mq-c"><button type="button" data-fb="Si p n'a pas les yeux bleus, l'hypothèse est fausse, donc l'implication est vraie.">p n'a pas les yeux bleus</button><button type="button" data-fb="Si tout le monde a les yeux bleus, la conclusion est vraie, donc l'implication est vraie.">tout le monde a les yeux bleus</button><button type="button">p a les yeux bleus, et quelqu'un n'a pas les yeux bleus</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Ton travail est donc de choisir p pour éviter ce cas. Comme on ne sait pas si tout le monde a les yeux bleus, on distingue deux cas : c'est la disjonction de cas (<i>proof by cases</i>) demandée par l'énoncé.</div>
+</div>
+<div class="mq" data-a="2">
+<p class="mq-q">4. Cas 1 : tout le monde a les yeux bleus. Quelle personne choisir ?</p>
+<div class="mq-c"><button type="button" data-fb="Regarde la conclusion : dans ce cas, elle est vraie.">aucune ne convient</button><button type="button" data-fb="Dans ce cas, une telle personne n'existe pas : tout le monde a les yeux bleus.">une personne qui n'a pas les yeux bleus</button><button type="button">n'importe laquelle</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">La conclusion est vraie, donc l'implication est vraie quelle que soit p (n'importe quoi ⇒ V est vrai). Il faut juste qu'il existe au moins une personne à choisir : c'est pour ça que l'énoncé précise « non vide ».</div>
+</div>
+<div class="mq" data-a="1">
+<p class="mq-q">5. Cas 2 : il est faux que tout le monde a les yeux bleus. D'après la négation que tu as écrite dans tes notes, cela veut dire que…</p>
+<div class="mq-c"><button type="button" data-fb="Nier « tout le monde » ne donne pas « personne » : une seule exception suffit à contredire « tout le monde ».">personne n'a les yeux bleus</button><button type="button">il existe au moins une personne qui n'a pas les yeux bleus</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">C'est exactement la négation que tu avais écrite.</div>
+</div>
+<div class="mq" data-a="1">
+<p class="mq-q">6. Choisissons cette personne comme p. L'hypothèse « p a les yeux bleus » vaut alors…</p>
+<div class="mq-c"><button type="button" data-fb="On a justement choisi une personne qui n'a pas les yeux bleus.">V</button><button type="button">F</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">F. Et F ⇒ n'importe quoi est vrai : l'implication est vraie, cette personne convient.</div>
+</div>
+<div class="seq-end">
+<p><b>Dans les deux cas, on a trouvé une personne qui convient.</b> L'énoncé est démontré. On n'a jamais eu besoin de savoir qui a les yeux bleus : la règle de l'implication a fait tout le travail.</p>
+<div class="redac">
+<p>Soit G un groupe de personnes non vide. On distingue deux cas.</p>
+<p><b>Cas 1 : tout le monde dans G a les yeux bleus.</b> Comme G est non vide, on peut choisir une personne p dans G. La conclusion « tout le monde a les yeux bleus » est vraie, donc l'implication « p a les yeux bleus ⇒ tout le monde a les yeux bleus » est vraie. La personne p convient.</p>
+<p><b>Cas 2 : ce n'est pas le cas.</b> Alors il existe une personne p₀ dans G qui n'a pas les yeux bleus. Pour p = p₀, l'hypothèse « p₀ a les yeux bleus » est fausse, donc l'implication est vraie. La personne p₀ convient.</p>
+<p>Dans les deux cas, il existe une personne qui convient.</p>
+</div>
+<p class="note">Pourquoi la disjonction de cas est-elle valable ? D'après l'exercice 3.2, (A ⇒ C) ∧ (¬A ⇒ C) équivaut à (A ∨ ¬A) ⇒ C. Et A ∨ ¬A est toujours vrai (tiers exclu). Si C est vraie dans chacun des deux cas, C est vraie.</p>
+</div>
+</div>
+</section>
+
+<!-- ============ 8 ============ -->
+<section id="p8">
+<h2><span class="num">8</span>Exercice 6 : traduire, puis nier</h2>
+<p>À partir d'ici, la feuille passe aux quantificateurs ∀ (« pour tout ») et ∃ (« il existe »). La théorie est dans ton cours <a href="https://claude.ai/artifact/8rbBRGhSPXVDngfF5HKouW">La logique, depuis le tout début</a>, parties 8.2 à 8.5. Les réflexes des exercices 1 à 5 restent les mêmes : décoder la structure de la phrase, puis chercher ce qui la rendrait fausse.</p>
+<div class="box key">
+<p class="lbl">Les deux règles de négation</p>
+<p class="eq">¬(∀x ∈ E, P(x)) ⇔ ∃x ∈ E, ¬P(x)<br>¬(∃x ∈ E, P(x)) ⇔ ∀x ∈ E, ¬P(x)</p>
+<p>Le ¬ traverse la phrase de gauche à droite : chaque quantificateur se retourne, mais l'ensemble ne change pas. À la fin, on nie la propriété avec les règles déjà connues : « &lt; » devient « ≥ », « P et Q » devient « ¬P ou ¬Q », « P ⇒ Q » devient « P ∧ ¬Q ».</p>
+</div>
+<p class="enonce"><b>Énoncé.</b> Notons ℰ l'ensemble des étudiants de l'université Paris 8, 𝒮 l'ensemble des jours de la semaine et, pour un étudiant x, h<sub>j</sub>(x) son heure de réveil le jour j. 1. Écrire avec des symboles mathématiques la proposition : « Tout étudiant de l'université Paris 8 se réveille au moins un jour de la semaine avant 8 h ». 2. Écrire la négation de cette proposition avec des symboles mathématiques, puis l'énoncer en français.</p>
+<p>On a commencé cet exercice ensemble ; voici la version complète. Rappel : h<sub>j</sub>(x) est un <b>nombre</b> (une heure), pas une proposition. Pense à un tableau à double entrée, h[x][j] en Python : une ligne par étudiant, une colonne par jour. Pour obtenir une proposition, on compare ce nombre à 8.</p>
+
+<h3>8.1 Traduire la phrase</h3>
+<div class="seq">
+<div class="mq" data-a="1">
+<p class="mq-q">1. « Tout étudiant de l'université Paris 8… » se traduit par…</p>
+<div class="mq-c"><button type="button" data-fb="« Tout » se traduit par « pour tout ».">∃x ∈ ℰ</button><button type="button">∀x ∈ ℰ</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">∀x ∈ ℰ.</div>
+</div>
+<div class="mq" data-a="0">
+<p class="mq-q">2. « … se réveille au moins un jour de la semaine… »</p>
+<div class="mq-c"><button type="button">∃j ∈ 𝒮</button><button type="button" data-fb="« Au moins un », c'est « il existe ».">∀j ∈ 𝒮</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">∃j ∈ 𝒮.</div>
+</div>
+<div class="mq" data-a="2">
+<p class="mq-q">3. « … avant 8 h » s'écrit…</p>
+<div class="mq-c"><button type="button" data-fb="Avant 8 h, c'est plus tôt, donc un nombre plus petit que 8.">h<sub>j</sub>(x) &gt; 8</button><button type="button" data-fb="« Avant 8 h » exclut 8 h pile : l'inégalité est stricte.">h<sub>j</sub>(x) ≤ 8</button><button type="button">h<sub>j</sub>(x) &lt; 8</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">h<sub>j</sub>(x) &lt; 8.</div>
+</div>
+<div class="seq-end">
+<p><b>Réponse 1.</b> <span class="mr">∀x ∈ ℰ, ∃j ∈ 𝒮, h<sub>j</sub>(x) &lt; 8</span></p>
+<p>L'ordre compte : j vient après x, donc chaque étudiant peut avoir son propre jour. Écrire ∃j ∈ 𝒮, ∀x ∈ ℰ dirait qu'il existe un même jour où tous les étudiants se réveillent avant 8 h : une phrase bien plus forte.</p>
+</div>
+</div>
+
+<h3>8.2 Nier la phrase</h3>
+<div class="seq">
+<div class="mq" data-a="2">
+<p class="mq-q">1. Le ¬ traverse la phrase de gauche à droite. ∀x ∈ ℰ devient…</p>
+<div class="mq-c"><button type="button" data-fb="Un ∀ nié devient ∃.">∀x ∈ ℰ</button><button type="button" data-fb="L'ensemble ne change jamais : on parle toujours des étudiants de Paris 8.">∃x ∉ ℰ</button><button type="button">∃x ∈ ℰ</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">∃x ∈ ℰ.</div>
+</div>
+<div class="mq" data-a="1">
+<p class="mq-q">2. ∃j ∈ 𝒮 devient…</p>
+<div class="mq-c"><button type="button" data-fb="Un ∃ nié devient ∀.">∃j ∈ 𝒮</button><button type="button">∀j ∈ 𝒮</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">∀j ∈ 𝒮.</div>
+</div>
+<div class="mq" data-a="0">
+<p class="mq-q">3. La négation de h<sub>j</sub>(x) &lt; 8 est…</p>
+<div class="mq-c"><button type="button">h<sub>j</sub>(x) ≥ 8</button><button type="button" data-fb="Pense à l'étudiant réveillé à 8 h pile : il ne s'est pas réveillé avant 8 h. La négation doit l'inclure.">h<sub>j</sub>(x) &gt; 8</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">h<sub>j</sub>(x) ≥ 8.</div>
+</div>
+<div class="seq-end">
+<p><b>Réponse 2.</b> <span class="mr">∃x ∈ ℰ, ∀j ∈ 𝒮, h<sub>j</sub>(x) ≥ 8</span></p>
+<p>En français : « Il existe au moins un étudiant de Paris 8 qui, tous les jours de la semaine, se réveille à 8 h ou plus tard. »</p>
+<p class="note">Pour vérifier, demande-toi ce qu'il faudrait trouver pour démentir la phrase de départ : un seul étudiant qui ne se réveille jamais avant 8 h. C'est exactement ce que dit la négation.</p>
+</div>
+</div>
+</section>
+
+<!-- ============ 9 ============ -->
+<section id="p9">
+<h2><span class="num">9</span>Exercice 7 : parler d'ensembles avec ∀ et ∃</h2>
+<p class="enonce"><b>Énoncé.</b> Soit E un ensemble et A, B deux parties de E. Écrire en utilisant les symboles ∀, ∃, ∈, ∉ les assertions : 1. A ∩ B ≠ ∅ ; 2. A ⊂ B ; 3. A ⊄ B ; 4. A = ∅.</p>
+<p><b>Le but du jeu.</b> Chaque assertion parle d'<b>ensembles</b>. Il faut la réécrire en parlant de leurs <b>éléments</b>. La méthode a trois temps : dis la phrase en français (« A et B ont un élément commun »), repère le quantificateur (« au moins un » donne ∃, « tous » donne ∀), puis écris ce que vérifie l'élément.</p>
+<div class="box warn">
+<p class="lbl">Ne pas confondre ∈ et ⊂</p>
+<p>x ∈ A : un <b>élément</b> appartient à un ensemble. A ⊂ B : un <b>ensemble</b> est inclus dans un autre, c'est-à-dire que tous les éléments de A sont dans B. Par exemple, 2 ∈ {1, 2, 3}, mais {2} ⊂ {1, 2, 3}.</p>
+</div>
+
+<h3>9.1 A ∩ B ≠ ∅</h3>
+<div class="seq">
+<div class="mq" data-a="2">
+<p class="mq-q">1. A ∩ B ≠ ∅ veut dire…</p>
+<div class="mq-c"><button type="button" data-fb="Ça, c'est A ⊂ B.">tout élément de A est dans B</button><button type="button" data-fb="« ≠ ∅ » veut dire « non vide ».">A et B sont vides</button><button type="button">A et B ont au moins un élément en commun</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">L'intersection n'est pas vide : elle contient au moins un élément.</div>
+</div>
+<div class="mq" data-a="0">
+<p class="mq-q">2. « Au moins un élément » : quel quantificateur ?</p>
+<div class="mq-c"><button type="button">∃x ∈ E</button><button type="button" data-fb="« Au moins un », c'est « il existe ».">∀x ∈ E</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">∃x ∈ E.</div>
+</div>
+<div class="mq" data-a="2">
+<p class="mq-q">3. Cet élément est dans A ∩ B, c'est-à-dire…</p>
+<div class="mq-c"><button type="button" data-fb="Avec ∃, on n'utilise pas de flèche : lis l'encadré à la fin de l'exercice.">x ∈ A ⇒ x ∈ B</button><button type="button" data-fb="x ∈ A ∨ x ∈ B, c'est être dans la réunion A ∪ B.">x ∈ A ∨ x ∈ B</button><button type="button">x ∈ A ∧ x ∈ B</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">L'intersection, c'est le « et » des ensembles.</div>
+</div>
+<div class="seq-end">
+<p><b>Réponse 1.</b> <span class="mr">∃x ∈ E, (x ∈ A ∧ x ∈ B)</span>, ou en plus court <span class="mr">∃x ∈ A, x ∈ B</span>.</p>
+</div>
+</div>
+
+<h3>9.2 A ⊂ B</h3>
+<div class="seq">
+<div class="mq" data-a="1">
+<p class="mq-q">1. A ⊂ B veut dire…</p>
+<div class="mq-c"><button type="button" data-fb="Ça, c'est A ∩ B ≠ ∅.">A et B ont un élément en commun</button><button type="button">tout élément de A est aussi un élément de B</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">C'est la définition de l'inclusion.</div>
+</div>
+<div class="mq" data-a="0">
+<p class="mq-q">2. Quel quantificateur ?</p>
+<div class="mq-c"><button type="button">∀x ∈ E</button><button type="button" data-fb="« Tout élément », c'est « pour tout ».">∃x ∈ E</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">∀x ∈ E.</div>
+</div>
+<div class="mq" data-a="0">
+<p class="mq-q">3. Et que vérifie x ?</p>
+<div class="mq-c"><button type="button">x ∈ A ⇒ x ∈ B</button><button type="button" data-fb="∀x ∈ E, (x ∈ A ∧ x ∈ B) dirait que tous les éléments de E sont à la fois dans A et dans B : ce serait A = B = E.">x ∈ A ∧ x ∈ B</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Si x est dans A, alors x est dans B.</div>
+</div>
+<div class="seq-end">
+<p><b>Réponse 2.</b> <span class="mr">∀x ∈ E, (x ∈ A ⇒ x ∈ B)</span>, ou en plus court <span class="mr">∀x ∈ A, x ∈ B</span>.</p>
+<p>C'est le dessin des deux cercles de ton cours de logique : le petit cercle A à l'intérieur du grand cercle B. Être dans A implique être dans B.</p>
+</div>
+</div>
+
+<h3>9.3 A ⊄ B</h3>
+<div class="seq">
+<div class="mq" data-a="2">
+<p class="mq-q">A ⊄ B est la négation de A ⊂ B. Quelle est la négation de ∀x ∈ E, (x ∈ A ⇒ x ∈ B) ?</p>
+<div class="mq-c"><button type="button" data-fb="La négation d'une implication n'est pas une implication : ¬(P ⇒ Q) ⇔ P ∧ ¬Q. C'est l'exercice 1 !">∃x ∈ E, (x ∈ A ⇒ x ∉ B)</button><button type="button" data-fb="Le ∀ doit devenir ∃.">∀x ∈ E, (x ∉ A ⇒ x ∉ B)</button><button type="button">∃x ∈ E, (x ∈ A ∧ x ∉ B)</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Le ∀ devient ∃, et ¬(P ⇒ Q) devient P ∧ ¬Q.</div>
+</div>
+<div class="seq-end">
+<p><b>Réponse 3.</b> <span class="mr">∃x ∈ E, (x ∈ A ∧ x ∉ B)</span>, ou en plus court <span class="mr">∃x ∈ A, x ∉ B</span> : au moins un élément de A n'est pas dans B.</p>
+</div>
+</div>
+
+<h3>9.4 A = ∅</h3>
+<div class="seq">
+<div class="mq" data-a="1">
+<p class="mq-q">1. A = ∅ veut dire…</p>
+<div class="mq-c"><button type="button" data-fb="Ça dit seulement que A n'est pas égal à E tout entier.">au moins un élément de E n'appartient pas à A</button><button type="button">aucun élément de E n'appartient à A</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">A ne contient rien.</div>
+</div>
+<div class="mq" data-a="0">
+<p class="mq-q">2. En symboles…</p>
+<div class="mq-c"><button type="button">∀x ∈ E, x ∉ A</button><button type="button" data-fb="« Aucun » veut dire « pour tout x, x n'est pas dans A ».">∃x ∈ E, x ∉ A</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">∀x ∈ E, x ∉ A.</div>
+</div>
+<div class="seq-end">
+<p><b>Réponse 4.</b> <span class="mr">∀x ∈ E, x ∉ A</span>. C'est la négation de « A ≠ ∅ », qui s'écrit ∃x ∈ E, x ∈ A.</p>
+</div>
+</div>
+
+<div class="box key">
+<p class="lbl">La règle à retenir : ∀ va avec ⇒, ∃ va avec ∧</p>
+<p>Pour parler seulement des éléments de E qui sont dans A :</p>
+<ul>
+<li>avec <b>∀</b>, on restreint avec une <b>flèche</b> : « tous les éléments de A sont dans B » s'écrit ∀x ∈ E, (x ∈ A ⇒ x ∈ B) ;</li>
+<li>avec <b>∃</b>, on restreint avec un <b>« et »</b> : « un élément de A n'est pas dans B » s'écrit ∃x ∈ E, (x ∈ A ∧ x ∉ B).</li>
+</ul>
+<p>Le piège classique est d'écrire ∃x ∈ E, (x ∈ A ⇒ x ∉ B). Cette phrase est presque toujours vraie, pour une mauvaise raison : n'importe quel x qui n'est pas dans A rend l'implication vraie, puisque F ⇒ … est vrai.</p>
+</div>
+<div class="box nts">
+<p class="lbl">Dans tes notes</p>
+<ul>
+<li>Ligne 1 : « A ∩ B ≠ ∅ ⇔ x ∈ A ; x ∈ B ». Il manque <b>∃x ∈ E</b>. Sans quantificateur, x n'est défini nulle part, et la phrase n'est ni vraie ni fausse : c'est un prédicat, pas une proposition.</li>
+<li>Lignes 2 et 3 : le symbole entre A et B ressemble à ∈. Ici il faut ⊂ et ⊄, puisque A et B sont des ensembles. Ta marge le dit bien (« ⊂ = est inclus dans »).</li>
+<li>Pour le reste, tes lignes 2, 3 et 4 sont justes.</li>
+</ul>
+</div>
+</section>
+
+<!-- ============ 10 ============ -->
+<section id="p10">
+<h2><span class="num">10</span>Exercice 8 : un ∃ contre un ∀</h2>
+<p class="enonce"><b>Énoncé.</b> On considère les ensembles E = {x ∈ [0, 1], ∃n ∈ ℕ, x &lt; <span class="q"><span>1</span><span>n+1</span></span>} et F = {x ∈ [0, 1], ∀n ∈ ℕ, x &lt; <span class="q"><span>1</span><span>n+1</span></span>}. Déterminer E et F.</p>
+<p><b>Décoder.</b> E et F sont définis par un test, comme une liste en compréhension : on part de [0, 1], et on garde les x qui passent le test. Les deux tests ne diffèrent que par leur premier mot : « il existe n » pour E, « pour tout n » pour F.</p>
+<pre class="code"><code>E = [x for x in intervalle_0_1 if any(x &lt; 1/(n+1) for n in N)]
+F = [x for x in intervalle_0_1 if all(x &lt; 1/(n+1) for n in N)]</code></pre>
+<p>Les nombres 1/(n + 1) sont des <b>seuils</b>. Pour n = 0, 1, 2, 3…, ils valent 1, 1/2, 1/3, 1/4… : ils diminuent et se rapprochent de 0 sans jamais l'atteindre. « x &lt; 1/(n + 1) » veut dire : x passe sous le seuil numéro n.</p>
+<div class="box widget" id="t8">
+<p class="lbl">Le testeur de seuils</p>
+<p>Choisis un x, et regarde quels seuils il passe. Puis lis les deux verdicts : E demande au moins un seuil passé, F les demande tous.</p>
+<label for="t8x">x = <span class="mr" id="t8v">0,3</span></label>
+<input type="range" id="t8x" min="0" max="1" step="0.005" value="0.3">
+<div class="presets" id="t8p"><button type="button" data-x="0">x = 0</button><button type="button" data-x="0.3">x = 0,3</button><button type="button" data-x="0.05">x = 0,05</button><button type="button" data-x="0.995">x = 0,995</button><button type="button" data-x="1">x = 1</button></div>
+<div class="seuils" id="t8s"></div>
+<div id="t8r" aria-live="polite"></div>
+</div>
+
+<h3>10.1 Déterminer E</h3>
+<div class="seq">
+<div class="mq" data-a="1">
+<p class="mq-q">1. Pour qu'un x de [0, 1] soit dans E, il faut et il suffit qu'il passe sous…</p>
+<div class="mq-c"><button type="button" data-fb="Ça, c'est le test de F. Celui de E commence par « il existe ».">tous les seuils</button><button type="button">au moins un seuil</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Un seul n suffit.</div>
+</div>
+<div class="mq" data-a="0">
+<p class="mq-q">2. Quel est le seuil le plus facile à passer ?</p>
+<div class="mq-c"><button type="button">celui de n = 0, qui vaut 1</button><button type="button" data-fb="Plus le seuil est grand, plus il est facile de passer dessous.">celui de n = 1, qui vaut 1/2</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">C'est le plus grand des seuils.</div>
+</div>
+<div class="mq" data-a="1">
+<p class="mq-q">3. Quels x de [0, 1] passent sous le seuil 1 ?</p>
+<div class="mq-c"><button type="button" data-fb="0,7 &lt; 1 : 0,7 passe aussi.">seulement 0</button><button type="button">tous ceux de [0, 1[</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Tous les x &lt; 1 : ils sont donc tous dans E.</div>
+</div>
+<div class="mq" data-a="0">
+<p class="mq-q">4. Et x = 1 ? Existe-t-il un n tel que 1 &lt; 1/(n + 1) ?</p>
+<div class="mq-c"><button type="button">non, car 1/(n + 1) ≤ 1 pour tout n</button><button type="button" data-fb="Pour n = 0, on obtient 1 &lt; 1, qui est faux. Et les autres seuils sont encore plus petits.">oui, n = 0 convient</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Aucun n ne convient : 1 n'est pas dans E.</div>
+</div>
+<div class="seq-end">
+<p><b>E = [0, 1[.</b></p>
+</div>
+</div>
+<div class="box nts">
+<p class="lbl">Dans tes notes</p>
+<p>Tu as écrit « x = 1, n = 0 : 1 &lt; 1/(0+1) ». Cette inégalité est bien fausse (elle dit 1 &lt; 1). Mais attention : en général, un seul n qui échoue ne suffit pas pour exclure un x de E. La négation de « il existe n » est « pour tout n » : il faut vérifier qu'<b>aucun</b> n ne marche. Ici, ça marche parce que le seuil de n = 0 est le plus grand de tous : échouer à celui-là, c'est échouer à tous. Il faut l'écrire.</p>
+</div>
+
+<h3>10.2 Déterminer F</h3>
+<div class="seq">
+<div class="mq" data-a="1">
+<p class="mq-q">1. Pour qu'un x de [0, 1] soit dans F, il faut et il suffit qu'il passe sous…</p>
+<div class="mq-c"><button type="button" data-fb="Le test de F commence par « pour tout n ».">au moins un seuil</button><button type="button">tous les seuils</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Tous, sans exception.</div>
+</div>
+<div class="mq" data-a="0">
+<p class="mq-q">2. x = 0 est-il dans F ?</p>
+<div class="mq-c"><button type="button">oui, car 0 &lt; 1/(n + 1) pour tout n</button><button type="button" data-fb="Tous les seuils sont strictement positifs.">non</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">0 passe sous tous les seuils.</div>
+</div>
+<div class="mq" data-a="0">
+<p class="mq-q">3. Prends x = 0,3. Trouve un seuil qu'il ne passe pas.</p>
+<div class="mq-c"><button type="button">n = 3 : le seuil vaut 1/4 = 0,25, et 0,3 &lt; 0,25 est faux</button><button type="button" data-fb="0,3 &lt; 0,5 est vrai : 0,3 passe ce seuil-là.">n = 1 : le seuil vaut 1/2 = 0,5</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Un seul seuil raté suffit : 0,3 n'est pas dans F.</div>
+</div>
+<div class="mq" data-a="1">
+<p class="mq-q">4. Pour un x &gt; 0 quelconque, quel n choisir pour le faire échouer ?</p>
+<div class="mq-c"><button type="button" data-fb="Le seuil de n = 0 vaut 1 : tout x &lt; 1 le passe.">n = 0</button><button type="button">n = ⌊1/x⌋, la partie entière de 1/x</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Avec n = ⌊1/x⌋, on a n ≤ 1/x &lt; n + 1, donc 1/(n + 1) &lt; x : x ne passe pas le seuil n. Un seul contre-exemple suffit à faire tomber un « pour tout ».</div>
+</div>
+<div class="seq-end">
+<p><b>F = {0}.</b> Les seuils descendent vers 0, donc pour tout x &gt; 0, un seuil finit par passer sous x : il existe n tel que 1/(n + 1) &lt; x. C'est la propriété d'Archimède de ton polycopié. Dans le langage de ton cours <a href="https://claude.ai/artifact/UyUU4Q2QGMJWuJLwLZjYDj">Majorants et bornes</a> : inf {1/(n + 1) ; n ∈ ℕ} = 0, et ce n'est pas un minimum.</p>
+</div>
+</div>
+<p class="note">La partie entière se note E(y) dans ton polycopié. Ici, on écrit ⌊y⌋ pour ne pas la confondre avec l'ensemble E de l'exercice.</p>
+
+<h3>10.3 Rédiger : la double inclusion</h3>
+<p>Pour montrer que deux ensembles sont égaux, on montre que chacun est inclus dans l'autre. C'est la même idée que pour une équivalence : A ⇔ B se démontre par A ⇒ B, puis B ⇒ A.</p>
+<div class="box key">
+<p class="lbl">Double inclusion</p>
+<p class="eq">X = Y ⇔ (X ⊂ Y et Y ⊂ X)</p>
+</div>
+<div class="redac">
+<p><b>Montrons que E = [0, 1[.</b></p>
+<p>[0, 1[ ⊂ E : soit x ∈ [0, 1[. Alors x ∈ [0, 1] et, pour n = 0, on a x &lt; 1 = 1/(0 + 1). Donc x ∈ E.</p>
+<p>E ⊂ [0, 1[ : soit x ∈ E. Il existe n ∈ ℕ tel que x &lt; 1/(n + 1). Comme n + 1 ≥ 1, on a 1/(n + 1) ≤ 1, donc x &lt; 1. Et x ∈ [0, 1], donc x ∈ [0, 1[.</p>
+</div>
+<div class="redac">
+<p><b>Montrons que F = {0}.</b></p>
+<p>{0} ⊂ F : 0 ∈ [0, 1], et pour tout n ∈ ℕ, 0 &lt; 1/(n + 1). Donc 0 ∈ F.</p>
+<p>F ⊂ {0} : soit x ∈ F. Supposons par l'absurde que x &gt; 0. Posons n = ⌊1/x⌋, qui est un entier naturel car 1/x &gt; 0. Par définition de la partie entière, 1/x &lt; n + 1, donc 1/(n + 1) &lt; x. Or x ∈ F, donc x &lt; 1/(n + 1) : contradiction. Donc x ≤ 0, et comme x ∈ [0, 1], x = 0.</p>
+<p class="note">La définition de la partie entière est ⌊y⌋ ≤ y &lt; ⌊y⌋ + 1, avec une inégalité stricte à droite. Ton polycopié (page 8) écrit « ≤ » : c'est la coquille que je t'avais signalée. Ici, la version large aurait d'ailleurs suffi, car le test de F est strict.</p>
+</div>
+<div class="box img">
+<p class="lbl">Pour aller plus loin : ∃ donne une réunion, ∀ une intersection</p>
+<p>Pour chaque n, les x de [0, 1] qui passent le seuil n forment l'intervalle [0, 1/(n + 1)[. E rassemble les x qui passent <b>au moins un</b> seuil : c'est la <b>réunion</b> de tous ces intervalles, [0, 1[. F garde ceux qui passent <b>tous</b> les seuils : c'est leur <b>intersection</b>, {0}. On retrouve le lien de ton cours de logique : ∃ est un « ou » géant (comme ∪), et ∀ un « et » géant (comme ∩).</p>
+</div>
+</section>
+
+<!-- ============ 11 ============ -->
+<section id="p11">
+<h2><span class="num">11</span>Exercice 9 : nier des définitions</h2>
+<p class="enonce"><b>Énoncé.</b> Soit f une application de ℝ dans ℝ. 1. On dit que f est bornée si la propriété suivante est vraie : ∃M ∈ ℝ, ∀x ∈ ℝ, |f(x)| ≤ M. Écrire avec des quantificateurs la définition de « f n'est pas bornée ». 2. Écrire avec des quantificateurs la définition de « f est croissante », puis celle de « f n'est pas croissante », et enfin celle de « f est décroissante ».</p>
+<p>Ici, rien à calculer : il faut lire et écrire des définitions. Bonne nouvelle : <b>tes réponses dans tes notes sont toutes justes</b>. Les questions ci-dessous servent à comprendre pourquoi, et à éviter deux pièges.</p>
+
+<h3>11.1 « f n'est pas bornée »</h3>
+<div class="seq">
+<div class="mq" data-a="1">
+<p class="mq-q">1. Que dit « f est bornée » ?</p>
+<div class="mq-c"><button type="button" data-fb="Ça, ce serait ∀x ∃M, qui est toujours vrai : il suffit de prendre M = |f(x)| + 1. Dans la définition, ∃M vient en premier : un même M pour tous les x.">pour chaque x, on peut trouver un nombre M plus grand que |f(x)|</button><button type="button">il existe un nombre M tel que toutes les valeurs f(x) restent entre −M et M</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Un seul M, choisi avant x, qui convient pour tous les x.</div>
+</div>
+<div class="mq" data-a="2">
+<p class="mq-q">2. Quelle est la négation de ∃M ∈ ℝ, ∀x ∈ ℝ, |f(x)| ≤ M ?</p>
+<div class="mq-c"><button type="button" data-fb="Les quantificateurs doivent s'inverser : ∃ devient ∀, et ∀ devient ∃.">∃M ∈ ℝ, ∀x ∈ ℝ, |f(x)| &gt; M</button><button type="button" data-fb="Seul le premier quantificateur a été retourné : ∀x doit aussi devenir ∃x. Telle quelle, cette phrase est fausse pour toutes les fonctions (prends M = |f(0)| et x = 0).">∀M ∈ ℝ, ∀x ∈ ℝ, |f(x)| &gt; M</button><button type="button">∀M ∈ ℝ, ∃x ∈ ℝ, |f(x)| &gt; M</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">C'est ta réponse de TD.</div>
+</div>
+<div class="seq-end">
+<p><b>f n'est pas bornée :</b> <span class="mr">∀M ∈ ℝ, ∃x ∈ ℝ, |f(x)| &gt; M</span>. Aussi grand que soit M, f le dépasse quelque part, en valeur absolue.</p>
+<p class="note">Écrire |f(x)| ≥ M à la fin serait aussi juste : les deux phrases sont équivalentes (applique la version avec ≥ au nombre M + 1). Mais la règle de négation donne directement « &gt; », c'est la réponse la plus sûre.</p>
+<p>Exemples : f(x) = x n'est pas bornée, car pour tout M, le réel x = |M| + 1 donne |f(x)| &gt; M. La fonction sinus est bornée, avec M = 1. Le lien avec ton cours <a href="https://claude.ai/artifact/UyUU4Q2QGMJWuJLwLZjYDj">Majorants et bornes</a> (section 2.5) : f est bornée exactement quand l'ensemble de ses valeurs {f(x) ; x ∈ ℝ} est une partie bornée de ℝ.</p>
+</div>
+</div>
+
+<h3>11.2 Croissante, pas croissante, décroissante</h3>
+<p>Rappel : (x, y) ∈ ℝ² veut dire que x et y sont deux réels quelconques. « ∀(x, y) ∈ ℝ² » est un raccourci pour ∀x ∈ ℝ, ∀y ∈ ℝ.</p>
+<div class="seq">
+<div class="mq" data-a="0">
+<p class="mq-q">1. « f est croissante » veut dire…</p>
+<div class="mq-c"><button type="button">quand x augmente, f(x) augmente ou reste égal</button><button type="button" data-fb="Le signe de f(x) n'a rien à voir : croissante parle de l'évolution de f.">f(x) est toujours positif</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Si x ≤ y, alors f(x) ≤ f(y).</div>
+</div>
+<div class="mq" data-a="2">
+<p class="mq-q">2. En symboles, f est croissante :</p>
+<div class="mq-c"><button type="button" data-fb="Il faut que ça marche pour tous les couples, pas pour un seul.">∃(x, y) ∈ ℝ², (x ≤ y ⇒ f(x) ≤ f(y))</button><button type="button" data-fb="Avec ∀, on restreint avec une flèche (exercice 7). Ici, le « et » obligerait tous les couples à vérifier x ≤ y : c'est faux pour (2, 1).">∀(x, y) ∈ ℝ², (x ≤ y ∧ f(x) ≤ f(y))</button><button type="button">∀(x, y) ∈ ℝ², (x ≤ y ⇒ f(x) ≤ f(y))</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">∀ avec une flèche, comme dans l'exercice 7.</div>
+</div>
+<div class="mq" data-a="2">
+<p class="mq-q">3. « f n'est pas croissante » :</p>
+<div class="mq-c"><button type="button" data-fb="La négation d'une implication contient un « et » : ¬(P ⇒ Q) ⇔ P ∧ ¬Q.">∃(x, y) ∈ ℝ², (x ≤ y ⇒ f(x) &gt; f(y))</button><button type="button" data-fb="Le ∀ doit devenir ∃ : un seul couple qui descend suffit pour que f ne soit pas croissante.">∀(x, y) ∈ ℝ², (x ≤ y ⇒ f(x) &gt; f(y))</button><button type="button">∃(x, y) ∈ ℝ², (x ≤ y ∧ f(x) &gt; f(y))</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Il suffit d'un couple qui « descend ».</div>
+</div>
+<div class="mq" data-a="1">
+<p class="mq-q">4. « f est décroissante » :</p>
+<div class="mq-c"><button type="button" data-fb="Ça, c'est « f n'est pas croissante » : un seul couple qui descend ne suffit pas à rendre f décroissante.">∃(x, y) ∈ ℝ², (x ≤ y ∧ f(x) &gt; f(y))</button><button type="button">∀(x, y) ∈ ℝ², (x ≤ y ⇒ f(x) ≥ f(y))</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Tous les couples doivent descendre (ou rester à égalité).</div>
+</div>
+<div class="mq" data-a="1">
+<p class="mq-q">5. Une fonction qui n'est pas croissante est-elle forcément décroissante ?</p>
+<div class="mq-c"><button type="button" data-fb="Cherche une fonction qui descend d'un côté et monte de l'autre.">oui</button><button type="button">non</button></div>
+<p class="mq-fb" aria-live="polite"></p>
+<div class="mq-ok">Contre-exemple : f(x) = x². Elle n'est pas croissante, car −1 ≤ 0 mais f(−1) = 1 &gt; 0 = f(0). Elle n'est pas décroissante non plus, car 0 ≤ 1 mais f(0) = 0 &lt; 1 = f(1).</div>
+</div>
+<div class="seq-end">
+<p><b>Réponses.</b></p>
+<p>f est croissante : <span class="mr">∀(x, y) ∈ ℝ², x ≤ y ⇒ f(x) ≤ f(y)</span></p>
+<p>f n'est pas croissante : <span class="mr">∃(x, y) ∈ ℝ², x ≤ y ∧ f(x) &gt; f(y)</span></p>
+<p>f est décroissante : <span class="mr">∀(x, y) ∈ ℝ², x ≤ y ⇒ f(x) ≥ f(y)</span></p>
+<p class="note">« Pas croissante » et « décroissante » sont deux choses différentes. Retiens la fonction x² comme contre-exemple.</p>
+</div>
+</div>
+</section>
+
+<!-- ============ 12 ============ -->
+<section id="p12">
+<h2><span class="num">12</span>Bilan</h2>
+<h3>12.1 Quelle méthode pour quel exercice</h3>
+<div class="tw"><table>
+<tr><th>Exercice</th><th>Consigne</th><th>Méthode la plus simple</th><th>Autres méthodes</th></tr>
+<tr><td>1</td><td>écrire deux tables</td><td>la table (imposée)</td><td>aucune</td></tr>
+<tr><td>2</td><td>écrire une table</td><td>la table (imposée)</td><td>la chasse, pour trouver directement la ligne fausse</td></tr>
+<tr><td>3</td><td>montrer deux équivalences</td><td>le calcul</td><td>la table, la chasse</td></tr>
+<tr><td>4</td><td>montrer une tautologie</td><td>la chasse</td><td>le calcul, la table</td></tr>
+<tr><td>5</td><td>montrer qu'une personne existe</td><td>la disjonction de cas, avec la chasse dans chaque cas</td><td>aucune</td></tr>
+<tr><td>6</td><td>traduire une phrase, puis la nier</td><td>traduire morceau par morceau, puis faire passer le ¬ de gauche à droite</td><td>aucune</td></tr>
+<tr><td>7</td><td>traduire des relations entre ensembles</td><td>dire la phrase en français, puis écrire ∀ avec ⇒ et ∃ avec ∧</td><td>aucune</td></tr>
+<tr><td>8</td><td>déterminer deux ensembles</td><td>tester des valeurs, puis rédiger une double inclusion</td><td>la réunion et l'intersection d'intervalles</td></tr>
+<tr><td>9</td><td>nier des définitions</td><td>faire passer le ¬ de gauche à droite</td><td>vérifier avec un exemple (x, x²)</td></tr>
+</table></div>
+
+<div class="box key">
+<p class="lbl">Avant le prochain TD, tu dois pouvoir, sans tes notes…</p>
+<ul>
+<li>dire les quatre questions à se poser devant un exercice ;</li>
+<li>trouver le connecteur principal d'une formule, et en déduire l'ordre des colonnes ;</li>
+<li>remplir une table à 8 lignes sans erreur, colonnes des lettres comprises ;</li>
+<li>citer les sept règles de calcul et reconnaître leur forme ;</li>
+<li>refaire les exercices 3 et 4 par deux méthodes différentes ;</li>
+<li>expliquer l'exercice 5 à voix haute, avec le seul cas faux d'une implication ;</li>
+<li>traduire une phrase française avec ∀ et ∃, puis la nier sans changer les ensembles ;</li>
+<li>écrire A ⊂ B, A ⊄ B et A ∩ B ≠ ∅ avec des quantificateurs, en sachant quand mettre ⇒ et quand mettre ∧ ;</li>
+<li>démontrer que deux ensembles sont égaux par double inclusion ;</li>
+<li>nier « f est bornée » et « f est croissante », et expliquer avec x² pourquoi « pas croissante » ne veut pas dire « décroissante ».</li>
+</ul>
+</div>
+<p>La suite de la feuille (exercices 10 à 14) passe à la récurrence. La théorie est dans la partie 9.8 de ton cours <a href="https://claude.ai/artifact/8rbBRGhSPXVDngfF5HKouW">La logique, depuis le tout début</a>. Commence par l'exercice 13, puis reprends l'exercice 10, que tu as noté « à revoir ». Et pour le vocabulaire des exercices 8 et 9 (majorant, borné, borne inférieure), ton cours <a href="https://claude.ai/artifact/UyUU4Q2QGMJWuJLwLZjYDj">Majorants et bornes</a> reprend tout depuis le début.</p>
+</section>
+</main>
+
+<footer>Page préparée à partir de ta feuille 1 (Bases de logique) et de tes notes de TD, Suites numériques, Paris 8, 2026-2027.</footer>
